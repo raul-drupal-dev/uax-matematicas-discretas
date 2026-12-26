@@ -1,0 +1,717 @@
+{
+  "unidadId": "unidad-1",
+  "preguntas": [
+    {
+      "id": "u1-p01",
+      "unidadId": "unidad-1",
+      "subtema": "Definición de conjunto",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En un conjunto, el orden en que se enumeran sus elementos no afecta a la identidad del conjunto.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Un conjunto es una colección de objetos donde el orden no se tiene en cuenta."
+    },
+    {
+      "id": "u1-p02",
+      "unidadId": "unidad-1",
+      "subtema": "Conjuntos numéricos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes notaciones representa los números naturales **sin el cero**?",
+      "opciones": [
+        "$\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$",
+        "$\\mathbb{N}^0 = \\mathbb{N}_0 = \\{0, 1, 2, 3, \\dots\\}$",
+        "$\\mathbb{Z}^{\\text{nonneg}} = \\{0, 1, 2, 3, \\dots\\}$",
+        "$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ siempre"
+      ],
+      "respuestaCorrecta": "$\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$",
+      "explicacion": "Se distingue $\\mathbb{N}^0 = \\mathbb{N}_0$ (naturales con cero) frente a $\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$ (naturales sin cero)."
+    },
+    {
+      "id": "u1-p03",
+      "unidadId": "unidad-1",
+      "subtema": "Conjuntos numéricos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo se define el conjunto de los números racionales $\\mathbb{Q}$?",
+      "opciones": [
+        "$\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{Z},\\; b \\neq 0\\}$",
+        "$\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{N}\\}$",
+        "$\\mathbb{Q} = \\{a + bi \\mid a, b \\in \\mathbb{R}\\}$",
+        "$\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{R},\\; b \\neq 0\\}$"
+      ],
+      "respuestaCorrecta": "$\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{Z},\\; b \\neq 0\\}$",
+      "explicacion": "Los números racionales se definen como $\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{Z},\\; b \\neq 0\\}$."
+    },
+    {
+      "id": "u1-p04",
+      "unidadId": "unidad-1",
+      "subtema": "Positivos, negativos y no negativos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para $A \\in \\{\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\\}$, ¿qué representa la notación $A^{\\text{nonneg}}$?",
+      "opciones": [
+        "El conjunto $A^+$ añadiendo el $0$",
+        "El conjunto de elementos estrictamente positivos $A^+$",
+        "El conjunto de elementos negativos $A^-$ añadiendo el $0$",
+        "El conjunto $A - \\{0\\}$"
+      ],
+      "respuestaCorrecta": "El conjunto $A^+$ añadiendo el $0$",
+      "explicacion": "Para añadir $0$ al conjunto de elementos positivos $A^+$, se utiliza la notación $A^{\\text{nonneg}}$ (por ejemplo, $\\mathbb{Z}^{\\text{nonneg}} = \\{0, 1, 2, 3, \\dots\\}$)."
+    },
+    {
+      "id": "u1-p05",
+      "unidadId": "unidad-1",
+      "subtema": "Positivos, negativos y no negativos",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "El número $0$ pertenece a $\\mathbb{Z}^+$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. $\\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$ contiene sólo enteros positivos; el cero se incluye en $\\mathbb{Z}^{\\text{nonneg}} = \\{0, 1, 2, 3, \\dots\\}$."
+    },
+    {
+      "id": "u1-p06",
+      "unidadId": "unidad-1",
+      "subtema": "Positivos, negativos y no negativos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si establecemos el universo $U = \\mathbb{Z}$, ¿cuál es el complemento $\\overline{\\mathbb{Z}^-}$?",
+      "opciones": [
+        "$\\mathbb{Z}^{\\text{nonneg}}$",
+        "$\\mathbb{Z}^+$",
+        "$\\mathbb{Z} - \\{0\\}$",
+        "$\\mathbb{N}^+$"
+      ],
+      "respuestaCorrecta": "$\\mathbb{Z}^{\\text{nonneg}}$",
+      "explicacion": "En el universo $\\mathbb{Z}$, al quitar los negativos $\\mathbb{Z}^-$ quedan el $0$ y los positivos, es decir, $\\overline{\\mathbb{Z}^-} = \\mathbb{Z}^{\\text{nonneg}}$."
+    },
+    {
+      "id": "u1-p07",
+      "unidadId": "unidad-1",
+      "subtema": "Cardinalidad",
+      "dificultad": "trampa",
+      "tipo": "respuesta_corta",
+      "enunciado": "¿Cuál es la cardinalidad de $\\{\\emptyset\\}$, es decir, $|\\{\\emptyset\\}|$? (Escribe sólo el número)",
+      "respuestaCorrecta": "1",
+      "respuestasAceptadas": ["1", "uno"],
+      "explicacion": "$|\\emptyset| = 0$, pero $\\{\\emptyset\\}$ es un conjunto con un único elemento (el propio conjunto vacío), por lo que $|\\{\\emptyset\\}| = 1$."
+    },
+    {
+      "id": "u1-p08",
+      "unidadId": "unidad-1",
+      "subtema": "Cardinalidad",
+      "dificultad": "basico",
+      "tipo": "respuesta_corta",
+      "enunciado": "¿Cuál es la cardinalidad de $A = \\{1, 2, 2, 2, 3, 4, 4, 4, 4\\}$? (Escribe sólo el número)",
+      "respuestaCorrecta": "4",
+      "respuestasAceptadas": ["4", "cuatro"],
+      "explicacion": "El cardinal cuenta el número de elementos diferentes. Los elementos distintos son $1, 2, 3, 4$, luego $|A| = 4$."
+    },
+    {
+      "id": "u1-p09",
+      "unidadId": "unidad-1",
+      "subtema": "Cardinalidad",
+      "dificultad": "trampa",
+      "tipo": "respuesta_corta",
+      "enunciado": "¿Cuál es el valor de $|\\{\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\\}|$? (Escribe sólo el número)",
+      "respuestaCorrecta": "3",
+      "respuestasAceptadas": ["3", "tres"],
+      "explicacion": "Aunque $\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}$ son conjuntos infinitos, el conjunto $\\{\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\\}$ tiene sólo $3$ elementos."
+    },
+    {
+      "id": "u1-p10",
+      "unidadId": "unidad-1",
+      "subtema": "Cardinalidad",
+      "dificultad": "trampa",
+      "tipo": "respuesta_corta",
+      "enunciado": "¿Cuál es el cardinal de $\\{\\{1, 2, 3\\}, \\{\\pi, e\\}\\}$? (Escribe sólo el número)",
+      "respuestaCorrecta": "2",
+      "respuestasAceptadas": ["2", "dos"],
+      "explicacion": "Los elementos del conjunto exterior son los dos conjuntos $\\{1, 2, 3\\}$ y $\\{\\pi, e\\}$, por tanto su cardinal es $2$."
+    },
+    {
+      "id": "u1-p11",
+      "unidadId": "unidad-1",
+      "subtema": "Cardinalidad",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo se denota la cardinalidad infinita del conjunto de los números enteros $|\\mathbb{Z}|$?",
+      "opciones": [
+        "$\\aleph_0$",
+        "$\\infty_1$",
+        "$2^n$",
+        "$\\#\\emptyset$"
+      ],
+      "respuestaCorrecta": "$\\aleph_0$",
+      "explicacion": "Se denota $|\\mathbb{Z}| = \\aleph_0$ (aunque la teoría general de cardinales infinitos queda fuera del alcance del curso)."
+    },
+    {
+      "id": "u1-p12",
+      "unidadId": "unidad-1",
+      "subtema": "Igualdad y multiconjuntos",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Como conjuntos ordinarios, $\\{1, 1, 3\\} = \\{3, 3, 1\\}$.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. En los conjuntos el orden no importa y los elementos repetidos no cuentan como nuevos elementos."
+    },
+    {
+      "id": "u1-p13",
+      "unidadId": "unidad-1",
+      "subtema": "Igualdad y multiconjuntos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si $A = \\{1,1,1,1,2,2,3,3,3,3,3,3,3\\}$ y $B = \\{1,2,3\\}$ se consideran como **multiconjuntos**, ¿qué ocurre?",
+      "opciones": [
+        "$A \\neq B$, $|A| = 13$ y $|B| = 3$",
+        "$A = B$, $|A| = 3$ y $|B| = 3$",
+        "$A \\neq B$, pero $|A| = |B| = 3$",
+        "$A = B$, $|A| = 13$ y $|B| = 3$"
+      ],
+      "respuestaCorrecta": "$A \\neq B$, $|A| = 13$ y $|B| = 3$",
+      "explicacion": "En un multiconjunto las repeticiones sí se tienen en cuenta, por lo que $A$ y $B$ no son iguales, $|A| = 13$ y $|B| = 3$ (concepto fuera del alcance del curso)."
+    },
+    {
+      "id": "u1-p14",
+      "unidadId": "unidad-1",
+      "subtema": "Igualdad de conjuntos",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Los conjuntos $\\{x \\mid x^2 + x = 2\\}$ y $\\{1, -2\\}$ son iguales.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Al resolver $x^2 + x - 2 = 0 \\iff (x - 1)(x + 2) = 0$ obtenemos $x = 1$ y $x = -2$, luego $\\{x \\mid x^2 + x = 2\\} = \\{1, -2\\}$."
+    },
+    {
+      "id": "u1-p15",
+      "unidadId": "unidad-1",
+      "subtema": "Igualdad de conjuntos",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "$\\{x \\mid x \\text{ es un número real y } 0 < x \\le 2\\} = \\{1, 2\\}$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. El primer conjunto contiene infinitos números reales del intervalo $(0, 2]$ (como $0.5$ o $\\sqrt{2}$), mientras que $\\{1, 2\\}$ sólo tiene $2$ elementos."
+    },
+    {
+      "id": "u1-p16",
+      "unidadId": "unidad-1",
+      "subtema": "Funciones entre conjuntos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Si $|X| \\le |Y|$, ¿qué tipo de función $f : X \\to Y$ garantizamos que existe al menos?",
+      "opciones": [
+        "Una función inyectiva",
+        "Una función sobreyectiva",
+        "Una función biyectiva",
+        "Una función inversa $f^{-1} : Y \\to X$"
+      ],
+      "respuestaCorrecta": "Una función inyectiva",
+      "explicacion": "Si $|X| \\le |Y|$, existe al menos una función inyectiva de $X$ a $Y$ (cada elemento de $X$ mapea a un elemento diferente de $Y$)."
+    },
+    {
+      "id": "u1-p17",
+      "unidadId": "unidad-1",
+      "subtema": "Funciones entre conjuntos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Si $|X| \\ge |Y|$, ¿qué tipo de función $f : X \\to Y$ garantizamos que existe al menos?",
+      "opciones": [
+        "Una función sobreyectiva",
+        "Una función inyectiva",
+        "Una función biyectiva",
+        "Ninguna función"
+      ],
+      "respuestaCorrecta": "Una función sobreyectiva",
+      "explicacion": "Si $|X| \\ge |Y|$, existe al menos una función sobreyectiva de $X$ a $Y$ tal que cada elemento en $Y$ es imagen de al menos un elemento en $X$."
+    },
+    {
+      "id": "u1-p18",
+      "unidadId": "unidad-1",
+      "subtema": "Funciones entre conjuntos",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "Para $X := (-1, 1) \\subset \\mathbb{R}$ e $Y := \\{0\\} \\cup f(X)$, ¿cómo es la función $f(x) = \\dfrac{1}{1 - x}$ de $X$ a $Y$?",
+      "opciones": [
+        "Inyectiva, pero NO sobreyectiva",
+        "Biyectiva, con inversa $f^{-1}(y) = 1 - \\frac{1}{y}$ en todo $Y$",
+        "Sobreyectiva, pero NO inyectiva",
+        "Ni inyectiva ni sobreyectiva"
+      ],
+      "respuestaCorrecta": "Inyectiva, pero NO sobreyectiva",
+      "explicacion": "Para $x \\in (-1, 1)$ se tiene $f(X) = (\\frac{1}{2}, +\\infty)$, así que $0 \\in Y$ pero $0 \\notin f(X)$. Es inyectiva, pero NO sobreyectiva porque $0$ no tiene preimagen en $(-1, 1)$."
+    },
+    {
+      "id": "u1-p19",
+      "unidadId": "unidad-1",
+      "subtema": "Funciones entre conjuntos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para $X := (-1, 1) \\subset \\mathbb{R}$ e $Y := \\{0\\} \\cup f(X)$, ¿cómo es $f(x) = x^2$?",
+      "opciones": [
+        "Sobreyectiva solamente (no inyectiva)",
+        "Inyectiva solamente (no sobreyectiva)",
+        "Biyectiva",
+        "Ni inyectiva ni sobreyectiva"
+      ],
+      "respuestaCorrecta": "Sobreyectiva solamente (no inyectiva)",
+      "explicacion": "$f(X) = [0, 1)$, y como $0 \\in [0, 1)$, $Y = [0, 1) = f(X)$, por lo que es sobreyectiva; pero no es inyectiva porque $f(1/2) = f(-1/2) = 1/4$."
+    },
+    {
+      "id": "u1-p20",
+      "unidadId": "unidad-1",
+      "subtema": "Funciones entre conjuntos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para $X := (-1, 1)$ e $Y := \\{0\\} \\cup f(X)$, ¿cuál es la inversa de $f(x) = x^3$?",
+      "opciones": [
+        "$f^{-1}(y) = \\sqrt[3]{y}$",
+        "No tiene inversa porque $0 \\notin f(X)$",
+        "$f^{-1}(y) = y^3$",
+        "$f^{-1}(y) = \\frac{1}{y^3}$"
+      ],
+      "respuestaCorrecta": "$f^{-1}(y) = \\sqrt[3]{y}$",
+      "explicacion": "$f(x) = x^3$ en $(-1, 1)$ tiene imagen $(-1, 1) = Y$, es inyectiva y sobreyectiva (biyectiva) y su inversa es $f^{-1}(y) = \\sqrt[3]{y}$."
+    },
+    {
+      "id": "u1-p21",
+      "unidadId": "unidad-1",
+      "subtema": "Analogías de funciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "La analogía «Asignar taquillas en un gimnasio: cada persona obtiene una taquilla única, pero algunas taquillas permanecen sin usar» corresponde a una función:",
+      "opciones": [
+        "Inyectiva solamente (uno a uno)",
+        "Sobreyectiva solamente (sobre)",
+        "Biyectiva (uno a uno y sobre)",
+        "Ni inyectiva ni sobreyectiva"
+      ],
+      "respuestaCorrecta": "Inyectiva solamente (uno a uno)",
+      "explicacion": "Cada persona tiene una taquilla diferente (inyectiva), pero quedan taquillas libres sin asignar (no sobreyectiva)."
+    },
+    {
+      "id": "u1-p22",
+      "unidadId": "unidad-1",
+      "subtema": "Analogías de funciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "La analogía «Múltiples llaves abren la misma puerta: cada puerta es abierta, pero algunas llaves son duplicados» ilustra una función:",
+      "opciones": [
+        "Sobreyectiva solamente (sobre)",
+        "Inyectiva solamente (uno a uno)",
+        "Biyectiva",
+        "Ni inyectiva ni sobreyectiva"
+      ],
+      "respuestaCorrecta": "Sobreyectiva solamente (sobre)",
+      "explicacion": "Toda puerta se abre (cubre todo $Y$, sobreyectiva), pero varias llaves abren la misma puerta (no es uno a uno)."
+    },
+    {
+      "id": "u1-p23",
+      "unidadId": "unidad-1",
+      "subtema": "Analogías de funciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué analogía del mundo real ilustra una función **Ni Inyectiva Ni Sobreyectiva**?",
+      "opciones": [
+        "Asignar personas en mesas de un restaurante: algunas mesas están vacías y otras tienen varias personas",
+        "Asignar asientos en un teatro exitoso: cada persona obtiene un asiento y todos están ocupados",
+        "Asignar taquillas en un gimnasio: algunas taquillas permanecen sin usar",
+        "Múltiples llaves abren la misma puerta"
+      ],
+      "respuestaCorrecta": "Asignar personas en mesas de un restaurante: algunas mesas están vacías y otras tienen varias personas",
+      "explicacion": "Las mesas vacías rompen la sobreyectividad y las mesas con varias personas rompen la inyectividad."
+    },
+    {
+      "id": "u1-p24",
+      "unidadId": "unidad-1",
+      "subtema": "Subconjuntos",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si $A = \\{x \\mid 3x^2 - x - 2 = 0\\}$, entonces $A \\subseteq \\mathbb{Z}$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Las soluciones de $3x^2 - x - 2 = 0$ son $x = 1$ y $x = -\\frac{2}{3}$. Como $-\\frac{2}{3} \\notin \\mathbb{Z}$, $A \\nsubseteq \\mathbb{Z}$."
+    },
+    {
+      "id": "u1-p25",
+      "unidadId": "unidad-1",
+      "subtema": "Subconjuntos propios",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "La relación $A \\subset B$ (subconjunto propio) equivale exactamente a:",
+      "opciones": [
+        "$A \\subseteq B \\text{ y } A \\neq B$",
+        "$A \\subseteq B \\text{ o } A \\neq B$",
+        "$A \\in B \\text{ y } A \\neq B$",
+        "$|A| = |B|$"
+      ],
+      "respuestaCorrecta": "$A \\subseteq B \\text{ y } A \\neq B$",
+      "explicacion": "Por definición, $A \\subset B \\iff A \\subseteq B \\text{ y } A \\neq B$ (también escrito $A \\subsetneq B$)."
+    },
+    {
+      "id": "u1-p26",
+      "unidadId": "unidad-1",
+      "subtema": "Subconjuntos propios",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para cualquier conjunto $A$, se cumple $A \\subset A$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Todo conjunto satisface $A \\subseteq A$, pero nunca $A \\subset A$ porque la definición de subconjunto propio exige $A \\neq A$, lo cual es imposible."
+    },
+    {
+      "id": "u1-p27",
+      "unidadId": "unidad-1",
+      "subtema": "Pertenencia vs Inclusión",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "$\\{x\\} \\in \\{x\\}$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. El único elemento de $\\{x\\}$ es $x$, no $\\{x\\}$. Lo verdadero es $x \\in \\{x\\}$ y $\\{x\\} \\subseteq \\{x\\}$."
+    },
+    {
+      "id": "u1-p28",
+      "unidadId": "unidad-1",
+      "subtema": "Pertenencia vs Inclusión",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "$\\{x\\} \\subseteq \\{x, \\{x\\}\\}$ y $\\{x\\} \\in \\{x, \\{x\\}\\}$ son **ambas** verdaderas.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Como $x$ está dentro del conjunto, $\\{x\\} \\subseteq \\{x, \\{x\\}\\}$; y como $\\{x\\}$ aparece literalmente como segundo elemento, $\\{x\\} \\in \\{x, \\{x\\}\\}$."
+    },
+    {
+      "id": "u1-p29",
+      "unidadId": "unidad-1",
+      "subtema": "Conjunto potencia y trampas",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "$\\{2\\} \\in \\{\\mathcal{P}(\\{1, 2\\})\\}$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. El conjunto $\\{\\mathcal{P}(\\{1, 2\\})\\}$ tiene un solo elemento, $\\mathcal{P}(\\{1, 2\\})$, y $\\{2\\} \\neq \\mathcal{P}(\\{1, 2\\})$. (Sin llaves exteriores, $\\{2\\} \\in \\mathcal{P}(\\{1, 2\\})$ sí sería verdadera)."
+    },
+    {
+      "id": "u1-p30",
+      "unidadId": "unidad-1",
+      "subtema": "Conjunto potencia y trampas",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "$\\{2\\} \\subseteq \\{\\mathcal{P}(\\{1, 2\\})\\}$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Para que $\\{2\\}$ sea subconjunto de $\\{\\mathcal{P}(\\{1, 2\\})\\}$ debería cumplirse $2 \\in \\{\\mathcal{P}(\\{1, 2\\})\\}$, pero el único elemento de este conjunto es $\\mathcal{P}(\\{1, 2\\})$."
+    },
+    {
+      "id": "u1-p31",
+      "unidadId": "unidad-1",
+      "subtema": "Conjunto potencia",
+      "dificultad": "basico",
+      "tipo": "respuesta_corta",
+      "enunciado": "Si $A = \\{a, b, c\\}$, ¿cuántos elementos tiene su conjunto potencia $\\mathcal{P}(A)$? (Escribe sólo el número)",
+      "respuestaCorrecta": "8",
+      "respuestasAceptadas": ["8", "ocho"],
+      "explicacion": "Si $|A| = n$, entonces $|\\mathcal{P}(A)| = 2^n$. Aquí $|A| = 3$, luego $|\\mathcal{P}(A)| = 2^3 = 8$."
+    },
+    {
+      "id": "u1-p32",
+      "unidadId": "unidad-1",
+      "subtema": "Conjunto potencia",
+      "dificultad": "trampa",
+      "tipo": "respuesta_corta",
+      "enunciado": "¿Cuál es la cardinalidad de $\\mathcal{P}(\\emptyset)$? (Escribe sólo el número)",
+      "respuestaCorrecta": "1",
+      "respuestasAceptadas": ["1", "uno"],
+      "explicacion": "Como $|\\emptyset| = 0$, $|\\mathcal{P}(\\emptyset)| = 2^0 = 1$, pues $\\mathcal{P}(\\emptyset) = \\{\\emptyset\\}$."
+    },
+    {
+      "id": "u1-p33",
+      "unidadId": "unidad-1",
+      "subtema": "Operaciones con conjuntos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Si $A \\subseteq B$, ¿cuál de las siguientes igualdades es **falsa**?",
+      "opciones": [
+        "$A \\cup B = A$",
+        "$A \\cup B = B$",
+        "$A \\cap B = A$",
+        "$A - B = \\emptyset$"
+      ],
+      "respuestaCorrecta": "$A \\cup B = A$",
+      "explicacion": "Cuando $A \\subseteq B$, se cumple $A \\cup B = B$, $A \\cap B = A$ y $A - B = \\emptyset$."
+    },
+    {
+      "id": "u1-p34",
+      "unidadId": "unidad-1",
+      "subtema": "Operaciones con conjuntos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué conjunto se obtiene al calcular $\\mathbb{R} - \\mathbb{Q}$?",
+      "opciones": [
+        "$\\{\\text{irracionales}\\}$",
+        "$\\emptyset$",
+        "$\\mathbb{Z}$",
+        "$\\mathbb{Q}$"
+      ],
+      "respuestaCorrecta": "$\\{\\text{irracionales}\\}$",
+      "explicacion": "Al quitar todos los números racionales $\\mathbb{Q}$ del conjunto de los reales $\\mathbb{R}$, quedan exactamente los irracionales: $\\mathbb{R} - \\mathbb{Q} = \\{\\text{irracionales}\\}$."
+    },
+    {
+      "id": "u1-p35",
+      "unidadId": "unidad-1",
+      "subtema": "Conjuntos disjuntos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuándo es una colección de conjuntos $\\{A_1, A_2, \\dots\\}$ **disjunta por pares**?",
+      "opciones": [
+        "Cuando $A_i \\cap A_j = \\emptyset \\; \\forall i \\neq j$",
+        "Cuando $A_1 \\cap A_2 \\cap \\dots = \\emptyset$",
+        "Cuando $A_i \\cup A_j = U \\; \\forall i \\neq j$",
+        "Cuando todos los conjuntos tienen la misma cardinalidad"
+      ],
+      "respuestaCorrecta": "Cuando $A_i \\cap A_j = \\emptyset \\; \\forall i \\neq j$",
+      "explicacion": "Una colección es disjunta por pares si cualquier par de conjuntos distintos tiene intersección vacía ($A_i \\cap A_j = \\emptyset \\; \\forall i \\neq j$)."
+    },
+    {
+      "id": "u1-p36",
+      "unidadId": "unidad-1",
+      "subtema": "Operaciones y complemento",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Con $U = \\{1, \\dots, 10\\}$, $A = \\{1,2,3,4,5\\}$, $B = \\{1,3,5,7\\}$ y $C = \\{2,4,6,8,10\\}$, ¿qué da $\\overline{B} \\cap (C - A)$?",
+      "opciones": [
+        "$\\{6, 8, 10\\}$",
+        "$\\{2, 4, 6, 8, 10\\}$",
+        "$\\{2, 4\\}$",
+        "$\\emptyset$"
+      ],
+      "respuestaCorrecta": "$\\{6, 8, 10\\}$",
+      "explicacion": "$\\overline{B} = \\{2,4,6,8,9,10\\}$ y $C - A = \\{6,8,10\\}$, por lo que su intersección es $\\{6, 8, 10\\}$."
+    },
+    {
+      "id": "u1-p37",
+      "unidadId": "unidad-1",
+      "subtema": "Operaciones y complemento",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Con $U=\\{1,\\dots,10\\}$, $A=\\{1,2,3,4,5\\}$, $B=\\{1,3,5,7\\}$ y $C=\\{2,4,6,8,10\\}$, ¿cuál es el resultado de $(A \\cup B) - (C - B)$?",
+      "opciones": [
+        "$B = \\{1, 3, 5, 7\\}$",
+        "$A = \\{1, 2, 3, 4, 5\\}$",
+        "$\\{2, 4\\}$",
+        "$\\{7\\}$"
+      ],
+      "respuestaCorrecta": "$B = \\{1, 3, 5, 7\\}$",
+      "explicacion": "$A \\cup B = \\{1,2,3,4,5,7\\}$ y $C - B = \\{2,4,6,8,10\\}$; al restar se eliminan $2$ y $4$, quedando $\\{1,3,5,7\\} = B$."
+    },
+    {
+      "id": "u1-p38",
+      "unidadId": "unidad-1",
+      "subtema": "Leyes de conjuntos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo se denominan las identidades $A \\cup U = U$ y $A \\cap \\emptyset = \\emptyset$?",
+      "opciones": [
+        "Leyes de acotación",
+        "Leyes de identidad",
+        "Leyes idempotentes",
+        "Leyes del complemento"
+      ],
+      "respuestaCorrecta": "Leyes de acotación",
+      "explicacion": "Las Leyes de acotación son $A \\cup U = U$ y $A \\cap \\emptyset = \\emptyset$. No deben confundirse con las leyes de identidad ($A \\cup \\emptyset = A$ y $A \\cap U = A$)."
+    },
+    {
+      "id": "u1-p39",
+      "unidadId": "unidad-1",
+      "subtema": "Leyes de conjuntos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuáles son las **Leyes de De Morgan**?",
+      "opciones": [
+        "$\\overline{(A \\cup B)} = \\overline{A} \\cap \\overline{B}$ y $\\overline{(A \\cap B)} = \\overline{A} \\cup \\overline{B}$",
+        "$\\overline{(A \\cup B)} = \\overline{A} \\cup \\overline{B}$ y $\\overline{(A \\cap B)} = \\overline{A} \\cap \\overline{B}$",
+        "$A \\cup \\overline{A} = U$ y $A \\cap \\overline{A} = \\emptyset$",
+        "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$"
+      ],
+      "respuestaCorrecta": "$\\overline{(A \\cup B)} = \\overline{A} \\cap \\overline{B}$ y $\\overline{(A \\cap B)} = \\overline{A} \\cup \\overline{B}$",
+      "explicacion": "El complemento de una unión es la intersección de los complementos y el complemento de una intersección es la unión de los complementos."
+    },
+    {
+      "id": "u1-p40",
+      "unidadId": "unidad-1",
+      "subtema": "Leyes de conjuntos",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Las identidades $A \\cup \\emptyset = A$ y $A \\cap U = A$ se llaman **Leyes idempotentes**.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. $A \\cup \\emptyset = A$ y $A \\cap U = A$ son las **Leyes de identidad**. Las leyes idempotentes son $A \\cup A = A$ y $A \\cap A = A$."
+    },
+    {
+      "id": "u1-p41",
+      "unidadId": "unidad-1",
+      "subtema": "Leyes de conjuntos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes expresiones corresponde a una **Ley distributiva** de conjuntos?",
+      "opciones": [
+        "$A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$",
+        "$(A \\cup B) \\cup C = A \\cup (B \\cup C)$",
+        "$A \\cup (B \\cap C) = (A \\cup B) \\cup (A \\cup C)$",
+        "$A \\cap \\overline{A} = \\emptyset$"
+      ],
+      "respuestaCorrecta": "$A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$",
+      "explicacion": "Tanto la intersección sobre la unión como la unión sobre la intersección son distributivas."
+    },
+    {
+      "id": "u1-p42",
+      "unidadId": "unidad-1",
+      "subtema": "Inclusión-Exclusión y Venn",
+      "dificultad": "medio",
+      "tipo": "respuesta_corta",
+      "enunciado": "En un diagrama de Venn de tres asignaturas (Calculus I, Stats, Discrete Math), las regiones son: sólo Calculus I ($15$), sólo Stats ($5$), sólo Discrete Math ($7$), sólo Calculus I y Stats ($5$), sólo Calculus I y Discrete Math ($10$), sólo Stats y Discrete Math ($4$) y las tres ($1$). ¿Cuántos estudiantes en total cursan **Calculus I**? (Escribe sólo el número)",
+      "respuestaCorrecta": "31",
+      "respuestasAceptadas": ["31"],
+      "explicacion": "Sumamos las cuatro regiones dentro del círculo Calculus I: $15 + 5 + 10 + 1 = 31$ estudiantes."
+    },
+    {
+      "id": "u1-p43",
+      "unidadId": "unidad-1",
+      "subtema": "Inclusión-Exclusión y Venn",
+      "dificultad": "medio",
+      "tipo": "respuesta_corta",
+      "enunciado": "En un grupo de $|U|=191$ estudiantes con $|F|=65$, $|N|=76$, $|M|=63$, $|F\\cap N|=36$, $|F\\cap M|=20$, $|N\\cap M|=18$ y $|F\\cap N\\cap M|=10$, ¿cuántos estudiantes toman **música o francés (o ambos) pero no negocios**? (Escribe sólo el número)",
+      "respuestaCorrecta": "64",
+      "respuestasAceptadas": ["64"],
+      "explicacion": "Sumamos las tres regiones disjuntas de $M \\cup F$ fuera de $N$: sólo francés ($19$) + sólo música ($35$) + sólo francés y música ($10$) $= 64$."
+    },
+    {
+      "id": "u1-p44",
+      "unidadId": "unidad-1",
+      "subtema": "Inclusión-Exclusión y Venn",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En el Principio de Inclusión-Exclusión para tres conjuntos, ¿qué signo lleva la intersección triple $|A \\cap B \\cap C|$?",
+      "opciones": [
+        "Signo positivo ($+|A \\cap B \\cap C|$)",
+        "Signo negativo ($-|A \\cap B \\cap C|$)",
+        "No aparece en la fórmula",
+        "Se multiplica por $2$"
+      ],
+      "respuestaCorrecta": "Signo positivo ($+|A \\cap B \\cap C|$)",
+      "explicacion": "La fórmula para tres conjuntos es $|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |A \\cap C| - |B \\cap C| + |A \\cap B \\cap C|$."
+    },
+    {
+      "id": "u1-p45",
+      "unidadId": "unidad-1",
+      "subtema": "Inclusión-Exclusión y Venn",
+      "dificultad": "medio",
+      "tipo": "respuesta_corta",
+      "enunciado": "En una encuesta a $150$ personas, $26$ no vieron ninguna de tres series y se sabe que $|S|=68$, $|A|=61$, $|C|=52$, $|S\\cap A|=16$, $|S\\cap C|=25$ y $|A\\cap C|=19$. ¿Cuántas personas vieron las tres series? (Escribe sólo el número)",
+      "respuestaCorrecta": "3",
+      "respuestasAceptadas": ["3", "tres"],
+      "explicacion": "$|S \\cup A \\cup C| = 150 - 26 = 124$. Por Inclusión-Exclusión: $124 = 68 + 61 + 52 - 16 - 25 - 19 + x = 121 + x \\implies x = 3$."
+    },
+    {
+      "id": "u1-p46",
+      "unidadId": "unidad-1",
+      "subtema": "Relaciones entre conjuntos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué relación debe existir entre dos conjuntos $A$ y $B$ para que se cumpla $A \\cap B = A$?",
+      "opciones": [
+        "$A \\subseteq B$",
+        "$B \\subseteq A$",
+        "$A \\cap B = \\emptyset$",
+        "$A = U$"
+      ],
+      "respuestaCorrecta": "$A \\subseteq B$",
+      "explicacion": "Si $A \\cap B = A$, entonces todo $x \\in A$ cumple $x \\in A \\cap B$, luego $x \\in B$; es decir, $A \\subseteq B$."
+    },
+    {
+      "id": "u1-p47",
+      "unidadId": "unidad-1",
+      "subtema": "Relaciones entre conjuntos",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Cuándo es verdadera la igualdad $\\overline{A} \\cap U = \\emptyset$?",
+      "opciones": [
+        "Cuando $\\overline{A} = \\emptyset$, es decir, $A = U$",
+        "Cuando $A = \\emptyset$",
+        "Cuando $A \\subseteq B$",
+        "Siempre, para cualquier conjunto $A$"
+      ],
+      "respuestaCorrecta": "Cuando $\\overline{A} = \\emptyset$, es decir, $A = U$",
+      "explicacion": "Por la ley de identidad de la intersección, $\\overline{A} \\cap U = \\overline{A}$. Luego $\\overline{A} = \\emptyset$, lo que equivale a $A = U$."
+    },
+    {
+      "id": "u1-p48",
+      "unidadId": "unidad-1",
+      "subtema": "Producto cartesiano",
+      "dificultad": "basico",
+      "tipo": "respuesta_corta",
+      "enunciado": "En un menú diario con $3$ entrantes ($E$), $2$ platos principales ($P$) y $4$ postres ($D$), ¿cuántas elecciones posibles tiene el producto cartesiano $E \\times P \\times D$? (Escribe sólo el número)",
+      "respuestaCorrecta": "24",
+      "respuestasAceptadas": ["24"],
+      "explicacion": "La cardinalidad del producto cartesiano es $|E \\times P \\times D| = 3 \\times 2 \\times 4 = 24$ combinaciones posibles."
+    },
+    {
+      "id": "u1-p49",
+      "unidadId": "unidad-1",
+      "subtema": "Producto cartesiano",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para cualesquiera conjuntos $A$ y $B$, el producto cartesiano es conmutativo ($A \\times B = B \\times A$).",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Los elementos de $A \\times B$ son pares **ordenados**: por ejemplo, $(1, a) \\in A \\times B$ pero $(1, a) \\notin B \\times A$."
+    },
+    {
+      "id": "u1-p50",
+      "unidadId": "unidad-1",
+      "subtema": "Demostraciones y contraejemplos",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para todos los conjuntos $A$ y $B$, se cumple $\\overline{A - B} = \\overline{B - A}$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Contraejemplo: con $U = \\{1, 2\\}, A = \\{1\\}, B = \\{2\\}$, $\\overline{A - B} = \\{2\\}$ mientras que $\\overline{B - A} = \\{1\\}$."
+    },
+    {
+      "id": "u1-p51",
+      "unidadId": "unidad-1",
+      "subtema": "Demostraciones y contraejemplos",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para todos los conjuntos $A$ y $B$, se cumple $(A - B) \\cap (B - A) = \\emptyset$.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Si existiera $x \\in (A - B) \\cap (B - A)$, se tendría $x \\in A$ y $x \\notin A$ a la vez, lo cual es una contradicción."
+    },
+    {
+      "id": "u1-p52",
+      "unidadId": "unidad-1",
+      "subtema": "Demostraciones y contraejemplos",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para todos los conjuntos $A, B, C$, se cumple $A - (B \\times C) = (A - B) \\times (A - C)$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Contraejemplo: $U = \\{1, 2\\}, A = \\{1\\}, B = \\{2\\}, C = \\{2\\}$. El lado izquierdo da $\\{1\\}$ y el lado derecho da $\\{(1, 1)\\}$."
+    },
+    {
+      "id": "u1-p53",
+      "unidadId": "unidad-1",
+      "subtema": "Demostraciones y contraejemplos",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para cualquier conjunto $A$, se cumple $A \\times \\emptyset = \\emptyset$.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Por reducción al absurdo: si existiera $(x, y) \\in A \\times \\emptyset$, entonces $y \\in \\emptyset$, contradicción porque el conjunto vacío no tiene elementos."
+    },
+    {
+      "id": "u1-p54",
+      "unidadId": "unidad-1",
+      "subtema": "Demostraciones y contraejemplos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes afirmaciones es **verdadera** para todos los conjuntos $A, B, C$?",
+      "opciones": [
+        "$(A \\cap B) \\cup (A - B) = A$ y $A \\times (B \\cup C) = (A \\times B) \\cup (A \\times C)$",
+        "Para todos $A$ y $B$, o $A \\subseteq B$ o $B \\subseteq A$",
+        "$\\overline{A - B} = \\overline{B - A}$",
+        "$A - (B \\times C) = (A - B) \\times (A - C)$"
+      ],
+      "respuestaCorrecta": "$(A \\cap B) \\cup (A - B) = A$ y $A \\times (B \\cup C) = (A \\times B) \\cup (A \\times C)$",
+      "explicacion": "Ambas igualdades se demuestran por doble equivalencia lógica, mientras que las otras tres opciones son falsas y admiten contraejemplo."
+    }
+  ]
+}

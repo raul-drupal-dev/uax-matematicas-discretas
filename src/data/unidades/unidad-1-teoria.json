@@ -1,0 +1,706 @@
+{
+  "unidadId": "unidad-1",
+  "titulo": "Unidad 1: Teoría de Conjuntos",
+  "profesor": "Robert Monjo (Área de Matemáticas, UAX)",
+  "fecha": "26 de octubre de 2025",
+  "totalDiapositivas": 23,
+  "secciones": [
+    {
+      "id": "intro-y-definicion",
+      "titulo": "1. Definición de conjunto y conjuntos numéricos",
+      "diapositivas": "Diapositivas 1–5",
+      "resumen": "Concepto de conjunto, pertenencia, conjuntos numéricos fundamentales y notación de signo.",
+      "bloques": [
+        {
+          "id": "u1-d1-2",
+          "tipo": "nota",
+          "diapositiva": 1,
+          "titulo": "Presentación y contenido de la Unidad 1",
+          "contenido": "Unidad 1: Teoría de Conjuntos — Matemáticas Discretas. Profesor: Robert Monjo (Área de Matemáticas, Universidad Alfonso X el Sabio — UAX, 26 de octubre de 2025). Tema principal de la unidad: **1. Conjuntos**."
+        },
+        {
+          "id": "u1-d3-def",
+          "tipo": "definicion",
+          "diapositiva": 3,
+          "titulo": "Definición de conjunto",
+          "contenido": "Un **conjunto** es una colección de objetos donde el orden no se tiene en cuenta."
+        },
+        {
+          "id": "u1-d3-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 3,
+          "titulo": "Ejemplos de conjuntos",
+          "lista": [
+            "$A = \\{1, 2, 3, 4, 4, 4, 5, 5, 6\\}$.",
+            "$B = \\{\\text{Taylor Swift}, 18, \\pi, \\{1, 5, -3\\}, e\\}$.",
+            "$C = \\{\\text{Números pares}\\}$.",
+            "$D = \\{x \\mid x \\text{ es un entero impar negativo}\\}$.",
+            "$E = \\{f(x) \\mid f(x) \\text{ es continua}\\}$."
+          ]
+        },
+        {
+          "id": "u1-d4-def",
+          "tipo": "definicion",
+          "diapositiva": 4,
+          "titulo": "Ejemplos importantes (Conjuntos numéricos y vacío)",
+          "lista": [
+            "**Conjunto vacío:** $\\emptyset = \\{\\}$.",
+            "**Naturales:** $\\mathbb{N} = \\{0?, 1, 2, \\dots\\}$.",
+            "**Naturales con cero:** $\\mathbb{N}^0 = \\mathbb{N}_0 = \\{0, 1, 2, 3, \\dots\\}$.",
+            "**Naturales sin cero:** $\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$.",
+            "**Enteros:** $\\mathbb{Z} = \\{\\cdots, -3, -2, -1, 0, 1, 2, 3, \\dots\\}$.",
+            "**Números racionales:** $\\mathbb{Q} = \\left\\{\\dfrac{a}{b} : a, b \\in \\mathbb{Z},\\; b \\neq 0\\right\\}$.",
+            "**Números reales:** $\\mathbb{R} = \\{\\text{los puntos en una recta}\\}$.",
+            "**Números complejos:** $\\mathbb{C} = \\{a + bi \\mid a, b \\in \\mathbb{R}\\}$."
+          ]
+        },
+        {
+          "id": "u1-d4-pert",
+          "tipo": "nota",
+          "diapositiva": 4,
+          "titulo": "Relación de pertenencia ($\\in$ y $\\notin$)",
+          "contenido": "Si $a$ es un elemento del conjunto $A$, escribimos $a \\in A$. Si $a$ no es un elemento del conjunto $A$, escribimos $a \\notin A$."
+        },
+        {
+          "id": "u1-d5-def",
+          "tipo": "definicion",
+          "diapositiva": 5,
+          "titulo": "Positivos, negativos y no negativos",
+          "contenido": "Para $A = \\mathbb{Z}, \\mathbb{Q}, \\text{ o } \\mathbb{R}$, denotamos $A^+$ como el conjunto de elementos positivos de $A$, y $A^-$ como el conjunto de elementos negativos de $A$. Si queremos añadir $0$ a $A^+$, lo denotamos como $A^{\\text{nonneg}}$."
+        },
+        {
+          "id": "u1-d5-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 5,
+          "titulo": "Ejemplos de notación de signo",
+          "lista": [
+            "$\\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$.",
+            "$\\mathbb{Z}^{\\text{nonneg}} = \\{0, 1, 2, 3, \\dots\\}$.",
+            "$\\mathbb{Z}^- = \\{-1, -2, -3, \\dots\\}$.",
+            "$\\mathbb{Q}^{\\text{nonneg}} = \\left\\{\\dfrac{a}{b} : a \\in \\mathbb{Z}^{\\text{nonneg}},\\; b \\in \\mathbb{Z}^+\\right\\}$.",
+            "$\\mathbb{R}^- = \\{x \\in \\mathbb{R} \\mid x < 0\\}$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cardinalidad-e-igualdad",
+      "titulo": "2. Cardinalidad e igualdad de conjuntos",
+      "diapositivas": "Diapositivas 6–8",
+      "resumen": "Número de elementos diferentes de un conjunto finito, igualdad formal y distinción frente a multiconjuntos.",
+      "bloques": [
+        {
+          "id": "u1-d6-def",
+          "tipo": "definicion",
+          "diapositiva": 6,
+          "titulo": "Cardinalidad",
+          "contenido": "Sea $A$ un conjunto finito. Llamamos al número de elementos diferentes de $A$ el **cardinal de $A$** y lo denotamos $|A|$ o $\\#A$. Existe también una versión para conjuntos infinitos, pero está fuera del alcance de este curso.",
+          "referenciaEjercicio": "Ejercicio 1"
+        },
+        {
+          "id": "u1-d6-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 6,
+          "titulo": "Ejemplos de cardinalidad",
+          "lista": [
+            "$|\\emptyset| = 0$.",
+            "$|\\{1, 2, 2, 2, 3, 4, 4, 4, 4\\}| = 4$.",
+            "$|\\{\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\\}| = 3$.",
+            "$|\\{\\{1, 2, 3\\}, \\{\\pi, e\\}\\}| = 2$.",
+            "$|\\mathbb{Z}| = \\aleph_0$."
+          ]
+        },
+        {
+          "id": "u1-d7-def",
+          "tipo": "definicion",
+          "diapositiva": 7,
+          "titulo": "Igualdad de conjuntos",
+          "contenido": "Dos conjuntos $A$ y $B$ son **iguales**, y escribimos $A = B$, si y sólo si $A$ y $B$ tienen los mismos elementos. Es decir, $A = B$ si y sólo si se cumplen las dos condiciones siguientes:",
+          "lista": [
+            "Para todo $x$, si $x \\in A$, entonces $x \\in B$.",
+            "Para todo $x$, si $x \\in B$, entonces $x \\in A$."
+          ]
+        },
+        {
+          "id": "u1-d7-nota",
+          "tipo": "nota",
+          "diapositiva": 7,
+          "titulo": "Nota sobre repeticiones y multiconjuntos",
+          "contenido": "Esta definición implica que describir un conjunto con elementos repetidos no tiene sentido. Si queremos crear un conjunto donde las repeticiones se tengan en cuenta, deberíamos usar el concepto de **multiconjunto**. Este concepto está **fuera del alcance de este curso**. Ejemplo de multiconjuntos: cuando se definen como multiconjuntos, $A = \\{1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3\\}$ y $B = \\{1, 2, 3\\}$ no son iguales; además, $|A| = 13$ y $|B| = 3$."
+        },
+        {
+          "id": "u1-d8-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 8,
+          "titulo": "Ejemplo guiado: Estudia si $A = B$ para los siguientes pares",
+          "contenido": "Resuelve cada par aplicando la definición de igualdad de conjuntos y despliega la solución para comprobar.",
+          "solucionOculta": true,
+          "referenciaEjercicio": "Ejercicio 2",
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$A = \\{1, 3, 2\\}$ y $B = \\{2, 2, 2, 3, 1\\}$.",
+              "pasos": [
+                "En un conjunto no importa el orden ni las repeticiones de los elementos.",
+                "Eliminando repeticiones y ordenando, $A = \\{1, 2, 3\\}$ y $B = \\{1, 2, 3\\}$.",
+                "Todo $x \\in A$ pertenece a $B$ y todo $x \\in B$ pertenece a $A$."
+              ],
+              "resultado": "Sí, $A = B$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$A = \\{x \\mid x^2 + x - 6 = 0\\}$ y $B = \\{2, -3\\}$.",
+              "pasos": [
+                "Resolvemos la ecuación cuadrática $x^2 + x - 6 = 0$.",
+                "Factorizamos: $(x - 2)(x + 3) = 0$, de donde $x = 2$ o $x = -3$.",
+                "Por tanto, $A = \\{2, -3\\}$, que contiene exactamente los mismos elementos que $B$."
+              ],
+              "resultado": "Sí, $A = B$."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$A = \\{1, 2, 3\\}$ y $B = \\{2, 4\\}$.",
+              "pasos": [
+                "Comprobamos la condición de igualdad: $1 \\in A$, pero $1 \\notin B$ (además $3 \\in A$ con $3 \\notin B$, y $4 \\in B$ con $4 \\notin A$).",
+                "No tienen los mismos elementos."
+              ],
+              "resultado": "No, $A \\neq B$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparacion-funciones",
+      "titulo": "3. Comparación entre conjuntos: funciones inyectivas, sobreyectivas y biyectivas",
+      "diapositivas": "Diapositivas 9–11",
+      "resumen": "Relación entre cardinalidad y existencia de funciones inyectivas, sobreyectivas o biyectivas, inversas, diagrama de mapeo y analogías.",
+      "bloques": [
+        {
+          "id": "u1-d9-def-iny",
+          "tipo": "definicion",
+          "diapositiva": 9,
+          "titulo": "Función inyectiva",
+          "contenido": "Si $|X| \\le |Y|$, decimos que existe al menos una **función inyectiva** de $X$ a $Y$ ($f : X \\to Y$) que asigna cada elemento de $X$ a un elemento diferente de $Y$ (no hay dos elementos en $X$ que mapeen al mismo elemento en $Y$)."
+        },
+        {
+          "id": "u1-d9-def-sob",
+          "tipo": "definicion",
+          "diapositiva": 9,
+          "titulo": "Función sobreyectiva",
+          "contenido": "Si $|X| \\ge |Y|$, decimos que existe al menos una **función sobreyectiva** de $X$ a $Y$ ($f : X \\to Y$) tal que cada elemento en $Y$ es imagen de al menos un elemento en $X$."
+        },
+        {
+          "id": "u1-d9-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 9,
+          "titulo": "Ejemplo guiado: Estudia inyectividad y sobreyectividad",
+          "contenido": "Para $x \\in X := (-1, 1) \\subset \\mathbb{R}$ e $Y := \\{0\\} \\cup f(X)$, estudia si las siguientes funciones $f : X \\to Y$ son inyectivas, sobreyectivas o ninguna:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$f(x) = x$.",
+              "pasos": [
+                "Calculamos la imagen: como $x \\in (-1, 1)$, tenemos $f(X) = (-1, 1)$.",
+                "Como $0 \\in (-1, 1)$, el codominio es $Y = \\{0\\} \\cup (-1, 1) = (-1, 1) = f(X)$.",
+                "Inyectividad: si $f(x_1) = f(x_2)$, entonces $x_1 = x_2$. Es inyectiva.",
+                "Sobreyectividad: como $f(X) = Y$, todo $y \\in Y$ tiene preimagen $x = y \\in (-1, 1)$. Es sobreyectiva."
+              ],
+              "resultado": "Inyectiva y sobreyectiva (por tanto, biyectiva)."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$f(x) = x^2$.",
+              "pasos": [
+                "Calculamos la imagen: para $x \\in (-1, 1)$ se tiene $0 \\le x^2 < 1$, luego $f(X) = [0, 1)$.",
+                "Como $0 \\in [0, 1)$, el codominio es $Y = \\{0\\} \\cup [0, 1) = [0, 1) = f(X)$.",
+                "Inyectividad: NO es inyectiva, pues dos elementos distintos tienen la misma imagen, por ejemplo $f\\left(\\frac{1}{2}\\right) = f\\left(-\\frac{1}{2}\\right) = \\frac{1}{4}$.",
+                "Sobreyectividad: SÍ es sobreyectiva porque $f(X) = Y$; todo $y \\in [0, 1)$ es imagen de $x = \\sqrt{y} \\in (-1, 1)$."
+              ],
+              "resultado": "Sobreyectiva solamente (no inyectiva)."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$f(x) = x^3$.",
+              "pasos": [
+                "Calculamos la imagen: como $x \\mapsto x^3$ es estrictamente creciente en $(-1, 1)$, $f(X) = (-1, 1)$.",
+                "Como $0 \\in (-1, 1)$, el codominio es $Y = \\{0\\} \\cup (-1, 1) = (-1, 1) = f(X)$.",
+                "Inyectividad: si $x_1^3 = x_2^3$ con $x_1, x_2 \\in \\mathbb{R}$, entonces $x_1 = x_2$. Es inyectiva.",
+                "Sobreyectividad: como $f(X) = Y$, todo $y \\in (-1, 1)$ tiene preimagen $x = \\sqrt[3]{y} \\in (-1, 1)$. Es sobreyectiva."
+              ],
+              "resultado": "Inyectiva y sobreyectiva (por tanto, biyectiva)."
+            },
+            {
+              "etiqueta": "4",
+              "enunciado": "$f(x) = \\dfrac{1}{1 - x}$.",
+              "pasos": [
+                "Calculamos la imagen: si $-1 < x < 1$, entonces $0 < 1 - x < 2$, y al invertir obtenemos $\\dfrac{1}{1-x} > \\dfrac{1}{2}$. Así, $f(X) = \\left(\\frac{1}{2}, +\\infty\\right)$.",
+                "Hallamos el codominio: $Y = \\{0\\} \\cup f(X) = \\{0\\} \\cup \\left(\\frac{1}{2}, +\\infty\\right)$. Observa que $0 \\in Y$, pero $0 \\notin f(X)$.",
+                "Inyectividad: si $\\dfrac{1}{1 - x_1} = \\dfrac{1}{1 - x_2}$, entonces $1 - x_1 = 1 - x_2$, luego $x_1 = x_2$. SÍ es inyectiva.",
+                "Sobreyectividad: NO es sobreyectiva, porque $0 \\in Y$ no tiene ninguna preimagen en $(-1, 1)$ (la ecuación $\\dfrac{1}{1-x} = 0$ no tiene solución)."
+              ],
+              "resultado": "Inyectiva solamente (NO sobreyectiva, pues $0 \\in Y$ carece de preimagen en $(-1, 1)$)."
+            }
+          ]
+        },
+        {
+          "id": "u1-d10-def",
+          "tipo": "definicion",
+          "diapositiva": 10,
+          "titulo": "Función biyectiva y función inversa",
+          "contenido": "Si $|X| = |Y|$, decimos que existe al menos una **función biyectiva** (o **biyección**) de $X$ a $Y$ que asigna uno a uno cada elemento y cubre todos los elementos de $Y$, es decir, $f$ es inyectiva y sobreyectiva. Se puede escribir como $f : X \\to Y$, mientras que la **función inversa** $f^{-1}$ existe y es $f^{-1} : Y \\to X$."
+        },
+        {
+          "id": "u1-d10-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 10,
+          "titulo": "Ejemplo guiado: Estudia biyectividad y encuentra la inversa",
+          "contenido": "Para $x \\in X := (-1, 1) \\subset \\mathbb{R}$ e $Y := \\{0\\} \\cup f(X)$, estudia si las siguientes funciones $f : X \\to Y$ son biyectivas y encuentra la inversa $f^{-1}$ cuando exista:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$f(x) = x$.",
+              "pasos": [
+                "Como hemos comprobado en el estudio anterior, $f : (-1, 1) \\to (-1, 1)$ es inyectiva y sobreyectiva.",
+                "Por tanto, es biyectiva y admite inversa $f^{-1} : Y \\to X$.",
+                "Despejando $x$ de $y = x$, obtenemos $x = y$."
+              ],
+              "resultado": "Es biyectiva. Su inversa es $f^{-1} : (-1, 1) \\to (-1, 1)$ definida por $f^{-1}(y) = y$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$f(x) = x^2$.",
+              "pasos": [
+                "Aunque es sobreyectiva sobre $Y = [0, 1)$, NO es inyectiva (por ejemplo, $f(1/2) = f(-1/2) = 1/4$).",
+                "Al no ser inyectiva, no puede ser biyectiva y no existe una función inversa $f^{-1} : Y \\to X$."
+              ],
+              "resultado": "No es biyectiva; no existe función inversa $f^{-1} : Y \\to X$."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$f(x) = x^3$.",
+              "pasos": [
+                "Es inyectiva y sobreyectiva sobre $Y = (-1, 1)$, luego es biyectiva.",
+                "Para hallar la inversa, despejamos $x$ en $y = x^3$, obteniendo $x = \\sqrt[3]{y}$."
+              ],
+              "resultado": "Es biyectiva. Su inversa es $f^{-1} : (-1, 1) \\to (-1, 1)$ definida por $f^{-1}(y) = \\sqrt[3]{y}$."
+            },
+            {
+              "etiqueta": "4",
+              "enunciado": "$f(x) = \\dfrac{1}{1 - x}$.",
+              "pasos": [
+                "El codominio dado es $Y = \\{0\\} \\cup f(X) = \\{0\\} \\cup \\left(\\frac{1}{2}, +\\infty\\right)$.",
+                "Como hemos comprobado antes, $f$ es inyectiva pero NO es sobreyectiva porque $0 \\in Y$ no tiene preimagen en $(-1, 1)$.",
+                "Al fallar la sobreyectividad, $f : X \\to Y$ NO es biyectiva y no existe inversa $f^{-1} : Y \\to X$ (no habría valor posible para $f^{-1}(0)$).",
+                "Nota adicional: sólo si se restringiera el codominio a $f(X) = \\left(\\frac{1}{2}, +\\infty\\right)$ sería biyectiva, con inversa $f^{-1}(y) = 1 - \\dfrac{1}{y}$."
+              ],
+              "resultado": "No es biyectiva sobre $Y = \\{0\\} \\cup f(X)$; no existe $f^{-1} : Y \\to X$."
+            }
+          ]
+        },
+        {
+          "id": "u1-d11-diag",
+          "tipo": "diagrama",
+          "diapositiva": 11,
+          "titulo": "Diagrama de mapeo entre conjuntos ($X \\to Y$)",
+          "contenido": "Explora cada tipo de función en el diagrama interactivo para observar qué elementos del dominio $X$ mapean al codominio $Y$.",
+          "diagramaId": "mapeo-funciones"
+        },
+        {
+          "id": "u1-d11-tabla",
+          "tipo": "tabla",
+          "diapositiva": 11,
+          "titulo": "Analogías del mundo real para tipos de funciones",
+          "tabla": {
+            "encabezados": ["Tipo de función", "Analogía del mundo real"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Biyectiva** (uno a uno y sobre)",
+                  "Asignar asientos en un teatro exitoso: cada persona obtiene un asiento y todos los asientos están ocupados."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Inyectiva solamente** (uno a uno)",
+                  "Asignar taquillas en un gimnasio: cada persona obtiene una taquilla única, pero algunas taquillas permanecen sin usar."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Sobreyectiva solamente** (sobre)",
+                  "Múltiples llaves abren la misma puerta: cada puerta es abierta, pero algunas llaves son duplicados."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Ni Inyectiva Ni Sobreyectiva**",
+                  "Asignar personas en mesas de un restaurante: algunas mesas están vacías y otras tienen varias personas."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "subconjuntos-y-potencia",
+      "titulo": "4. Subconjuntos, subconjuntos propios y conjunto potencia",
+      "diapositivas": "Diapositivas 12–14",
+      "resumen": "Inclusión ($\\subseteq$), inclusión estricta ($\\subset$), conjunto potencia $\\mathcal{P}(A)$ y su cardinalidad $2^n$.",
+      "bloques": [
+        {
+          "id": "u1-d12-def",
+          "tipo": "definicion",
+          "diapositiva": 12,
+          "titulo": "Subconjunto ($\\subseteq$)",
+          "contenido": "Sean $A$ y $B$ conjuntos. Si cada elemento de $A$ es un elemento de $B$, decimos que $A$ es un **subconjunto de $B$** y escribimos $A \\subseteq B$. Es decir, $A \\subseteq B$ si y sólo si para todo $x$, si $x \\in A$, entonces $x \\in B$."
+        },
+        {
+          "id": "u1-d12-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 12,
+          "titulo": "Ejemplo guiado: Estudia si $A \\subseteq B$",
+          "contenido": "Comprueba en cada par si todos los elementos de $A$ pertenecen a $B$.",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$A = \\{1, 3\\}$ y $B = \\{1, 2, 3, 4, 5\\}$.",
+              "pasos": [
+                "Verificamos cada elemento de $A$: $1 \\in B$ y $3 \\in B$.",
+                "Todos los elementos de $A$ están en $B$."
+              ],
+              "resultado": "Sí, $A \\subseteq B$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$A = \\{x \\mid x^2 + x - 2 = 0\\}$ y $B = \\mathbb{Z}$.",
+              "pasos": [
+                "Resolvemos $x^2 + x - 2 = 0 \\iff (x - 1)(x + 2) = 0$, luego $A = \\{1, -2\\}$.",
+                "Tanto $1 \\in \\mathbb{Z}$ como $-2 \\in \\mathbb{Z}$."
+              ],
+              "resultado": "Sí, $A \\subseteq B$."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$A = \\{x \\mid 3x^2 - x - 2 = 0\\}$ y $B = \\mathbb{Z}$.",
+              "pasos": [
+                "Resolvemos $3x^2 - x - 2 = 0$: $x = \\dfrac{1 \\pm \\sqrt{1 + 24}}{6} = \\dfrac{1 \\pm 5}{6}$.",
+                "Obtenemos $x_1 = 1$ y $x_2 = -\\dfrac{2}{3}$, así que $A = \\left\\{1, -\\frac{2}{3}\\right\\}$.",
+                "Como $-\\dfrac{2}{3} \\in A$ pero $-\\dfrac{2}{3} \\notin \\mathbb{Z}$, no todos los elementos de $A$ son enteros."
+              ],
+              "resultado": "No, $A \\nsubseteq B$."
+            },
+            {
+              "etiqueta": "4",
+              "enunciado": "$A = \\mathbb{Z}$ y $B = \\mathbb{Q}$.",
+              "pasos": [
+                "Todo número entero $z \\in \\mathbb{Z}$ puede escribirse como la fracción $\\dfrac{z}{1}$, con $z, 1 \\in \\mathbb{Z}$ y $1 \\neq 0$.",
+                "Por tanto, todo $z \\in \\mathbb{Z}$ pertenece a $\\mathbb{Q}$."
+              ],
+              "resultado": "Sí, $\\mathbb{Z} \\subseteq \\mathbb{Q}$."
+            }
+          ]
+        },
+        {
+          "id": "u1-d13-def",
+          "tipo": "definicion",
+          "diapositiva": 13,
+          "titulo": "Subconjunto propio ($\\subset$ o $\\subsetneq$)",
+          "contenido": "Si $A$ es subconjunto de $B$ y $A$ no es igual a $B$, decimos que $A$ es un **subconjunto propio de $B$** y escribimos $A \\subset B$ (o $A \\subsetneq B$). Es decir:",
+          "formulaDestacada": "A \\subset B \\iff A \\subseteq B \\text{ y } A \\neq B."
+        },
+        {
+          "id": "u1-d13-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 13,
+          "titulo": "Ejemplo guiado: Estudia si $A \\subset B$",
+          "contenido": "Para cada par, comprueba si $A \\subseteq B$ y además $A \\neq B$.",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$A = \\{1, 3\\}$ y $B = \\{1, 2, 3, 4, 5\\}$.",
+              "pasos": [
+                "Ya sabemos que $A \\subseteq B$.",
+                "Además $A \\neq B$ porque, por ejemplo, $2 \\in B$ y $2 \\notin A$."
+              ],
+              "resultado": "Sí, $A \\subset B$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$A = \\{x \\mid x^2 + x - 2 = 0\\}$ y $B = \\mathbb{Z}$.",
+              "pasos": [
+                "Resolviendo la ecuación, $A = \\{1, -2\\} \\subseteq \\mathbb{Z}$.",
+                "Además $A \\neq \\mathbb{Z}$ porque, por ejemplo, $0 \\in \\mathbb{Z}$ y $0 \\notin A$."
+              ],
+              "resultado": "Sí, $A \\subset B$."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$A = \\mathbb{Z}$ y $B = \\mathbb{Q}$.",
+              "pasos": [
+                "Sabemos que $\\mathbb{Z} \\subseteq \\mathbb{Q}$.",
+                "Además $\\mathbb{Z} \\neq \\mathbb{Q}$ porque existen racionales no enteros, como $\\dfrac{1}{2} \\in \\mathbb{Q}$ con $\\dfrac{1}{2} \\notin \\mathbb{Z}$."
+              ],
+              "resultado": "Sí, $\\mathbb{Z} \\subset \\mathbb{Q}$."
+            }
+          ]
+        },
+        {
+          "id": "u1-d14-def",
+          "tipo": "definicion",
+          "diapositiva": 14,
+          "titulo": "Conjunto potencia ($\\mathcal{P}(A)$)",
+          "contenido": "Sea $A$ un conjunto. El conjunto de todos los subconjuntos (propios o no) del conjunto $A$, denotado $\\mathcal{P}(A)$, se llama el **conjunto potencia de $A$**. Observa que si $A$ tiene $n$ elementos, entonces $|\\mathcal{P}(A)| = 2^n$.",
+          "referenciaEjercicio": "Ejercicio 3"
+        },
+        {
+          "id": "u1-d14-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 14,
+          "titulo": "Ejemplo guiado: Obtén $\\mathcal{P}(A)$ para $A = \\{a, b, c\\}$",
+          "contenido": "Enumera todos los subconjuntos posibles de $A = \\{a, b, c\\}$ y comprueba su cardinalidad.",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "Solución",
+              "enunciado": "Hallar $\\mathcal{P}(\\{a, b, c\\})$.",
+              "pasos": [
+                "Como $|A| = 3$, el conjunto potencia debe tener $|\\mathcal{P}(A)| = 2^3 = 8$ elementos.",
+                "Subconjuntos de 0 elementos: $\\emptyset$.",
+                "Subconjuntos de 1 elemento: $\\{a\\}, \\{b\\}, \\{c\\}$.",
+                "Subconjuntos de 2 elementos: $\\{a, b\\}, \\{a, c\\}, \\{b, c\\}$.",
+                "Subconjuntos de 3 elementos: $\\{a, b, c\\}$."
+              ],
+              "resultado": "$\\mathcal{P}(A) = \\{\\emptyset, \\{a\\}, \\{b\\}, \\{c\\}, \\{a, b\\}, \\{a, c\\}, \\{b, c\\}, \\{a, b, c\\}\\}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operaciones-venn-leyes",
+      "titulo": "5. Operaciones, disjuntos, complemento, diagramas de Venn y leyes",
+      "diapositivas": "Diapositivas 15–21",
+      "resumen": "Unión, intersección, diferencia, conjuntos disjuntos, complemento respecto a $U$, diagramas de Venn y las 8 leyes de operaciones.",
+      "bloques": [
+        {
+          "id": "u1-d15-def",
+          "tipo": "definicion",
+          "diapositiva": 15,
+          "titulo": "Unión, intersección y diferencia",
+          "contenido": "Sean $A$ y $B$ dos conjuntos. Definimos las siguientes operaciones de conjuntos:",
+          "lista": [
+            "**Unión de $A$ y $B$:** consiste de todos los elementos que pertenecen a $A$ o a $B$ (o a ambos): $$A \\cup B = \\{x \\mid x \\in A \\text{ o } x \\in B\\}.$$",
+            "**Intersección de $A$ y $B$:** consiste de todos los elementos que pertenecen tanto a $A$ como a $B$: $$A \\cap B = \\{x \\mid x \\in A \\text{ y } x \\in B\\}.$$",
+            "**Diferencia entre $A$ y $B$:** consiste de todos los elementos en $A$ que no están en $B$: $$A - B = \\{x \\mid x \\in A \\text{ y } x \\notin B\\}.$$"
+          ]
+        },
+        {
+          "id": "u1-d16-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 16,
+          "titulo": "Ejemplos de unión, intersección y diferencia",
+          "lista": [
+            "Sea $A = \\{1, 2, 3, 4, 5, 6\\}$ y $B = \\{1, 2, 3, 5, 7, 11\\}$. Entonces: $A \\cup B = \\{1, 2, 3, 4, 5, 6, 7, 11\\}$, $A \\cap B = \\{1, 2, 3, 5\\}$, $A - B = \\{4, 6\\}$, $B - A = \\{7, 11\\}$.",
+            "Sea $A \\subseteq B$. Entonces: $A \\cup B = B$, $A \\cap B = A$, $A - B = \\emptyset$.",
+            "Con $\\mathbb{Q}$ y $\\mathbb{R}$: $\\mathbb{Q} \\cup \\mathbb{R} = \\mathbb{R}$, $\\mathbb{Q} \\cap \\mathbb{R} = \\mathbb{Q}$, $\\mathbb{Q} - \\mathbb{R} = \\emptyset$, $\\mathbb{R} - \\mathbb{Q} = \\{\\text{irracionales}\\}$."
+          ]
+        },
+        {
+          "id": "u1-d17-def-disj",
+          "tipo": "definicion",
+          "diapositiva": 17,
+          "titulo": "Conjuntos disjuntos y disjuntos por pares",
+          "contenido": "$A$ y $B$ son **conjuntos disjuntos** si $A \\cap B = \\emptyset$. Una colección de conjuntos $\\{A_1, A_2, \\dots\\}$ es **disjunta por pares** si $A_i \\cap A_j = \\emptyset\\; \\forall i \\neq j$."
+        },
+        {
+          "id": "u1-d17-ej-disj",
+          "tipo": "ejemplo",
+          "diapositiva": 17,
+          "titulo": "Ejemplos de conjuntos disjuntos",
+          "lista": [
+            "Los conjuntos $\\{1, 3, 5, 7\\}$ y $\\{2, 4, 6\\}$ son disjuntos.",
+            "La colección $\\{\\{1, 3, 5, 7\\}, \\{2, 4, 6\\}, \\{8\\}, \\{9, 10\\}\\}$ es disjunta por pares."
+          ]
+        },
+        {
+          "id": "u1-d17-def-comp",
+          "tipo": "definicion",
+          "diapositiva": 17,
+          "titulo": "Conjunto universal y complemento",
+          "contenido": "Supongamos que trabajamos con un **conjunto universal** (un universo) $U$, es decir, sólo consideramos subconjuntos de $U$. Entonces podemos definir el **complemento** de $X \\subseteq U$ como $\\overline{X} = U - X$."
+        },
+        {
+          "id": "u1-d17-ej-comp",
+          "tipo": "ejemplo",
+          "diapositiva": 17,
+          "titulo": "Ejemplos de complemento",
+          "lista": [
+            "Sea $U = \\{1, 2, 3, 4, 5, 6\\}$ y $A = \\{1, 3, 5\\}$, entonces $\\overline{A} = \\{2, 4, 6\\}$.",
+            "Si establecemos que el universo es $\\mathbb{Z}$, entonces $\\overline{\\mathbb{Z}^-} = \\mathbb{Z}^{\\text{nonneg}}$."
+          ]
+        },
+        {
+          "id": "u1-d18-diag-2",
+          "tipo": "diagrama",
+          "diapositiva": 18,
+          "titulo": "Diagramas de Venn: dos conjuntos ($A$ y $B$)",
+          "contenido": "Representación visual de $A$, $B$, la intersección $A \\cap B$ y la unión $A \\cup B$. Selecciona una operación para resaltarla.",
+          "diagramaId": "venn-teoria-2"
+        },
+        {
+          "id": "u1-d18-diag-3",
+          "tipo": "diagrama",
+          "diapositiva": 18,
+          "titulo": "Diagramas de Venn: tres conjuntos (Calculus I, Stats y Discrete Math)",
+          "contenido": "Ejemplo con las 7 regiones disjuntas de estudiantes en Calculus I, Stats y Discrete Math. Haz clic en cualquier región para inspeccionar su significado.",
+          "diagramaId": "venn-teoria-3"
+        },
+        {
+          "id": "u1-d19-20-leyes",
+          "tipo": "leyes",
+          "diapositiva": 19,
+          "titulo": "Las 8 leyes de operaciones de conjuntos",
+          "contenido": "Sea $U$ un conjunto universal y $A, B, C$ subconjuntos de $U$. Las siguientes 8 propiedades se cumplen:",
+          "leyes": [
+            {
+              "numero": 1,
+              "nombre": "Leyes asociativas",
+              "formulas": [
+                "(A \\cup B) \\cup C = A \\cup (B \\cup C)",
+                "(A \\cap B) \\cap C = A \\cap (B \\cap C)"
+              ]
+            },
+            {
+              "numero": 2,
+              "nombre": "Leyes conmutativas",
+              "formulas": [
+                "A \\cup B = B \\cup A",
+                "A \\cap B = B \\cap A"
+              ]
+            },
+            {
+              "numero": 3,
+              "nombre": "Leyes distributivas",
+              "formulas": [
+                "A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)",
+                "A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)"
+              ]
+            },
+            {
+              "numero": 4,
+              "nombre": "Leyes de identidad",
+              "formulas": [
+                "A \\cup \\emptyset = A",
+                "A \\cap U = A"
+              ]
+            },
+            {
+              "numero": 5,
+              "nombre": "Leyes del complemento",
+              "formulas": [
+                "A \\cup \\overline{A} = U",
+                "A \\cap \\overline{A} = \\emptyset"
+              ]
+            },
+            {
+              "numero": 6,
+              "nombre": "Leyes idempotentes",
+              "formulas": [
+                "A \\cup A = A",
+                "A \\cap A = A"
+              ]
+            },
+            {
+              "numero": 7,
+              "nombre": "Leyes de acotación",
+              "formulas": [
+                "A \\cup U = U",
+                "A \\cap \\emptyset = \\emptyset"
+              ]
+            },
+            {
+              "numero": 8,
+              "nombre": "Leyes de De Morgan",
+              "formulas": [
+                "\\overline{(A \\cup B)} = \\overline{A} \\cap \\overline{B}",
+                "\\overline{(A \\cap B)} = \\overline{A} \\cup \\overline{B}"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u1-d21-nota",
+          "tipo": "nota",
+          "diapositiva": 21,
+          "titulo": "Leyes de operaciones de conjuntos: Demostración",
+          "contenido": "Las propiedades e igualdades entre conjuntos se aplican y demuestran en los ejercicios prácticos de clase (mediante doble implicación por elemento arbitrario, reducción al absurdo o leyes algebraicas de conjuntos).",
+          "referenciaEjercicio": "Ejercicios 4–7"
+        }
+      ]
+    },
+    {
+      "id": "producto-cartesiano",
+      "titulo": "6. Producto cartesiano",
+      "diapositivas": "Diapositivas 22–23",
+      "resumen": "Definición de pares ordenados, producto cartesiano $A \\times B$ y generalización a productos de tres o más conjuntos.",
+      "bloques": [
+        {
+          "id": "u1-d22-def",
+          "tipo": "definicion",
+          "diapositiva": 22,
+          "titulo": "Producto cartesiano ($A \\times B$)",
+          "contenido": "Sean $A$ y $B$ dos conjuntos. Definimos el **producto cartesiano de $A$ y $B$** como el conjunto de todos los pares ordenados donde el primero pertenece a $A$ y el segundo pertenece a $B$:",
+          "formulaDestacada": "A \\times B := \\{(a, b) : a \\in A,\\; b \\in B\\}."
+        },
+        {
+          "id": "u1-d22-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 22,
+          "titulo": "Ejemplo: Lanzamiento de dos dados ($A \\times A$)",
+          "contenido": "Cuando registramos los resultados de lanzar dos dados estamos creando el conjunto $A \\times A$ para $A = \\{1, 2, 3, 4, 5, 6\\}$ ($36$ pares ordenados):",
+          "gridCartesiano": {
+            "filas": ["1", "2", "3", "4", "5", "6"],
+            "columnas": ["1", "2", "3", "4", "5", "6"]
+          }
+        },
+        {
+          "id": "u1-d23-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 23,
+          "titulo": "Ejemplos guiados: Producto cartesiano de tres conjuntos",
+          "contenido": "Describe los dos conjuntos siguientes como productos cartesianos y despliega la solución paso a paso.",
+          "solucionOculta": true,
+          "referenciaEjercicio": "Ejercicios 8–10",
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Cuando lanzamos una moneda tres veces, estamos creando el conjunto $A \\times A \\times A$ para $A = \\{H, T\\}$. ¿Cómo lo describirías?",
+              "pasos": [
+                "Cada resultado es una terna ordenada $(a_1, a_2, a_3)$ donde cada componente $a_i \\in A = \\{H, T\\}$ corresponde al resultado del lanzamiento $i$-ésimo.",
+                "El número total de resultados es $|A \\times A \\times A| = 2 \\times 2 \\times 2 = 8$.",
+                "Por comprensión: $A \\times A \\times A = \\{(a_1, a_2, a_3) : a_1, a_2, a_3 \\in \\{H, T\\}\\}$."
+              ],
+              "resultado": "$A \\times A \\times A = \\{(H,H,H),\\; (H,H,T),\\; (H,T,H),\\; (H,T,T),\\; (T,H,H),\\; (T,H,T),\\; (T,T,H),\\; (T,T,T)\\}$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Un restaurante ofrece un menú diario donde los clientes deben elegir entre: (1) gazpacho, ensalada y sopa como entrante; (2) carne y pescado como plato principal; (3) pudín, natillas, pastel de ciruelas y helado. Describe el conjunto de todas las elecciones posibles como un producto cartesiano.",
+              "pasos": [
+                "Definimos un conjunto para cada plato del menú: $E = \\{\\text{gazpacho}, \\text{ensalada}, \\text{sopa}\\}$ ($|E| = 3$), $P = \\{\\text{carne}, \\text{pescado}\\}$ ($|P| = 2$) y $D = \\{\\text{pudín}, \\text{natillas}, \\text{pastel de ciruelas}, \\text{helado}\\}$ ($|D| = 4$).",
+                "Cada menú posible es una terna ordenada $(e, p, d)$ con $e \\in E$, $p \\in P$ y $d \\in D$.",
+                "El conjunto total de menús es $E \\times P \\times D$, que tiene $|E| \\cdot |P| \\cdot |D| = 3 \\times 2 \\times 4 = 24$ combinaciones posibles (por ejemplo, $(\\text{gazpacho}, \\text{carne}, \\text{pudín})$, $(\\text{ensalada}, \\text{pescado}, \\text{helado})$, etc.)."
+              ],
+              "resultado": "$E \\times P \\times D = \\{(e, p, d) : e \\in E,\\; p \\in P,\\; d \\in D\\}$, con $24$ elecciones posibles."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

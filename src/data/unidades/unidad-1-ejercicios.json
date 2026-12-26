@@ -1,0 +1,4207 @@
+{
+  "unidadId": "unidad-1",
+  "titulo": "Unidad 1 — Ejercicios para hacer en clase",
+  "ejercicios": [
+    {
+      "id": "u1-ej1",
+      "numero": 1,
+      "titulo": "Cardinalidad del conjunto vacío y de su conjunto unitario",
+      "enunciadoGeneral": "¿Cuál es la cardinalidad de $\\emptyset$? ¿Y de $\\{\\emptyset\\}$?",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej1-a",
+          "letra": "Único",
+          "enunciado": "Calcula $|\\emptyset|$ y $|\\{\\emptyset\\}|$.",
+          "pista": "Distingue entre un conjunto que no contiene ningún elemento y un conjunto cuyo único elemento es el propio conjunto vacío.",
+          "solucionPasos": [
+            "El conjunto vacío $\\emptyset = \\{\\}$ no contiene ningún elemento, por lo que su cardinalidad es $0$: $|\\emptyset| = 0$.",
+            "El conjunto $\\{\\emptyset\\}$ contiene exactamente un elemento (que resulta ser el conjunto vacío $\\emptyset$), por lo que su cardinalidad es $1$: $|\\{\\emptyset\\}| = 1$."
+          ],
+          "resultadoFinal": "$|\\emptyset| = 0$ y $|\\{\\emptyset\\}| = 1$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "numeros_multiples",
+            "camposNumericos": [
+              {
+                "etiqueta": "$|\\emptyset|$",
+                "valorCorrecto": 0
+              },
+              {
+                "etiqueta": "$|\\{\\emptyset\\}|$",
+                "valorCorrecto": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej2",
+      "numero": 2,
+      "titulo": "Igualdad entre pares de conjuntos",
+      "enunciadoGeneral": "Determina si cada par de conjuntos es igual.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej2-a",
+          "letra": "(a)",
+          "enunciado": "$\\{1, 2, 3\\}$ y $\\{1, 3, 2\\}$.",
+          "pista": "Recuerda la definición de conjunto respecto al orden de los elementos.",
+          "solucionPasos": [
+            "Ambos conjuntos contienen exactamente los mismos elementos: $1$, $2$ y $3$.",
+            "En los conjuntos el orden de los elementos no importa."
+          ],
+          "resultadoFinal": "Sí, son iguales.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, son iguales",
+            "etiquetaFalse": "No, no son iguales"
+          }
+        },
+        {
+          "id": "u1-ej2-b",
+          "letra": "(b)",
+          "enunciado": "$\\{1, 2, 2, 3\\}$ y $\\{1, 2, 3\\}$.",
+          "pista": "Piensa en si los elementos repetidos añaden elementos nuevos en un conjunto (no multiconjunto).",
+          "solucionPasos": [
+            "Todo elemento de $\\{1, 2, 2, 3\\}$ está en $\\{1, 2, 3\\}$ y viceversa.",
+            "En los conjuntos los elementos repetidos no cuentan como nuevos elementos."
+          ],
+          "resultadoFinal": "Sí, son iguales.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, son iguales",
+            "etiquetaFalse": "No, no son iguales"
+          }
+        },
+        {
+          "id": "u1-ej2-c",
+          "letra": "(c)",
+          "enunciado": "$\\{1, 1, 3\\}$ y $\\{3, 3, 1\\}$.",
+          "pista": "Elimina las repeticiones e ignora el orden en ambos conjuntos.",
+          "solucionPasos": [
+            "Al eliminar repeticiones, $\\{1, 1, 3\\} = \\{1, 3\\}$ y $\\{3, 3, 1\\} = \\{3, 1\\} = \\{1, 3\\}$.",
+            "Ambos tienen exactamente los mismos elementos ($1$ y $3$)."
+          ],
+          "resultadoFinal": "Sí, son iguales.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, son iguales",
+            "etiquetaFalse": "No, no son iguales"
+          }
+        },
+        {
+          "id": "u1-ej2-d",
+          "letra": "(d)",
+          "enunciado": "$\\{x \\mid x^2 + x = 2\\}$ y $\\{1, -2\\}$.",
+          "pista": "Resuelve la ecuación cuadrática $x^2 + x - 2 = 0$ y compara sus soluciones con el segundo conjunto.",
+          "solucionPasos": [
+            "Reescribimos la ecuación como $x^2 + x - 2 = 0$.",
+            "Factorizamos: $(x - 1)(x + 2) = 0$, obteniendo las raíces $x = 1$ y $x = -2$.",
+            "Por tanto, $\\{x \\mid x^2 + x = 2\\} = \\{1, -2\\}$, que coincide exactamente con el segundo conjunto del enunciado original."
+          ],
+          "resultadoFinal": "Sí, son iguales ($\\{1, -2\\} = \\{1, -2\\}$).",
+          "notaErrata": "En el PDF oficial de enunciados el segundo conjunto es $\\{1, -2\\}$, por lo que SÍ son iguales. El PDF de soluciones copió por error $\\{1, 2\\}$ en lugar de $\\{1, -2\\}$ y concluyó que no eran iguales.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, son iguales",
+            "etiquetaFalse": "No, no son iguales"
+          }
+        },
+        {
+          "id": "u1-ej2-e",
+          "letra": "(e)",
+          "enunciado": "$\\{x \\mid x \\text{ es un número real y } 0 < x \\le 2\\}$ y $\\{1, 2\\}$.",
+          "pista": "Observa que $x$ es un número real (no un entero): ¿pertenece $1.5$ al primer conjunto?",
+          "solucionPasos": [
+            "El primer conjunto es el intervalo real $(0, 2]$, que contiene infinitos números reales (por ejemplo $0.5 \\in (0, 2]$ pero $0.5 \\notin \\{1, 2\\}$).",
+            "El segundo conjunto $\\{1, 2\\}$ sólo contiene $2$ elementos."
+          ],
+          "resultadoFinal": "No, no son iguales.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, son iguales",
+            "etiquetaFalse": "No, no son iguales"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej3",
+      "numero": 3,
+      "titulo": "Pertenencia ($\\in$) frente a inclusión ($\\subseteq$) y conjunto potencia",
+      "enunciadoGeneral": "Determina si las siguientes afirmaciones son verdaderas o falsas.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej3-a",
+          "letra": "(a)",
+          "enunciado": "$\\{x\\} \\subseteq \\{x\\}$.",
+          "pista": "Comprueba si todo elemento del conjunto de la izquierda está en el conjunto de la derecha.",
+          "solucionPasos": [
+            "El único elemento de $\\{x\\}$ es $x$, y se cumple $x \\in \\{x\\}$.",
+            "Todo conjunto es subconjunto de sí mismo."
+          ],
+          "resultadoFinal": "Verdadera.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadero",
+            "etiquetaFalse": "Falso"
+          }
+        },
+        {
+          "id": "u1-ej3-b",
+          "letra": "(b)",
+          "enunciado": "$\\{x\\} \\in \\{x\\}$.",
+          "pista": "Identifica qué elementos viven dentro de las llaves del conjunto de la derecha.",
+          "solucionPasos": [
+            "El único elemento del conjunto $\\{x\\}$ es $x$, no el conjunto $\\{x\\}$.",
+            "La afirmación verdadera sería $x \\in \\{x\\}$, pero no $\\{x\\} \\in \\{x\\}$."
+          ],
+          "resultadoFinal": "Falsa.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadero",
+            "etiquetaFalse": "Falso"
+          }
+        },
+        {
+          "id": "u1-ej3-c",
+          "letra": "(c)",
+          "enunciado": "$\\{x\\} \\subseteq \\{x, \\{x\\}\\}$.",
+          "pista": "Para que $\\{x\\}$ sea subconjunto de $B$, debe cumplirse que $x \\in B$.",
+          "solucionPasos": [
+            "El único elemento de $\\{x\\}$ es $x$.",
+            "Como $x$ es uno de los dos elementos de $\\{x, \\{x\\}\\}$, todo elemento de $\\{x\\}$ pertenece a $\\{x, \\{x\\}\\}$."
+          ],
+          "resultadoFinal": "Verdadera.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadero",
+            "etiquetaFalse": "Falso"
+          }
+        },
+        {
+          "id": "u1-ej3-d",
+          "letra": "(d)",
+          "enunciado": "$\\{x\\} \\in \\{x, \\{x\\}\\}$.",
+          "pista": "Mira literalmente los dos elementos separados por coma en $\\{x, \\{x\\}\\}$.",
+          "solucionPasos": [
+            "Los dos elementos de $\\{x, \\{x\\}\\}$ son $x$ y $\\{x\\}$.",
+            "Por tanto, $\\{x\\}$ sí es un elemento de $\\{x, \\{x\\}\\}$."
+          ],
+          "resultadoFinal": "Verdadera.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadero",
+            "etiquetaFalse": "Falso"
+          }
+        },
+        {
+          "id": "u1-ej3-e",
+          "letra": "(e)",
+          "enunciado": "$\\{2\\} \\subseteq \\{\\mathcal{P}(\\{1, 2\\})\\}$.",
+          "pista": "Fíjate bien en las llaves exteriores alrededor de $\\mathcal{P}(\\{1, 2\\})$: ¿cuántos elementos tiene $\\{\\mathcal{P}(\\{1, 2\\})\\}$?",
+          "solucionPasos": [
+            "El conjunto $\\{\\mathcal{P}(\\{1, 2\\})\\}$ tiene un único elemento, que es el conjunto $\\mathcal{P}(\\{1, 2\\}) = \\{\\emptyset, \\{1\\}, \\{2\\}, \\{1, 2\\}\\}$.",
+            "Para que $\\{2\\} \\subseteq \\{\\mathcal{P}(\\{1, 2\\})\\}$ tendría que cumplirse $2 \\in \\{\\mathcal{P}(\\{1, 2\\})\\}$, es decir, $2 = \\mathcal{P}(\\{1, 2\\})$, lo cual es falso.",
+            "Además, el propio $\\{2\\}$ tampoco coincide con el único elemento $\\mathcal{P}(\\{1, 2\\})$."
+          ],
+          "resultadoFinal": "Falsa.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadero",
+            "etiquetaFalse": "Falso"
+          }
+        },
+        {
+          "id": "u1-ej3-f",
+          "letra": "(f)",
+          "enunciado": "$\\{2\\} \\in \\{\\mathcal{P}(\\{1, 2\\})\\}$.",
+          "pista": "Compara $\\{2\\}$ con el único elemento que contiene $\\{\\mathcal{P}(\\{1, 2\\})\\}$.",
+          "solucionPasos": [
+            "Aunque $\\{2\\} \\in \\mathcal{P}(\\{1, 2\\})$ sería verdadera, aquí $\\mathcal{P}(\\{1, 2\\})$ está envuelto en unas llaves adicionales.",
+            "El conjunto $\\{\\mathcal{P}(\\{1, 2\\})\\}$ sólo tiene un elemento, $\\mathcal{P}(\\{1, 2\\})$, y $\\{2\\} \\neq \\mathcal{P}(\\{1, 2\\})$."
+          ],
+          "resultadoFinal": "Falsa.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadero",
+            "etiquetaFalse": "Falso"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej4",
+      "numero": 4,
+      "titulo": "Encuesta de 191 estudiantes (Diagrama de Venn e Inclusión-Exclusión)",
+      "enunciadoGeneral": "Considera un grupo de $191$ estudiantes, de los cuales: $10$ están tomando francés, negocios y música; $36$ están tomando francés y negocios; $20$ están tomando francés y música; $18$ están tomando negocios y música; $65$ están tomando francés; $76$ están tomando negocios; y $63$ están tomando música.",
+      "desglosePrevio": [
+        "Definimos los conjuntos: $F$ (francés, $|F|=65$), $N$ (negocios, $|N|=76$), $M$ (música, $|M|=63$), con $|U|=191$.",
+        "Intersecciones dadas: $|F \\cap N \\cap M| = 10$, $|F \\cap N| = 36$, $|F \\cap M| = 20$, $|N \\cap M| = 18$.",
+        "1. Las tres asignaturas: $|F \\cap N \\cap M| = 10$.",
+        "2. Sólo francés y negocios: $|F \\cap N| - |F \\cap N \\cap M| = 36 - 10 = 26$.",
+        "3. Sólo francés y música: $|F \\cap M| - |F \\cap N \\cap M| = 20 - 10 = 10$.",
+        "4. Sólo negocios y música: $|N \\cap M| - |F \\cap N \\cap M| = 18 - 10 = 8$.",
+        "5. Sólo francés: $65 - 26 - 10 - 10 = 19$.",
+        "6. Sólo negocios: $76 - 26 - 8 - 10 = 32$.",
+        "7. Sólo música: $63 - 10 - 8 - 10 = 35$."
+      ],
+      "diagramaVennId": "ej4-estudiantes",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej4-a",
+          "letra": "(a)",
+          "enunciado": "¿Cuántos están tomando francés y música pero no negocios?",
+          "pista": "Resta la intersección triple a la intersección de francés y música: $|F \\cap M| - |F \\cap N \\cap M|$.",
+          "solucionPasos": [
+            "Buscamos la región $(F \\cap M) - N$.",
+            "$|(F \\cap M) - N| = |F \\cap M| - |F \\cap N \\cap M| = 20 - 10 = 10$."
+          ],
+          "resultadoFinal": "$10$ estudiantes.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 10,
+            "unidadTexto": "estudiantes"
+          }
+        },
+        {
+          "id": "u1-ej4-b",
+          "letra": "(b)",
+          "enunciado": "¿Cuántos están tomando negocios y ni francés ni música?",
+          "pista": "Es la región de «Sólo negocios»: resta a $|N|$ las regiones de intersección que están dentro de $N$.",
+          "solucionPasos": [
+            "Buscamos la región $N - (F \\cup M)$ (sólo negocios).",
+            "Restamos a $|N|=76$ los que toman sólo francés y negocios ($26$), sólo negocios y música ($8$) y las tres ($10$): $76 - 26 - 8 - 10 = 32$."
+          ],
+          "resultadoFinal": "$32$ estudiantes.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 32,
+            "unidadTexto": "estudiantes"
+          }
+        },
+        {
+          "id": "u1-ej4-c",
+          "letra": "(c)",
+          "enunciado": "¿Cuántos están tomando francés o negocios (o ambos)?",
+          "pista": "Aplica el Principio de Inclusión-Exclusión para dos conjuntos: $|F \\cup N|$.",
+          "solucionPasos": [
+            "Aplicamos el Principio de Inclusión-Exclusión para dos conjuntos:",
+            "$|F \\cup N| = |F| + |N| - |F \\cap N| = 65 + 76 - 36 = 105$."
+          ],
+          "resultadoFinal": "$105$ estudiantes.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 105,
+            "unidadTexto": "estudiantes"
+          }
+        },
+        {
+          "id": "u1-ej4-d",
+          "letra": "(d)",
+          "enunciado": "¿Cuántos están tomando música o francés (o ambos) pero no negocios?",
+          "pista": "Suma las tres regiones disjuntas que pertenecen a $M \\cup F$ y quedan fuera del círculo $N$.",
+          "solucionPasos": [
+            "Buscamos $|(M \\cup F) - N|$, es decir, las regiones de $M \\cup F$ sin Negocios.",
+            "Sumamos las tres regiones disjuntas sin Negocios del diagrama de Venn: Sólo francés ($19$) + Sólo música ($35$) + Sólo francés y música ($10$).",
+            "$|(M \\cup F) - N| = 19 + 35 + 10 = 64$."
+          ],
+          "resultadoFinal": "$64$ estudiantes.",
+          "notaErrata": "El PDF de soluciones escribió $|(M \\cup F) - N| = |M| + |F| - |F \\cap M| = 19 + 35 + 10 = 64$. La fórmula intermedia $|M| + |F| - |F \\cap M|$ es incorrecta (daría $63 + 65 - 20 = 108$, incluyendo a los de Negocios). El cálculo correcto $19 + 35 + 10 = 64$ suma directamente las tres regiones disjuntas sin Negocios.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 64,
+            "unidadTexto": "estudiantes"
+          }
+        },
+        {
+          "id": "u1-ej4-e",
+          "letra": "(e)",
+          "enunciado": "¿Cuántos no están tomando ninguna de las tres asignaturas?",
+          "pista": "Calcula primero $|F \\cup N \\cup M|$ mediante Inclusión-Exclusión para tres conjuntos y réstalo al universo $|U| = 191$.",
+          "solucionPasos": [
+            "Aplicamos el Principio de Inclusión-Exclusión para tres conjuntos:",
+            "$|F \\cup N \\cup M| = |F| + |N| + |M| - |F \\cap N| - |F \\cap M| - |N \\cap M| + |F \\cap N \\cap M|$",
+            "$|F \\cup N \\cup M| = 65 + 76 + 63 - 36 - 20 - 18 + 10 = 204 - 74 + 10 = 140$.",
+            "Restamos este total al universo $U$: $|\\overline{F \\cup N \\cup M}| = |U| - |F \\cup N \\cup M| = 191 - 140 = 51$."
+          ],
+          "resultadoFinal": "$51$ estudiantes.",
+          "notaErrata": "El PDF de soluciones decía textualmente «Aplicamos el Principio de Inclusión-Exclusión para dos conjuntos», cuando en la fórmula siguiente aplica en realidad el Principio de Inclusión-Exclusión para tres conjuntos.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 51,
+            "unidadTexto": "estudiantes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej5",
+      "numero": 5,
+      "titulo": "Encuesta de televisión por streaming (150 personas)",
+      "enunciadoGeneral": "Una encuesta de televisión por streaming a $150$ personas encontró que la semana pasada: $68$ vieron «Stranger Things»; $61$ vieron «Los anillos de poder»; $52$ vieron «La Casa del Dragón»; $16$ vieron tanto «Stranger Things» como «Los anillos de poder»; $25$ vieron tanto «Stranger Things» como «La Casa del Dragón»; $19$ vieron tanto «Los anillos de poder» como «La Casa del Dragón»; y $26$ no vieron ninguno de estos programas. ¿Cuántas personas vieron los tres programas?",
+      "diagramaVennId": "ej5-streaming",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej5-a",
+          "letra": "Único",
+          "enunciado": "Halla el número de personas $x = |S \\cap A \\cap C|$ que vieron los tres programas.",
+          "pista": "Calcula primero cuántas personas vieron al menos una serie ($150 - 26$) y despeja $|S \\cap A \\cap C|$ en Inclusión-Exclusión para tres conjuntos.",
+          "solucionPasos": [
+            "Definimos $S$ (Stranger Things, $|S|=68$), $A$ (Los anillos de poder, $|A|=61$) y $C$ (La Casa del Dragón, $|C|=52$), con $|S \\cap A|=16$, $|S \\cap C|=25$, $|A \\cap C|=19$.",
+            "Como $26$ no vieron ningún programa, $|\\overline{S \\cup A \\cup C}| = 26$, por lo que $|S \\cup A \\cup C| = |U| - |\\overline{S \\cup A \\cup C}| = 150 - 26 = 124$.",
+            "Sea $x = |S \\cap A \\cap C|$. Aplicamos el Principio de Inclusión-Exclusión: $|S \\cup A \\cup C| = |S| + |A| + |C| - |S \\cap A| - |S \\cap C| - |A \\cap C| + |S \\cap A \\cap C|$.",
+            "Sustituimos: $124 = 68 + 61 + 52 - 16 - 25 - 19 + x \\implies 124 = 181 - 60 + x = 121 + x$.",
+            "Despejamos: $x = 124 - 121 = 3$."
+          ],
+          "resultadoFinal": "$3$ personas vieron los tres programas.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 3,
+            "unidadTexto": "personas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej6",
+      "numero": 6,
+      "titulo": "Operaciones con conjuntos y complementos (26 apartados a–z)",
+      "enunciadoGeneral": "Sea el universo el conjunto $U = \\{1, 2, 3, \\dots, 10\\}$ y sean $A = \\{1, 2, 3, 4, 5\\}$, $B = \\{1, 3, 5, 7\\}$ y $C = \\{2, 4, 6, 8, 10\\}$. Describe los siguientes conjuntos:",
+      "notaErrataGeneral": "Se sigue estrictamente la numeración oficial del enunciado (a)–(z) sin la letra (ñ). El PDF de soluciones insertó una letra (ñ) para $\\overline{C}$, desplazando las letras (o)–(z) una posición.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej6-a",
+          "letra": "(a)",
+          "enunciado": "$A \\cup B$.",
+          "pista": "Reúne los elementos que pertenecen a $A$, a $B$ o a ambos.",
+          "solucionPasos": [
+            "$A \\cup B = \\{1, 2, 3, 4, 5\\} \\cup \\{1, 3, 5, 7\\} = \\{1, 2, 3, 4, 5, 7\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 2, 3, 4, 5, 7\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-b",
+          "letra": "(b)",
+          "enunciado": "$A \\cup C$.",
+          "pista": "Reúne los elementos de $A$ y los pares de $C$ sin repetir.",
+          "solucionPasos": [
+            "$A \\cup C = \\{1, 2, 3, 4, 5\\} \\cup \\{2, 4, 6, 8, 10\\} = \\{1, 2, 3, 4, 5, 6, 8, 10\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 2, 3, 4, 5, 6, 8, 10\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "8",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-c",
+          "letra": "(c)",
+          "enunciado": "$B \\cup C$.",
+          "pista": "Combina los impares de $B$ con todos los pares de $C$ y fíjate qué elemento de $U$ falta.",
+          "solucionPasos": [
+            "$B \\cup C = \\{1, 3, 5, 7\\} \\cup \\{2, 4, 6, 8, 10\\} = \\{1, 2, 3, 4, 5, 6, 7, 8, 10\\}$ (todos los elementos de $U$ excepto el $9$)."
+          ],
+          "resultadoFinal": "$\\{1, 2, 3, 4, 5, 6, 7, 8, 10\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-d",
+          "letra": "(d)",
+          "enunciado": "$A \\cap B$.",
+          "pista": "Toma sólo los elementos comunes a $A$ y a $B$.",
+          "solucionPasos": [
+            "$A \\cap B = \\{1, 2, 3, 4, 5\\} \\cap \\{1, 3, 5, 7\\} = \\{1, 3, 5\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 3, 5\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "3",
+              "5"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-e",
+          "letra": "(e)",
+          "enunciado": "$A \\cap C$.",
+          "pista": "Busca los números pares presentes dentro de $A = \\{1, 2, 3, 4, 5\\}$.",
+          "solucionPasos": [
+            "$A \\cap C = \\{1, 2, 3, 4, 5\\} \\cap \\{2, 4, 6, 8, 10\\} = \\{2, 4\\}$."
+          ],
+          "resultadoFinal": "$\\{2, 4\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "2",
+              "4"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-f",
+          "letra": "(f)",
+          "enunciado": "$B \\cap C$.",
+          "pista": "Observa la paridad de los elementos de $B$ y los de $C$.",
+          "solucionPasos": [
+            "$B = \\{1, 3, 5, 7\\}$ sólo contiene impares y $C = \\{2, 4, 6, 8, 10\\}$ sólo contiene pares.",
+            "No tienen elementos en común: son conjuntos disjuntos."
+          ],
+          "resultadoFinal": "$\\emptyset$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-g",
+          "letra": "(g)",
+          "enunciado": "$A - B$.",
+          "pista": "Quédate con los elementos de $A$ que no aparecen en $B$.",
+          "solucionPasos": [
+            "$A - B = \\{1, 2, 3, 4, 5\\} - \\{1, 3, 5, 7\\} = \\{2, 4\\}$."
+          ],
+          "resultadoFinal": "$\\{2, 4\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "2",
+              "4"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-h",
+          "letra": "(h)",
+          "enunciado": "$B - A$.",
+          "pista": "Quédate con los elementos de $B$ que no están en $A$.",
+          "solucionPasos": [
+            "$B - A = \\{1, 3, 5, 7\\} - \\{1, 2, 3, 4, 5\\} = \\{7\\}$."
+          ],
+          "resultadoFinal": "$\\{7\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "7"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-i",
+          "letra": "(i)",
+          "enunciado": "$A - C$.",
+          "pista": "Elimina de $A$ los elementos pares que están en $C$.",
+          "solucionPasos": [
+            "$A - C = \\{1, 2, 3, 4, 5\\} - \\{2, 4, 6, 8, 10\\} = \\{1, 3, 5\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 3, 5\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "3",
+              "5"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-j",
+          "letra": "(j)",
+          "enunciado": "$C - A$.",
+          "pista": "Elimina de $C$ los elementos que también estén en $A$ ($2$ y $4$).",
+          "solucionPasos": [
+            "$C - A = \\{2, 4, 6, 8, 10\\} - \\{1, 2, 3, 4, 5\\} = \\{6, 8, 10\\}$."
+          ],
+          "resultadoFinal": "$\\{6, 8, 10\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "6",
+              "8",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-k",
+          "letra": "(k)",
+          "enunciado": "$B - C$.",
+          "pista": "Recuerda del apartado (f) que $B$ y $C$ son disjuntos.",
+          "solucionPasos": [
+            "Como $B \\cap C = \\emptyset$, no se elimina ningún elemento de $B$.",
+            "$B - C = \\{1, 3, 5, 7\\} - \\{2, 4, 6, 8, 10\\} = \\{1, 3, 5, 7\\} = B$."
+          ],
+          "resultadoFinal": "$\\{1, 3, 5, 7\\} = B$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "3",
+              "5",
+              "7"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-l",
+          "letra": "(l)",
+          "enunciado": "$C - B$.",
+          "pista": "Nuevamente $B$ y $C$ son disjuntos.",
+          "solucionPasos": [
+            "Como $B \\cap C = \\emptyset$, ningún elemento de $C$ se elimina.",
+            "$C - B = \\{2, 4, 6, 8, 10\\} - \\{1, 3, 5, 7\\} = \\{2, 4, 6, 8, 10\\} = C$."
+          ],
+          "resultadoFinal": "$\\{2, 4, 6, 8, 10\\} = C$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "2",
+              "4",
+              "6",
+              "8",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-m",
+          "letra": "(m)",
+          "enunciado": "$\\overline{A}$.",
+          "pista": "Calcula $U - A$.",
+          "solucionPasos": [
+            "$\\overline{A} = U - A = \\{1, 2, \\dots, 10\\} - \\{1, 2, 3, 4, 5\\} = \\{6, 7, 8, 9, 10\\}$."
+          ],
+          "resultadoFinal": "$\\{6, 7, 8, 9, 10\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-n",
+          "letra": "(n)",
+          "enunciado": "$\\overline{B}$.",
+          "pista": "Calcula $U - B$.",
+          "solucionPasos": [
+            "$\\overline{B} = U - B = \\{1, 2, \\dots, 10\\} - \\{1, 3, 5, 7\\} = \\{2, 4, 6, 8, 9, 10\\}$."
+          ],
+          "resultadoFinal": "$\\{2, 4, 6, 8, 9, 10\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "2",
+              "4",
+              "6",
+              "8",
+              "9",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-o",
+          "letra": "(o)",
+          "enunciado": "$\\overline{C}$.",
+          "pista": "Calcula $U - C$ (todos los impares de $U$).",
+          "solucionPasos": [
+            "$\\overline{C} = U - C = \\{1, 2, \\dots, 10\\} - \\{2, 4, 6, 8, 10\\} = \\{1, 3, 5, 7, 9\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 3, 5, 7, 9\\}$.",
+          "notaErrata": "El PDF de soluciones etiquetó este apartado como (ñ), desplazando todas las letras siguientes desde (o) hasta (z) una posición respecto al enunciado oficial (a)–(z).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "3",
+              "5",
+              "7",
+              "9"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-p",
+          "letra": "(p)",
+          "enunciado": "$U - C$.",
+          "pista": "Usa la definición de complemento respecto al universo $U$.",
+          "solucionPasos": [
+            "Por definición de complemento, $U - C = \\overline{C} = \\{1, 3, 5, 7, 9\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 3, 5, 7, 9\\} = \\overline{C}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "3",
+              "5",
+              "7",
+              "9"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-q",
+          "letra": "(q)",
+          "enunciado": "$\\overline{U}$.",
+          "pista": "Calcula $U - U$.",
+          "solucionPasos": [
+            "$\\overline{U} = U - U = \\emptyset$."
+          ],
+          "resultadoFinal": "$\\emptyset$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-r",
+          "letra": "(r)",
+          "enunciado": "$A \\cup \\emptyset$.",
+          "pista": "Aplica la ley de identidad de la unión.",
+          "solucionPasos": [
+            "Por la ley de identidad, $A \\cup \\emptyset = \\{1, 2, 3, 4, 5\\} \\cup \\emptyset = \\{1, 2, 3, 4, 5\\} = A$."
+          ],
+          "resultadoFinal": "$\\{1, 2, 3, 4, 5\\} = A$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-s",
+          "letra": "(s)",
+          "enunciado": "$B \\cap \\emptyset$.",
+          "pista": "Aplica la ley de acotación de la intersección.",
+          "solucionPasos": [
+            "Por la ley de acotación (dominación) de la intersección, $B \\cap \\emptyset = \\{1, 3, 5, 7\\} \\cap \\emptyset = \\emptyset$."
+          ],
+          "resultadoFinal": "$\\emptyset$.",
+          "notaErrata": "En el enunciado oficial el apartado (s) pide $B \\cap \\emptyset$. El PDF de soluciones, además de desplazarlo a la letra (r) por insertar (ñ), resolvió $A \\cap \\emptyset = \\emptyset$ en lugar de $B \\cap \\emptyset = \\emptyset$ (el resultado sigue siendo $\\emptyset$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-t",
+          "letra": "(t)",
+          "enunciado": "$A \\cup U$.",
+          "pista": "Aplica la ley de acotación de la unión (dado que $A \\subseteq U$).",
+          "solucionPasos": [
+            "Por la ley de acotación de la unión (pues $A \\subseteq U$), $A \\cup U = U = \\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\\} = U$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-u",
+          "letra": "(u)",
+          "enunciado": "$B \\cap U$.",
+          "pista": "Aplica la ley de identidad de la intersección.",
+          "solucionPasos": [
+            "Por la ley de identidad de la intersección (pues $B \\subseteq U$), $B \\cap U = B = \\{1, 3, 5, 7\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 3, 5, 7\\} = B$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "3",
+              "5",
+              "7"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-v",
+          "letra": "(v)",
+          "enunciado": "$A \\cap (B \\cup C)$.",
+          "pista": "Usa el resultado $B \\cup C$ del apartado (c) e interseca con $A$.",
+          "solucionPasos": [
+            "De (c) sabemos que $B \\cup C = \\{1, 2, 3, 4, 5, 6, 7, 8, 10\\}$.",
+            "Intersecamos con $A = \\{1, 2, 3, 4, 5\\}$: $A \\cap (B \\cup C) = \\{1, 2, 3, 4, 5\\} \\cap \\{1, 2, 3, 4, 5, 6, 7, 8, 10\\} = \\{1, 2, 3, 4, 5\\} = A$."
+          ],
+          "resultadoFinal": "$\\{1, 2, 3, 4, 5\\} = A$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-w",
+          "letra": "(w)",
+          "enunciado": "$\\overline{B} \\cap (C - A)$.",
+          "pista": "Usa $\\overline{B}$ del apartado (n) y $C - A$ del apartado (j).",
+          "solucionPasos": [
+            "De (n) tenemos $\\overline{B} = \\{2, 4, 6, 8, 9, 10\\}$ y de (j) tenemos $C - A = \\{6, 8, 10\\}$.",
+            "Su intersección es $\\overline{B} \\cap (C - A) = \\{2, 4, 6, 8, 9, 10\\} \\cap \\{6, 8, 10\\} = \\{6, 8, 10\\}$."
+          ],
+          "resultadoFinal": "$\\{6, 8, 10\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "6",
+              "8",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-x",
+          "letra": "(x)",
+          "enunciado": "$(A \\cap B) - C$.",
+          "pista": "Usa $A \\cap B$ del apartado (d) y réstale $C$.",
+          "solucionPasos": [
+            "De (d) sabemos que $A \\cap B = \\{1, 3, 5\\}$.",
+            "Al restar $C = \\{2, 4, 6, 8, 10\\}$ no se elimina ningún elemento porque todos los de $A \\cap B$ son impares.",
+            "$(A \\cap B) - C = \\{1, 3, 5\\} - \\{2, 4, 6, 8, 10\\} = \\{1, 3, 5\\}$."
+          ],
+          "resultadoFinal": "$\\{1, 3, 5\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "3",
+              "5"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-y",
+          "letra": "(y)",
+          "enunciado": "$\\overline{A \\cap B} \\cup C$.",
+          "pista": "Halla primero el complemento de $A \\cap B = \\{1, 3, 5\\}$ en $U$ y luego únelo con $C$.",
+          "solucionPasos": [
+            "Como $A \\cap B = \\{1, 3, 5\\}$, su complemento es $\\overline{A \\cap B} = U - \\{1, 3, 5\\} = \\{2, 4, 6, 7, 8, 9, 10\\}$.",
+            "Uniendo con $C = \\{2, 4, 6, 8, 10\\}$: $\\overline{A \\cap B} \\cup C = \\{2, 4, 6, 7, 8, 9, 10\\} \\cup \\{2, 4, 6, 8, 10\\} = \\{2, 4, 6, 7, 8, 9, 10\\}$."
+          ],
+          "resultadoFinal": "$\\{2, 4, 6, 7, 8, 9, 10\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "2",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        },
+        {
+          "id": "u1-ej6-z",
+          "letra": "(z)",
+          "enunciado": "$(A \\cup B) - (C - B)$.",
+          "pista": "Usa $A \\cup B$ del apartado (a) y $C - B$ del apartado (l).",
+          "solucionPasos": [
+            "De (a) sabemos que $A \\cup B = \\{1, 2, 3, 4, 5, 7\\}$ y de (l) sabemos que $C - B = \\{2, 4, 6, 8, 10\\}$.",
+            "Calculamos la diferencia: $(A \\cup B) - (C - B) = \\{1, 2, 3, 4, 5, 7\\} - \\{2, 4, 6, 8, 10\\} = \\{1, 3, 5, 7\\} = B$."
+          ],
+          "resultadoFinal": "$\\{1, 3, 5, 7\\} = B$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "conjunto_finito",
+            "elementosCorrectos": [
+              "1",
+              "3",
+              "5",
+              "7"
+            ],
+            "universoOpciones": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            "aliasAceptados": {
+              "A": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "B": [
+                "1",
+                "3",
+                "5",
+                "7"
+              ],
+              "C": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10"
+              ],
+              "U": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "A'": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "Ā": [
+                "6",
+                "7",
+                "8",
+                "9",
+                "10"
+              ],
+              "B'": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "B̄": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10"
+              ],
+              "C'": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              "C̄": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9"
+              ]
+            },
+            "placeholder": "Ej.: {1, 3, 5} o pulsa los elementos de U"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej7",
+      "numero": 7,
+      "titulo": "Relaciones entre conjuntos a partir de identidades",
+      "enunciadoGeneral": "¿Qué relación debe haber entre los conjuntos $A$ y $B$ para que las siguientes condiciones sean verdaderas?",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej7-a",
+          "letra": "(a)",
+          "enunciado": "$A \\cap B = A$.",
+          "pista": "Toma un elemento arbitrario $x \\in A$ y usa la igualdad $A \\cap B = A$ para deducir que $x \\in B$.",
+          "solucionPasos": [
+            "De la expresión $A \\cap B = A$ se deduce que para todo $x \\in A$ se cumple $x \\in A \\cap B$.",
+            "Por la definición de intersección, $x \\in A \\cap B \\implies x \\in A \\text{ y } x \\in B$.",
+            "Por tanto, para todo $x \\in A$ se tiene $x \\in B$, es decir, $A \\subseteq B$."
+          ],
+          "resultadoFinal": "$A \\subseteq B$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": [
+              "A⊆B",
+              "B⊇A",
+              "A<=B",
+              "B>=A",
+              "A es subconjunto de B",
+              "A subconjunto de B"
+            ],
+            "simbolosExpresion": [
+              "A",
+              "B",
+              "⊆",
+              "⊇",
+              "=",
+              "U",
+              "∅",
+              "Ā"
+            ],
+            "placeholder": "Ej.: A ⊆ B"
+          }
+        },
+        {
+          "id": "u1-ej7-b",
+          "letra": "(b)",
+          "enunciado": "$\\overline{A} \\cap U = \\emptyset$.",
+          "pista": "Aplica primero la ley de identidad de la intersección a $\\overline{A} \\cap U$.",
+          "solucionPasos": [
+            "Dado que trabajamos en el universo $U$, se cumple $\\overline{A} \\subseteq U$.",
+            "Por la ley de identidad de la intersección, $\\overline{A} \\cap U = \\overline{A}$.",
+            "Así, $\\overline{A} \\cap U = \\emptyset$ se cumple si y sólo si $\\overline{A} = \\emptyset$.",
+            "Como $\\overline{A} = U - A = \\emptyset$, esto equivale directamente a $A = U$ (sin restricción sobre $B$)."
+          ],
+          "resultadoFinal": "$\\overline{A} = \\emptyset$, es decir, $A = U$ (y $B$ puede ser cualquier subconjunto de $U$).",
+          "notaErrata": "El PDF de soluciones concluye únicamente $\\overline{A} = \\emptyset$. Se añade la equivalencia directa $A = U$ (ya que $\\overline{A} = U - A = \\emptyset \\iff A = U$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": [
+              "A=U",
+              "U=A",
+              "Ā=∅",
+              "∅=Ā",
+              "A'=∅",
+              "∅=A'",
+              "A^c=∅",
+              "Ā={}",
+              "A'={}",
+              "U-A=∅",
+              "U-A={}",
+              "complemento de A = vacio",
+              "Ā=vacio",
+              "A'=vacio"
+            ],
+            "simbolosExpresion": [
+              "A",
+              "B",
+              "U",
+              "∅",
+              "=",
+              "⊆",
+              "Ā",
+              "A'"
+            ],
+            "placeholder": "Ej.: A = U  o  Ā = ∅"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej8",
+      "numero": 8,
+      "titulo": "Producto cartesiano de dos conjuntos",
+      "enunciadoGeneral": "Sean $A = \\{1, 2\\}$ y $B = \\{a, b, c\\}$. Enumera los elementos en cada conjunto.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej8-a",
+          "letra": "(a)",
+          "enunciado": "$A \\times B$.",
+          "pista": "Forma todos los pares ordenados $(x, y)$ con $x \\in A$ e $y \\in B$. Debe haber $2 \\times 3 = 6$ pares.",
+          "solucionPasos": [
+            "Tomamos cada elemento de $A = \\{1, 2\\}$ como primera coordenada y cada elemento de $B = \\{a, b, c\\}$ como segunda coordenada:",
+            "Con $1$: $(1, a), (1, b), (1, c)$.",
+            "Con $2$: $(2, a), (2, b), (2, c)$."
+          ],
+          "resultadoFinal": "$A \\times B = \\{(1, a), (1, b), (1, c), (2, a), (2, b), (2, c)\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tuplas",
+            "tuplasCorrectas": [
+              [
+                "1",
+                "a"
+              ],
+              [
+                "1",
+                "b"
+              ],
+              [
+                "1",
+                "c"
+              ],
+              [
+                "2",
+                "a"
+              ],
+              [
+                "2",
+                "b"
+              ],
+              [
+                "2",
+                "c"
+              ]
+            ],
+            "placeholder": "Ej.: (1, a), (1, b), (1, c), (2, a), (2, b), (2, c)"
+          }
+        },
+        {
+          "id": "u1-ej8-b",
+          "letra": "(b)",
+          "enunciado": "$B \\times A$.",
+          "pista": "Ahora la primera coordenada pertenece a $B$ y la segunda a $A$ (el orden importa).",
+          "solucionPasos": [
+            "Tomamos cada elemento de $B = \\{a, b, c\\}$ como primera coordenada y cada elemento de $A = \\{1, 2\\}$ como segunda:",
+            "$(a, 1), (a, 2), (b, 1), (b, 2), (c, 1), (c, 2)$."
+          ],
+          "resultadoFinal": "$B \\times A = \\{(a, 1), (a, 2), (b, 1), (b, 2), (c, 1), (c, 2)\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tuplas",
+            "tuplasCorrectas": [
+              [
+                "a",
+                "1"
+              ],
+              [
+                "a",
+                "2"
+              ],
+              [
+                "b",
+                "1"
+              ],
+              [
+                "b",
+                "2"
+              ],
+              [
+                "c",
+                "1"
+              ],
+              [
+                "c",
+                "2"
+              ]
+            ],
+            "placeholder": "Ej.: (a, 1), (a, 2), ..."
+          }
+        },
+        {
+          "id": "u1-ej8-c",
+          "letra": "(c)",
+          "enunciado": "$A \\times A$.",
+          "pista": "Forma los $2 \\times 2 = 4$ pares ordenados con elementos de $A$.",
+          "solucionPasos": [
+            "Combinamos todos los pares ordenados posibles con $A = \\{1, 2\\}$:",
+            "$(1, 1), (1, 2), (2, 1), (2, 2)$."
+          ],
+          "resultadoFinal": "$A \\times A = \\{(1, 1), (1, 2), (2, 1), (2, 2)\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tuplas",
+            "tuplasCorrectas": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "1"
+              ],
+              [
+                "2",
+                "2"
+              ]
+            ],
+            "placeholder": "Ej.: (1, 1), (1, 2), (2, 1), (2, 2)"
+          }
+        },
+        {
+          "id": "u1-ej8-d",
+          "letra": "(d)",
+          "enunciado": "$B \\times B$.",
+          "pista": "Forma los $3 \\times 3 = 9$ pares ordenados con elementos de $B = \\{a, b, c\\}$.",
+          "solucionPasos": [
+            "Con primera coordenada $a$: $(a, a), (a, b), (a, c)$.",
+            "Con primera coordenada $b$: $(b, a), (b, b), (b, c)$.",
+            "Con primera coordenada $c$: $(c, a), (c, b), (c, c)$."
+          ],
+          "resultadoFinal": "$B \\times B = \\{(a, a), (a, b), (a, c), (b, a), (b, b), (b, c), (c, a), (c, b), (c, c)\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tuplas",
+            "tuplasCorrectas": [
+              [
+                "a",
+                "a"
+              ],
+              [
+                "a",
+                "b"
+              ],
+              [
+                "a",
+                "c"
+              ],
+              [
+                "b",
+                "a"
+              ],
+              [
+                "b",
+                "b"
+              ],
+              [
+                "b",
+                "c"
+              ],
+              [
+                "c",
+                "a"
+              ],
+              [
+                "c",
+                "b"
+              ],
+              [
+                "c",
+                "c"
+              ]
+            ],
+            "placeholder": "Ej.: (a, a), (a, b), ..."
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej9",
+      "numero": 9,
+      "titulo": "Producto cartesiano de tres y cuatro conjuntos",
+      "enunciadoGeneral": "Sean $A = \\{1, 2\\}$, $B = \\{a\\}$ y $C = \\{\\alpha, \\beta\\}$. Enumera los elementos en cada conjunto.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej9-a",
+          "letra": "(a)",
+          "enunciado": "$A \\times B \\times C$.",
+          "pista": "Son ternas ordenadas $(x, y, z)$ con $x \\in A, y \\in B, z \\in C$. Total: $2 \\times 1 \\times 2 = 4$ ternas.",
+          "solucionPasos": [
+            "Como $B = \\{a\\}$ sólo tiene un elemento, la segunda componente es siempre $a$.",
+            "Variando la primera componente en $\\{1, 2\\}$ y la tercera en $\\{\\alpha, \\beta\\}$ obtenemos $4$ ternas."
+          ],
+          "resultadoFinal": "$A \\times B \\times C = \\{(1, a, \\alpha), (1, a, \\beta), (2, a, \\alpha), (2, a, \\beta)\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tuplas",
+            "tuplasCorrectas": [
+              [
+                "1",
+                "a",
+                "α"
+              ],
+              [
+                "1",
+                "a",
+                "β"
+              ],
+              [
+                "2",
+                "a",
+                "α"
+              ],
+              [
+                "2",
+                "a",
+                "β"
+              ]
+            ],
+            "simbolosRapidos": [
+              "α",
+              "β"
+            ],
+            "placeholder": "Ej.: (1, a, α), (1, a, β), ... (también sirve alpha/beta)"
+          }
+        },
+        {
+          "id": "u1-ej9-b",
+          "letra": "(b)",
+          "enunciado": "$A \\times A \\times A$.",
+          "pista": "Son todas las ternas con elementos en $\\{1, 2\\}$. Total: $2^3 = 8$ ternas.",
+          "solucionPasos": [
+            "Empezando por $1$: $(1, 1, 1), (1, 1, 2), (1, 2, 1), (1, 2, 2)$.",
+            "Empezando por $2$: $(2, 1, 1), (2, 1, 2), (2, 2, 1), (2, 2, 2)$."
+          ],
+          "resultadoFinal": "$A \\times A \\times A = \\{(1, 1, 1), (1, 1, 2), (1, 2, 1), (1, 2, 2), (2, 1, 1), (2, 1, 2), (2, 2, 1), (2, 2, 2)\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tuplas",
+            "tuplasCorrectas": [
+              [
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "2"
+              ],
+              [
+                "1",
+                "2",
+                "1"
+              ],
+              [
+                "1",
+                "2",
+                "2"
+              ],
+              [
+                "2",
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "2",
+                "1"
+              ],
+              [
+                "2",
+                "2",
+                "2"
+              ]
+            ],
+            "placeholder": "Ej.: (1, 1, 1), (1, 1, 2), ..."
+          }
+        },
+        {
+          "id": "u1-ej9-c",
+          "letra": "(c)",
+          "enunciado": "$A \\times B \\times B$.",
+          "pista": "Total de elementos: $2 \\times 1 \\times 1 = 2$ ternas.",
+          "solucionPasos": [
+            "La segunda y tercera coordenadas deben ser $a$, mientras la primera puede ser $1$ o $2$."
+          ],
+          "resultadoFinal": "$A \\times B \\times B = \\{(1, a, a), (2, a, a)\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tuplas",
+            "tuplasCorrectas": [
+              [
+                "1",
+                "a",
+                "a"
+              ],
+              [
+                "2",
+                "a",
+                "a"
+              ]
+            ],
+            "placeholder": "Ej.: (1, a, a), (2, a, a)"
+          }
+        },
+        {
+          "id": "u1-ej9-d",
+          "letra": "(d)",
+          "enunciado": "$B \\times A \\times B \\times C$.",
+          "pista": "Son 4-tuplas $(b_1, x, b_2, c)$ con $1 \\times 2 \\times 1 \\times 2 = 4$ elementos.",
+          "solucionPasos": [
+            "La primera y tercera coordenadas son siempre $a$.",
+            "Variando la segunda en $\\{1, 2\\}$ y la cuarta en $\\{\\alpha, \\beta\\}$ obtenemos las $4$ cuádruplas."
+          ],
+          "resultadoFinal": "$B \\times A \\times B \\times C = \\{(a, 1, a, \\alpha), (a, 1, a, \\beta), (a, 2, a, \\alpha), (a, 2, a, \\beta)\\}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tuplas",
+            "tuplasCorrectas": [
+              [
+                "a",
+                "1",
+                "a",
+                "α"
+              ],
+              [
+                "a",
+                "1",
+                "a",
+                "β"
+              ],
+              [
+                "a",
+                "2",
+                "a",
+                "α"
+              ],
+              [
+                "a",
+                "2",
+                "a",
+                "β"
+              ]
+            ],
+            "simbolosRapidos": [
+              "α",
+              "β"
+            ],
+            "placeholder": "Ej.: (a, 1, a, α), (a, 1, a, β), ... (también sirve alpha/beta)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u1-ej10",
+      "numero": 10,
+      "titulo": "Demostraciones y contraejemplos de propiedades de conjuntos",
+      "enunciadoGeneral": "Considera las siguientes afirmaciones. Para cada una de ellas, si es verdadera, demuéstralo; de lo contrario, da un contraejemplo. Supón que los conjuntos $A$, $B$ y $C$ son subconjuntos del universo $U$. Puedes suponer que el universo para productos cartesianos es $U \\times U$.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u1-ej10-a",
+          "letra": "(a)",
+          "enunciado": "Para todos los conjuntos $A$ y $B$, o $A$ es un subconjunto de $B$ o $B$ es un subconjunto de $A$.",
+          "pista": "Prueba con dos conjuntos disjuntos no vacíos dentro de $U = \\{1, 2\\}$.",
+          "solucionPasos": [
+            "Es **falsa**. Damos un contraejemplo: sea $U = \\{1, 2\\}$, $A = \\{1\\}$ y $B = \\{2\\}$.",
+            "$A \\nsubseteq B$, puesto que $1 \\in A$ pero $1 \\notin B$.",
+            "$B \\nsubseteq A$, puesto que $2 \\in B$ pero $2 \\notin A$.",
+            "Por tanto, ninguna de las dos inclusiones se cumple."
+          ],
+          "resultadoFinal": "Falsa (contraejemplo: $U = \\{1, 2\\}, A = \\{1\\}, B = \\{2\\}$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "pasosDemostracion": {
+            "titulo": "Ej. 10(a): Refutar que siempre $A \\subseteq B$ o $B \\subseteq A$",
+            "tipo": "contraejemplo",
+            "pasosOrdenados": [
+              "La afirmación es falsa; construimos un contraejemplo con $U = \\{1, 2\\}$, $A = \\{1\\}$ y $B = \\{2\\}$.",
+              "Comprobamos que $A \\nsubseteq B$, puesto que $1 \\in A$ pero $1 \\notin B$.",
+              "Comprobamos que $B \\nsubseteq A$, puesto que $2 \\in B$ pero $2 \\notin A$.",
+              "Concluimos que ninguna de las dos inclusiones se cumple, refutando la afirmación."
+            ]
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (dar contraejemplo)"
+          }
+        },
+        {
+          "id": "u1-ej10-b",
+          "letra": "(b)",
+          "enunciado": "$(A - B) \\cap (B - A) = \\emptyset \\quad \\forall A, B$.",
+          "pista": "Intenta una demostración por reducción al absurdo suponiendo que existe $x \\in (A - B) \\cap (B - A)$.",
+          "solucionPasos": [
+            "Es **verdadera**. Supongamos, por reducción al absurdo, que $(A - B) \\cap (B - A) \\neq \\emptyset$. Entonces existe al menos un elemento $x \\in (A - B) \\cap (B - A)$.",
+            "1. Por definición de intersección, $x \\in (A - B)$ y $x \\in (B - A)$.",
+            "2. De $x \\in (A - B)$ se deduce, por definición de diferencia de conjuntos, que $x \\in A$ y $x \\notin B$.",
+            "3. De $x \\in (B - A)$ se deduce análogamente que $x \\in B$ y $x \\notin A$.",
+            "Hemos llegado a una contradicción lógica, ya que $x \\in A$ y $x \\notin A$ a la vez. Esto es imposible, por lo que concluimos que $(A - B) \\cap (B - A) = \\emptyset$."
+          ],
+          "resultadoFinal": "Verdadera (demostrada por reducción al absurdo).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "pasosDemostracion": {
+            "titulo": "Ej. 10(b): Demostrar $(A - B) \\cap (B - A) = \\emptyset$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos, por reducción al absurdo, que $(A - B) \\cap (B - A) \\neq \\emptyset$, luego existe $x \\in (A - B) \\cap (B - A)$.",
+              "Por definición de intersección, $x \\in (A - B)$ y $x \\in (B - A)$.",
+              "De $x \\in (A - B)$ se deduce, por definición de diferencia, que $x \\in A$ y $x \\notin B$.",
+              "De $x \\in (B - A)$ se deduce análogamente que $x \\in B$ y $x \\notin A$.",
+              "Llegamos a la contradicción lógica $x \\in A$ y $x \\notin A$ a la vez; por tanto, $(A - B) \\cap (B - A) = \\emptyset$."
+            ]
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (dar contraejemplo)"
+          }
+        },
+        {
+          "id": "u1-ej10-c",
+          "letra": "(c)",
+          "enunciado": "$\\overline{A - B} = \\overline{B - A} \\quad \\forall A, B$.",
+          "pista": "Prueba con $U = \\{1, 2\\}$, $A = \\{1\\}$ y $B = \\{2\\}$ y calcula ambos miembros.",
+          "solucionPasos": [
+            "Es **falsa**. Damos un contraejemplo: sea $U = \\{1, 2\\}$, $A = \\{1\\}$ y $B = \\{2\\}$.",
+            "Miembro izquierdo: $A - B = \\{1\\} - \\{2\\} = \\{1\\}$, por lo que $\\overline{A - B} = U - \\{1\\} = \\{2\\}$.",
+            "Miembro derecho: $B - A = \\{2\\} - \\{1\\} = \\{2\\}$, por lo que $\\overline{B - A} = U - \\{2\\} = \\{1\\}$.",
+            "Como $\\{2\\} \\neq \\{1\\}$, la igualdad no se cumple."
+          ],
+          "resultadoFinal": "Falsa (contraejemplo: $U = \\{1, 2\\}, A = \\{1\\}, B = \\{2\\}$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "pasosDemostracion": {
+            "titulo": "Ej. 10(c): Refutar $\\overline{A - B} = \\overline{B - A}$",
+            "tipo": "contraejemplo",
+            "pasosOrdenados": [
+              "La afirmación es falsa; tomamos el contraejemplo $U = \\{1, 2\\}$, $A = \\{1\\}$ y $B = \\{2\\}$.",
+              "Calculamos el miembro izquierdo: $A - B = \\{1\\}$, luego $\\overline{A - B} = U - \\{1\\} = \\{2\\}$.",
+              "Calculamos el miembro derecho: $B - A = \\{2\\}$, luego $\\overline{B - A} = U - \\{2\\} = \\{1\\}$.",
+              "Como $\\{2\\} \\neq \\{1\\}$, la igualdad no se cumple."
+            ]
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (dar contraejemplo)"
+          }
+        },
+        {
+          "id": "u1-ej10-d",
+          "letra": "(d)",
+          "enunciado": "$(A \\cap B) \\cup (A - B) = A \\quad \\forall A, B$.",
+          "pista": "Toma un elemento arbitrario $x$ y aplica equivalencias lógicas ($\\iff$) hasta obtener $x \\in A$.",
+          "solucionPasos": [
+            "Es **verdadera**. Sea $x \\in (A \\cap B) \\cup (A - B)$ un elemento arbitrario.",
+            "$x \\in (A \\cap B) \\cup (A - B) \\iff x \\in (A \\cap B) \\text{ o } x \\in (A - B)$.",
+            "$\\iff (x \\in A \\text{ y } x \\in B) \\text{ o } (x \\in A \\text{ y } x \\notin B)$.",
+            "$\\iff x \\in A \\text{ y } (x \\in B \\text{ o } x \\notin B)$.",
+            "$\\iff x \\in A$ (ya que $x \\in B \\text{ o } x \\notin B$ es siempre cierto).",
+            "Queda demostrado que $(A \\cap B) \\cup (A - B) = A$."
+          ],
+          "resultadoFinal": "Verdadera (demostrada por doble equivalencia de pertenencia).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "pasosDemostracion": {
+            "titulo": "Ej. 10(d): Demostrar $(A \\cap B) \\cup (A - B) = A$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Sea $x$ un elemento arbitrario; partimos de $x \\in (A \\cap B) \\cup (A - B)$.",
+              "Por definición de unión: $x \\in (A \\cap B) \\text{ o } x \\in (A - B)$.",
+              "Por definiciones de intersección y diferencia: $(x \\in A \\text{ y } x \\in B) \\text{ o } (x \\in A \\text{ y } x \\notin B)$.",
+              "Factorizando $x \\in A$ (distributividad): $x \\in A \\text{ y } (x \\in B \\text{ o } x \\notin B)$.",
+              "Como $(x \\in B \\text{ o } x \\notin B)$ siempre se cumple, equivale a $x \\in A$; queda demostrado $(A \\cap B) \\cup (A - B) = A$."
+            ]
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (dar contraejemplo)"
+          }
+        },
+        {
+          "id": "u1-ej10-e",
+          "letra": "(e)",
+          "enunciado": "$A \\times (B \\cup C) = (A \\times B) \\cup (A \\times C)$.",
+          "pista": "Toma un par ordenado arbitrario $(x, y) \\in A \\times (B \\cup C)$ y encadena equivalencias ($\\iff$).",
+          "solucionPasos": [
+            "Es **verdadera**. Sea $(x, y) \\in A \\times (B \\cup C)$ un elemento arbitrario.",
+            "$(x, y) \\in A \\times (B \\cup C) \\iff x \\in A \\text{ y } y \\in (B \\cup C)$.",
+            "$\\iff x \\in A \\text{ y } (y \\in B \\lor y \\in C)$.",
+            "$\\iff (x \\in A \\text{ y } y \\in B) \\text{ o } (x \\in A \\text{ y } y \\in C)$.",
+            "$\\iff ((x, y) \\in (A \\times B)) \\text{ o } ((x, y) \\in (A \\times C))$.",
+            "$\\iff (x, y) \\in (A \\times B) \\cup (A \\times C)$.",
+            "Queda demostrado que $A \\times (B \\cup C) = (A \\times B) \\cup (A \\times C)$."
+          ],
+          "resultadoFinal": "Verdadera (demostrada por equivalencia sobre pares ordenados).",
+          "notaErrata": "En el PDF de soluciones faltaba escribir $(x, y)$ en la frase inicial («Sea $\\in A \\times (B \\cup C)$ un elemento arbitrario»). Se ha completado como «Sea $(x, y) \\in A \\times (B \\cup C)$ un elemento arbitrario».",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "pasosDemostracion": {
+            "titulo": "Ej. 10(e): Demostrar $A \\times (B \\cup C) = (A \\times B) \\cup (A \\times C)$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Sea $(x, y) \\in A \\times (B \\cup C)$ un elemento arbitrario.",
+              "Por definición de producto cartesiano: $x \\in A \\text{ y } y \\in (B \\cup C)$.",
+              "Por definición de unión: $x \\in A \\text{ y } (y \\in B \\lor y \\in C)$.",
+              "Aplicando distributividad lógica: $(x \\in A \\text{ y } y \\in B) \\text{ o } (x \\in A \\text{ y } y \\in C)$.",
+              "Por definición de producto cartesiano: $((x, y) \\in A \\times B) \\text{ o } ((x, y) \\in A \\times C)$.",
+              "Por definición de unión: $(x, y) \\in (A \\times B) \\cup (A \\times C)$, quedando demostrada la igualdad."
+            ]
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (dar contraejemplo)"
+          }
+        },
+        {
+          "id": "u1-ej10-f",
+          "letra": "(f)",
+          "enunciado": "$A - (B \\times C) = (A - B) \\times (A - C) \\quad \\forall A, B, C$.",
+          "pista": "Observa que el lado derecho contiene pares ordenados mientras el izquierdo contiene elementos de $A$. Prueba con $U = \\{1, 2\\}$, $A = \\{1\\}$, $B = \\{2\\}$ y $C = \\{2\\}$.",
+          "solucionPasos": [
+            "Es **falsa**. Ponemos un contraejemplo: sea $U = \\{1, 2\\}$, $A = \\{1\\}$, $B = \\{2\\}$ y $C = \\{2\\}$.",
+            "$B \\times C = \\{(2, 2)\\}$. Como $1 \\neq (2, 2)$, tenemos $A - (B \\times C) = \\{1\\} - \\{(2, 2)\\} = \\{1\\}$.",
+            "Por otro lado, $A - B = \\{1\\} - \\{2\\} = \\{1\\}$ y $A - C = \\{1\\} - \\{2\\} = \\{1\\}$, luego $(A - B) \\times (A - C) = \\{1\\} \\times \\{1\\} = \\{(1, 1)\\}$.",
+            "Como $\\{1\\} \\neq \\{(1, 1)\\}$, queda demostrado que la expresión es falsa."
+          ],
+          "resultadoFinal": "Falsa (contraejemplo: $U = \\{1, 2\\}, A = \\{1\\}, B = \\{2\\}, C = \\{2\\}$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "pasosDemostracion": {
+            "titulo": "Ej. 10(f): Refutar $A - (B \\times C) = (A - B) \\times (A - C)$",
+            "tipo": "contraejemplo",
+            "pasosOrdenados": [
+              "La afirmación es falsa; elegimos el contraejemplo $U = \\{1, 2\\}$, $A = \\{1\\}$, $B = \\{2\\}$ y $C = \\{2\\}$.",
+              "Calculamos $B \\times C = \\{(2, 2)\\}$; como $1 \\neq (2, 2)$, obtenemos $A - (B \\times C) = \\{1\\}$.",
+              "Calculamos $A - B = \\{1\\}$ y $A - C = \\{1\\}$, de donde $(A - B) \\times (A - C) = \\{1\\} \\times \\{1\\} = \\{(1, 1)\\}$.",
+              "Como $\\{1\\} \\neq \\{(1, 1)\\}$, la expresión es falsa."
+            ]
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (dar contraejemplo)"
+          }
+        },
+        {
+          "id": "u1-ej10-g",
+          "letra": "(g)",
+          "enunciado": "$A \\times \\emptyset = \\emptyset \\quad \\forall A$.",
+          "pista": "Usa reducción al absurdo suponiendo que existe algún elemento $z = (x, y) \\in A \\times \\emptyset$.",
+          "solucionPasos": [
+            "Es **verdadera**. Demostrémosla por reducción al absurdo: supongamos que existe algún conjunto $A$ tal que $A \\times \\emptyset \\neq \\emptyset$.",
+            "1. Al ser $A \\times \\emptyset$ no vacío, existe al menos un elemento $z \\in A \\times \\emptyset$, donde $z = (x, y)$.",
+            "2. Por definición de producto cartesiano, $z$ debe ser un par ordenado tal que $x \\in A$ e $y \\in \\emptyset$.",
+            "3. Por definición del conjunto vacío, no existe ningún elemento $y$ tal que $y \\in \\emptyset$, lo que constituye una contradicción.",
+            "Como se ha llegado a una contradicción, la suposición es falsa y se demuestra que $A \\times \\emptyset = \\emptyset$ para todo conjunto $A$."
+          ],
+          "resultadoFinal": "Verdadera (demostrada por reducción al absurdo).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "pasosDemostracion": {
+            "titulo": "Ej. 10(g): Demostrar $A \\times \\emptyset = \\emptyset$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos, por reducción al absurdo, que existe algún conjunto $A$ tal que $A \\times \\emptyset \\neq \\emptyset$.",
+              "Al ser $A \\times \\emptyset$ no vacío, existe al menos un elemento $z \\in A \\times \\emptyset$, donde $z = (x, y)$.",
+              "Por definición de producto cartesiano, $z = (x, y)$ debe cumplir $x \\in A$ e $y \\in \\emptyset$.",
+              "Por definición del conjunto vacío, no existe ningún elemento $y$ tal que $y \\in \\emptyset$ (contradicción).",
+              "Como se ha llegado a una contradicción, la suposición es falsa y queda demostrado que $A \\times \\emptyset = \\emptyset$."
+            ]
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (dar contraejemplo)"
+          }
+        }
+      ]
+    }
+  ]
+}

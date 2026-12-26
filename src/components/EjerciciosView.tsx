@@ -1,0 +1,532 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Lightbulb,
+  ChevronDown,
+  ChevronUp,
+  CheckCircle2,
+  AlertTriangle,
+  Circle,
+  Info,
+  Lock,
+  BookOpen,
+  ClipboardCheck,
+} from 'lucide-react';
+import { TEMARIO, EJERCICIOS_POR_UNIDAD } from '../data';
+import { EstadoApartado, ProgresoUsuario } from '../types';
+import { MathText } from './MathText';
+import { VennThreeSetsDiagram } from './SvgDiagrams';
+import { EjerciciosExamenView, EjercicioConUnidad } from './EjerciciosExamenView';
+
+type FiltroEjercicio = 'todos' | 'me_cuesta' | 'dominado' | 'errata';
+type ModoEjercicios = 'estudio' | 'examen';
+
+interface EjerciciosViewProps {
+  unidadInicial: string;
+  progreso: ProgresoUsuario;
+  onCambiarEstadoApartado: (apartadoId: string, estado: EstadoApartado) => void;
+  onRegistrarIntentoExamenApartado: (
+    apartadoId: string,
+    correcto: boolean,
+    autoevaluado: boolean
+  ) => void;
+  onGuardarSesionExamenEjercicios: (
+    aciertos: number,
+    fallos: number,
+    total: number,
+    unidadLabel: string
+  ) => void;
+}
+
+export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
+  unidadInicial,
+  progreso,
+  onCambiarEstadoApartado,
+  onRegistrarIntentoExamenApartado,
+  onGuardarSesionExamenEjercicios,
+}) => {
+  const [modoEjercicios, setModoEjercicios] = useState<ModoEjercicios>('estudio');
+  const [unidadFiltro, setUnidadFiltro] = useState<string>(unidadInicial || 'todas');
+  const [filtro, setFiltro] = useState<FiltroEjercicio>('todos');
+  const [pistasAbiertas, setPistasAbiertas] = useState<Record<string, boolean>>({});
+  const [solucionesAbiertas, setSolucionesAbiertas] = useState<Record<string, boolean>>({});
+  const [desglosesAbiertos, setDesglosesAbiertos] = useState<Record<string, boolean>>({});
+
+  const ejerciciosPorFiltroUnidad = useMemo<EjercicioConUnidad[]>(() => {
+    const unidadesObjetivo =
+      unidadFiltro === 'todas'
+        ? TEMARIO.unidades.filter((u) => u.disponible)
+        : TEMARIO.unidades.filter((u) => u.id === unidadFiltro && u.disponible);
+
+    return unidadesObjetivo.flatMap((u) => {
+      const bloqueUnidad = EJERCICIOS_POR_UNIDAD[u.id];
+      if (!bloqueUnidad) return [];
+      return bloqueUnidad.ejercicios.map((ej) => ({
+        ...ej,
+        unidadId: u.id,
+        unidadNumero: u.numero,
+        unidadTitulo: u.titulo,
+      }));
+    });
+  }, [unidadFiltro]);
+
+  const conteos = useMemo(() => {
+    const todos = ejerciciosPorFiltroUnidad.flatMap((e) => e.apartados);
+    return {
+      todos: todos.length,
+      me_cuesta: todos.filter((a) => progreso.ejerciciosEstado[a.id] === 'me_cuesta').length,
+      dominado: todos.filter((a) => progreso.ejerciciosEstado[a.id] === 'dominado').length,
+      errata: todos.filter((a) => Boolean(a.notaErrata)).length,
+    };
+  }, [ejerciciosPorFiltroUnidad, progreso.ejerciciosEstado]);
+
+  const ejerciciosFiltrados = useMemo(() => {
+    return ejerciciosPorFiltroUnidad
+      .map((ej) => {
+        const apartados = ej.apartados.filter((ap) => {
+          const st = progreso.ejerciciosEstado[ap.id] ?? 'pendiente';
+          if (filtro === 'me_cuesta') return st === 'me_cuesta';
+          if (filtro === 'dominado') return st === 'dominado';
+          if (filtro === 'errata') return Boolean(ap.notaErrata);
+          return true;
+        });
+        return { ...ej, apartados };
+      })
+      .filter((ej) => ej.apartados.length > 0);
+  }, [ejerciciosPorFiltroUnidad, filtro, progreso.ejerciciosEstado]);
+
+  const unidadActivaInfo =
+    unidadFiltro === 'todas'
+      ? null
+      : TEMARIO.unidades.find((u) => u.id === unidadFiltro) ?? null;
+
+  const unidadLabel = unidadActivaInfo
+    ? `Unidad ${unidadActivaInfo.numero}`
+    : 'Todas las unidades';
+
+  const porcentajeDominado =
+    conteos.todos > 0 ? Math.round((conteos.dominado / conteos.todos) * 100) : 0;
+
+  return (
+    <div className="space-y-8 max-w-5xl mx-auto">
+      {/* Cabecera */}
+      <div className="space-y-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span>{modoEjercicios === 'estudio' ? 'Active Recall' : 'Modo Examen'}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">
+              {ejerciciosPorFiltroUnidad.length} ejercicios oficiales
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">{conteos.todos} apartados completos</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums font-medium text-emerald-700 dark:text-emerald-400">
+              {conteos.dominado}/{conteos.todos} dominados ({porcentajeDominado}%)
+            </span>
+          </div>
+
+          {/* Selector de modo: Estudio vs Examen */}
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg shrink-0">
+            <button
+              type="button"
+              onClick={() => setModoEjercicios('estudio')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                modoEjercicios === 'estudio'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Modo Estudio</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setModoEjercicios('examen')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                modoEjercicios === 'examen'
+                  ? 'bg-slate-900 dark:bg-sky-600 text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              <ClipboardCheck className="w-3.5 h-3.5" />
+              <span>Modo Examen (sin pistas)</span>
+            </button>
+          </div>
+        </div>
+
+        <h1 className="font-serif text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+          {unidadActivaInfo
+            ? `Ejercicios de clase — ${unidadActivaInfo.titulo}`
+            : 'Ejercicios para hacer en clase'}
+        </h1>
+
+        <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          {modoEjercicios === 'estudio'
+            ? 'Filtra por unidad o por estado. Intenta resolver cada apartado por tu cuenta antes de abrir la pista o la solución paso a paso.'
+            : 'Responde directamente sin pistas ni diagramas resueltos. Recibirás corrección en verde o rojo y la explicación paso a paso en todos los apartados.'}
+        </p>
+
+        {/* Filtro por unidad */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">
+            Unidad:
+          </span>
+          <button
+            type="button"
+            onClick={() => setUnidadFiltro('todas')}
+            className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+              unidadFiltro === 'todas'
+                ? 'border-slate-900 bg-slate-900 text-white dark:border-sky-600 dark:bg-sky-600'
+                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+            }`}
+          >
+            Todas las unidades
+          </button>
+          {TEMARIO.unidades.map((u) => {
+            const activa = unidadFiltro === u.id;
+            return (
+              <button
+                key={u.id}
+                type="button"
+                disabled={!u.disponible}
+                onClick={() => u.disponible && setUnidadFiltro(u.id)}
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors inline-flex items-center gap-1.5 whitespace-nowrap ${
+                  !u.disponible
+                    ? 'border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
+                    : activa
+                      ? 'border-slate-900 bg-slate-900 text-white dark:border-sky-600 dark:bg-sky-600 cursor-pointer'
+                      : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer'
+                }`}
+              >
+                <span>Unidad {u.numero}</span>
+                {!u.disponible && <Lock className="w-3 h-3" />}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Barra de filtros por estado (solo en Modo Estudio) */}
+        {modoEjercicios === 'estudio' && (
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg w-fit">
+            {[
+              { id: 'todos' as const, label: 'Todos', count: conteos.todos },
+              { id: 'me_cuesta' as const, label: 'Me cuesta', count: conteos.me_cuesta },
+              { id: 'dominado' as const, label: 'Dominados', count: conteos.dominado },
+              { id: 'errata' as const, label: 'Con errata corregida', count: conteos.errata },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFiltro(tab.id)}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                  filtro === tab.id
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span className="font-mono text-[11px] opacity-75 tabular-nums">({tab.count})</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* MODO EXAMEN */}
+      {modoEjercicios === 'examen' ? (
+        <EjerciciosExamenView
+          key={unidadFiltro}
+          ejerciciosDisponibles={ejerciciosPorFiltroUnidad}
+          unidadLabel={unidadLabel}
+          progreso={progreso}
+          onRegistrarIntento={onRegistrarIntentoExamenApartado}
+          onGuardarSesion={onGuardarSesionExamenEjercicios}
+        />
+      ) : ejerciciosFiltrados.length === 0 ? (
+        <div className="py-14 text-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            No hay apartados en la categoría seleccionada todavía.
+          </p>
+          <button
+            type="button"
+            onClick={() => setFiltro('todos')}
+            className="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white dark:bg-sky-600 cursor-pointer"
+          >
+            Ver todos los ejercicios
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-8">
+          {ejerciciosFiltrados.map((ej) => {
+            const desgloseAbierto = Boolean(desglosesAbiertos[ej.id]);
+            return (
+              <section
+                key={ej.id}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
+              >
+                {/* Enunciado general del ejercicio */}
+                <div className="p-5 md:p-6 space-y-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-slate-700 dark:text-slate-300">
+                        Unidad {ej.unidadNumero}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">
+                        Ejercicio {ej.numero}
+                      </span>
+                    </div>
+                    <span className="tabular-nums">
+                      {ej.apartados.length}{' '}
+                      {ej.apartados.length === 1 ? 'apartado visible' : 'apartados visibles'}
+                    </span>
+                  </div>
+
+                  <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-slate-50">
+                    <MathText text={ej.titulo} />
+                  </h2>
+
+                  <div className="text-sm md:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200">
+                    <MathText text={ej.enunciadoGeneral} block />
+                  </div>
+
+                  {ej.notaErrataGeneral && (
+                    <div className="p-3.5 rounded-lg border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 text-xs md:text-sm text-amber-950 dark:text-amber-200 space-y-1">
+                      <div className="font-semibold flex items-center gap-1.5">
+                        <Info className="w-4 h-4 shrink-0" />
+                        <span>[Nota de corrección]</span>
+                      </div>
+                      <p className="leading-relaxed">
+                        <MathText text={ej.notaErrataGeneral} />
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Desglose previo oculto por defecto (Ej. 4) */}
+                  {ej.desglosePrevio && (
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDesglosesAbiertos((prev) => ({
+                            ...prev,
+                            [ej.id]: !prev[ej.id],
+                          }))
+                        }
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                      >
+                        <span>
+                          {desgloseAbierto
+                            ? 'Ocultar desglose de regiones del diagrama'
+                            : 'Ver desglose paso a paso de las 7 regiones'}
+                        </span>
+                        {desgloseAbierto ? (
+                          <ChevronUp className="w-3.5 h-3.5" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+
+                      {desgloseAbierto && (
+                        <ul className="mt-3 p-4 rounded-lg bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+                          {ej.desglosePrevio.map((linea, idx) => (
+                            <li key={idx} className="leading-relaxed">
+                              <MathText text={linea} />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Diagrama de Venn SVG interactivo para Ej. 4 y Ej. 5 */}
+                  {ej.diagramaVennId && (
+                    <div className="pt-2">
+                      <VennThreeSetsDiagram preset={ej.diagramaVennId} />
+                    </div>
+                  )}
+                </div>
+
+                {/* Lista de apartados */}
+                <div className="divide-y divide-slate-200 dark:divide-slate-800">
+                  {ej.apartados.map((ap) => {
+                    const estado: EstadoApartado = progreso.ejerciciosEstado[ap.id] ?? 'pendiente';
+                    const histExamen = progreso.ejerciciosExamenHistorial[ap.id];
+                    const pistaAbierta = Boolean(pistasAbiertas[ap.id]);
+                    const solAbierta = Boolean(solucionesAbiertas[ap.id]);
+
+                    return (
+                      <div key={ap.id} className="p-5 md:p-6 space-y-4">
+                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                          <div className="space-y-1.5 flex-1">
+                            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                              <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                                Apartado {ap.letra}
+                              </span>
+                              {ap.notaErrata && (
+                                <>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="font-medium text-amber-700 dark:text-amber-400">
+                                    [Nota de corrección]
+                                  </span>
+                                </>
+                              )}
+                              <span aria-hidden="true">·</span>
+                              <span
+                                className={
+                                  estado === 'dominado'
+                                    ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                                    : estado === 'me_cuesta'
+                                      ? 'text-rose-700 dark:text-rose-400 font-medium'
+                                      : 'text-slate-500 dark:text-slate-400'
+                                }
+                              >
+                                {estado === 'dominado'
+                                  ? 'Dominado'
+                                  : estado === 'me_cuesta'
+                                    ? 'Me cuesta'
+                                    : 'Pendiente'}
+                              </span>
+                              {histExamen && (
+                                <>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="font-mono tabular-nums text-[11px] text-slate-500 dark:text-slate-400">
+                                    Examen: {histExamen.aciertos} bien / {histExamen.fallos} mal
+                                  </span>
+                                </>
+                              )}
+                            </div>
+
+                            <div className="text-sm md:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed">
+                              <MathText text={ap.enunciado} />
+                            </div>
+                          </div>
+
+                          {/* Marcadores de estado */}
+                          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg self-start shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => onCambiarEstadoApartado(ap.id, 'pendiente')}
+                              className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
+                                estado === 'pendiente'
+                                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                              }`}
+                            >
+                              <Circle className="w-3.5 h-3.5" />
+                              Pendiente
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onCambiarEstadoApartado(ap.id, 'me_cuesta')}
+                              className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
+                                estado === 'me_cuesta'
+                                  ? 'bg-rose-600 text-white shadow-xs'
+                                  : 'text-slate-600 dark:text-slate-400 hover:text-rose-700 dark:hover:text-rose-400'
+                              }`}
+                            >
+                              <AlertTriangle className="w-3.5 h-3.5" />
+                              Me cuesta
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onCambiarEstadoApartado(ap.id, 'dominado')}
+                              className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
+                                estado === 'dominado'
+                                  ? 'bg-emerald-600 text-white shadow-xs'
+                                  : 'text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400'
+                              }`}
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              Dominado
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Controles Active Recall */}
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPistasAbiertas((prev) => ({ ...prev, [ap.id]: !prev[ap.id] }))
+                            }
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            <Lightbulb className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                            <span>{pistaAbierta ? 'Ocultar pista' : 'Ver pista'}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSolucionesAbiertas((prev) => ({
+                                ...prev,
+                                [ap.id]: !prev[ap.id],
+                              }))
+                            }
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-900 dark:bg-sky-600 text-white hover:bg-slate-800 dark:hover:bg-sky-500 transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            <span>
+                              {solAbierta ? 'Ocultar solución' : 'Mostrar solución paso a paso'}
+                            </span>
+                            {solAbierta ? (
+                              <ChevronUp className="w-3.5 h-3.5" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                        </div>
+
+                        {/* Pista */}
+                        {pistaAbierta && (
+                          <div className="p-3.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 text-sm text-slate-800 dark:text-slate-200">
+                            <span className="font-semibold text-amber-900 dark:text-amber-300 mr-1.5">
+                              Pista:
+                            </span>
+                            <MathText text={ap.pista} />
+                          </div>
+                        )}
+
+                        {/* Nota de corrección visible */}
+                        {ap.notaErrata && (
+                          <div className="p-3.5 rounded-lg bg-amber-50/90 dark:bg-amber-950/30 border border-amber-300/80 dark:border-amber-800/70 text-xs md:text-sm text-amber-950 dark:text-amber-200 space-y-1">
+                            <div className="font-semibold flex items-center gap-1.5">
+                              <Info className="w-4 h-4 shrink-0" />
+                              <span>[Nota de corrección]</span>
+                            </div>
+                            <p className="leading-relaxed">
+                              <MathText text={ap.notaErrata} />
+                            </p>
+                          </div>
+                        )}
+
+                        {/* Solución paso a paso */}
+                        {solAbierta && (
+                          <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                              Resolución paso a paso
+                            </p>
+                            <ol className="list-decimal pl-5 space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
+                              {ap.solucionPasos.map((paso, idx) => (
+                                <li key={idx} className="leading-relaxed">
+                                  <MathText text={paso} />
+                                </li>
+                              ))}
+                            </ol>
+                            <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 text-sm font-semibold text-emerald-800 dark:text-emerald-400">
+                              Resultado final: <MathText text={ap.resultadoFinal} />
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};

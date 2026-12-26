@@ -1,0 +1,66 @@
+{
+  "asignatura": "Matemáticas Discretas",
+  "grado": "Grado en Inteligencia Artificial y Computación",
+  "universidad": "Universidad Alfonso X el Sabio (UAX)",
+  "profesor": "Robert Monjo",
+  "fechaMaterial": "26 de octubre de 2025",
+  "configExamen": {
+    "duracionMinutos": 120,
+    "preguntasTest": 12,
+    "preguntasPorUnidad": 2,
+    "ejerciciosPracticos": 4,
+    "criterioDominioAciertosSeguidos": 2
+  },
+  "unidades": [
+    {
+      "id": "unidad-1",
+      "numero": 1,
+      "titulo": "Unidad 1: Teoría de Conjuntos",
+      "subtitulo": "Definiciones, cardinalidad, funciones, subconjuntos, operaciones, leyes y producto cartesiano",
+      "disponible": true,
+      "estado": "Disponible",
+      "totalDiapositivas": 23,
+      "totalEjercicios": 10
+    },
+    {
+      "id": "unidad-2",
+      "numero": 2,
+      "titulo": "Unidad 2",
+      "subtitulo": "Pendiente de material oficial de clase",
+      "disponible": false,
+      "estado": "Pendiente de material"
+    },
+    {
+      "id": "unidad-3",
+      "numero": 3,
+      "titulo": "Unidad 3",
+      "subtitulo": "Pendiente de material oficial de clase",
+      "disponible": false,
+      "estado": "Pendiente de material"
+    },
+    {
+      "id": "unidad-4",
+      "numero": 4,
+      "titulo": "Unidad 4",
+      "subtitulo": "Pendiente de material oficial de clase",
+      "disponible": false,
+      "estado": "Pendiente de material"
+    },
+    {
+      "id": "unidad-5",
+      "numero": 5,
+      "titulo": "Unidad 5",
+      "subtitulo": "Pendiente de material oficial de clase",
+      "disponible": false,
+      "estado": "Pendiente de material"
+    },
+    {
+      "id": "unidad-6",
+      "numero": 6,
+      "titulo": "Unidad 6",
+      "subtitulo": "Pendiente de material oficial de clase",
+      "disponible": false,
+      "estado": "Pendiente de material"
+    }
+  ]
+}
