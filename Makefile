@@ -27,20 +27,21 @@ help: clean-mac
 	@echo "  make clean-mac - Ejecuta únicamente la limpieza de archivos de macOS"
 
 build: clean-mac
-	APP_PORT=$(APP_PORT) $(DOCKER_COMPOSE) build
+	$(DOCKER_COMPOSE) build
 
 up: clean-mac
-	APP_PORT=$(APP_PORT) $(DOCKER_COMPOSE) up -d --build
+	git pull
+	$(DOCKER_COMPOSE) up -d --build
 
 rebuild: clean-mac
-	APP_PORT=$(APP_PORT) $(DOCKER_COMPOSE) build --no-cache
-	APP_PORT=$(APP_PORT) $(DOCKER_COMPOSE) up -d --force-recreate
+	$(DOCKER_COMPOSE) build --no-cache
+	$(DOCKER_COMPOSE) up -d --force-recreate
 
 down: clean-mac
 	$(DOCKER_COMPOSE) down
 
 restart: clean-mac
-	APP_PORT=$(APP_PORT) $(DOCKER_COMPOSE) restart
+	$(DOCKER_COMPOSE) restart
 
 logs: clean-mac
 	$(DOCKER_COMPOSE) logs -f
