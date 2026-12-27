@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Lock, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Ban, Lock, Search } from 'lucide-react';
 import { GLOSARIO, TEMARIO } from '../data';
 import { EntradaGlosario, ModuloActivo } from '../types';
 import { MathText } from './MathText';
@@ -78,6 +78,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
         e.temaTitulo,
         `[${e.numero}]`,
         `diapositiva ${e.diapositiva}`,
+        e.fueraDeExamen ? 'fuera del examen no entra' : '',
       ]
         .join(' ')
         .toLowerCase();
@@ -283,7 +284,9 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
                             className={`px-5 py-4 md:px-6 md:py-5 transition-colors scroll-mt-24 ${
                               destacada
                                 ? 'bg-sky-50/90 dark:bg-sky-950/40 ring-1 ring-inset ring-sky-400/70 dark:ring-sky-600/70'
-                                : ''
+                                : entrada.fueraDeExamen
+                                  ? 'bg-slate-50/70 dark:bg-slate-950/40'
+                                  : ''
                             }`}
                           >
                             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
@@ -294,7 +297,13 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
                                 <MathText text={entrada.termino} disableGlossaryRefs />
                               </dt>
 
-                              <div className="flex items-center gap-3 text-xs shrink-0">
+                              <div className="flex flex-wrap items-center gap-3 text-xs shrink-0">
+                                {entrada.fueraDeExamen && (
+                                  <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400 whitespace-nowrap">
+                                    <Ban className="w-3.5 h-3.5" />
+                                    <span>Fuera del examen</span>
+                                  </span>
+                                )}
                                 <button
                                   type="button"
                                   onClick={() =>

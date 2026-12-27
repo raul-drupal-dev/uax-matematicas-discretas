@@ -1,0 +1,239 @@
+{
+  "unidadId": "unidad-6",
+  "titulo": "Unidad 6: Teoría de Grafos",
+  "profesor": "Robert Monjo",
+  "fecha": "29 de diciembre de 2025",
+  "totalDiapositivas": 10,
+  "secciones": [
+    {
+      "id": "grafos-digrafos-tipos",
+      "titulo": "1. Grafos, Digrafos y Tipos Clave",
+      "diapositivas": "Diapositivas 1–3",
+      "resumen": "Definición formal de grafo no dirigido y digrafo, junto con las familias fundamentales: grafo simple, grafo bipartito, grafo completo $K_n$ y grafo bipartito completo $K_{m,n}$.",
+      "bloques": [
+        {
+          "id": "u6-d2-definiciones",
+          "tipo": "definicion",
+          "diapositiva": 2,
+          "titulo": "Grafo y digrafo (grafo dirigido)",
+          "lista": [
+            "Un **grafo** $G = (V, E)$ consiste en un conjunto $V$ de **vértices** (nodos) y un conjunto $E$ de **aristas**, donde cada arista $e \\in E$ conecta un par **no ordenado** de vértices.",
+            "Un **digrafo** o **grafo dirigido** $G = (V, E)$ consiste en un conjunto $V$ de vértices (nodos) y un conjunto $E$ de aristas, donde cada arista conecta un par **ordenado** de vértices."
+          ],
+          "diagramaId": "grafo-vs-digrafo"
+        },
+        {
+          "id": "u6-d3-tipos",
+          "tipo": "definicion",
+          "diapositiva": 3,
+          "titulo": "Tipos clave de grafos",
+          "lista": [
+            "**Grafo simple:** no tiene **aristas paralelas** (múltiples aristas entre los mismos vértices) ni **bucles** (aristas de un vértice a sí mismo). En un grafo simple de $n$ vértices, todo vértice verifica $0 \\le \\delta(v) \\le n - 1$.",
+            "**Grafo bipartito:** sus vértices pueden particionarse en dos subconjuntos disjuntos $V_1$ y $V_2$ de modo que todas las aristas conectan únicamente vértices de $V_1$ con vértices de $V_2$.",
+            "**Grafo completo $K_n$:** grafo simple con $n$ vértices que tiene una arista entre cada par de vértices distintos (posee $\\binom{n}{2} = \\frac{n(n-1)}{2}$ aristas y todos los vértices tienen grado $n - 1$).",
+            "**Grafo bipartito completo $K_{m,n}$:** grafo bipartito con particiones de tamaños $|V_1| = m$ y $|V_2| = n$ que contiene todas las aristas posibles entre $V_1$ y $V_2$ (posee $m \\cdot n$ aristas; los vértices de $V_1$ tienen grado $n$ y los de $V_2$ tienen grado $m$)."
+          ],
+          "diagramaId": "tipos-grafos",
+          "referenciaEjercicio": "Ejercicios 3 y 6"
+        }
+      ]
+    },
+    {
+      "id": "caminos-conectividad-grados",
+      "titulo": "2. Caminos, Conectividad y Grado de un Vértice",
+      "diapositivas": "Diapositivas 4–5",
+      "resumen": "Conceptos de camino, grafo conexo, ciclo, grado de un vértice (incluyendo la regla de los bucles) y el Teorema del Apretón de Manos con su corolario de paridad.",
+      "bloques": [
+        {
+          "id": "u6-d4-caminos",
+          "tipo": "definicion",
+          "diapositiva": 4,
+          "titulo": "Caminos, conectividad y ciclos",
+          "lista": [
+            "Un **camino** de $v_0$ a $v_n$ es una secuencia $(v_0, e_1, v_1, e_2, v_2, \\dots, v_{n-1}, e_n, v_n)$ donde cada arista $e_i$ conecta los vértices $v_{i-1}$ y $v_i$.",
+            "Un grafo es **conexo** si existe un camino entre cualesquiera dos vértices del grafo.",
+            "Un **ciclo** es un camino cerrado (comienza y termina en el mismo vértice, $v_0 = v_k$, con longitud $k \\ge 1$) en el que **no se repite ninguna arista**."
+          ],
+          "diagramaId": "conexo-vs-disconexo",
+          "referenciaEjercicio": "Ejercicio 2"
+        },
+        {
+          "id": "u6-d5-grado",
+          "tipo": "definicion",
+          "diapositiva": 5,
+          "titulo": "Grado de un vértice $\\delta(v)$",
+          "contenido": "El **grado** de un vértice $v$, denotado $\\delta(v)$ (o $\\deg(v)$), es el número de aristas incidentes en $v$.",
+          "lista": [
+            "**Los bucles cuentan como $2$** en el grado del vértice al que inciden.",
+            "Un vértice es **par** si $\\delta(v)$ es par.",
+            "Un vértice es **impar** si $\\delta(v)$ es impar."
+          ],
+          "referenciaEjercicio": "Ejercicio 4"
+        },
+        {
+          "id": "u6-d5-apreton",
+          "tipo": "teorema",
+          "diapositiva": 5,
+          "titulo": "Teorema del apretón de manos y corolario",
+          "contenido": "Para cualquier grafo $G = (V, E)$ con $m = |E|$ aristas, la suma de los grados de todos sus vértices es igual al doble del número de aristas:",
+          "formulaDestacada": "\\sum_{v \\in V} \\delta(v) = 2m",
+          "lista": [
+            "**Corolario:** En cualquier grafo, el número de vértices con grado impar es **par**.",
+            "Aplicación directa: ninguna secuencia de grados cuya suma total sea impar puede corresponder a un grafo válido."
+          ],
+          "referenciaEjercicio": "Ejercicios 3 y 12"
+        }
+      ]
+    },
+    {
+      "id": "ciclos-adyacencia-euler",
+      "titulo": "3. Ciclos, Matriz de Adyacencia y Teorema de Euler",
+      "diapositivas": "Diapositivas 6–8",
+      "resumen": "Caminos y ciclos eulerianos frente a hamiltonianos, representación mediante matriz de adyacencia y potencias $A^n$, Teorema de Euler (1736) y aplicaciones prácticas.",
+      "bloques": [
+        {
+          "id": "u6-d6-ciclos",
+          "tipo": "definicion",
+          "diapositiva": 6,
+          "titulo": "Caminos y ciclos eulerianos y hamiltonianos",
+          "lista": [
+            "Un **camino simple** es una sucesión de vértices adyacentes sin vértices repetidos; un **ciclo simple** es un ciclo que no repite vértices salvo el inicial y el final ($v_0 = v_k$). Un **camino hamiltoniano** usa **cada vértice** del grafo exactamente una vez.",
+            "Un **camino euleriano** es un camino que usa **cada arista** del grafo exactamente una vez.",
+            "Un **ciclo hamiltoniano / euleriano** es un camino hamiltoniano / euleriano que comienza y termina en el mismo vértice."
+          ],
+          "contenido": "El origen histórico de estos conceptos es el célebre **Problema de los Puentes de Königsberg (1736)**, resuelto por Leonhard Euler al modelar las zonas de tierra como vértices y los puentes como aristas.",
+          "referenciaEjercicio": "Ejercicios 1, 2 y 7"
+        },
+        {
+          "id": "u6-d7-adyacencia",
+          "tipo": "teorema",
+          "diapositiva": 7,
+          "titulo": "Matriz de adyacencia $A$ y conteo de caminos con $A^n$",
+          "contenido": "Considera la **matriz de adyacencia** $A = (a_{ij})$ de un grafo $G$: para $i \\neq j$, la entrada $a_{ij}$ es el número de aristas incidentes entre los vértices $i$ y $j$; mientras que en la diagonal ($i = j$), la entrada $a_{ii}$ es el **doble del número de bucles** incidentes en el vértice $i$ (de modo que la suma de cada fila coincide con $\\delta(v_i)$).",
+          "formulaDestacada": "(A^n)_{i,j} = \\text{número de caminos de longitud } n \\text{ del vértice } i \\text{ al vértice } j",
+          "lista": [
+            "En un grafo no dirigido, la matriz de adyacencia $A$ es siempre **simétrica** ($a_{ij} = a_{ji}$).",
+            "Cada bucle en $v_i$ aporta $2$ a la entrada diagonal $a_{ii}$ y las aristas paralelas entre $v_i$ y $v_j$ se reflejan con multiplicidad $2, 3, \\dots$ en $a_{ij}$ y $a_{ji}$."
+          ],
+          "referenciaEjercicio": "Ejercicios 9 y 10"
+        },
+        {
+          "id": "u6-d7-isomorfismo",
+          "tipo": "teorema",
+          "diapositiva": 7,
+          "fueraDeExamen": true,
+          "titulo": "Isomorfismo de grafos",
+          "contenido": "Dos grafos $G_1 = (V_1, E_1)$ y $G_2 = (V_2, E_2)$ son **isomorfos** (es decir, existen biyecciones de vértices $f : V_1 \\to V_2$ y de aristas $f : E_1 \\to E_2$ que preservan la incidencia) si y solo si para algún ordenamiento de sus vértices sus **matrices de adyacencia son iguales**."
+        },
+        {
+          "id": "u6-d7-euler",
+          "tipo": "teorema",
+          "diapositiva": 7,
+          "titulo": "Teorema de Euler (1736) para ciclos y caminos eulerianos",
+          "lista": [
+            "Un grafo **conexo** tiene un **ciclo euleriano** si y solo si **todos los vértices tienen grado par**.",
+            "Un grafo **conexo** tiene un **camino euleriano (no ciclo)** si y solo si **exactamente dos vértices tienen grado impar** (dichos vértices son obligatoriamente el vértice inicial y el vértice final del recorrido)."
+          ],
+          "referenciaEjercicio": "Ejercicios 1, 5, 6 y 7"
+        },
+        {
+          "id": "u6-d8-ejemplo-euler",
+          "tipo": "ejemplo",
+          "diapositiva": 8,
+          "titulo": "Ejemplo de clase: subgrafos con ciclos y caminos eulerianos",
+          "contenido": "Observa el siguiente grafo con aristas paralelas entre $D$ y $E$ y un bucle en $C$. ¿Tiene el grafo completo ciclo o camino euleriano? ¿Qué subgrafos conexos sí tienen ciclos o caminos eulerianos?",
+          "diagramaId": "euler-ejemplo-subgrafos",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Analizar el grafo completo $G$ y encontrar subgrafos con ciclo euleriano y con camino euleriano abierto.",
+              "pasos": [
+                "Calculamos los grados en el grafo completo $G$: $\\delta(A) = 3$, $\\delta(B) = 3$, $\\delta(C) = 1 + 2 = 3$ (el bucle cuenta como $2$), $\\delta(D) = 1 + 2 = 3$ (dos aristas paralelas a $E$) y $\\delta(E) = 4$.",
+                "Como $G$ tiene **4 vértices de grado impar** ($A, B, C, D$), el grafo completo no posee ni ciclo euleriano ni camino euleriano.",
+                "**Subgrafos con ciclo euleriano** (conexos y todos los grados pares): el triángulo $(A, B, E)$ ($\\delta = 2$ en todos); el subgrafo formado por $D$ y $E$ con sus dos aristas paralelas ($\\delta(D) = \\delta(E) = 2$); el vértice $C$ con su bucle ($\\delta(C) = 2$); o el cuadrilátero $(A, B, E, D, A)$ tomando una sola arista $DE$ y omitiendo $AE$.",
+                "**Subgrafos con camino euleriano abierto** (conexos con exactamente $2$ vértices impares): el subgrafo inducido por $\\{A, B, D, E\\}$ con todas sus aristas ($\\delta(A) = 3$, $\\delta(B) = 2$, $\\delta(D) = 3$, $\\delta(E) = 4 \\implies$ camino euleriano entre $A$ y $D$), o el subgrafo $\\{B, C\\}$ con la arista $BC$ y el bucle en $C$ ($\\delta(B) = 1$, $\\delta(C) = 3 \\implies$ camino euleriano entre $B$ y $C$)."
+              ],
+              "resultado": "$G$ completo no es euleriano ($4$ vértices impares); existen múltiples subgrafos conexos con ciclo euleriano (como $\\{A,B,E\\}$ o las dos aristas paralelas $DE$) y con camino euleriano abierto (como $\\{A,B,D,E\\}$ entre $A$ y $D$)."
+            }
+          ]
+        },
+        {
+          "id": "u6-d8-aplicaciones",
+          "tipo": "nota",
+          "diapositiva": 8,
+          "titulo": "Aplicaciones reales de la Teoría de Grafos",
+          "lista": [
+            "**Redes y vínculos:** seis grados de separación, árboles genealógicos y análisis de redes.",
+            "**Optimización de rutas:** recolección de basura, entrega de correo y problema del viajante de comercio.",
+            "**Ciencia e ingeniería:** diseño de circuitos impresos, secuenciación de ADN, grafos moleculares y epidemiología."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grafos-planos-resumen",
+      "titulo": "4. Grafos Planos, Fórmula de Euler y Resumen",
+      "diapositivas": "Diapositivas 9–10",
+      "resumen": "Definición de grafo plano, Fórmula de Euler $f = e - v + 2$, no planaridad de $K_5$ y $K_{3,3}$, caracterización de Kuratowski y síntesis de las contribuciones de Euler.",
+      "bloques": [
+        {
+          "id": "u6-d9-plano",
+          "tipo": "teorema",
+          "diapositiva": 9,
+          "titulo": "Grafos planos y Fórmula de Euler",
+          "contenido": "Un grafo es **plano** si puede dibujarse en el plano **sin cruces de aristas**. Para cualquier grafo plano conexo, el número de caras $f$ (incluyendo la cara exterior infinita), el número de aristas $e$ y el número de vértices $v$ satisfacen la **Fórmula de Euler**:",
+          "formulaDestacada": "f = e - v + 2 \\qquad (\\text{equivalentemente, } v - e + f = 2)",
+          "referenciaEjercicio": "Ejercicio 12"
+        },
+        {
+          "id": "u6-d9-ejemplos-no-planos",
+          "tipo": "ejemplo",
+          "diapositiva": 9,
+          "titulo": "Ejemplos fundamentales: no planaridad de $K_5$ y $K_{3,3}$",
+          "contenido": "Dos grafos clásicos desempeñan un papel central en la teoría de planaridad: $K_5$ y $K_{3,3}$.",
+          "diagramaId": "planos-k5-k33",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "a",
+              "enunciado": "Demuestra que $K_5$ (grafo completo en $5$ vértices) es **no plano**.",
+              "pasos": [
+                "En $K_5$ tenemos $v = 5$ vértices y $e = \\binom{5}{2} = 10$ aristas.",
+                "Supongamos por contradicción que $K_5$ es plano. Como es simple y tiene $v \\ge 3$, cada cara de su dibujo plano está bordeada por al menos $3$ aristas. Como cada arista bordea a lo sumo $2$ caras, se cumple $3f \\le 2e$, es decir, $f \\le \\frac{2}{3}e$.",
+                "Sustituyendo en la Fórmula de Euler $v - e + f = 2$ obtenemos $2 = v - e + f \\le v - e + \\frac{2}{3}e = v - \\frac{1}{3}e$, de donde $e \\le 3v - 6$.",
+                "Evaluando para $v = 5$: debería cumplirse $10 \\le 3(5) - 6 = 9$, lo cual es una contradicción."
+              ],
+              "resultado": "$K_5$ es **no plano** (porque $e = 10 > 3v - 6 = 9$)."
+            },
+            {
+              "etiqueta": "b",
+              "enunciado": "Demuestra que $K_{3,3}$ (grafo bipartito completo en $3$ y $3$ vértices) es **no plano**.",
+              "pasos": [
+                "En $K_{3,3}$ tenemos $v = 3 + 3 = 6$ vértices y $e = 3 \\cdot 3 = 9$ aristas.",
+                "Al ser bipartito, $K_{3,3}$ **no contiene triángulos** (ciclos de longitud $3$). Si fuera plano, cada cara estaría bordeada por al menos $4$ aristas, por lo que $4f \\le 2e \\implies f \\le \\frac{1}{2}e$.",
+                "Sustituyendo en la Fórmula de Euler $v - e + f = 2$: $2 \\le v - e + \\frac{1}{2}e = v - \\frac{1}{2}e \\implies e \\le 2v - 4$.",
+                "Evaluando para $v = 6$: debería cumplirse $9 \\le 2(6) - 4 = 8$, lo cual es una contradicción."
+              ],
+              "resultado": "$K_{3,3}$ es **no plano** (porque al no tener triángulos incumple $e \\le 2v - 4$: $9 > 8$)."
+            }
+          ]
+        },
+        {
+          "id": "u6-d10-resumen",
+          "tipo": "nota",
+          "diapositiva": 10,
+          "titulo": "Resumen: Contribuciones de Euler y caracterización de planaridad",
+          "lista": [
+            "**1. Suma de grados:** $\\sum_{v \\in V} \\delta(v) = 2|E|$ (siempre par).",
+            "**2. Ciclo euleriano:** existe $\\iff$ el grafo es conexo y todos los vértices tienen grado par.",
+            "**3. Camino euleriano (no ciclo):** existe $\\iff$ el grafo es conexo y tiene exactamente $2$ vértices de grado impar.",
+            "**4. Grafos planos:** para todo grafo plano conexo se cumple $f = e - v + 2$.",
+            "**5. Caracterización de planaridad (Teorema de Kuratowski):** un grafo $G$ es plano si y solo si $G$ **no contiene un subgrafo homeomorfo a $K_5$ o a $K_{3,3}$**.",
+            "**Significado histórico:** en $1736$, Euler resolvió el Problema de los Puentes de Königsberg, dando nacimiento a la Teoría de Grafos y sentando las bases de la teoría de redes, la topología y los algoritmos."
+          ]
+        }
+      ]
+    }
+  ]
+}

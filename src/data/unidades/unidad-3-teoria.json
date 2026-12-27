@@ -1,0 +1,597 @@
+{
+  "unidadId": "unidad-3",
+  "titulo": "Unidad 3: Demostraciones",
+  "profesor": "Robert Monjo",
+  "fecha": "3 de noviembre de 2025",
+  "totalDiapositivas": 29,
+  "secciones": [
+    {
+      "id": "sistemas-matematicos",
+      "titulo": "1. Sistemas Matemáticos",
+      "diapositivas": "3–5",
+      "resumen": "Componentes fundamentales de todo sistema matemático: axiomas, definiciones, términos no definidos, teoremas (lemas y corolarios) y demostraciones, ilustrados con Geometría Euclidiana y Probabilidad.",
+      "bloques": [
+        {
+          "id": "u3-d3-def",
+          "tipo": "definicion",
+          "diapositiva": 3,
+          "titulo": "Componentes de los Sistemas Matemáticos",
+          "contenido": "Un **sistema matemático** se construye a partir de cuatro elementos fundamentales y un mecanismo formal de validación llamado **demostración**:",
+          "lista": [
+            "**Axiomas:** Proposiciones que se asumen verdaderas.",
+            "**Definiciones:** Exposiciones rigurosas de conceptos. Se utilizan para crear nuevos conceptos en términos de los existentes.",
+            "**Términos no definidos (implícitos):** Algunos términos no se definen explícitamente, sino que se definen implícitamente mediante los axiomas.",
+            "**Teoremas:** Proposiciones que han sido demostradas como verdaderas. Existen dos tipos especiales de teoremas:\n  - **Lemas:** Teoremas que generalmente no son muy interesantes por sí mismos, pero son útiles para demostrar otros teoremas.\n  - **Corolarios:** Teoremas que se siguen fácilmente de otros teoremas.",
+            "**Demostración:** Un argumento que establece la verdad de un teorema."
+          ]
+        },
+        {
+          "id": "u3-d4-ej",
+          "tipo": "nota",
+          "diapositiva": 4,
+          "titulo": "Ejemplo de Sistema Matemático: Geometría Euclidiana",
+          "contenido": "La Geometría Euclidiana organiza sus fundamentos en los cinco axiomas clásicos junto con sus definiciones, términos implícitos y teoremas:",
+          "lista": [
+            "**Axioma 1:** Se puede trazar un segmento de línea recta que una dos puntos cualesquiera.",
+            "**Axioma 2:** Cualquier segmento de línea recta puede extenderse indefinidamente en línea recta.",
+            "**Axioma 3:** Dado cualquier segmento de línea recta, se puede dibujar un círculo que tenga el segmento como radio y un extremo como centro.",
+            "**Axioma 4:** Todos los ángulos rectos son congruentes (es decir, tienen el mismo valor en grados).",
+            "**Axioma 5:** Dada cualquier línea recta y un punto que no esté sobre ella, existe una y solo una línea recta que pasa por ese punto y nunca interseca la primera línea, sin importar cuánto se extiendan.",
+            "**Definiciones:** Triángulo, cuadrado, congruente.",
+            "**Términos implícitos (no definidos):** Punto, línea, plano.",
+            "**Teoremas:** Teorema de Tales, Teorema de Pitágoras."
+          ]
+        },
+        {
+          "id": "u3-d5-ej",
+          "tipo": "nota",
+          "diapositiva": 5,
+          "titulo": "Ejemplo de Sistema Matemático: Probabilidad",
+          "contenido": "La Teoría de la Probabilidad también sigue la estructura formal de un sistema matemático:",
+          "lista": [
+            "**Axioma 1:** Las probabilidades son números reales no negativos.",
+            "**Axioma 2:** La probabilidad del espacio muestral es $1$.",
+            "**Axioma 3:** Las probabilidades son contablemente aditivas.",
+            "**Definiciones:** Experimento, resultado, evento.",
+            "**Términos implícitos (no definidos):** Espacio muestral.",
+            "**Teoremas:** Ley de la Probabilidad Total, Teorema de Bayes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demostraciones-directas",
+      "titulo": "2. Demostraciones directas",
+      "diapositivas": "8–9",
+      "resumen": "Método directo para probar teoremas condicionales asumiendo la hipótesis y deduciendo directamente la conclusión mediante axiomas, definiciones y teoremas previos.",
+      "bloques": [
+        {
+          "id": "u3-d8-def",
+          "tipo": "definicion",
+          "diapositiva": 8,
+          "titulo": "Demostración directa",
+          "contenido": "Los teoremas a menudo tienen la forma condicional universal. Una **demostración directa** de un teorema como este asume que $p(x_1, x_2, \\dots, x_n)$ es verdadera y luego, usando $p(x_1, x_2, \\dots, x_n)$ así como otros axiomas, definiciones, teoremas previamente derivados y reglas de inferencia, muestra *directamente* que $q(x_1, x_2, \\dots, x_n)$ es verdadera.",
+          "formulaDestacada": "\\forall x_1, x_2, \\dots, x_n\\,(p(x_1, x_2, \\dots, x_n) \\to q(x_1, x_2, \\dots, x_n))"
+        },
+        {
+          "id": "u3-d8-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 8,
+          "titulo": "Demostración directa con enteros pares e impares",
+          "contenido": "Da una demostración directa del enunciado: «Para todos los enteros $m$ y $n$, si $m$ es impar y $n$ es par, entonces $m + n$ es impar».",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "Demostración",
+              "enunciado": "Si $m$ es impar y $n$ es par, entonces $m + n$ es impar.",
+              "pasos": [
+                "Sean $m, n \\in \\mathbb{Z}$ tales que $m$ es impar y $n$ es par.",
+                "Por definición de entero impar y entero par, existen enteros $k_1, k_2 \\in \\mathbb{Z}$ (usando letras distintas porque $m$ y $n$ son independientes) tales que $m = 2k_1 + 1$ y $n = 2k_2$.",
+                "Sumamos ambos enteros: $m + n = (2k_1 + 1) + 2k_2 = 2(k_1 + k_2) + 1$.",
+                "Como $k = k_1 + k_2 \\in \\mathbb{Z}$, hemos expresado $m + n = 2k + 1$ con $k \\in \\mathbb{Z}$."
+              ],
+              "resultado": "Por definición, $m + n$ es **impar**."
+            }
+          ]
+        },
+        {
+          "id": "u3-d9-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 9,
+          "titulo": "Más ejemplos de demostración directa",
+          "contenido": "Resuelve directamente los siguientes dos enunciados (uno sobre números reales y otro sobre conjuntos):",
+          "solucionOculta": true,
+          "referenciaEjercicio": "Ejercicios 1-12",
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Si $a$ y $b$ son números reales, definimos $\\min\\{a, b\\}$ como el mínimo de $a$ y $b$ o el valor común si son iguales. Demuestra directamente: Para todos los números reales $d, d_1, d_2, x$, si $d = \\min\\{d_1, d_2\\}$ y $x \\le d$, entonces $x \\le d_1$ y $x \\le d_2$.",
+              "pasos": [
+                "Asumimos las hipótesis: $d = \\min\\{d_1, d_2\\}$ y $x \\le d$.",
+                "Por la definición de mínimo de dos números reales, $d$ es menor o igual que ambos: $d \\le d_1$ y $d \\le d_2$.",
+                "Por la propiedad transitiva de la relación $\\le$ en $\\mathbb{R}$: como $x \\le d$ y $d \\le d_1$, se sigue que $x \\le d_1$.",
+                "Análogamente, como $x \\le d$ y $d \\le d_2$, se sigue que $x \\le d_2$."
+              ],
+              "resultado": "Por tanto, $x \\le d_1$ y $x \\le d_2$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Para todos los conjuntos $X$ e $Y$, $X \\cup (Y - X) = X \\cup Y$.",
+              "pasos": [
+                "Para probar la igualdad de conjuntos probamos la doble inclusión.",
+                "**($\\subseteq$)** Sea $a \\in X \\cup (Y - X)$. Entonces $a \\in X$ o $a \\in Y - X$. Si $a \\in X$, entonces $a \\in X \\cup Y$. Si $a \\in Y - X$, entonces $a \\in Y$ (y $a \\notin X$), luego $a \\in X \\cup Y$. En ambos casos, $X \\cup (Y - X) \\subseteq X \\cup Y$.",
+                "**($\\supseteq$)** Sea $a \\in X \\cup Y$. Entonces $a \\in X$ o $a \\in Y$. Si $a \\in X$, entonces $a \\in X \\cup (Y - X)$. Si $a \\notin X$, entonces necesariamente $a \\in Y$, por lo que $a \\in Y - X$ y en consecuencia $a \\in X \\cup (Y - X)$. Luego $X \\cup Y \\subseteq X \\cup (Y - X)$."
+              ],
+              "resultado": "Por doble inclusión, $X \\cup (Y - X) = X \\cup Y$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contraejemplos",
+      "titulo": "3. Contraejemplos",
+      "diapositivas": "11",
+      "resumen": "Cómo refutar un enunciado universalmente cuantificado encontrando un único elemento del dominio de discurso que lo haga falso.",
+      "bloques": [
+        {
+          "id": "u3-d11-def",
+          "tipo": "definicion",
+          "diapositiva": 11,
+          "titulo": "Refutar un enunciado universalmente cuantificado (Contraejemplo)",
+          "contenido": "Para demostrar que el enunciado $\\forall x P(x)$ es falso, simplemente necesitamos encontrar un elemento $x$ del dominio de discurso para el cual $P(x)$ es falso. Ese elemento se llama **contraejemplo**.",
+          "formulaDestacada": "\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)"
+        },
+        {
+          "id": "u3-d11-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 11,
+          "titulo": "Ejemplos de refutación mediante contraejemplo",
+          "contenido": "Demuestra que los siguientes enunciados son falsos exhibiendo un contraejemplo concreto:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Demuestra que el enunciado «$\\forall n \\in \\mathbb{Z}^+ (2^n + 1 \\text{ es primo})$» es falso.",
+              "pasos": [
+                "Probamos con enteros positivos pequeños: para $n = 1$, $2^1 + 1 = 3$ (primo); para $n = 2$, $2^2 + 1 = 5$ (primo).",
+                "Para $n = 3 \\in \\mathbb{Z}^+$: $2^3 + 1 = 8 + 1 = 9 = 3 \\cdot 3$, que no es primo (es compuesto)."
+              ],
+              "resultado": "Contraejemplo: $n = 3 \\in \\mathbb{Z}^+$ ($2^3 + 1 = 9$ no es primo). El enunciado es **falso**."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Demuestra que el enunciado «$(A \\cap B) \\cup C = A \\cap (B \\cup C)$» es falso (para conjuntos arbitrarios $A, B, C$).",
+              "pasos": [
+                "Elegimos tres conjuntos sencillos donde un elemento esté en $C$ pero no en $A$: por ejemplo, $A = \\emptyset$, $B = \\emptyset$ y $C = \\{1\\}$.",
+                "Lado izquierdo: $(A \\cap B) \\cup C = (\\emptyset \\cap \\emptyset) \\cup \\{1\\} = \\emptyset \\cup \\{1\\} = \\{1\\}$.",
+                "Lado derecho: $A \\cap (B \\cup C) = \\emptyset \\cap (\\emptyset \\cup \\{1\\}) = \\emptyset \\cap \\{1\\} = \\emptyset$.",
+                "Como $\\{1\\} \\neq \\emptyset$, la igualdad no se cumple para esta elección."
+              ],
+              "resultado": "Contraejemplo: $A = \\emptyset$, $B = \\emptyset$, $C = \\{1\\}$. El enunciado es **falso**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demostraciones-contradiccion",
+      "titulo": "4. Demostraciones por contradicción (Reductio ad absurdum)",
+      "diapositivas": "13–14",
+      "resumen": "Demostrar una implicación asumiendo la hipótesis junto con la negación de la conclusión hasta derivar una contradicción lógica.",
+      "bloques": [
+        {
+          "id": "u3-d13-def",
+          "tipo": "definicion",
+          "diapositiva": 13,
+          "titulo": "Demostración por contradicción (Reductio ad absurdum)",
+          "contenido": "Una **demostración por contradicción** demuestra $p \\to q$ asumiendo que $p \\land \\neg q$ es verdadera (la negación de $p \\to q$) y llegando a una contradicción lógica. Al ser imposible $p \\land \\neg q$, la implicación $p \\to q$ debe ser verdadera.",
+          "formulaDestacada": "p \\land \\neg q \\implies \\text{Contradicción} \\quad \\therefore \\quad p \\to q"
+        },
+        {
+          "id": "u3-d13-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 13,
+          "titulo": "Demostración por contradicción sobre paridad",
+          "contenido": "Demuestra por contradicción el enunciado: «Para cada $n \\in \\mathbb{Z}$, si $n^2$ es par, entonces $n$ es par».",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "Demostración",
+              "enunciado": "Para todo $n \\in \\mathbb{Z}$, si $n^2$ es par, entonces $n$ es par.",
+              "pasos": [
+                "Supongamos por contradicción que $n^2$ es par ($p$) y que $n$ no es par ($\\neg q$), es decir, $n$ es impar.",
+                "Como $n$ es impar, existe $k \\in \\mathbb{Z}$ tal que $n = 2k + 1$.",
+                "Elevamos al cuadrado: $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$.",
+                "Como $2k^2 + 2k \\in \\mathbb{Z}$, resulta que $n^2$ es impar, lo que contradice la hipótesis de que $n^2$ es par."
+              ],
+              "resultado": "La suposición es imposible; por tanto, si $n^2$ es par, entonces $n$ es par."
+            }
+          ]
+        },
+        {
+          "id": "u3-d14-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 14,
+          "titulo": "Ejemplos clásicos por contradicción",
+          "contenido": "Resuelve por contradicción los dos teoremas clásicos de clase (desigualdad real e irracionalidad de $\\sqrt{2}$):",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Para todos los números reales $x$ e $y$, si $x + y \\ge 2$, entonces $x \\ge 1$ o $y \\ge 1$.",
+              "pasos": [
+                "Supongamos por contradicción que $x + y \\ge 2$ y que la conclusión es falsa.",
+                "Por De Morgan, negar «$x \\ge 1$ o $y \\ge 1$» equivale a asumir «$x < 1$ y $y < 1$».",
+                "Sumando ambas desigualdades estrictas obtenemos $x + y < 1 + 1 = 2$.",
+                "Esto contradice directamente la hipótesis $x + y \\ge 2$."
+              ],
+              "resultado": "Por contradicción, si $x + y \\ge 2$, entonces $x \\ge 1$ o $y \\ge 1$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Demuestra que $\\sqrt{2}$ es irracional usando demostración por contradicción.",
+              "pasos": [
+                "Supongamos por contradicción que $\\sqrt{2}$ es racional. Entonces existen enteros $a, b \\in \\mathbb{Z}$ con $b \\neq 0$ tales que $\\sqrt{2} = \\frac{a}{b}$, y podemos tomar la fracción irreducible (es decir, $a$ y $b$ no comparten ningún factor común, en particular no son ambos pares).",
+                "Elevando al cuadrado ambos lados: $2 = \\frac{a^2}{b^2} \\implies a^2 = 2b^2$.",
+                "Como $b^2 \\in \\mathbb{Z}$, $a^2$ es par. Por el resultado anterior ($n^2$ par $\\implies n$ par), $a$ es par, luego existe $k \\in \\mathbb{Z}$ tal que $a = 2k$.",
+                "Sustituimos $a = 2k$ en $a^2 = 2b^2$: $(2k)^2 = 2b^2 \\implies 4k^2 = 2b^2 \\implies b^2 = 2k^2$.",
+                "Luego $b^2$ también es par, de modo que $b$ es par.",
+                "Obtenemos que tanto $a$ como $b$ son pares (comparten el factor común $2$), lo cual contradice que la fracción $\\frac{a}{b}$ era irreducible."
+              ],
+              "resultado": "Por contradicción, $\\sqrt{2}$ es **irracional**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demostraciones-contrarreciproco",
+      "titulo": "5. Demostraciones por contrarrecíproco",
+      "diapositivas": "16",
+      "resumen": "Aprovechar la equivalencia lógica entre un condicional y su contrapositiva para demostrar la implicación invertida y negada.",
+      "bloques": [
+        {
+          "id": "u3-d16-def",
+          "tipo": "definicion",
+          "diapositiva": 16,
+          "titulo": "Demostración por contrarrecíproco",
+          "contenido": "Una **demostración por contrarrecíproco** deduce $p \\to q$ demostrando en su lugar su contrapositiva $\\neg q \\to \\neg p$, aprovechando que ambas son lógicamente equivalentes ($p \\to q \\equiv \\neg q \\to \\neg p$).",
+          "formulaDestacada": "\\text{Probar } p \\to q \\quad \\Longleftrightarrow \\quad \\text{Probar } \\neg q \\to \\neg p"
+        },
+        {
+          "id": "u3-d16-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 16,
+          "titulo": "Ejemplos de contradicción y contrarrecíproco",
+          "contenido": "Resuelve los siguientes dos ejemplos de clase:",
+          "solucionOculta": true,
+          "referenciaEjercicio": "Ejercicios 13-19",
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Da una demostración por contradicción de que para cualquier subconjunto $S$ de $26$ cartas de una baraja ordinaria de $52$ cartas (compuesta por cuatro palos de $13$ cartas cada uno), hay un palo tal que $S$ tiene al menos $7$ cartas de ese palo.",
+              "pasos": [
+                "Sean $n_1, n_2, n_3, n_4$ el número de cartas de $S$ en cada uno de los cuatro palos, de modo que $n_1 + n_2 + n_3 + n_4 = 26$.",
+                "Supongamos por contradicción que ningún palo tiene al menos $7$ cartas en $S$; es decir, cada palo tiene como máximo $6$ cartas: $n_1 \\le 6$, $n_2 \\le 6$, $n_3 \\le 6$ y $n_4 \\le 6$.",
+                "Sumando las cuatro desigualdades: $n_1 + n_2 + n_3 + n_4 \\le 6 + 6 + 6 + 6 = 24$.",
+                "Esto da $26 \\le 24$, lo cual es una contradicción."
+              ],
+              "resultado": "Por tanto, existe al menos un palo del que $S$ contiene al menos $7$ cartas."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Da una demostración por contrarrecíproco para demostrar que «para todo $x \\in \\mathbb{R}$, si $x^2$ es irracional, entonces $x$ es irracional».",
+              "pasos": [
+                "Formulamos el contrarrecíproco ($\\neg q \\to \\neg p$): «si $x$ es racional, entonces $x^2$ es racional».",
+                "Supongamos que $x \\in \\mathbb{Q}$. Por definición, existen enteros $a, b \\in \\mathbb{Z}$ con $b \\neq 0$ tales que $x = \\frac{a}{b}$.",
+                "Elevando al cuadrado: $x^2 = \\left(\\frac{a}{b}\\right)^2 = \\frac{a^2}{b^2}$.",
+                "Como $a^2 \\in \\mathbb{Z}$, $b^2 \\in \\mathbb{Z}$ y $b^2 \\neq 0$ (pues $b \\neq 0$), concluimos que $x^2 \\in \\mathbb{Q}$ (es racional)."
+              ],
+              "resultado": "Al demostrarse el contrarrecíproco, queda probado que si $x^2$ es irracional, entonces $x$ es irracional."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demostracion-por-casos",
+      "titulo": "6. Demostración por casos (demostración exhaustiva)",
+      "diapositivas": "18",
+      "resumen": "Dividir la hipótesis en casos exhaustivos que cubran todas las posibilidades y probar la conclusión en cada caso por separado.",
+      "bloques": [
+        {
+          "id": "u3-d18-def",
+          "tipo": "definicion",
+          "diapositiva": 18,
+          "titulo": "Demostración por casos (demostración exhaustiva)",
+          "contenido": "Supongamos que queremos demostrar $p \\to q$ donde la hipótesis se descompone en $p = p_1 \\lor p_2 \\lor \\cdots \\lor p_n$. Entonces una **demostración por casos** consiste en deducir $p \\to q$ demostrando todas las implicaciones $(p_1 \\to q) \\land \\cdots \\land (p_n \\to q)$.",
+          "formulaDestacada": "(p_1 \\lor p_2 \\lor \\cdots \\lor p_n) \\to q \\;\\equiv\\; (p_1 \\to q) \\land (p_2 \\to q) \\land \\cdots \\land (p_n \\to q)"
+        },
+        {
+          "id": "u3-d18-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 18,
+          "titulo": "Ejemplos de demostración por casos",
+          "contenido": "Demuestra por casos los siguientes dos resultados:",
+          "solucionOculta": true,
+          "referenciaEjercicio": "Ejercicios 20-25",
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Demuestra por casos que $2m^2 + 3n^2 = 40$ no tiene solución en enteros positivos, es decir, que $2m^2 + 3n^2 = 40$ es falso para todos los enteros positivos $m$ y $n$.",
+              "pasos": [
+                "Si $m, n \\in \\mathbb{Z}^+$ satisfacen $2m^2 + 3n^2 = 40$, como $2m^2 \\ge 2$, debe cumplirse $3n^2 \\le 38$, es decir, $n^2 \\le 12{,}67$. Los únicos valores enteros positivos posibles para $n$ son $n = 1$, $n = 2$ y $n = 3$.",
+                "**Caso 1 ($n = 1$):** $2m^2 + 3(1)^2 = 40 \\implies 2m^2 = 37$, imposible pues $2m^2$ es par y $37$ es impar.",
+                "**Caso 2 ($n = 2$):** $2m^2 + 3(2)^2 = 40 \\implies 2m^2 = 28 \\implies m^2 = 14$, imposible pues $14$ no es un cuadrado perfecto ($3^2 = 9 < 14 < 16 = 4^2$).",
+                "**Caso 3 ($n = 3$):** $2m^2 + 3(3)^2 = 40 \\implies 2m^2 = 13$, imposible pues $2m^2$ es par y $13$ es impar."
+              ],
+              "resultado": "Ninguno de los casos posibles produce una solución entera positiva; la ecuación no tiene solución en $\\mathbb{Z}^+$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Demuestra por casos que para todo número real $x$, $x \\le |x|$.",
+              "pasos": [
+                "Todo número real $x$ cumple o bien $x \\ge 0$ o bien $x < 0$.",
+                "**Caso 1 ($x \\ge 0$):** Por definición de valor absoluto, $|x| = x$, por lo que se cumple $x \\le x = |x|$.",
+                "**Caso 2 ($x < 0$):** Por definición de valor absoluto, $|x| = -x > 0$. Como $x < 0$ y $|x| > 0$, se cumple $x < 0 < |x|$, luego $x \\le |x|$."
+              ],
+              "resultado": "Como se cumple en todos los casos posibles, $x \\le |x|$ para todo $x \\in \\mathbb{R}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demostraciones-equivalencia",
+      "titulo": "7. Demostraciones de equivalencia",
+      "diapositivas": "20–21",
+      "resumen": "Cómo demostrar proposiciones bicondicionales («si y solo si») probando ambas implicaciones, y cómo probar la equivalencia entre tres o más enunciados.",
+      "bloques": [
+        {
+          "id": "u3-d20-def",
+          "tipo": "definicion",
+          "diapositiva": 20,
+          "titulo": "Demostración de equivalencia",
+          "contenido": "Para demostrar una equivalencia o bicondicional $p \\leftrightarrow q$ («$p$ si y solo si $q$»), demostramos en su lugar la conjunción de ambas implicaciones: $(p \\to q) \\land (q \\to p)$.",
+          "formulaDestacada": "p \\leftrightarrow q \\;\\equiv\\; (p \\to q) \\land (q \\to p)"
+        },
+        {
+          "id": "u3-d20-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 20,
+          "titulo": "Ejemplos de demostración de equivalencia",
+          "contenido": "Demuestra las siguientes dos proposiciones «si y solo si»:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Demuestra que para todo entero $n$, $n$ es impar si y solo si $n - 1$ es par.",
+              "pasos": [
+                "**($\\implies$)** Supongamos que $n$ es impar. Existe $k \\in \\mathbb{Z}$ tal que $n = 2k + 1$. Restando $1$: $n - 1 = 2k$, luego $n - 1$ es par.",
+                "**($\\Longleftarrow$)** Supongamos que $n - 1$ es par. Existe $m \\in \\mathbb{Z}$ tal que $n - 1 = 2m$. Sumando $1$: $n = 2m + 1$, luego $n$ es impar."
+              ],
+              "resultado": "Quedan demostradas ambas direcciones: $n$ es impar $\\iff n - 1$ es par."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Demuestra que para todos los números reales $x$ y todos los números reales positivos $d$, $|x| < d$ si y solo si $-d < x < d$.",
+              "pasos": [
+                "**($\\implies$)** Supongamos $|x| < d$. Si $x \\ge 0$, entonces $x = |x| < d$ y además $-d < 0 \\le x$, luego $-d < x < d$. Si $x < 0$, entonces $-x = |x| < d$, de donde $x > -d$, y además $x < 0 < d$, luego $-d < x < d$.",
+                "**($\\Longleftarrow$)** Supongamos $-d < x < d$. Si $x \\ge 0$, entonces $|x| = x < d$. Si $x < 0$, entonces de $-d < x$ se obtiene $-x < d$, y como $|x| = -x$, resulta $|x| < d$."
+              ],
+              "resultado": "Por tanto, $|x| < d \\iff -d < x < d$."
+            }
+          ]
+        },
+        {
+          "id": "u3-d21-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 21,
+          "titulo": "Equivalencia entre tres proposiciones",
+          "contenido": "Sean $A$ y $B$ conjuntos. Demuestra que los siguientes tres enunciados son equivalentes: (1) $A \\subseteq B$, (2) $A \\cap B = A$ y (3) $A \\cup B = B$.",
+          "solucionOculta": true,
+          "referenciaEjercicio": "Ejercicios 26-27",
+          "subEjemplos": [
+            {
+              "etiqueta": "Cadena cíclica (1) ⇒ (2) ⇒ (3) ⇒ (1)",
+              "enunciado": "Basta probar un ciclo cerrado de implicaciones: $(1) \\implies (2)$, $(2) \\implies (3)$ y $(3) \\implies (1)$.",
+              "pasos": [
+                "**$(1) \\implies (2)$:** Supongamos $A \\subseteq B$. Siempre se cumple $A \\cap B \\subseteq A$. Recíprocamente, si $x \\in A$, por hipótesis $x \\in B$, luego $x \\in A \\cap B$, así que $A \\subseteq A \\cap B$. Por doble inclusión, $A \\cap B = A$.",
+                "**$(2) \\implies (3)$:** Supongamos $A \\cap B = A$. Siempre se cumple $B \\subseteq A \\cup B$. Recíprocamente, si $x \\in A \\cup B$, entonces $x \\in A$ o $x \\in B$. Si $x \\in A$, como $A = A \\cap B$, se tiene $x \\in A \\cap B$ y por tanto $x \\in B$. Luego $A \\cup B \\subseteq B$ y concluimos $A \\cup B = B$.",
+                "**$(3) \\implies (1)$:** Supongamos $A \\cup B = B$. Sea $x \\in A$. Entonces $x \\in A \\cup B = B$, luego $x \\in B$. Por tanto, $A \\subseteq B$."
+              ],
+              "resultado": "Queda demostrada la equivalencia mutua entre (1), (2) y (3)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demostraciones-existencia",
+      "titulo": "8. Demostraciones de existencia",
+      "diapositivas": "23",
+      "resumen": "Probar enunciados existenciales exhibiendo un elemento concreto (demostración constructiva) o garantizando su existencia sin exhibirlo explícitamente (demostración no constructiva).",
+      "bloques": [
+        {
+          "id": "u3-d23-def",
+          "tipo": "definicion",
+          "diapositiva": 23,
+          "titulo": "Demostración de existencia (constructiva y no constructiva)",
+          "contenido": "Una demostración de $\\exists x P(x)$ se llama **demostración de existencia**.",
+          "lista": [
+            "**Demostración constructiva:** Exhibe explícitamente un elemento $a$ del dominio de discurso que hace $P(a)$ verdadera.",
+            "**Demostración no constructiva:** Demuestra que existe tal elemento sin exhibirlo explícitamente (por ejemplo, usando contradicción)."
+          ]
+        },
+        {
+          "id": "u3-d23-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 23,
+          "titulo": "Ejemplos de existencia constructiva y no constructiva",
+          "contenido": "Demuestra cada uno de los siguientes enunciados existenciales e identifica si la prueba es constructiva o no constructiva:",
+          "solucionOculta": true,
+          "referenciaEjercicio": "Ejercicios 28-30",
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Sean $a, b \\in \\mathbb{R}$ (con $a < b$). Demuestra que existe un número real $x$ entre $a$ y $b$.",
+              "pasos": [
+                "Construimos explícitamente el punto medio: $x = \\frac{a + b}{2} \\in \\mathbb{R}$.",
+                "Como $a < b$, sumando $a$ a ambos lados obtenemos $2a < a + b \\implies a < \\frac{a + b}{2} = x$.",
+                "Sumando $b$ a ambos lados de $a < b$ obtenemos $a + b < 2b \\implies x = \\frac{a + b}{2} < b$.",
+                "Por tanto $a < x < b$."
+              ],
+              "resultado": "**Demostración constructiva** (exhibe $x = \\frac{a + b}{2}$)."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Demuestra que existe un primo $p$ tal que $2^p - 1$ es compuesto.",
+              "pasos": [
+                "Probamos con primos pequeños: $2^2 - 1 = 3$, $2^3 - 1 = 7$, $2^5 - 1 = 31$ y $2^7 - 1 = 127$ son todos primos.",
+                "Para el primo $p = 11$: $2^{11} - 1 = 2048 - 1 = 2047$.",
+                "Factorizamos $2047 = 23 \\times 89$, luego $2^{11} - 1$ es compuesto."
+              ],
+              "resultado": "**Demostración constructiva** con el primo $p = 11$ ($2^{11} - 1 = 2047 = 23 \\cdot 89$)."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "Sea $A = \\frac{s_1 + \\cdots + s_n}{n}$ el promedio de los números reales $s_1, \\dots, s_n$. Demuestra que existe $i$ tal que $s_i \\ge A$.",
+              "pasos": [
+                "Supongamos por contradicción que no existe ningún índice $i$ con $s_i \\ge A$; es decir, $s_i < A$ para todo $i \\in \\{1, \\dots, n\\}$.",
+                "Sumando las $n$ desigualdades estrictas: $s_1 + s_2 + \\cdots + s_n < \\underbrace{A + A + \\cdots + A}_{n \\text{ veces}} = nA$.",
+                "Dividiendo entre $n > 0$: $\\frac{s_1 + \\cdots + s_n}{n} < A$, es decir, $A < A$, lo cual es una contradicción."
+              ],
+              "resultado": "**Demostración no constructiva** (garantiza que existe al menos un $i$ con $s_i \\ge A$ sin indicar cuál es)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "induccion-matematica",
+      "titulo": "9. Inducción Matemática",
+      "diapositivas": "25–27",
+      "resumen": "El principio de Inducción Matemática (Paso Base y Paso Inductivo) aplicado a sumas, desigualdades, divisibilidad y cardinalidad del conjunto potencia.",
+      "bloques": [
+        {
+          "id": "u3-d25-def",
+          "tipo": "definicion",
+          "diapositiva": 25,
+          "titulo": "Principio de Inducción Matemática",
+          "contenido": "Supongamos que tenemos una función proposicional $S(n)$ cuyo dominio de discurso es el conjunto de los enteros positivos. Si se verifican dos condiciones, entonces $S(n)$ es verdadera para todo entero positivo $n$:",
+          "lista": [
+            "**1. Paso Base:** $S(1)$ es verdadera (o $S(n_0)$ si la afirmación empieza en un entero inicial $n_0$).",
+            "**2. Paso Inductivo:** Para todo $n \\ge 1$, si $S(n)$ es verdadera (**hipótesis de inducción**), entonces $S(n + 1)$ es verdadera."
+          ]
+        },
+        {
+          "id": "u3-d25-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 25,
+          "titulo": "Suma de los primeros $n$ enteros positivos",
+          "contenido": "Demuestra por inducción matemática que $1 + 2 + \\cdots + n = \\frac{n(n + 1)}{2}$ para todo $n \\ge 1$.",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "Inducción",
+              "enunciado": "$S(n): 1 + 2 + \\cdots + n = \\frac{n(n + 1)}{2}$ para todo $n \\ge 1$.",
+              "pasos": [
+                "**Paso Base ($n = 1$):** Lado izquierdo $= 1$. Lado derecho $= \\frac{1(1 + 1)}{2} = \\frac{2}{2} = 1$. Coinciden, luego $S(1)$ es verdadera.",
+                "**Hipótesis de inducción:** Supongamos que para un $n \\ge 1$ se cumple $1 + 2 + \\cdots + n = \\frac{n(n + 1)}{2}$.",
+                "**Paso Inductivo ($n + 1$):** Sumamos $(n + 1)$ a ambos lados: $1 + 2 + \\cdots + n + (n + 1) = \\frac{n(n + 1)}{2} + (n + 1) = \\frac{n(n + 1) + 2(n + 1)}{2} = \\frac{(n + 1)(n + 2)}{2}$.",
+                "Esta expresión es exactamente la fórmula para $n + 1$, luego $S(n + 1)$ es verdadera."
+              ],
+              "resultado": "Por el Principio de Inducción Matemática, $1 + 2 + \\cdots + n = \\frac{n(n + 1)}{2}$ para todo $n \\ge 1$."
+            }
+          ]
+        },
+        {
+          "id": "u3-d26-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 26,
+          "titulo": "Inducción en desigualdades y progresión geométrica",
+          "contenido": "Demuestra por inducción los dos ejemplos siguientes:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Demuestra que $n(n - 1)(n - 2)\\cdots 1 \\ge 2^{n - 1}$ (es decir, $n! \\ge 2^{n - 1}$) para todo $n \\ge 1$.",
+              "pasos": [
+                "**Paso Base ($n = 1$):** $1! = 1$ y $2^{1 - 1} = 2^0 = 1$. Como $1 \\ge 1$, se cumple.",
+                "**Paso Inductivo:** Supongamos $n! \\ge 2^{n - 1}$ para un $n \\ge 1$. Para $n + 1$, como $n \\ge 1$ se tiene $n + 1 \\ge 2$, luego:",
+                "$(n + 1)! = (n + 1) \\cdot n! \\ge 2 \\cdot 2^{n - 1} = 2^n = 2^{(n + 1) - 1}$."
+              ],
+              "resultado": "Por inducción, $n! \\ge 2^{n - 1}$ para todo $n \\ge 1$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Demuestra que $a + ar + ar^2 + \\cdots + ar^n = \\frac{a(r^{n + 1} - 1)}{r - 1}$ para todo $r \\neq 1$ (y todo $n \\ge 0$).",
+              "pasos": [
+                "**Paso Base ($n = 0$):** Lado izquierdo $= a$. Lado derecho $= \\frac{a(r^1 - 1)}{r - 1} = a$. (Para $n = 1$: $a + ar = a(r + 1) = \\frac{a(r^2 - 1)}{r - 1}$.) Se cumple.",
+                "**Paso Inductivo:** Supongamos que vale para $n$. Sumando $ar^{n + 1}$ obtenemos:",
+                "$(a + ar + \\cdots + ar^n) + ar^{n + 1} = \\frac{a(r^{n + 1} - 1)}{r - 1} + ar^{n + 1} = \\frac{a(r^{n + 1} - 1) + ar^{n + 1}(r - 1)}{r - 1} = \\frac{ar^{n + 1} - a + ar^{n + 2} - ar^{n + 1}}{r - 1} = \\frac{a(r^{n + 2} - 1)}{r - 1}$."
+              ],
+              "resultado": "Por inducción, la fórmula de la suma geométrica es válida para todo $n \\ge 0$ y $r \\neq 1$."
+            }
+          ]
+        },
+        {
+          "id": "u3-d27-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 27,
+          "titulo": "Inducción en divisibilidad y conjunto potencia",
+          "contenido": "Demuestra por inducción las siguientes dos propiedades fundamentales:",
+          "solucionOculta": true,
+          "referenciaEjercicio": "Ejercicios 31-37",
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Demuestra que $5^n - 1$ es divisible por $4$ para todo $n \\ge 1$.",
+              "pasos": [
+                "**Paso Base ($n = 1$):** $5^1 - 1 = 4$, que es divisible por $4$.",
+                "**Paso Inductivo:** Supongamos que $5^n - 1 = 4m$ para algún $m \\in \\mathbb{Z}$ (es decir, $5^n = 4m + 1$).",
+                "Para $n + 1$: $5^{n + 1} - 1 = 5 \\cdot 5^n - 1 = 5(4m + 1) - 1 = 20m + 5 - 1 = 20m + 4 = 4(5m + 1)$.",
+                "Como $5m + 1 \\in \\mathbb{Z}$, $5^{n + 1} - 1$ es divisible por $4$."
+              ],
+              "resultado": "Por inducción, $5^n - 1$ es divisible por $4$ para todo $n \\ge 1$."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Demuestra que $|\\mathcal{P}(A)| = 2^{|A|}$ para todo conjunto finito $A$.",
+              "pasos": [
+                "**Paso Base ($|A| = 0$, es decir, $A = \\emptyset$):** $\\mathcal{P}(\\emptyset) = \\{\\emptyset\\}$, por lo que $|\\mathcal{P}(\\emptyset)| = 1 = 2^0$. Se cumple.",
+                "**Hipótesis de inducción:** Supongamos que todo conjunto $B$ con $|B| = n$ cumple $|\\mathcal{P}(B)| = 2^n$.",
+                "**Paso Inductivo ($|A| = n + 1$):** Sea $A$ un conjunto con $n + 1$ elementos. Elegimos un elemento fijo $a_0 \\in A$ y definimos $B = A - \\{a_0\\}$, que tiene $|B| = n$ elementos.",
+                "Los subconjuntos de $A$ se dividen en dos familias disjuntas: (i) los subconjuntos que **no contienen** a $a_0$, que son exactamente los subconjuntos de $B$ ($2^n$ por hipótesis); y (ii) los subconjuntos que **sí contienen** a $a_0$, obtenidos añadiendo $a_0$ a cada subconjunto de $B$ (otros $2^n$).",
+                "En total: $|\\mathcal{P}(A)| = 2^n + 2^n = 2 \\cdot 2^n = 2^{n + 1}$."
+              ],
+              "resultado": "Por inducción sobre $n = |A|$, $|\\mathcal{P}(A)| = 2^{|A|}$ para todo conjunto finito $A$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errores-comunes",
+      "titulo": "10. Errores comunes en demostraciones",
+      "diapositivas": "29",
+      "resumen": "Cuatro fallos típicos que invalidan una demostración matemática y deben evitarse siempre.",
+      "bloques": [
+        {
+          "id": "u3-d29-nota",
+          "tipo": "nota",
+          "diapositiva": 29,
+          "titulo": "Los 4 errores comunes en demostraciones",
+          "contenido": "Al redactar cualquier demostración, conviene revisar siempre que no se haya cometido ninguno de estos cuatro errores clásicos:",
+          "lista": [
+            "**1. Reutilizar la misma notación para elementos potencialmente diferentes:** Por ejemplo, si queremos asumir que $n$ y $m$ son números pares, **no** podemos expresarlos como $n = 2k$ y $m = 2k$, porque eso forzaría $n = m$. Deben usarse letras distintas: $n = 2k_1$ y $m = 2k_2$.",
+            "**2. Probar un enunciado universal con solo algunos casos:** Una proposición universalmente cuantificada ($\\forall x P(x)$) no puede demostrarse comprobando que $P(x)$ es verdadera para *algunos* ejemplos. Tiene que demostrarse para **todos** los elementos del dominio.",
+            "**3. Razonamiento circular:** Si queremos demostrar $p \\to q$, no podemos comenzar asumiendo que $q$ es verdadera.",
+            "**4. Terminar demostrando $p \\to p$:** Si queremos demostrar $p \\to q$, debemos asegurarnos de derivar $q$ y no dar un rodeo algebraico que solo vuelva a probar la hipótesis $p$."
+          ]
+        }
+      ]
+    }
+  ]
+}

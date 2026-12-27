@@ -1,0 +1,542 @@
+{
+  "unidadId": "unidad-4",
+  "preguntas": [
+    {
+      "id": "u4-q01",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias y subsecuencias",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo se define formalmente una **secuencia** $s$?",
+      "opciones": [
+        "Como una función $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$, denotada $s_n$",
+        "Como cualquier subconjunto desordenado de $\\mathbb{R}$",
+        "Como una relación binaria reflexiva sobre $\\mathbb{Z}$",
+        "Como un producto cartesiano $\\mathbb{Z} \\times \\mathbb{R}$"
+      ],
+      "respuestaCorrecta": "Como una función $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$, denotada $s_n$",
+      "explicacion": "Una secuencia $s$ es una función $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$, denotada $s_n$; es finita si su dominio $D$ es finito, e infinita en caso contrario."
+    },
+    {
+      "id": "u4-q02",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias y subsecuencias",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Una secuencia $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$ es **finita** si y solo si su dominio $D$ es finito.",
+      "respuestaCorrecta": true,
+      "explicacion": "Por definición, si el dominio $D$ es finito la secuencia es finita; de lo contrario, es infinita."
+    },
+    {
+      "id": "u4-q03",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias y subsecuencias",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Para la secuencia $u_n = n^2 - 1$ con $n \\ge 0$, ¿cuáles son sus cinco primeros términos?",
+      "opciones": [
+        "$-1, 0, 3, 8, 15$",
+        "$0, 3, 8, 15, 24$",
+        "$1, 0, 3, 8, 15$",
+        "$-1, 1, 3, 7, 15$"
+      ],
+      "respuestaCorrecta": "$-1, 0, 3, 8, 15$",
+      "explicacion": "Evaluando para $n = 0, 1, 2, 3, 4$: $0^2 - 1 = -1$, $1^2 - 1 = 0$, $2^2 - 1 = 3$, $3^2 - 1 = 8$ y $4^2 - 1 = 15$."
+    },
+    {
+      "id": "u4-q04",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias y subsecuencias",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "La secuencia $c, b$ es una **subsecuencia** de $a, a, b, b, c, c, d, d, d$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Una subsecuencia debe conservar el **mismo orden** en que aparecen los términos en la secuencia original; como todos los $b$ aparecen antes que todos los $c$, $b, c$ sí es subsecuencia pero $c, b$ no lo es."
+    },
+    {
+      "id": "u4-q05",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias y subsecuencias",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "La secuencia $2, 4, 8, \\dots, 2^k, \\dots$ es una subsecuencia de $2, 4, 6, 8, 10, \\dots, 2n, \\dots$.",
+      "respuestaCorrecta": true,
+      "explicacion": "Todas las potencias de $2$ ($2^k$ con $k \\ge 1$) son números pares positivos y aparecen en el mismo orden creciente dentro de $2n$."
+    },
+    {
+      "id": "u4-q06",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias crecientes y decrecientes",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la definición formal de una secuencia **no decreciente** $s$ con dominio $D$?",
+      "opciones": [
+        "$\\forall i, j \\in D\\; ((i < j) \\to (s_i \\le s_j))$",
+        "$\\forall i, j \\in D\\; ((i < j) \\to (s_i < s_j))$",
+        "$\\forall i, j \\in D\\; ((i < j) \\to (s_i \\ge s_j))$",
+        "$\\forall i, j \\in D\\; ((i < j) \\to (s_i > s_j))$"
+      ],
+      "respuestaCorrecta": "$\\forall i, j \\in D\\; ((i < j) \\to (s_i \\le s_j))$",
+      "explicacion": "No decreciente permite términos iguales o mayores al avanzar el índice: $(i < j) \\to (s_i \\le s_j)$."
+    },
+    {
+      "id": "u4-q07",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias crecientes y decrecientes",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Toda secuencia **creciente** es automáticamente **no decreciente**.",
+      "respuestaCorrecta": true,
+      "explicacion": "Si para todo $i < j$ se cumple $s_i < s_j$, entonces también se cumple la desigualdad amplia $s_i \\le s_j$, que es la definición de no decreciente."
+    },
+    {
+      "id": "u4-q08",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias crecientes y decrecientes",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo se clasifica la secuencia $t : 100, 90, 90, 74, 74, 74, 30$?",
+      "opciones": [
+        "No creciente (pero no decreciente)",
+        "Decreciente y no creciente",
+        "No decreciente",
+        "Ni creciente, ni decreciente, ni no creciente, ni no decreciente"
+      ],
+      "respuestaCorrecta": "No creciente (pero no decreciente)",
+      "explicacion": "Cumple $t_i \\ge t_j$ para todo $i < j$ (no creciente), pero no cumple la desigualdad estricta $t_i > t_j$ por los términos repetidos $90 = 90$ y $74 = 74$."
+    },
+    {
+      "id": "u4-q09",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias crecientes y decrecientes",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "La secuencia de un único término $u : 100$ es simultáneamente creciente, decreciente, no decreciente y no creciente.",
+      "respuestaCorrecta": true,
+      "explicacion": "Como solo existe un índice en $D$, no existen $i, j \\in D$ con $i < j$. El antecedente $(i < j)$ es siempre falso, de modo que las cuatro implicaciones son verdaderas por vacuidad."
+    },
+    {
+      "id": "u4-q10",
+      "unidadId": "unidad-4",
+      "subtema": "Secuencias crecientes y decrecientes",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "La secuencia $b_n = n(-1)^n$ para $n \\ge 1$ es no creciente.",
+      "respuestaCorrecta": false,
+      "explicacion": "Sus primeros términos son $-1, 2, -3, 4, \\dots$; como $b_1 = -1 < 2 = b_2$, falla $b_i \\ge b_j$. Al oscilar de signo no cumple ninguna de las cuatro propiedades de monotonía."
+    },
+    {
+      "id": "u4-q11",
+      "unidadId": "unidad-4",
+      "subtema": "Notación de suma y producto",
+      "dificultad": "basico",
+      "tipo": "respuesta_corta",
+      "enunciado": "Si $a_n = 2n$, calcula el valor de $\\prod_{i=1}^{3} a_i$.",
+      "respuestaCorrecta": "48",
+      "respuestasAceptadas": ["48"],
+      "explicacion": "Los términos son $a_1 = 2$, $a_2 = 4$ y $a_3 = 6$, por lo que $\\prod_{i=1}^{3} a_i = 2 \\cdot 4 \\cdot 6 = 48$."
+    },
+    {
+      "id": "u4-q12",
+      "unidadId": "unidad-4",
+      "subtema": "Notación de suma y producto",
+      "dificultad": "basico",
+      "tipo": "respuesta_corta",
+      "enunciado": "Para la sucesión $t_n = 2n - 1$ ($n \\ge 1$), ¿cuál es el valor de $\\sum_{i=1}^{7} t_i$?",
+      "respuestaCorrecta": "49",
+      "respuestasAceptadas": ["49"],
+      "explicacion": "La suma de los $7$ primeros números impares es $1 + 3 + 5 + 7 + 9 + 11 + 13 = 7^2 = 49$."
+    },
+    {
+      "id": "u4-q13",
+      "unidadId": "unidad-4",
+      "subtema": "Notación de suma y producto",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al realizar el cambio de índice $j = i + 1$ en la suma $\\sum_{i=0}^{n} i r^{i-1}$, ¿qué expresión equivalente se obtiene?",
+      "opciones": [
+        "$\\sum_{j=1}^{n+1} (j - 1) r^{j-2}$",
+        "$\\sum_{j=1}^{n+1} (j + 1) r^{j}$",
+        "$\\sum_{j=0}^{n+1} (j - 1) r^{j-1}$",
+        "$\\sum_{j=1}^{n} (j - 1) r^{j-2}$"
+      ],
+      "respuestaCorrecta": "$\\sum_{j=1}^{n+1} (j - 1) r^{j-2}$",
+      "explicacion": "Si $j = i + 1$, entonces $i = j - 1$; cuando $i = 0$ es $j = 1$, cuando $i = n$ es $j = n + 1$, y $i r^{i-1} = (j - 1) r^{(j-1)-1} = (j - 1) r^{j-2}$."
+    },
+    {
+      "id": "u4-q14",
+      "unidadId": "unidad-4",
+      "subtema": "Notación de suma y producto",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué fórmula representa la misma sucesión que $t_n = 2n - 1$ ($n \\ge 1$) empezando en el índice $k = 0$?",
+      "opciones": [
+        "$s_k = 2k + 1,\\; k \\ge 0$",
+        "$s_k = 2k - 1,\\; k \\ge 0$",
+        "$s_k = 2k - 3,\\; k \\ge 0$",
+        "$s_k = 2k,\\; k \\ge 0$"
+      ],
+      "respuestaCorrecta": "$s_k = 2k + 1,\\; k \\ge 0$",
+      "explicacion": "Con el cambio $n = k + 1$ resulta $s_k = 2(k + 1) - 1 = 2k + 1$, que genera $1, 3, 5, \\dots$ a partir de $k = 0$."
+    },
+    {
+      "id": "u4-q15",
+      "unidadId": "unidad-4",
+      "subtema": "Notación de suma y producto",
+      "dificultad": "medio",
+      "tipo": "respuesta_corta",
+      "enunciado": "Para $b_n = n(-1)^n$ ($n \\ge 1$), ¿cuánto vale $\\sum_{i=1}^{10} b_i$?",
+      "respuestaCorrecta": "5",
+      "respuestasAceptadas": ["5", "+5"],
+      "explicacion": "Agrupando en $5$ parejas $(-1 + 2) + (-3 + 4) + (-5 + 6) + (-7 + 8) + (-9 + 10) = 5 \\cdot 1 = 5$."
+    },
+    {
+      "id": "u4-q16",
+      "unidadId": "unidad-4",
+      "subtema": "Notación de suma y producto",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para $b_n = n(-1)^n$ ($n \\ge 1$), ¿cuál es la fórmula cerrada de $d_n = \\prod_{i=1}^{n} b_i$?",
+      "opciones": [
+        "$n!\\,(-1)^{\\frac{n(n+1)}{2}}$",
+        "$n!\\,(-1)^n$",
+        "$(n + 1)!\\,(-1)^{n}$",
+        "$n!\\,(-1)^{n^2}$"
+      ],
+      "respuestaCorrecta": "$n!\\,(-1)^{\\frac{n(n+1)}{2}}$",
+      "explicacion": "Separando factores: $\\left(\\prod_{i=1}^n i\\right)\\left(\\prod_{i=1}^n (-1)^i\\right) = n!\\,(-1)^{1+2+\\cdots+n} = n!\\,(-1)^{\\frac{n(n+1)}{2}}$."
+    },
+    {
+      "id": "u4-q17",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones binarias e inversa",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es una **relación binaria** $R$ de un conjunto $X$ a un conjunto $Y$?",
+      "opciones": [
+        "Un subconjunto del producto cartesiano $X \\times Y$",
+        "Una función biyectiva de $X$ en $Y$",
+        "La unión $X \\cup Y$",
+        "Un subconjunto de $\\mathcal{P}(X) \\cap \\mathcal{P}(Y)$"
+      ],
+      "respuestaCorrecta": "Un subconjunto del producto cartesiano $X \\times Y$",
+      "explicacion": "Por definición, una relación binaria $R$ de $X$ a $Y$ es cualquier subconjunto $R \\subseteq X \\times Y$, y cuando $(x, y) \\in R$ se escribe $xRy$."
+    },
+    {
+      "id": "u4-q18",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones binarias e inversa",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Sea $R$ la relación de $X = \\{2, 3, 4\\}$ a $Y = \\{3, 4, 5, 6, 7\\}$ dada por «$x$ divide a $y$». ¿Cuál es $R^{-1}$?",
+      "opciones": [
+        "$\\{(4, 2), (6, 2), (3, 3), (6, 3), (4, 4)\\}$",
+        "$\\{(2, 4), (2, 6), (3, 3), (3, 6), (4, 4)\\}$",
+        "$\\{(4, 2), (6, 2), (6, 3)\\}$",
+        "$\\{(2, 3), (2, 5), (2, 7), (3, 4), (3, 5), (3, 7)\\}$"
+      ],
+      "respuestaCorrecta": "$\\{(4, 2), (6, 2), (3, 3), (6, 3), (4, 4)\\}$",
+      "explicacion": "Como $R = \\{(2, 4), (2, 6), (3, 3), (3, 6), (4, 4)\\}$, la inversa $R^{-1} = \\{(y, x) : (x, y) \\in R\\}$ invierte cada par ordenado."
+    },
+    {
+      "id": "u4-q19",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones binarias e inversa",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si una relación $R$ sobre $X$ es **simétrica**, entonces $R^{-1} = R$.",
+      "respuestaCorrecta": true,
+      "explicacion": "La simetría exige $(x, y) \\in R \\implies (y, x) \\in R$, por lo que invertir los pares de $R$ produce exactamente el mismo conjunto de pares."
+    },
+    {
+      "id": "u4-q20",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes fórmulas define una relación **antisimétrica** $R$ sobre un conjunto $X$?",
+      "opciones": [
+        "$\\forall x, y \\in X,\\; (xRy \\land yRx) \\implies x = y$",
+        "$\\forall x, y \\in X,\\; xRy \\implies \\neg(yRx)$",
+        "$\\forall x, y \\in X,\\; xRy \\implies yRx$",
+        "$\\forall x \\in X,\\; (x, x) \\notin R$"
+      ],
+      "respuestaCorrecta": "$\\forall x, y \\in X,\\; (xRy \\land yRx) \\implies x = y$",
+      "explicacion": "Antisimetría permite pares diagonales $(x, x) \\in R$; lo que prohíbe es que existan $x \\neq y$ con $(x, y) \\in R$ y $(y, x) \\in R$ simultáneamente."
+    },
+    {
+      "id": "u4-q21",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Una relación sobre un conjunto no vacío $X$ **no puede** ser simétrica y antisimétrica al mismo tiempo.",
+      "respuestaCorrecta": false,
+      "explicacion": "¡Falso! La relación de igualdad $R = \\{(x, x) \\mid x \\in X\\}$ (o la relación vacía $\\emptyset$) es simultáneamente simétrica y antisimétrica."
+    },
+    {
+      "id": "u4-q22",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "La relación $R = \\{(x, y) \\in \\mathbb{Z}^+ \\times \\mathbb{Z}^+ \\mid x > y\\}$ es **antisimétrica**.",
+      "respuestaCorrecta": true,
+      "explicacion": "Nunca pueden cumplirse a la vez $x > y$ e $y > x$, por lo que el antecedente de $(xRy \\land yRx) \\implies x = y$ es siempre falso y la implicación es verdadera por vacuidad."
+    },
+    {
+      "id": "u4-q23",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En $X = \\{a, b, c, d\\}$, considera $R = \\{(a, a), (b, c), (c, b), (d, d)\\}$. ¿Qué propiedades cumple $R$?",
+      "opciones": [
+        "Solo es simétrica",
+        "Es simétrica y transitiva",
+        "Es reflexiva y simétrica",
+        "Es reflexiva, simétrica y transitiva"
+      ],
+      "respuestaCorrecta": "Solo es simétrica",
+      "explicacion": "Faltan $(b, b)$ y $(c, c)$ (no reflexiva); $(b, c), (c, b) \\in R$ con $b \\neq c$ (no antisimétrica); y $(b, c), (c, b) \\in R$ pero $(b, b) \\notin R$ (no transitiva). Solo es simétrica."
+    },
+    {
+      "id": "u4-q24",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si $R$ es una relación transitiva sobre $A$, entonces su inversa $R^{-1}$ también es transitiva.",
+      "respuestaCorrecta": true,
+      "explicacion": "Si $(x, y), (y, z) \\in R^{-1}$, entonces $(z, y), (y, x) \\in R$; por transitividad de $R$ se obtiene $(z, x) \\in R$, luego $(x, z) \\in R^{-1}$."
+    },
+    {
+      "id": "u4-q25",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si $R$ y $S$ son relaciones reflexivas sobre $A$, entonces $R \\cap S$ es reflexiva.",
+      "respuestaCorrecta": true,
+      "explicacion": "Para todo $x \\in A$, $(x, x) \\in R$ y $(x, x) \\in S$, por lo que $(x, x) \\in R \\cap S$."
+    },
+    {
+      "id": "u4-q26",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si $R$ y $S$ son relaciones simétricas sobre $A$, entonces $R \\cup S$ es simétrica.",
+      "respuestaCorrecta": true,
+      "explicacion": "Si $(x, y) \\in R \\cup S$, entonces está en $R$ o en $S$; en cualquiera de los dos casos, por simetría, $(y, x)$ pertenece a esa relación y por tanto a $R \\cup S$."
+    },
+    {
+      "id": "u4-q27",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si $R$ y $S$ son relaciones antisimétricas sobre $A$, entonces $R \\cap S$ es antisimétrica.",
+      "respuestaCorrecta": true,
+      "explicacion": "Si $(x, y) \\in R \\cap S$ y $(y, x) \\in R \\cap S$, entonces ambos pares están en $R$, y por antisimetría de $R$ se deduce $x = y$."
+    },
+    {
+      "id": "u4-q28",
+      "unidadId": "unidad-4",
+      "subtema": "Propiedades de relaciones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En $\\mathbb{Z}^+$, considera la relación $(x, y) \\in R$ si $|x - y| = 2$. ¿Por qué **no** es transitiva?",
+      "opciones": [
+        "Porque $(1, 3) \\in R$ y $(3, 5) \\in R$, pero $|1 - 5| = 4 \\neq 2$, luego $(1, 5) \\notin R$",
+        "Porque $|1 - 1| = 0 \\neq 2$",
+        "Porque $(1, 3) \\in R$ y $(3, 1) \\in R$ con $1 \\neq 3$",
+        "Porque es simétrica y ninguna relación simétrica es transitiva"
+      ],
+      "respuestaCorrecta": "Porque $(1, 3) \\in R$ y $(3, 5) \\in R$, pero $|1 - 5| = 4 \\neq 2$, luego $(1, 5) \\notin R$",
+      "explicacion": "Un contraejemplo directo de la transitividad requiere $(x, y), (y, z) \\in R$ con $(x, z) \\notin R$: $x = 1, y = 3, z = 5$ lo muestra inmediatamente."
+    },
+    {
+      "id": "u4-q29",
+      "unidadId": "unidad-4",
+      "subtema": "Orden parcial y orden total",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tres propiedades definen exactamente un **orden parcial** sobre un conjunto $X$?",
+      "opciones": [
+        "Reflexiva, antisimétrica y transitiva",
+        "Reflexiva, simétrica y transitiva",
+        "Simétrica, antisimétrica y transitiva",
+        "Reflexiva, simétrica y antisimétrica"
+      ],
+      "respuestaCorrecta": "Reflexiva, antisimétrica y transitiva",
+      "explicacion": "Un orden parcial exige reflexividad, antisimetría y transitividad (a diferencia de la equivalencia, que cambia antisimetría por simetría)."
+    },
+    {
+      "id": "u4-q30",
+      "unidadId": "unidad-4",
+      "subtema": "Orden parcial y orden total",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En un orden parcial $R$ (denotado $x \\preceq y$) sobre $X$, ¿cuándo se dice que dos elementos $x, y \\in X$ son **incomparables**?",
+      "opciones": [
+        "Cuando $x \\not\\preceq y$ y $y \\not\\preceq x$",
+        "Cuando $x \\preceq y$ y $y \\preceq x$",
+        "Cuando $x \\neq y$",
+        "Cuando no pertenecen a la misma clase de equivalencia"
+      ],
+      "respuestaCorrecta": "Cuando $x \\not\\preceq y$ y $y \\not\\preceq x$",
+      "explicacion": "Dos elementos son comparables si $x \\preceq y$ o $y \\preceq x$, e incomparables si no se cumple ninguna de las dos relaciones."
+    },
+    {
+      "id": "u4-q31",
+      "unidadId": "unidad-4",
+      "subtema": "Orden parcial y orden total",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Por qué la relación «$x$ divide a $y$» en $\\mathbb{Z}^+$ es un orden parcial **pero no** un orden total?",
+      "opciones": [
+        "Porque existen pares incomparables, como $2$ y $3$ ($2 \\nmid 3$ y $3 \\nmid 2$)",
+        "Porque no es reflexiva",
+        "Porque no es transitiva",
+        "Porque no es antisimétrica"
+      ],
+      "respuestaCorrecta": "Porque existen pares incomparables, como $2$ y $3$ ($2 \\nmid 3$ y $3 \\nmid 2$)",
+      "explicacion": "La divisibilidad en $\\mathbb{Z}^+$ es reflexiva, antisimétrica y transitiva (orden parcial), pero falla la comparabilidad total porque $2$ y $3$ no se dividen mutuamente."
+    },
+    {
+      "id": "u4-q32",
+      "unidadId": "unidad-4",
+      "subtema": "Orden parcial y orden total",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "La relación de igualdad $(x, y) \\in R \\iff x = y$ sobre $\\mathbb{Z}^+$ es un **orden parcial** y una **relación de equivalencia**, pero **no** es un orden total.",
+      "respuestaCorrecta": true,
+      "explicacion": "Es reflexiva, simétrica, antisimétrica y transitiva (luego es orden parcial y equivalencia), pero no es orden total porque $1$ y $2$ son incomparables."
+    },
+    {
+      "id": "u4-q33",
+      "unidadId": "unidad-4",
+      "subtema": "Orden parcial y orden total",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "La relación $(x, y) \\in R \\iff x > y$ en $\\mathbb{Z}^+$ es un orden total porque todo par de enteros distintos es comparable.",
+      "respuestaCorrecta": false,
+      "explicacion": "¡Cuidado! Para ser orden parcial u orden total la relación debe ser **reflexiva**, y $x > y$ no es reflexiva ($1 > 1$ es falso)."
+    },
+    {
+      "id": "u4-q34",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tres propiedades definen una **relación de equivalencia** sobre un conjunto $X$?",
+      "opciones": [
+        "Reflexiva, simétrica y transitiva",
+        "Reflexiva, antisimétrica y transitiva",
+        "Simétrica y transitiva solamente",
+        "Reflexiva, simétrica y total"
+      ],
+      "respuestaCorrecta": "Reflexiva, simétrica y transitiva",
+      "explicacion": "Una relación de equivalencia es reflexiva, simétrica y transitiva, y sus clases de equivalencia $[a] = \\{x \\in X \\mid xRa\\}$ particionan $X$ en subconjuntos disjuntos."
+    },
+    {
+      "id": "u4-q35",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "En $X = \\{1\\}$, la relación $R = \\{(1, 1)\\}$ es una relación de equivalencia.",
+      "respuestaCorrecta": true,
+      "explicacion": "Cumple reflexividad ($(1, 1) \\in R$), simetría y transitividad, con única clase de equivalencia $[1] = \\{1\\}$."
+    },
+    {
+      "id": "u4-q36",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "La relación $R = \\{(1, 1), (2, 2), (3, 3), (4, 4)\\}$ es una relación de equivalencia sobre el conjunto $A = \\{1, 2, 3, 4, 5\\}$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falla la reflexividad sobre $A$ porque $5 \\in A$ y $(5, 5) \\notin R$."
+    },
+    {
+      "id": "u4-q37",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En $A = \\{1, 2, 3, 4, 5\\}$, ¿por qué la relación $R = \\{(x, y) \\mid 3 \\text{ divide a } x + y\\}$ **no** es de equivalencia?",
+      "opciones": [
+        "Porque no es reflexiva: por ejemplo $1 + 1 = 2$ no es divisible por $3$, luego $(1, 1) \\notin R$",
+        "Porque no es simétrica: $x + y$ y $y + x$ son distintos",
+        "Porque es antisimétrica",
+        "Porque solo tiene una clase de equivalencia"
+      ],
+      "respuestaCorrecta": "Porque no es reflexiva: por ejemplo $1 + 1 = 2$ no es divisible por $3$, luego $(1, 1) \\notin R$",
+      "explicacion": "Mientras que $3 \\mid (x - y)$ sí es reflexiva ($x - x = 0$), en $3 \\mid (x + y)$ falla para $x = 1$ ($2$ no es múltiplo de $3$)."
+    },
+    {
+      "id": "u4-q38",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para la relación de equivalencia $R = \\{(1,1),(2,2),(3,3),(4,4),(5,5),(1,3),(3,1)\\}$ en $A = \\{1, 2, 3, 4, 5\\}$, ¿cuántas clases de equivalencia distintas hay?",
+      "opciones": [
+        "$4$ clases: $\\{1, 3\\}, \\{2\\}, \\{4\\}, \\{5\\}$",
+        "$5$ clases: $\\{1\\}, \\{2\\}, \\{3\\}, \\{4\\}, \\{5\\}$",
+        "$2$ clases: $\\{1, 3\\}, \\{2, 4, 5\\}$",
+        "$1$ única clase: $\\{1, 2, 3, 4, 5\\}$"
+      ],
+      "respuestaCorrecta": "$4$ clases: $\\{1, 3\\}, \\{2\\}, \\{4\\}, \\{5\\}$",
+      "explicacion": "$1$ y $3$ están relacionados entre sí ($[1] = [3] = \\{1, 3\\}$), mientras que $2$, $4$ y $5$ solo se relacionan consigo mismos."
+    },
+    {
+      "id": "u4-q39",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En $A = \\{1, 2, 3, 4, 5\\}$, consideramos la relación «$x$ e $y$ son ambos pares o ambos impares». ¿Cuáles son sus clases de equivalencia?",
+      "opciones": [
+        "$\\{1, 3, 5\\}$ y $\\{2, 4\\}$",
+        "$\\{1, 2, 3, 4, 5\\}$",
+        "$\\{1, 4\\}$, $\\{2, 5\\}$ y $\\{3\\}$",
+        "No es relación de equivalencia"
+      ],
+      "respuestaCorrecta": "$\\{1, 3, 5\\}$ y $\\{2, 4\\}$",
+      "explicacion": "La relación agrupa los elementos con la misma paridad, particionando $A$ en impares ($[1] = [3] = [5] = \\{1, 3, 5\\}$) y pares ($[2] = [4] = \\{2, 4\\}$)."
+    },
+    {
+      "id": "u4-q40",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "La relación $(x, y) \\in R \\iff xy \\ge 1$ sobre $\\mathbb{Z}^+$ es una relación de equivalencia (con una única clase igual a todo $\\mathbb{Z}^+$), pero no es un orden parcial.",
+      "respuestaCorrecta": true,
+      "explicacion": "Como $xy \\ge 1$ siempre se cumple en $\\mathbb{Z}^+$, $R = \\mathbb{Z}^+ \\times \\mathbb{Z}^+$ es reflexiva, simétrica y transitiva (equivalencia), pero no antisimétrica porque $(1, 2), (2, 1) \\in R$ con $1 \\neq 2$."
+    },
+    {
+      "id": "u4-q41",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "La relación $(x, y) \\in R \\iff 3 \\text{ divide a } (x + 2y)$ en $\\mathbb{Z}^+$ es una relación de equivalencia.",
+      "respuestaCorrecta": true,
+      "explicacion": "Es reflexiva ($x + 2x = 3x$), simétrica (si $x + 2y = 3k$, entonces $y + 2x = 3(x + y - k)$) y transitiva (sumando $x + 2y = 3k_1$ e $y + 2z = 3k_2$ se obtiene $x + 2z = 3(k_1 + k_2 - y)$)."
+    },
+    {
+      "id": "u4-q42",
+      "unidadId": "unidad-4",
+      "subtema": "Relaciones de equivalencia y clases",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Las clases de equivalencia de una relación de equivalencia sobre un conjunto $X$ particionan $X$ en subconjuntos disjuntos de elementos relacionados.",
+      "respuestaCorrecta": true,
+      "explicacion": "Cada elemento $a \\in X$ pertenece a su clase $[a]$, y dos clases cualesquiera o son iguales o son completamente disjuntas."
+    }
+  ]
+}

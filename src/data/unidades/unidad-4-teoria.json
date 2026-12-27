@@ -1,0 +1,320 @@
+{
+  "unidadId": "unidad-4",
+  "titulo": "Unidad 4: Secuencias y relaciones",
+  "profesor": "Robert Monjo",
+  "fecha": "6 de diciembre de 2025",
+  "totalDiapositivas": 12,
+  "secciones": [
+    {
+      "id": "secuencias",
+      "titulo": "1. Secuencias",
+      "diapositivas": "Diapositivas 1–5",
+      "resumen": "Definición de secuencia finita e infinita, subsecuencias, monotonía (creciente, decreciente, no decreciente, no creciente) y notación de suma (sigma) y producto.",
+      "bloques": [
+        {
+          "id": "u4-d3-def",
+          "tipo": "definicion",
+          "diapositiva": 3,
+          "titulo": "Secuencia y Subsecuencia",
+          "contenido": "Una **secuencia** $s$ es una función $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$, denotada $s_n$. Si $D$ es finito, es una **secuencia finita**; de lo contrario, es una **secuencia infinita**. Una **subsecuencia** de $s$ es una secuencia obtenida de $s$ eligiendo ciertos términos de $s$ en el mismo orden en que aparecen en $s$.",
+          "formulaDestacada": "s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}, \\quad \\text{denotada } s_n"
+        },
+        {
+          "id": "u4-d3-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 3,
+          "titulo": "Ejemplos de secuencias y subsecuencias",
+          "contenido": "Ejemplos oficiales de secuencias finitas, infinitas y subsecuencias:",
+          "lista": [
+            "$s_n = 2n,\\; n \\ge 1 \\implies 2, 4, 6, \\dots$ (secuencia infinita).",
+            "$t : a, a, b, a, b$ (secuencia finita).",
+            "$u_n = n^2 - 1,\\; n \\ge 0 \\implies -1, 0, 3, 8, 15, \\dots$ (secuencia infinita).",
+            "La secuencia $b, c$ es subsecuencia de $a, a, b, b, c, c, d, d, d$.",
+            "La secuencia $2, 4, 8, \\dots, 2^k, \\dots$ es una subsecuencia de la secuencia $2, 4, 6, 8, 10, \\dots, 2n, \\dots$."
+          ]
+        },
+        {
+          "id": "u4-d4-def",
+          "tipo": "definicion",
+          "diapositiva": 4,
+          "titulo": "Secuencias crecientes y decrecientes",
+          "contenido": "Una secuencia $s$ con dominio $D$ se clasifica según la relación de orden entre sus términos:",
+          "lista": [
+            "**Creciente:** $\\forall i, j \\in D\\; ((i < j) \\to (s_i < s_j))$.",
+            "**Decreciente:** $\\forall i, j \\in D\\; ((i < j) \\to (s_i > s_j))$.",
+            "**No decreciente:** $\\forall i, j \\in D\\; ((i < j) \\to (s_i \\le s_j))$.",
+            "**No creciente:** $\\forall i, j \\in D\\; ((i < j) \\to (s_i \\ge s_j))$."
+          ]
+        },
+        {
+          "id": "u4-d4-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 4,
+          "titulo": "Ejemplo: Clasificación respecto a creciente/decreciente",
+          "contenido": "¿Cómo son las siguientes secuencias respecto a creciente, decreciente, no decreciente y no creciente?",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1.",
+              "enunciado": "$s : 2, 5, 13, 104, 300$.",
+              "pasos": [
+                "Comprobamos cada par de términos consecutivos: $2 < 5 < 13 < 104 < 300$.",
+                "Como siempre se cumple $s_i < s_j$ para $i < j$, es **creciente**.",
+                "Como toda desigualdad estricta $s_i < s_j$ implica $s_i \\le s_j$, también es **no decreciente**."
+              ],
+              "resultado": "Creciente y no decreciente."
+            },
+            {
+              "etiqueta": "2.",
+              "enunciado": "$a_i = 1/i,\\; i \\ge 1$.",
+              "pasos": [
+                "Los términos son $1, 1/2, 1/3, 1/4, \\dots$",
+                "Si $i < j$ (con $i, j \\ge 1$), entonces $1/i > 1/j$, es decir, $a_i > a_j$.",
+                "Por tanto es **decreciente**, y en consecuencia también **no creciente** (ya que $a_i > a_j \\implies a_i \\ge a_j$)."
+              ],
+              "resultado": "Decreciente y no creciente."
+            },
+            {
+              "etiqueta": "3.",
+              "enunciado": "$t : 100, 90, 90, 74, 74, 74, 30$.",
+              "pasos": [
+                "Observamos que $100 \\ge 90 \\ge 90 \\ge 74 \\ge 74 \\ge 74 \\ge 30$: nunca sube, pero tiene valores repetidos ($90 = 90$ y $74 = 74$).",
+                "Al haber términos iguales consecutivos, falla la desigualdad estricta $t_i > t_j$, luego **no es decreciente**.",
+                "Sí cumple $t_i \\ge t_j$ para todo $i < j$, por lo que es **no creciente**."
+              ],
+              "resultado": "No creciente (ni creciente, ni decreciente, ni no decreciente)."
+            },
+            {
+              "etiqueta": "4.",
+              "enunciado": "$u : 100$ (secuencia de un único término).",
+              "pasos": [
+                "El dominio $D$ contiene un solo índice, por lo que no existen dos índices $i, j \\in D$ tales que $i < j$.",
+                "El antecedente $(i < j)$ es siempre falso, de modo que la implicación $(i < j) \\to (u_i \\star u_j)$ es verdadera por vacuidad para las cuatro condiciones ($<, >, \\le, \\ge$).",
+                "Por tanto, cumple las cuatro definiciones simultáneamente."
+              ],
+              "resultado": "Creciente, decreciente, no decreciente y no creciente (por vacuidad)."
+            }
+          ]
+        },
+        {
+          "id": "u4-d5-def",
+          "tipo": "definicion",
+          "diapositiva": 5,
+          "titulo": "Notación de Suma (Sigma) y Notación de Producto",
+          "contenido": "Si $\\{a_i\\}_{i=m}^n$ es una secuencia, definimos la **notación de suma (o sigma)** y la **notación de producto** mediante los símbolos $\\sum$ y $\\prod$:",
+          "formulaDestacada": "\\sum_{i=m}^{n} a_i := a_m + a_{m+1} + \\cdots + a_n, \\qquad \\prod_{i=m}^{n} a_i := a_m \\cdot a_{m+1} \\cdots a_n"
+        },
+        {
+          "id": "u4-d5-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 5,
+          "titulo": "Ejemplos de notación de suma, producto y cambio de índice",
+          "contenido": "Aplicaciones directas de la notación sigma, producto y desplazamiento del índice:",
+          "lista": [
+            "$a_n = 2n \\implies \\sum_{i=1}^{3} a_i = 2 + 4 + 6 = 12$ y $\\prod_{i=1}^{3} a_i = 2 \\cdot 4 \\cdot 6 = 48$.",
+            "Suma geométrica: $a + ar + ar^2 + \\cdots + ar^n = \\sum_{i=0}^{n} ar^i$.",
+            "Cambio de índice ($j = i + 1$, luego $i = j - 1$): $\\sum_{i=0}^{n} i r^{i-1} = \\sum_{j=1}^{n+1} (j - 1) r^{j-2}$."
+          ],
+          "referenciaEjercicio": "Ejercicios para hacer en clase/en casa: Ejercicios 1–2."
+        }
+      ]
+    },
+    {
+      "id": "relaciones-binarias",
+      "titulo": "2. Relaciones Binarias y Propiedades",
+      "diapositivas": "Diapositivas 6–8",
+      "resumen": "Definición de relación binaria como subconjunto del producto cartesiano, relación inversa y las cuatro propiedades fundamentales: reflexiva, simétrica, antisimétrica y transitiva.",
+      "bloques": [
+        {
+          "id": "u4-d7-def",
+          "tipo": "definicion",
+          "diapositiva": 7,
+          "titulo": "Relación Binaria y Relación Inversa",
+          "contenido": "Una **relación (binaria)** $R$ de $X$ a $Y$ es un subconjunto de $X \\times Y$. Si $(x, y) \\in R$, escribimos $xRy$. Dada una relación $R$ de $X$ a $Y$, la **inversa de $R$**, denotada $R^{-1}$, es la relación de $Y$ a $X$ formada invirtiendo cada par ordenado.",
+          "formulaDestacada": "R \\subseteq X \\times Y, \\qquad R^{-1} = \\{(y, x) : (x, y) \\in R\\} = \\{yRx : xRy\\}"
+        },
+        {
+          "id": "u4-d7-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 7,
+          "titulo": "Ejemplos de relación binaria e inversa",
+          "contenido": "Ejemplos con divisibilidad, relaciones cotidianas y cálculo de $R^{-1}$:",
+          "lista": [
+            "Con $X = \\{2, 3, 4\\}$ e $Y = \\{3, 4, 5, 6, 7\\}$, la relación $R = \\{(x, y) : x \\text{ divide a } y\\}$ es $\\{(2, 4), (2, 6), (3, 3), (3, 6), (4, 4)\\}$.",
+            "Relación «amigo apoya equipo»: $(\\text{Andrea}, \\text{Athletic}), (\\text{Carlos}, \\text{Athletic}), (\\text{Carlos}, \\text{Real Madrid}), \\dots$"
+          ],
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "Práctica",
+              "enunciado": "Considera la relación $R$ de $X = \\{2, 3, 4\\}$ a $Y = \\{3, 4, 5, 6, 7\\}$ definida por $(x, y) \\in R$ si $x$ divide a $y$. Obtén $R$ y $R^{-1}$.",
+              "pasos": [
+                "Buscamos todos los pares $(x, y) \\in X \\times Y$ tales que $x$ divide a $y$: para $x = 2$ sirven $4$ y $6$; para $x = 3$ sirven $3$ y $6$; para $x = 4$ sirve $4$.",
+                "Por tanto, $R = \\{(2, 4), (2, 6), (3, 3), (3, 6), (4, 4)\\}$.",
+                "Invertimos las coordenadas de cada par $(x, y) \\mapsto (y, x)$ para obtener $R^{-1} \\subseteq Y \\times X$."
+              ],
+              "resultado": "$R = \\{(2, 4), (2, 6), (3, 3), (3, 6), (4, 4)\\}$ y $R^{-1} = \\{(4, 2), (6, 2), (3, 3), (6, 3), (4, 4)\\}$."
+            }
+          ]
+        },
+        {
+          "id": "u4-d8-tabla",
+          "tipo": "tabla",
+          "diapositiva": 8,
+          "titulo": "Propiedades de Relaciones (en un conjunto $X$)",
+          "contenido": "Definición formal de las cuatro propiedades fundamentales para una relación $R \\subseteq X \\times X$:",
+          "tabla": {
+            "encabezados": ["Propiedad", "Definición"],
+            "filas": [
+              { "celdas": ["**Reflexiva**", "$\\forall x \\in X,\\; (x, x) \\in R$, es decir $xRx$"] },
+              { "celdas": ["**Simétrica**", "$\\forall x, y \\in X,\\; xRy \\implies yRx$"] },
+              { "celdas": ["**Antisimétrica**", "$\\forall x, y \\in X,\\; xRy \\land yRx \\implies x = y$"] },
+              { "celdas": ["**Transitiva**", "$\\forall x, y, z \\in X,\\; xRy \\land yRz \\implies xRz$"] }
+            ]
+          }
+        },
+        {
+          "id": "u4-d8-ej1",
+          "tipo": "ejemplo",
+          "diapositiva": 8,
+          "titulo": "Ejemplo resuelto: relación $\\le$ en $X = \\{1, 2, 3, 4\\}$",
+          "contenido": "Consideramos $X = \\{1, 2, 3, 4\\}$ y $R = \\{(x, y) \\mid x \\le y\\}$:",
+          "lista": [
+            "**¿Reflexiva?** Sí, porque $x \\le x$ para todo $x \\in X$.",
+            "**¿Simétrica?** No, porque $1 \\le 2$ pero $2 \\not\\le 1$.",
+            "**¿Antisimétrica?** Sí, porque $x \\le y \\land y \\le x \\implies x = y$.",
+            "**¿Transitiva?** Sí, porque $x \\le y \\land y \\le z \\implies x \\le z$."
+          ]
+        },
+        {
+          "id": "u4-d8-ej2",
+          "tipo": "ejemplo",
+          "diapositiva": 8,
+          "titulo": "Ejemplo práctico: relación explícita en $X = \\{a, b, c, d\\}$",
+          "contenido": "Considera la relación $R = \\{(a, a), (b, c), (c, b), (d, d)\\}$ en $X = \\{a, b, c, d\\}$. ¿Es $R$ reflexiva, simétrica, antisimétrica y/o transitiva?",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "Análisis",
+              "enunciado": "Comprobar las cuatro propiedades para $R = \\{(a, a), (b, c), (c, b), (d, d)\\}$ en $X = \\{a, b, c, d\\}$.",
+              "pasos": [
+                "**Reflexiva: No.** Faltan los pares $(b, b)$ y $(c, c)$ en $R$.",
+                "**Simétrica: Sí.** Los pares $(a, a)$ y $(d, d)$ son su propio inverso, y los únicos pares no diagonales $(b, c)$ y $(c, b)$ están ambos en $R$.",
+                "**Antisimétrica: No.** Se cumple $(b, c) \\in R$ y $(c, b) \\in R$, pero $b \\neq c$.",
+                "**Transitiva: No.** Tenemos $(b, c) \\in R$ y $(c, b) \\in R$, pero $(b, b) \\notin R$ (y análogamente $(c, b), (b, c) \\in R$ pero $(c, c) \\notin R$)."
+              ],
+              "resultado": "Solo es **simétrica** (no reflexiva, no antisimétrica, no transitiva)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tipos-relaciones",
+      "titulo": "3. Orden Parcial, Orden Total y Relaciones de Equivalencia",
+      "diapositivas": "Diapositivas 9–12",
+      "resumen": "Clasificación de relaciones en orden parcial, orden total y relación de equivalencia, nociones de elementos comparables e incomparables, y partición en clases de equivalencia.",
+      "bloques": [
+        {
+          "id": "u4-d9-def",
+          "tipo": "definicion",
+          "diapositiva": 9,
+          "titulo": "Orden Parcial, Orden Total, Relación de Equivalencia y Clase de Equivalencia",
+          "contenido": "A partir de las propiedades básicas definimos los tres grandes tipos de relaciones sobre un conjunto $X$:",
+          "lista": [
+            "Un **orden parcial** es una relación **reflexiva, antisimétrica y transitiva**. Puede contener elementos incomparables (por ejemplo, «divide» en enteros positivos).",
+            "Un **orden total** es un orden parcial donde **todo** par de elementos es comparable (por ejemplo, «$\\le$» en enteros).",
+            "Una **relación de equivalencia** es una relación **reflexiva, simétrica y transitiva**. La comparabilidad no está definida; en cambio, los elementos se agrupan en **clases de equivalencia**."
+          ],
+          "formulaDestacada": "[a] = \\{x \\in X \\mid xRa\\}"
+        },
+        {
+          "id": "u4-d9-comp",
+          "tipo": "definicion",
+          "diapositiva": 9,
+          "titulo": "Notación $x \\preceq y$, Elementos Comparables e Incomparables",
+          "contenido": "Si $R$ es un orden parcial en un conjunto $X$, la notación $x \\preceq y$ a veces se usa para indicar que $(x, y) \\in R$.",
+          "lista": [
+            "**Comparables:** Si $x, y \\in X$ cumplen $x \\preceq y$ o $y \\preceq x$.",
+            "**Incomparables:** Si $x, y \\in X$ cumplen $x \\not\\preceq y$ y $y \\not\\preceq x$.",
+            "**Orden total:** Cuando cada par de elementos en $X$ es comparable."
+          ]
+        },
+        {
+          "id": "u4-d10-tabla",
+          "tipo": "tabla",
+          "diapositiva": 10,
+          "titulo": "Comparativa: Orden Parcial vs. Orden Total vs. Equivalencia",
+          "contenido": "Resumen de propiedades obligatorias y comparabilidad para cada tipo de relación:",
+          "tabla": {
+            "encabezados": ["Relación", "Reflex.", "Sim.", "Antisim.", "Transitiva", "Comparable"],
+            "filas": [
+              { "celdas": ["**Orden Parcial**", "✓", "—", "✓", "✓", "Algunos"] },
+              { "celdas": ["**Orden Total**", "✓", "—", "✓", "✓", "Todos"] },
+              { "celdas": ["**Equivalencia**", "✓", "✓", "—", "✓", "(N/A)"] }
+            ],
+            "compacta": true
+          }
+        },
+        {
+          "id": "u4-d10-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 10,
+          "titulo": "Ejemplos: Orden parcial no total vs. Orden total",
+          "contenido": "Comparación de dos órdenes clásicos en $\\mathbb{Z}^+$:",
+          "lista": [
+            "**Orden parcial pero no total:** $R$ en $\\mathbb{Z}^+$ definida por $xRy$ si $x$ divide a $y$. Es reflexiva, antisimétrica y transitiva (✓), pero no es total porque $2$ y $3$ son incomparables ($2 \\nmid 3$ y $3 \\nmid 2$).",
+            "**Orden total:** $R$ en $\\mathbb{Z}^+$ definida por $xRy$ si $x \\le y$. Es reflexiva, antisimétrica y transitiva (✓) y todo par de elementos es comparable (✓)."
+          ]
+        },
+        {
+          "id": "u4-d11-ej1",
+          "tipo": "ejemplo",
+          "diapositiva": 11,
+          "titulo": "Ejemplo: Relación de equivalencia y clases de equivalencia",
+          "contenido": "Una relación de equivalencia en $X = \\{1, 2, 3, 4, 5, 6\\}$ es $R = \\{(1, 1), (1, 3), (1, 5), (3, 1), (3, 3), (3, 5), (5, 1), (5, 3), (5, 5), (2, 2), (2, 6), (6, 2), (6, 6), (4, 4)\\}$. Sus clases de equivalencia particionan $X$ en tres subconjuntos disjuntos:",
+          "lista": [
+            "$[1] = [3] = [5] = \\{1, 3, 5\\}$",
+            "$[2] = [6] = \\{2, 6\\}$",
+            "$[4] = \\{4\\}$"
+          ]
+        },
+        {
+          "id": "u4-d11-ej2",
+          "tipo": "ejemplo",
+          "diapositiva": 11,
+          "titulo": "Ejemplo práctico: relación en conjunto unitario $X = \\{1\\}$",
+          "contenido": "Sea $X = \\{1\\}$. ¿Es $R = \\{(1, 1)\\}$ una relación de equivalencia?",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "Verificación",
+              "enunciado": "Comprobar si $R = \\{(1, 1)\\}$ en $X = \\{1\\}$ cumple reflexividad, simetría y transitividad.",
+              "pasos": [
+                "**Reflexiva:** El único elemento de $X$ es $1$, y $(1, 1) \\in R$. Sí.",
+                "**Simétrica:** El único par en $R$ es $(1, 1)$, y su inverso $(1, 1)$ pertenece a $R$. Sí.",
+                "**Transitiva:** Si $(x, y) \\in R$ y $(y, z) \\in R$, necesariamente $x = y = z = 1$, luego $(x, z) = (1, 1) \\in R$. Sí.",
+                "Su única clase de equivalencia es $[1] = \\{1\\}$."
+              ],
+              "resultado": "**Sí**, es una relación de equivalencia (con única clase $[1] = \\{1\\}$)."
+            }
+          ],
+          "referenciaEjercicio": "Ejercicios para hacer en clase/en casa: Ejercicios 3–6."
+        },
+        {
+          "id": "u4-d12-resumen",
+          "tipo": "nota",
+          "diapositiva": 12,
+          "titulo": "Resumen y puntos clave de la Unidad 4",
+          "contenido": "Síntesis final de los conceptos esenciales de Secuencias y Relaciones:",
+          "lista": [
+            "**Secuencias:** Funciones desde enteros; notación $s_n$; notación suma ($\\sum$) y producto ($\\prod$).",
+            "**Relaciones:** Subconjunto de $X \\times Y$; propiedades: reflexiva, simétrica, antisimétrica y transitiva.",
+            "**Tipos importantes:** Orden parcial (reflexivo, antisimétrico, transitivo); Orden total (orden parcial + todos los pares comparables); Equivalencia (reflexiva, simétrica, transitiva).",
+            "**Clases de equivalencia:** Particionan el conjunto en subconjuntos disjuntos de elementos relacionados."
+          ]
+        }
+      ]
+    }
+  ]
+}

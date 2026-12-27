@@ -1,0 +1,301 @@
+{
+  "unidadId": "unidad-5",
+  "titulo": "Unidad 5: Probabilidad discreta: Combinatoria (breve)",
+  "profesor": "Robert Monjo",
+  "fecha": "8 de diciembre de 2025",
+  "totalDiapositivas": 7,
+  "secciones": [
+    {
+      "id": "arbol-decisiones",
+      "titulo": "Guía rápida: Árbol de decisiones",
+      "diapositivas": "Diapositivas 5–6",
+      "resumen": "Esquema visual con las tres preguntas clave para identificar al instante si un problema es de permutaciones, variaciones o combinaciones (con o sin repetición).",
+      "bloques": [
+        {
+          "id": "u5-d5-arbol",
+          "tipo": "diagrama",
+          "diapositiva": 5,
+          "titulo": "Árbol de decisiones de combinatoria",
+          "contenido": "Antes de elegir una fórmula, responde siempre en orden a las tres preguntas clásicas: **¿Se usan todos los elementos?**, **¿Importa el orden?** y **¿Se permiten repeticiones?**. Pulsa sobre cualquier tarjeta del árbol para iluminar su recorrido o ábrelo en grande.",
+          "diagramaId": "arbol-combinatoria",
+          "referenciaEjercicio": "Ejercicios 1-7."
+        }
+      ]
+    },
+    {
+      "id": "sin-repeticion",
+      "titulo": "1. Permutaciones, Variaciones y Combinaciones (sin repetición)",
+      "diapositivas": "Diapositivas 1–3",
+      "resumen": "Conteo sin repetición: permutaciones y factorial, selecciones ordenadas (variaciones) y selecciones no ordenadas (combinaciones y triángulo de Pascal).",
+      "bloques": [
+        {
+          "id": "u5-d2-perm",
+          "tipo": "definicion",
+          "diapositiva": 2,
+          "titulo": "Permutaciones ($P$) y Factorial ($n!$)",
+          "contenido": "Las **permutaciones** $P(n)$ representan el número de formas de organizar $n$ elementos *distintos* (importa el orden y se usan todos los elementos). Recordar: para $n \\in \\mathbb{N}$, el **factorial** se define como $n! = n \\cdot (n - 1) \\cdots 1$, con el caso base $0! = 1$.",
+          "formulaDestacada": "P(n) = n!, \\qquad n! = n \\cdot (n - 1) \\cdots 1, \\quad 0! = 1"
+        },
+        {
+          "id": "u5-d2-ej-perm",
+          "tipo": "ejemplo",
+          "diapositiva": 2,
+          "titulo": "Ejemplo: Permutaciones de amigos en fila",
+          "contenido": "Colocar $4$ amigos en fila (importa el orden, se colocan los $4$ y no se repiten):",
+          "formulaDestacada": "P(4) = 4! = 4 \\cdot 3 \\cdot 2 \\cdot 1 = 24 \\text{ órdenes posibles}"
+        },
+        {
+          "id": "u5-d2-var",
+          "tipo": "definicion",
+          "diapositiva": 2,
+          "titulo": "Variaciones ($V$): opciones ordenadas",
+          "contenido": "Las **$k$-variaciones de $n$ elementos**, denotadas $V(n, k)$, dan el número de selecciones *ordenadas* de $k$ elementos elegidos entre $n$ elementos distintos (sin repetición).",
+          "formulaDestacada": "V(n, k) = \\frac{n!}{(n - k)!} = n \\cdot (n - 1) \\cdots (n - k + 1)"
+        },
+        {
+          "id": "u5-d2-ej-var",
+          "tipo": "ejemplo",
+          "diapositiva": 2,
+          "titulo": "Ejemplo: Podios de velocistas",
+          "contenido": "De $8$ velocistas, ¿cuáles son los podios posibles (oro, plata, bronce)? Importa el orden (no es lo mismo oro que plata) y un velocista no puede repetir puesto:",
+          "formulaDestacada": "V(8, 3) = \\frac{8!}{(8 - 3)!} = 8 \\cdot 7 \\cdot 6 = 336"
+        },
+        {
+          "id": "u5-d3-comb",
+          "tipo": "definicion",
+          "diapositiva": 3,
+          "titulo": "Combinaciones ($C$): selecciones no ordenadas",
+          "contenido": "Las **$k$-combinaciones de $n$ elementos**, denotadas $C(n, k)$ o $\\binom{n}{k}$, dan el número de selecciones *no ordenadas* de $k$ elementos de entre $n$ elementos distintos (sin repetición). Sus valores forman el **triángulo de Pascal**.",
+          "formulaDestacada": "C(n, k) = \\binom{n}{k} = \\frac{n!}{k!(n - k)!} \\quad \\text{(triángulo de Pascal)}"
+        },
+        {
+          "id": "u5-d3-ej-baloncesto",
+          "tipo": "ejemplo",
+          "diapositiva": 3,
+          "titulo": "Ejemplo: Alineaciones de baloncesto",
+          "contenido": "En un equipo de baloncesto con $20$ jugadores, el número de alineaciones distintas de $5$ jugadores (no importa el orden de selección y no se repiten jugadores) es:",
+          "formulaDestacada": "C(20, 5) = \\binom{20}{5} = \\frac{20!}{5!\\,15!} = 15\\,504"
+        },
+        {
+          "id": "u5-d3-ej-comite",
+          "tipo": "ejemplo",
+          "diapositiva": 3,
+          "titulo": "Ejemplo: Comités (subconjuntos) de $k$ miembros",
+          "contenido": "Calcula el número de comités (subconjuntos) con $k$ miembros que se pueden formar con $n$ personas (elementos).",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "Resolución:",
+              "enunciado": "Formar un comité (subconjunto) de $k$ personas elegidas entre $n$ personas disponibles.",
+              "pasos": [
+                "¿Importa el orden? **No**, porque un comité es un subconjunto de personas: cambiar el orden en que nombramos a sus miembros produce el mismo comité.",
+                "¿Se permiten repeticiones? **No**, una misma persona no puede ocupar dos plazas en el mismo comité.",
+                "Aplicamos directamente la fórmula de combinaciones sin repetición de $n$ elementos tomados de $k$ en $k$."
+              ],
+              "resultado": "$C(n, k) = \\binom{n}{k} = \\dfrac{n!}{k!(n - k)!}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "con-repeticion-resumen",
+      "titulo": "2. Conteo con Repeticiones y Tabla Resumen",
+      "diapositivas": "Diapositivas 4–5",
+      "resumen": "Permutaciones, variaciones y combinaciones cuando se permiten repeticiones, junto con el cuadro resumen completo de las seis fórmulas combinatorias.",
+      "bloques": [
+        {
+          "id": "u5-d4-tabla",
+          "tipo": "tabla",
+          "diapositiva": 4,
+          "titulo": "Conteo con repeticiones",
+          "contenido": "Cuando los elementos pueden repetirse, las tres familias combinatorias adoptan las siguientes expresiones (en permutaciones con repetición, $m = n_1 + n_2 + \\cdots + n_k$ es el total de elementos):",
+          "tabla": {
+            "encabezados": ["Tipo de problema", "¿Orden importa?", "Fórmula"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Permutaciones con repetición**",
+                  "Sí",
+                  "$PR(n_1, \\dots, n_k) = \\dfrac{m!}{n_1! \\cdots n_k!}$"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Variaciones con repetición**",
+                  "Sí",
+                  "$VR(n, k) = n^k$"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Combinaciones con repetición**",
+                  "No",
+                  "$CR(n, k) = \\dbinom{n + k - 1}{k}$"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "u5-d4-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 4,
+          "titulo": "Ejemplos oficiales de conteo con repeticiones",
+          "contenido": "Tres situaciones típicas que ilustran $PR$, $VR$ y $CR$:",
+          "lista": [
+            "**Permutaciones con repetición:** ¿Cuántos números de $9$ dígitos podemos construir con $1,1,1,1,2,2,2,3,3$? Se usan todos los $m = 9$ dígitos con multiplicidades $4, 3, 2$: $PR(4, 3, 2) = \\dfrac{9!}{4!\\,3!\\,2!} = 1\\,260$.",
+            "**Variaciones con repetición:** ¿Cuántos números de $4$ dígitos podemos construir con $0, 1, 2, \\dots, 8, 9$? Importa el orden y se pueden repetir dígitos ($n = 10, k = 4$): $VR(10, 4) = 10^4 = 10\\,000$.",
+            "**Combinaciones con repetición:** ¿Cuántas combinaciones de $8$ sabores de helado podemos asignar a $5$ amigos? No importa el orden y varios amigos pueden elegir el mismo sabor ($n = 8, k = 5$): $CR(8, 5) = \\binom{8 + 5 - 1}{5} = \\binom{12}{5} = 792$."
+          ]
+        },
+        {
+          "id": "u5-d5-reorganizar",
+          "tipo": "tabla",
+          "diapositiva": 5,
+          "titulo": "Resumen (I): Reorganizar todos los elementos (permutaciones)",
+          "contenido": "Cuando se utilizan **todos** los elementos disponibles y el orden importa:",
+          "tabla": {
+            "encabezados": ["¿Repeticiones?", "Fórmula"],
+            "compacta": true,
+            "filas": [
+              {
+                "celdas": ["**No**", "$P(n) = n!$"]
+              },
+              {
+                "celdas": ["**Sí**", "$PR(n_1, \\dots, n_k) = \\dfrac{m!}{n_1! \\cdots n_k!}$"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "u5-d5-seleccionar",
+          "tipo": "tabla",
+          "diapositiva": 5,
+          "titulo": "Resumen (II): Seleccionar $k$ elementos de una lista de $n$ elementos",
+          "contenido": "Matriz de decisión según si **importa el orden** y si **se permiten repeticiones**:",
+          "tabla": {
+            "encabezados": ["¿Se permiten repeticiones?", "¿Importa el orden? — Sí", "¿Importa el orden? — No"],
+            "filas": [
+              {
+                "celdas": [
+                  "**No** (sin repetición)",
+                  "$V(n, k) = \\dfrac{n!}{(n - k)!}$",
+                  "$C(n, k) = \\dbinom{n}{k}$"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Sí** (con repetición)",
+                  "$VR(n, k) = n^k$",
+                  "$CR(n, k) = \\dbinom{n + k - 1}{k}$"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "problemas-clasicos",
+      "titulo": "3. Regla de Decisión y Siete Problemas Clásicos",
+      "diapositivas": "Diapositivas 6–7",
+      "resumen": "Método de las tres preguntas clave para elegir la fórmula correcta y resolución de los siete problemas clásicos de combinatoria y probabilidad discreta.",
+      "bloques": [
+        {
+          "id": "u5-d6-recuerda",
+          "tipo": "nota",
+          "diapositiva": 6,
+          "titulo": "Recuerda: Las tres preguntas clave",
+          "contenido": "Ante cualquier problema de conteo, siempre pregunta: **¿Orden? ¿Repetición? ¿Todos los elementos?** Elige la fórmula combinatoria adecuada en función de las respuestas a estas tres preguntas.",
+          "referenciaEjercicio": "Ejercicios 1-7."
+        },
+        {
+          "id": "u5-d6-clasicos",
+          "tipo": "ejemplo",
+          "diapositiva": 6,
+          "titulo": "Los siete problemas clásicos de combinatoria",
+          "contenido": "Intenta identificar qué fórmula corresponde a cada uno de los siete problemas clásicos antes de revelar la solución rápida:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1.",
+              "enunciado": "¿Cuántas formas hay de ordenar las letras en «MISSISSIPPI»?",
+              "pasos": [
+                "Se usan todas las $m = 11$ letras y el orden importa, con letras repetidas: $1$ M, $4$ I, $4$ S y $2$ P.",
+                "Aplicamos permutaciones con repetición: $PR(1, 4, 4, 2) = \\dfrac{11!}{1!\\,4!\\,4!\\,2!}$."
+              ],
+              "resultado": "$34\\,650$ formas."
+            },
+            {
+              "etiqueta": "2.",
+              "enunciado": "Matrículas: $3$ letras (A–Z) seguidas de $3$ dígitos ($0$–$9$).",
+              "pasos": [
+                "Importa el orden y se permiten repeticiones en ambos bloques: $VR(26, 3) = 26^3$ para las letras y $VR(10, 3) = 10^3$ para los dígitos.",
+                "Multiplicamos ambos bloques independientes: $VR(26, 3) \\cdot VR(10, 3) = 26^3 \\cdot 10^3$."
+              ],
+              "resultado": "$17\\,576\\,000$ matrículas."
+            },
+            {
+              "etiqueta": "3.",
+              "enunciado": "Número de manos de póker (baraja de $52$ cartas, mano de $5$ cartas).",
+              "pasos": [
+                "No importa el orden en que se reciben las cartas y no hay cartas repetidas: combinaciones sin repetición $C(52, 5) = \\binom{52}{5}$.",
+                "Cualquier probabilidad específica de una jugada se obtiene dividiendo sus combinaciones deseadas entre este total."
+              ],
+              "resultado": "$\\binom{52}{5} = 2\\,598\\,960$ manos."
+            },
+            {
+              "etiqueta": "4.",
+              "enunciado": "Selecciones de comités con restricciones: por ejemplo, elegir $4$ personas con al menos $1$ mujer de un grupo de $10$ personas ($6$ mujeres y $4$ hombres).",
+              "pasos": [
+                "Calculamos por complemento: al total de comités de $4$ personas sin restricción, $\\binom{10}{4} = 210$, le restamos los comités formados únicamente por hombres (sin ninguna mujer), $\\binom{4}{4} = 1$.",
+                "Restamos: $\\binom{10}{4} - \\binom{4}{4} = 210 - 1 = 209$."
+              ],
+              "resultado": "$209$ comités."
+            },
+            {
+              "etiqueta": "5.",
+              "enunciado": "Distribuir $k$ regalos idénticos entre $n$ personas diferentes (permitiendo repeticiones).",
+              "pasos": [
+                "Los regalos son idénticos (no importa el orden) y una misma persona puede recibir varios regalos (se permiten repeticiones): son combinaciones con repetición de $n$ receptores elegidos $k$ veces, es decir, $CR(n, k) = \\binom{n + k - 1}{k}$.",
+                "[Nota de corrección] En las soluciones rápidas originales se intercambiaron los nombres de las variables ($n$ regalos idénticos y $k$ personas distintas, escribiendo $CR(n, k) = \\binom{n + k - 1}{n}$). Con la convención general de $CR(\\text{tipos}, \\text{objetos}) = \\binom{\\text{tipos} + \\text{objetos} - 1}{\\text{objetos}}$, si hay $n$ personas y $k$ regalos es $CR(n, k) = \\binom{n + k - 1}{k}$, y si hay $k$ personas y $n$ regalos es $CR(k, n) = \\binom{k + n - 1}{n}$."
+              ],
+              "resultado": "$CR(n, k) = \\binom{n + k - 1}{k}$ (para $k$ regalos idénticos y $n$ personas distintas)."
+            },
+            {
+              "etiqueta": "6.",
+              "enunciado": "Paradoja del cumpleaños: probabilidad de que al menos dos personas de un grupo de $k = 23$ compartan el mismo cumpleaños ($n = 365$ días).",
+              "pasos": [
+                "El total de asignaciones posibles de cumpleaños para $k$ personas es $VR(365, k) = 365^k$.",
+                "Las asignaciones sin ninguna coincidencia (todos en días distintos) son $V(365, k) = 365 \\cdot 364 \\cdots (365 - k + 1) = \\dfrac{365!}{(365 - k)!}$.",
+                "Por complemento, $\\text{Prob}(n = 365, k = 23) = 1 - \\dfrac{V(365, 23)}{VR(365, 23)} = 1 - \\dfrac{365!}{(365 - 23)! \\cdot 365^{23}} \\approx 0.507$."
+              ],
+              "resultado": "$\\approx 0.507$ (más del $50\\%$ con solo $23$ personas)."
+            },
+            {
+              "etiqueta": "7.",
+              "enunciado": "Programación de torneos round-robin: $n$ equipos, cada equipo juega contra todos los demás una sola vez.",
+              "pasos": [
+                "Cada partido único consiste en elegir $2$ equipos de entre los $n$ disponibles sin importar el orden ni repetir equipo.",
+                "Por tanto, el número total de partidos es $C(n, 2) = \\binom{n}{2} = \\dfrac{n(n - 1)}{2}$."
+              ],
+              "resultado": "$\\binom{n}{2} = \\dfrac{n(n - 1)}{2}$ partidos."
+            }
+          ]
+        },
+        {
+          "id": "u5-d7-aplicaciones",
+          "tipo": "nota",
+          "diapositiva": 7,
+          "titulo": "Fórmulas destacables: Paradoja del cumpleaños y Torneo round-robin",
+          "contenido": "Dos aplicaciones directas de las fórmulas de conteo en probabilidad discreta y programación de calendarios:",
+          "lista": [
+            "**Paradoja del cumpleaños:** Para $k$ personas y $n = 365$ días, la probabilidad de que al menos dos coincidan es $\\text{Prob}(n, k) = 1 - \\dfrac{V(n, k)}{VR(n, k)} = 1 - \\dfrac{365!}{(365 - k)!\\cdot 365^k}$. Para $k = 23$, resulta $\\approx 0.507$.",
+            "**Torneo round-robin:** Con $n$ equipos jugando todos contra todos una vez, el número de partidos es $\\binom{n}{2} = \\dfrac{n(n - 1)}{2}$."
+          ]
+        }
+      ]
+    }
+  ]
+}

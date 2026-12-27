@@ -1,0 +1,567 @@
+{
+  "unidadId": "unidad-6",
+  "titulo": "Ejercicios para hacer en clase — Unidad 6: Teoría de Grafos",
+  "ejercicios": [
+    {
+      "id": "u6-ej1",
+      "numero": 1,
+      "titulo": "Existencia de ciclo de Euler desde A hasta A",
+      "enunciadoGeneral": "Determina si cada uno de los siguientes grafos tiene un camino desde $A$ hasta $A$ que pase por cada arista exactamente una vez.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej1-a",
+          "letra": "(a)",
+          "enunciado": "Analiza el grafo (a) con vértices $A, B, C, D, E$.",
+          "diagramaGrafoId": "u6-ej1-a",
+          "pista": "Un recorrido de $A$ a $A$ pasando por cada arista exactamente una vez es un ciclo euleriano. Calcula el grado $\\delta(v)$ de los cinco vértices y aplica el Teorema de Euler.",
+          "solucionPasos": [
+            "Contamos las aristas incidentes en cada vértice: $\\delta(A) = 2$, $\\delta(B) = 4$, $\\delta(E) = 4$, $\\delta(C) = 3$ y $\\delta(D) = 3$.",
+            "Por el Teorema de Euler, un grafo conexo tiene un ciclo euleriano si y solo si **todos** sus vértices tienen grado par.",
+            "Como $C$ y $D$ tienen grado impar ($3$), el grafo no admite ningún ciclo euleriano desde $A$ hasta $A$ (solo admitiría un camino euleriano abierto entre $C$ y $D$)."
+          ],
+          "resultadoFinal": "**No** tiene un ciclo de Euler desde $A$ hasta $A$ (vértices impares: $C$ y $D$).",
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí tiene ciclo de Euler",
+            "etiquetaFalse": "No tiene ciclo de Euler"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej1-b",
+          "letra": "(b)",
+          "enunciado": "Analiza el grafo (b) con vértices $A, B, C, D$.",
+          "diagramaGrafoId": "u6-ej1-b",
+          "pista": "Comprueba la paridad del grado de los cuatro vértices $A, B, C, D$.",
+          "solucionPasos": [
+            "Calculamos los grados: $\\delta(A) = 2$, $\\delta(C) = 2$, $\\delta(B) = 3$ y $\\delta(D) = 3$.",
+            "Existen dos vértices de grado impar ($B$ y $D$), por lo que por el Teorema de Euler no existe un ciclo euleriano desde $A$ hasta $A$."
+          ],
+          "resultadoFinal": "**No** tiene un ciclo de Euler desde $A$ hasta $A$ (vértices impares: $B$ y $D$).",
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí tiene ciclo de Euler",
+            "etiquetaFalse": "No tiene ciclo de Euler"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej1-c",
+          "letra": "(c)",
+          "enunciado": "Analiza el grafo (c) con vértices $A, B, C, D, E, F$.",
+          "diagramaGrafoId": "u6-ej1-c",
+          "pista": "Cuenta cuántas aristas llegan a cada uno de los seis vértices y verifica si el grafo es conexo.",
+          "solucionPasos": [
+            "El grafo es conexo y los grados de sus vértices son: $\\delta(A) = 2$, $\\delta(B) = 4$, $\\delta(C) = 4$, $\\delta(D) = 4$, $\\delta(E) = 4$ y $\\delta(F) = 2$.",
+            "Como **todos** los vértices tienen grado par y el grafo es conexo, el Teorema de Euler garantiza que sí existe un ciclo euleriano desde $A$ hasta $A$.",
+            "Por ejemplo: $(A, B, C, D, E, B, D, F, E, C, A)$ recorre las $10$ aristas exactamente una vez."
+          ],
+          "resultadoFinal": "**Sí** tiene un ciclo de Euler desde $A$ hasta $A$ (todos los grados son pares).",
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí tiene ciclo de Euler",
+            "etiquetaFalse": "No tiene ciclo de Euler"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej2",
+      "numero": 2,
+      "titulo": "Clasificación de caminos y ciclos en un grafo con bucle",
+      "enunciadoGeneral": "Indica si los siguientes caminos en el grafo son un **camino simple**, un **ciclo** y/o un **ciclo simple**.",
+      "diagramaGrafoId": "u6-ej2",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej2-a",
+          "letra": "(a)",
+          "enunciado": "$(B, B)$.",
+          "pista": "Recuerda que en $B$ hay un bucle: $(B, B)$ recorre esa única arista (longitud $1$), empieza y termina en $B$, y repite el vértice $B$ únicamente al abrir y cerrar.",
+          "solucionPasos": [
+            "**Camino simple:** **No**, porque el vértice $B$ aparece repetido.",
+            "**Ciclo:** **Sí**, porque es un camino cerrado ($v_0 = v_1 = B$), tiene longitud $k = 1 \\ge 1$ (usa el bucle en $B$) y no repite ninguna arista.",
+            "**Ciclo simple:** **Sí**, porque es un ciclo que no repite vértices intermedios; únicamente coinciden origen y destino ($v_0 = v_1 = B$)."
+          ],
+          "resultadoFinal": "Camino simple: **No** · Ciclo: **Sí** · Ciclo simple: **Sí**.",
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Camino simple", "valorCorrecto": false },
+              { "etiqueta": "Ciclo", "valorCorrecto": true },
+              { "etiqueta": "Ciclo simple", "valorCorrecto": true }
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej2-b",
+          "letra": "(b)",
+          "enunciado": "$(E, D, C, B)$.",
+          "pista": "Comprueba si todos los vértices son distintos y si el vértice inicial coincide con el final.",
+          "solucionPasos": [
+            "**Camino simple:** **Sí**, los cuatro vértices $E, D, C, B$ son distintos y consecutivamente adyacentes.",
+            "**Ciclo:** **No**, porque no es cerrado ($E \\neq B$).",
+            "**Ciclo simple:** **No**, al no ser un ciclo."
+          ],
+          "resultadoFinal": "Camino simple: **Sí** · Ciclo: **No** · Ciclo simple: **No**.",
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Camino simple", "valorCorrecto": true },
+              { "etiqueta": "Ciclo", "valorCorrecto": false },
+              { "etiqueta": "Ciclo simple", "valorCorrecto": false }
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej2-c",
+          "letra": "(c)",
+          "enunciado": "$(B, C, D, E, B, B)$.",
+          "notaErrata": "En la hoja de enunciados aparece impreso $(B, C, D, E, B, D)$ por errata tipográfica (no existe arista directa entre $B$ y $D$ sin pasar por $C$). En las soluciones oficiales de clase se corrige a $(B, C, D, E, B, B)$, cerrando con el bucle en $B$.",
+          "pista": "Observa que el recorrido sale de $B$, da la vuelta $C \\to D \\to E \\to B$, y luego recorre el bucle $(B, B)$ sin repetir aristas, pero visitando $B$ como vértice intermedio.",
+          "solucionPasos": [
+            "**Camino simple:** **No**, porque repite el vértice $B$.",
+            "**Ciclo:** **Sí**, porque comienza y termina en $B$, tiene longitud $5$ y las cinco aristas $(B,C), (C,D), (D,E), (E,B)$ y el bucle $(B,B)$ son todas distintas.",
+            "**Ciclo simple:** **No**, porque visita el vértice $B$ como vértice intermedio antes del cierre final."
+          ],
+          "resultadoFinal": "Camino simple: **No** · Ciclo: **Sí** · Ciclo simple: **No**.",
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Camino simple", "valorCorrecto": false },
+              { "etiqueta": "Ciclo", "valorCorrecto": true },
+              { "etiqueta": "Ciclo simple", "valorCorrecto": false }
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej2-d",
+          "letra": "(d)",
+          "enunciado": "$(A, D, C, B, E)$.",
+          "pista": "Comprueba si se repite algún vértice y si empieza y termina en el mismo vértice.",
+          "solucionPasos": [
+            "**Camino simple:** **Sí**, los cinco vértices $A, D, C, B, E$ son distintos y cada par consecutivo está unido por una arista.",
+            "**Ciclo:** **No**, porque no es cerrado ($A \\neq E$).",
+            "**Ciclo simple:** **No**, al no ser un ciclo."
+          ],
+          "resultadoFinal": "Camino simple: **Sí** · Ciclo: **No** · Ciclo simple: **No**.",
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Camino simple", "valorCorrecto": true },
+              { "etiqueta": "Ciclo", "valorCorrecto": false },
+              { "etiqueta": "Ciclo simple", "valorCorrecto": false }
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej3",
+      "numero": 3,
+      "titulo": "Existencia y construcción de grafos a partir de grados",
+      "enunciadoGeneral": "Para cada una de las siguientes partes, dibuja un grafo que cumpla las propiedades requeridas o explica por qué no existe tal grafo.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej3-a",
+          "letra": "(a)",
+          "enunciado": "Seis vértices cada uno de grado $3$.",
+          "pista": "Comprueba primero el Teorema del Apretón de Manos ($\\sum \\delta(v) = 2m$). Si es par, piensa en el grafo bipartito completo $K_{3,3}$ o en un prisma triangular.",
+          "solucionPasos": [
+            "La suma de los grados es $6 \\times 3 = 18$, que es par ($m = 9$ aristas), y el número de vértices impares es $6$ (par).",
+            "Sí existe (incluso como grafo simple): por ejemplo, $K_{3,3}$ tiene $6$ vértices y cada uno tiene grado $3$, o bien un prisma triangular (dos triángulos paralelos unidos vértice a vértice)."
+          ],
+          "resultadoFinal": "**Sí existe** (por ejemplo, $K_{3,3}$ o un prisma triangular, con $9$ aristas).",
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí existe",
+            "etiquetaFalse": "No existe"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej3-b",
+          "letra": "(b)",
+          "enunciado": "Cinco vértices cada uno de grado $3$.",
+          "pista": "Aplica el Teorema del Apretón de Manos a la suma de los grados.",
+          "solucionPasos": [
+            "Si existiera un grafo con $5$ vértices de grado $3$, la suma de sus grados sería $\\sum_{v \\in V} \\delta(v) = 5 \\times 3 = 15$.",
+            "Por el Teorema del Apretón de Manos, $\\sum_{v \\in V} \\delta(v) = 2|E|$ debe ser siempre un número par (o equivalentemente, el número de vértices de grado impar debe ser par).",
+            "Como $15$ es impar ($2|E| = 15$ no tiene solución entera), no existe ningún grafo con esas características."
+          ],
+          "resultadoFinal": "**No existe** (contradice el Teorema del Apretón de Manos: $\\sum \\delta(v) = 15$ es impar).",
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí existe",
+            "etiquetaFalse": "No existe"
+          },
+          "pasosDemostracion": {
+            "titulo": "Probar que no existe un grafo con 5 vértices de grado 3",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos por contradicción que existe un grafo $G = (V, E)$ con $5$ vértices, todos de grado $3$.",
+              "Calculamos la suma de los grados de todos sus vértices: $\\sum_{v \\in V} \\delta(v) = 5 \\times 3 = 15$.",
+              "Por el Teorema del Apretón de Manos, $\\sum_{v \\in V} \\delta(v) = 2|E|$, que es siempre un número par.",
+              "Obtenemos $2|E| = 15$, lo cual es imposible porque $|E|$ debe ser un entero. Por tanto, no existe tal grafo."
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej3-c",
+          "letra": "(c)",
+          "enunciado": "Cuatro vértices con grados $1, 2, 3, 4$.",
+          "pista": "Observa que el enunciado NO exige que el grafo sea simple: se permiten bucles y aristas paralelas.",
+          "solucionPasos": [
+            "La suma de grados es $1 + 2 + 3 + 4 = 10$, que es par ($m = 5$ aristas).",
+            "Como el enunciado no exige que sea un grafo simple, **sí existe** usando un bucle: sobre $\\{v_1, v_2, v_3, v_4\\}$ tomamos las aristas $(v_1, v_3)$, $(v_2, v_3)$, $(v_2, v_4)$, $(v_3, v_4)$ y un bucle en $v_4$, lo que produce $\\delta(v_1) = 1$, $\\delta(v_2) = 2$, $\\delta(v_3) = 3$ y $\\delta(v_4) = 4$.",
+            "Observación: si se exigiera **grafo simple**, NO existiría porque con $n = 4$ vértices el grado máximo posible es $n - 1 = 3 < 4$."
+          ],
+          "resultadoFinal": "**Sí existe** (como grafo general con bucle o aristas paralelas; no existiría como grafo simple).",
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí existe",
+            "etiquetaFalse": "No existe"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej3-d",
+          "letra": "(d)",
+          "enunciado": "Grafo simple; seis vértices con grados $1, 2, 3, 4, 5, 5$.",
+          "pista": "En un grafo simple de $6$ vértices, un vértice de grado $5$ debe estar conectado a TODOS los demás vértices. ¿Qué pasa si hay DOS vértices de grado $5$?",
+          "solucionPasos": [
+            "Aunque la suma de grados es $1 + 2 + 3 + 4 + 5 + 5 = 20$ (par), el grafo debe ser **simple** (sin bucles ni aristas paralelas).",
+            "Con $n = 6$ vértices, cada vértice de grado $5$ debe ser adyacente a todos los otros $5$ vértices del grafo.",
+            "Al haber **dos** vértices de grado $5$, todos los demás vértices del grafo deben estar unidos al menos a esos dos vértices, por lo que el grado mínimo de cualquier vértice es al menos $2$.",
+            "Esto contradice la presencia de un vértice de grado $1$. Por tanto, tal grafo simple no existe."
+          ],
+          "resultadoFinal": "**No existe** (dos vértices de grado $5$ en un grafo simple de $6$ vértices impiden que exista un vértice de grado $1$).",
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí existe",
+            "etiquetaFalse": "No existe"
+          },
+          "pasosDemostracion": {
+            "titulo": "Probar que no existe grafo simple con grados 1, 2, 3, 4, 5, 5",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos que existe un grafo simple de $n = 6$ vértices con secuencia de grados $1, 2, 3, 4, 5, 5$.",
+              "Como el grafo es simple, un vértice de grado $5$ debe estar conectado exactamente a los otros $5$ vértices del grafo.",
+              "Al existir dos vértices distintos con grado $5$, cada uno de los cuatro vértices restantes es adyacente a ambos, luego tiene grado al menos $2$.",
+              "Esto contradice que exista un vértice de grado $1$. Por tanto, no existe ningún grafo simple con esa secuencia de grados."
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej3-e",
+          "letra": "(e)",
+          "enunciado": "Grafo simple; cinco vértices con grados $2, 3, 3, 4, 4$.",
+          "pista": "Conecta primero los dos vértices de grado $4$ a todos los demás vértices; después añade una arista entre los dos vértices que necesitan grado $3$.",
+          "solucionPasos": [
+            "La suma de grados es $2 + 3 + 3 + 4 + 4 = 16$ (par, $8$ aristas) y todos los grados cumplen $0 \\le \\delta(v) \\le 5 - 1 = 4$.",
+            "Construcción explícita sobre $\\{v_1, v_2, v_3, v_4, v_5\\}$: tomamos el grafo completo $K_5$ (donde todos tienen grado $4$) y eliminamos dos aristas incidentes en $v_1$, por ejemplo $(v_1, v_2)$ y $(v_1, v_3)$.",
+            "Los grados resultantes son: $\\delta(v_1) = 2$, $\\delta(v_2) = 3$, $\\delta(v_3) = 3$, $\\delta(v_4) = 4$ y $\\delta(v_5) = 4$."
+          ],
+          "resultadoFinal": "**Sí existe** (basta eliminar dos aristas incidentes en un mismo vértice de $K_5$, quedando $8$ aristas).",
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí existe",
+            "etiquetaFalse": "No existe"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej4",
+      "numero": 4,
+      "titulo": "Cálculo del grado de cada vértice",
+      "enunciadoGeneral": "Encuentra el grado de cada vértice para el siguiente grafo.",
+      "diagramaGrafoId": "u6-ej4",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej4-u",
+          "letra": "Único",
+          "enunciado": "Determina $\\delta(v_1)$, $\\delta(v_2)$, $\\delta(v_3)$, $\\delta(v_4)$ y $\\delta(v_5)$.",
+          "notaErrata": "En el PDF de soluciones oficiales de clase se imprimieron únicamente $\\delta(v_1)$ a $\\delta(v_4)$ omitiendo la línea de $\\delta(v_5)$. El grafo tiene cinco vértices (es el grafo completo $K_5$ dibujado con dos arcos exteriores $(v_1, v_5)$ y $(v_2, v_4)$), por lo que $\\delta(v_5) = 4$ también.",
+          "pista": "Sigue con cuidado los dos arcos exteriores curvos: el arco superior-derecho une $v_1$ con $v_5$, y el arco derecho-inferior une $v_2$ con $v_4$.",
+          "solucionPasos": [
+            "Identificamos todas las aristas del grafo: los cuatro lados del cuadrado $(v_1, v_2)$, $(v_2, v_5)$, $(v_5, v_4)$, $(v_4, v_1)$; las cuatro diagonales hacia el centro $(v_1, v_3)$, $(v_2, v_3)$, $(v_4, v_3)$, $(v_5, v_3)$; y los dos arcos curvos exteriores $(v_1, v_5)$ y $(v_2, v_4)$.",
+            "En total hay $10$ aristas: cada par de vértices está conectado por una arista (es $K_5$).",
+            "Por tanto: $\\delta(v_1) = 4$, $\\delta(v_2) = 4$, $\\delta(v_3) = 4$, $\\delta(v_4) = 4$ y $\\delta(v_5) = 4$."
+          ],
+          "resultadoFinal": "$\\delta(v_1) = 4$, $\\delta(v_2) = 4$, $\\delta(v_3) = 4$, $\\delta(v_4) = 4$, $\\delta(v_5) = 4$.",
+          "evaluacion": {
+            "tipo": "numeros_multiples",
+            "camposNumericos": [
+              { "etiqueta": "δ(v₁)", "valorCorrecto": 4 },
+              { "etiqueta": "δ(v₂)", "valorCorrecto": 4 },
+              { "etiqueta": "δ(v₃)", "valorCorrecto": 4 },
+              { "etiqueta": "δ(v₄)", "valorCorrecto": 4 },
+              { "etiqueta": "δ(v₅)", "valorCorrecto": 4 }
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej5",
+      "numero": 5,
+      "titulo": "Existencia y exhibición de ciclo de Euler",
+      "enunciadoGeneral": "Decide si este grafo tiene un ciclo de Euler. Si el grafo tiene un ciclo de Euler, exhibe uno.",
+      "diagramaGrafoId": "u6-ej4",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej5-u",
+          "letra": "Único",
+          "enunciado": "Justifica si el grafo admite un ciclo de Euler y, en caso afirmativo, escribe uno que recorra las $10$ aristas sin repetir ninguna.",
+          "pista": "Utiliza los grados calculados en el Ejercicio 4 junto con el Teorema de Euler. Para construir el ciclo, recorre primero el cuadrado exterior y luego enlaza las diagonales y los arcos curvos.",
+          "solucionPasos": [
+            "El grafo es conexo y, como vimos en el Ejercicio 4, todos sus vértices tienen grado par ($\\delta(v_1) = \\delta(v_2) = \\delta(v_3) = \\delta(v_4) = \\delta(v_5) = 4$).",
+            "Por el Teorema de Euler, el grafo **sí** posee un ciclo de Euler.",
+            "Un ciclo de Euler válido (recorriendo las $10$ aristas exactamente una vez y volviendo a $v_1$) es: $(v_1, v_2, v_5, v_4, v_1, v_3, v_2, v_4, v_3, v_5, v_1)$."
+          ],
+          "resultadoFinal": "**Sí** tiene ciclo de Euler; por ejemplo, $(v_1, v_2, v_5, v_4, v_1, v_3, v_2, v_4, v_3, v_5, v_1)$.",
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí tiene ciclo de Euler",
+            "etiquetaFalse": "No tiene ciclo de Euler"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej6",
+      "numero": 6,
+      "titulo": "Ciclo de Euler en grafos bipartitos completos $K_{m,n}$",
+      "enunciadoGeneral": "¿Cuándo el grafo bipartito completo $K_{m,n}$ contiene un ciclo de Euler?",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej6-u",
+          "letra": "Único",
+          "enunciado": "Determina y demuestra la condición necesaria y suficiente sobre $m$ y $n$ ($m, n \\ge 1$) para que $K_{m,n}$ contenga un ciclo de Euler.",
+          "pista": "Calcula cuál es el grado de los vértices de la partición $V_1$ (tamaño $m$) y de los de $V_2$ (tamaño $n$), y aplica el Teorema de Euler.",
+          "solucionPasos": [
+            "Por definición, $K_{m,n}$ ($m, n \\ge 1$) tiene dos subconjuntos independientes $V_1$ y $V_2$ con $|V_1| = m$ y $|V_2| = n$, y todas las aristas posibles entre $V_1$ y $V_2$.",
+            "Para $m, n \\ge 1$, el grafo $K_{m,n}$ es siempre conexo.",
+            "El grado de cada vértice $u \\in V_1$ es $\\delta(u) = n$, y el grado de cada vértice $w \\in V_2$ es $\\delta(w) = m$.",
+            "Por el Teorema de Euler, $K_{m,n}$ contiene un ciclo de Euler si y solo si todos sus vértices tienen grado par, es decir, si y solo si **$m$ y $n$ son ambos números enteros pares positivos** ($m, n \\in \\{2, 4, 6, \\dots\\}$)."
+          ],
+          "resultadoFinal": "$K_{m,n}$ contiene un ciclo de Euler si y solo si **$m$ y $n$ son ambos enteros pares positivos**.",
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          },
+          "pasosDemostracion": {
+            "titulo": "Caracterizar cuándo K_{m,n} contiene un ciclo de Euler",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "En $K_{m,n}$ ($m, n \\ge 1$), los vértices se particionan en $V_1$ ($|V_1| = m$) y $V_2$ ($|V_2| = n$) con todas las aristas entre ambos conjuntos, luego $K_{m,n}$ es conexo.",
+              "Cada vértice $u \\in V_1$ está conectado a los $n$ vértices de $V_2$, por lo que $\\delta(u) = n$; análogamente, cada $w \\in V_2$ tiene grado $\\delta(w) = m$.",
+              "Por el Teorema de Euler, un grafo conexo posee un ciclo de Euler si y solo si todos sus vértices tienen grado par.",
+              "Por tanto, $K_{m,n}$ tiene un ciclo de Euler si y solo si $m$ y $n$ son ambos enteros pares positivos."
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej7",
+      "numero": 7,
+      "titulo": "Demostración de camino euleriano entre $D$ y $E$",
+      "enunciadoGeneral": "Para el siguiente grafo, demuestra que existe un camino sin aristas repetidas desde $D$ hasta $E$ que contenga todas las aristas.",
+      "diagramaGrafoId": "u6-ej7",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej7-u",
+          "letra": "Único",
+          "enunciado": "Justifica mediante el Teorema de Euler la existencia de un camino euleriano de $D$ a $E$ (y comprueba si podría existir entre algún otro par de vértices).",
+          "pista": "Calcula los grados de los $10$ vértices desde $A$ hasta $J$ y verifica cuántos vértices tienen grado impar.",
+          "solucionPasos": [
+            "El grafo es conexo. Calculamos el grado de sus $10$ vértices: $\\delta(A) = 2$, $\\delta(B) = 4$, $\\delta(C) = 2$, $\\delta(D) = 5$, $\\delta(E) = 5$, $\\delta(F) = 2$, $\\delta(G) = 4$, $\\delta(H) = 4$, $\\delta(I) = 2$ y $\\delta(J) = 2$.",
+            "Observamos que $D$ y $E$ son **exactamente los dos únicos vértices de grado impar** del grafo.",
+            "Por el Teorema de Euler para caminos eulerianos, existe un camino sin aristas repetidas que recorre todas las aristas comenzando en $D$ y terminando en $E$.",
+            "Además, al ser $D$ y $E$ los únicos vértices de grado impar, no existe ningún otro par de vértices conectados por un camino euleriano."
+          ],
+          "resultadoFinal": "El grafo es conexo y $D, E$ son sus únicos dos vértices de grado impar ($5$); por el Teorema de Euler, existe un camino euleriano desde $D$ hasta $E$ (y no entre ningún otro par).",
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          },
+          "pasosDemostracion": {
+            "titulo": "Demostrar existencia de camino euleriano de D a E",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Comprobamos que el grafo es conexo y calculamos el grado de sus diez vértices.",
+              "Obtenemos grados pares en $A, B, C, F, G, H, I, J$ (grados $2$ o $4$) y grados impares únicamente en $\\delta(D) = 5$ y $\\delta(E) = 5$.",
+              "Por el Teorema de Euler, un grafo conexo tiene un camino euleriano abierto entre dos vértices si y solo si esos dos vértices son los únicos de grado impar.",
+              "Concluimos que existe un camino sin aristas repetidas desde $D$ hasta $E$ que contiene todas las aristas."
+            ]
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej8",
+      "numero": 8,
+      "titulo": "Ciclo hamiltoniano",
+      "enunciadoGeneral": "Determina si cada grafo contiene un ciclo hamiltoniano. Si hay un ciclo hamiltoniano, exhíbelo.",
+      "noHacer": true,
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej8-u",
+          "letra": "Único",
+          "enunciado": "Apartados (a) y (b): determinación de ciclos hamiltonianos.",
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "noHacer": true,
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej9",
+      "numero": 9,
+      "titulo": "Matrices de adyacencia de grafos",
+      "enunciadoGeneral": "Escribe las matrices de adyacencia para cada uno de los siguientes grafos (adoptando la convención oficial del curso: cada bucle en $v_i$ aporta $2$ a la entrada diagonal $a_{ii}$, para que la suma de cada fila sea igual a $\\delta(v_i)$).",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej9-a",
+          "letra": "(a)",
+          "enunciado": "Escribe la matriz de adyacencia $5 \\times 5$ ordenando los vértices como $(A, B, C, D, E)$.",
+          "diagramaGrafoId": "u6-ej9-a",
+          "pista": "El grafo es simple (sin bucles ni aristas paralelas): la diagonal es todo ceros y $a_{ij} = 1$ cuando hay arista entre el vértice $i$ y el vértice $j$.",
+          "solucionPasos": [
+            "Ordenamos filas y columnas como $(A, B, C, D, E)$.",
+            "Listamos las adyacencias: $A$ conecta con $B, C, D, E$; $B$ con $A, C$; $C$ con $A, B, D, E$; $D$ con $A, C, E$; $E$ con $A, C, D$.",
+            "Construimos la matriz simétrica $5 \\times 5$: $$A_{(a)} = \\begin{pmatrix} 0 & 1 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 & 0 \\\\ 1 & 1 & 0 & 1 & 1 \\\\ 1 & 0 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 1 & 0 \\end{pmatrix}$$"
+          ],
+          "resultadoFinal": "$$A_{(a)} = \\begin{pmatrix} 0 & 1 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 0 & 0 \\\\ 1 & 1 & 0 & 1 & 1 \\\\ 1 & 0 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 1 & 0 \\end{pmatrix}$$",
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u6-ej9-b",
+          "letra": "(b)",
+          "enunciado": "Escribe la matriz de adyacencia $7 \\times 7$ ordenando los vértices como $(A, B, C, D, E, F, G)$.",
+          "diagramaGrafoId": "u6-ej9-b",
+          "pista": "Fíjate bien en las dos aristas paralelas entre $A$ y $B$ (entrada $2$ en $(A,B)$ y $(B,A)$) y en los dos bucles en $C$ y $D$ (entrada $2$ en la diagonal para $C$ y para $D$).",
+          "solucionPasos": [
+            "Ordenamos filas y columnas como $(A, B, C, D, E, F, G)$.",
+            "Entre $A$ y $B$ hay $2$ aristas paralelas $\\implies a_{AB} = a_{BA} = 2$.",
+            "Hay un bucle en $C$ ($e_3$) y un bucle en $D$ ($e_5$). Con la convención oficial del curso, cada bucle aporta $2$ en la diagonal $\\implies a_{CC} = 2$ y $a_{DD} = 2$.",
+            "Las aristas simples restantes son $(B, C), (B, E), (C, E), (D, E), (D, G), (E, F), (F, G)$. Construimos la matriz $7 \\times 7$: $$A_{(b)} = \\begin{pmatrix} 0 & 2 & 0 & 0 & 0 & 0 & 0 \\\\ 2 & 0 & 1 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 2 & 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 2 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 1 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 0 & 1 & 0 & 1 \\\\ 0 & 0 & 0 & 1 & 0 & 1 & 0 \\end{pmatrix}$$"
+          ],
+          "resultadoFinal": "$$A_{(b)} = \\begin{pmatrix} 0 & 2 & 0 & 0 & 0 & 0 & 0 \\\\ 2 & 0 & 1 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 2 & 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 2 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 1 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 0 & 1 & 0 & 1 \\\\ 0 & 0 & 0 & 1 & 0 & 1 & 0 \\end{pmatrix}$$",
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej10",
+      "numero": 10,
+      "titulo": "Reconstrucción de un grafo desde su matriz de adyacencia",
+      "enunciadoGeneral": "Dibuja el grafo representado por la siguiente matriz de adyacencia: $$A = \\begin{pmatrix} 2 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 1 & 0 & 1 \\\\ 0 & 1 & 2 & 1 & 1 \\\\ 1 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 0 & 0 \\end{pmatrix}$$",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej10-u",
+          "letra": "Único",
+          "enunciado": "Etiqueta los cinco vértices como $v_1, v_2, v_3, v_4, v_5$ y dibuja en papel todas las aristas y bucles determinados por $A$.",
+          "pista": "Mira primero la diagonal principal ($a_{11} = 2$ y $a_{33} = 2$ indican un bucle en $v_1$ y un bucle en $v_3$) y luego lee el triángulo superior de la matriz para las aristas entre vértices distintos.",
+          "solucionPasos": [
+            "Como $A$ es $5 \\times 5$, el grafo tiene $5$ vértices: $v_1, v_2, v_3, v_4, v_5$.",
+            "Entradas diagonales: $a_{11} = 2$ indica **1 bucle en $v_1$** y $a_{33} = 2$ indica **1 bucle en $v_3$** ($a_{22} = a_{44} = a_{55} = 0$, sin bucles).",
+            "Leyendo las entradas por encima de la diagonal ($i < j$): $a_{14} = 1 \\implies (v_1, v_4)$; $a_{23} = 1 \\implies (v_2, v_3)$; $a_{25} = 1 \\implies (v_2, v_5)$; $a_{34} = 1 \\implies (v_3, v_4)$; $a_{35} = 1 \\implies (v_3, v_5)$.",
+            "Comprobación de grados (sumas por fila): $\\delta(v_1) = 3$, $\\delta(v_2) = 2$, $\\delta(v_3) = 5$, $\\delta(v_4) = 2$, $\\delta(v_5) = 2$ (suma $14 = 2 \\times 7$ aristas)."
+          ],
+          "diagramaGrafoSolucionId": "u6-ej10-sol",
+          "resultadoFinal": "Grafo con $5$ vértices, bucles en $v_1$ y $v_3$, y aristas $(v_1, v_4), (v_2, v_3), (v_2, v_5), (v_3, v_4), (v_3, v_5)$.",
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej11",
+      "numero": 11,
+      "titulo": "Isomorfismo de grafos (fuera del examen)",
+      "enunciadoGeneral": "Determina si los grafos $G_1$ y $G_2$ son isomorfos. Demuestra tu respuesta. *(Contenido de isomorfismos excluido del examen.)*",
+      "noHacer": true,
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej11-u",
+          "letra": "Único",
+          "enunciado": "Apartados (a) y (b): determinación de isomorfismo entre $G_1$ y $G_2$.",
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "noHacer": true,
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u6-ej12",
+      "numero": 12,
+      "titulo": "Apretón de manos y Fórmula de Euler en un grafo plano",
+      "enunciadoGeneral": "Un grafo conexo y plano tiene nueve vértices con grados $2, 2, 2, 3, 3, 3, 4, 4$ y $5$. ¿Cuántas aristas hay?",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u6-ej12-u",
+          "letra": "Único",
+          "enunciado": "Calcula el número total de aristas $e$ del grafo.",
+          "pista": "Aplica el Teorema del Apretón de Manos: la suma de todos los grados es igual a $2e$.",
+          "solucionPasos": [
+            "Aplicamos el Teorema del Apretón de Manos: $$2e = \\sum_{i=1}^{9} \\delta(v_i) = 2 + 2 + 2 + 3 + 3 + 3 + 4 + 4 + 5 = 28.$$",
+            "Despejando $e$: $e = \\dfrac{28}{2} = 14$ aristas.",
+            "*(Dato adicional de las soluciones de clase)* Como el grafo es conexo y plano con $v = 9$ y $e = 14$, por la Fórmula de Euler tendría además $f = e - v + 2 = 14 - 9 + 2 = 7$ caras."
+          ],
+          "resultadoFinal": "$e = 14$ aristas *(y por Fórmula de Euler, $f = 7$ caras)*.",
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 14,
+            "unidadTexto": "aristas"
+          },
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    }
+  ]
+}

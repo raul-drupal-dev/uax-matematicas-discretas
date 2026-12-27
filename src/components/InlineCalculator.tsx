@@ -7,9 +7,37 @@ interface InlineCalculatorProps {
 }
 
 /**
- * Evaluador aritmético seguro (descenso recursivo, sin eval ni Function).
- * Soporta +, -, *, /, paréntesis y decimales.
+ * Evaluador aritmético y combinatorio seguro (descenso recursivo, sin eval ni Function).
+ * Soporta +, -, *, /, ^, !, C (combinaciones nCk), V (variaciones nVk), paréntesis y decimales.
  */
+function calcularFactorial(n: number): number | null {
+  if (!Number.isInteger(n) || n < 0 || n > 170) return null;
+  let res = 1;
+  for (let i = 2; i <= n; i++) res *= i;
+  return Number.isFinite(res) ? res : null;
+}
+
+function calcularCombinaciones(n: number, k: number): number | null {
+  if (!Number.isInteger(n) || !Number.isInteger(k) || n < 0 || k < 0 || k > n) return null;
+  const r = Math.min(k, n - k);
+  let res = 1n;
+  for (let i = 1; i <= r; i++) {
+    res = (res * BigInt(n - r + i)) / BigInt(i);
+  }
+  const asNum = Number(res);
+  return Number.isFinite(asNum) ? asNum : null;
+}
+
+function calcularVariaciones(n: number, k: number): number | null {
+  if (!Number.isInteger(n) || !Number.isInteger(k) || n < 0 || k < 0 || k > n) return null;
+  let res = 1n;
+  for (let i = 0; i < k; i++) {
+    res *= BigInt(n - i);
+  }
+  const asNum = Number(res);
+  return Number.isFinite(asNum) ? asNum : null;
+}
+
 function evaluarExpresionSegura(expr: string): number | null {
   const limpia = expr
     .replace(/×/g, '*')
@@ -18,7 +46,7 @@ function evaluarExpresionSegura(expr: string): number | null {
     .replace(/,/g, '.')
     .replace(/\s+/g, '');
 
-  if (!limpia || !/^[0-9+\-*/().]+$/.test(limpia)) return null;
+  if (!limpia || !/^[0-9+\-*/^!CV().]+$/.test(limpia)) return null;
 
   let pos = 0;
 
@@ -38,11 +66,11 @@ function evaluarExpresionSegura(expr: string): number | null {
   }
 
   function parseTerm(): number | null {
-    let val = parseFactor();
+    let val = parseUnary();
     if (val === null) return null;
     while (peek() === '*' || peek() === '/') {
       const op = consume();
-      const right = parseFactor();
+      const right = parseUnary();
       if (right === null) return null;
       if (op === '/') {
         if (right === 0) return null;
@@ -54,16 +82,60 @@ function evaluarExpresionSegura(expr: string): number | null {
     return val;
   }
 
-  function parseFactor(): number | null {
+  function parseUnary(): number | null {
     if (peek() === '+') {
       consume();
-      return parseFactor();
+      return parseUnary();
     }
     if (peek() === '-') {
       consume();
-      const v = parseFactor();
+      const v = parseUnary();
       return v === null ? null : -v;
     }
+    return parsePower();
+  }
+
+  function parsePower(): number | null {
+    const base = parseCombinatoric();
+    if (base === null) return null;
+    if (peek() === '^') {
+      consume();
+      const exp = parseUnary();
+      if (exp === null) return null;
+      const val = Math.pow(base, exp);
+      return Number.isFinite(val) ? val : null;
+    }
+    return base;
+  }
+
+  function parseCombinatoric(): number | null {
+    let left = parsePostfix();
+    if (left === null) return null;
+    while (peek() === 'C' || peek() === 'V') {
+      const op = consume();
+      const right = parsePostfix();
+      if (right === null) return null;
+      left =
+        op === 'C'
+          ? calcularCombinaciones(left, right)
+          : calcularVariaciones(left, right);
+      if (left === null) return null;
+    }
+    return left;
+  }
+
+  function parsePostfix(): number | null {
+    let val = parsePrimary();
+    if (val === null) return null;
+    while (peek() === '!') {
+      consume();
+      val = calcularFactorial(val);
+      if (val === null) return null;
+    }
+    return val;
+  }
+
+  function parsePrimary(): number | null {
     if (peek() === '(') {
       consume();
       const v = parseExpr();
@@ -89,7 +161,10 @@ function evaluarExpresionSegura(expr: string): number | null {
 }
 
 function formatearNumero(n: number): string {
-  const redondeado = Math.round(n * 1e10) / 1e10;
+  if (Number.isInteger(n) && Math.abs(n) <= Number.MAX_SAFE_INTEGER) {
+    return String(n);
+  }
+  const redondeado = Math.round(n * 1e8) / 1e8;
   return String(redondeado);
 }
 
@@ -139,9 +214,15 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
     accion: () => void;
     variante?: 'op' | 'igual' | 'limpiar' | 'num';
     ariaLabel?: string;
+    title?: string;
     icono?: React.ReactNode;
   }> = [
-    { label: 'C', accion: limpiar, variante: 'limpiar' },
+    { label: 'xʸ', accion: () => agregar('^'), variante: 'op', ariaLabel: 'Potencia', title: 'Potencia (ej. 8^5)' },
+    { label: 'n!', accion: () => agregar('!'), variante: 'op', ariaLabel: 'Factorial', title: 'Factorial (ej. 8!)' },
+    { label: 'nCk', accion: () => agregar('C'), variante: 'op', ariaLabel: 'Combinaciones nCk', title: 'Combinaciones sin repetición (ej. 39C6)' },
+    { label: 'nVk', accion: () => agregar('V'), variante: 'op', ariaLabel: 'Variaciones nVk', title: 'Variaciones sin repetición (ej. 8V5)' },
+
+    { label: 'C', accion: limpiar, variante: 'limpiar', ariaLabel: 'Limpiar calculadora' },
     { label: '(', accion: () => agregar('('), variante: 'op' },
     { label: ')', accion: () => agregar(')'), variante: 'op' },
     {
@@ -228,6 +309,7 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
               type="button"
               onClick={btn.accion}
               aria-label={btn.ariaLabel ?? btn.label}
+              title={btn.title}
               className={`h-9 rounded-lg border text-sm font-mono font-semibold flex items-center justify-center transition-colors cursor-pointer select-none ${cls}`}
             >
               {btn.icono ?? btn.label}

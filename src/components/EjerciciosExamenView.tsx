@@ -16,12 +16,20 @@ import {
   FastForward,
   Delete,
   Eraser,
+  BookOpen,
+  GitBranch,
 } from 'lucide-react';
 import { ApartadoEjercicio, EjercicioClase, ProgresoUsuario } from '../types';
-import { MathText } from './MathText';
+import { MathText, MathFormula } from './MathText';
 import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
 import { VennThreeSetsDiagram, VennExamDiagram } from './SvgDiagrams';
+import { ExerciseGraphDiagram } from './GraphDiagrams';
 import { InlineCalculator } from './InlineCalculator';
+import {
+  CombinatoricsFormulasPanel,
+  CombinatoricsTreeModal,
+  obtenerGuiaCombinatoria,
+} from './CombinatoricsHelper';
 import {
   RespuestaExamenUsuario,
   ResultadoValidacion,
@@ -93,6 +101,8 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
   const [sesionGuardada, setSesionGuardada] = useState(false);
   const [expandidosResumen, setExpandidosResumen] = useState<Record<string, boolean>>({});
   const [desgloseAbierto, setDesgloseAbierto] = useState<Record<string, boolean>>({});
+  const [mostrarFormulasComb, setMostrarFormulasComb] = useState(false);
+  const [modalArbolCombAbierto, setModalArbolCombAbierto] = useState(false);
 
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
 
@@ -108,9 +118,13 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
   }, [ejerciciosElegidos, idsDisponibles, ejerciciosDisponibles]);
 
   const todosLosItemsDisponibles = useMemo<ItemExamen[]>(() => {
-    return ejerciciosDisponibles.flatMap((ejercicio) =>
-      ejercicio.apartados.map((apartado) => ({ ejercicio, apartado }))
-    );
+    return ejerciciosDisponibles
+      .filter((ejercicio) => !ejercicio.noHacer)
+      .flatMap((ejercicio) =>
+        ejercicio.apartados
+          .filter((apartado) => !apartado.noHacer)
+          .map((apartado) => ({ ejercicio, apartado }))
+      );
   }, [ejerciciosDisponibles]);
 
   const itemsCandidatos = useMemo<ItemExamen[]>(() => {
@@ -160,6 +174,8 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
     setSesionGuardada(false);
     setExpandidosResumen({});
     setDesgloseAbierto({});
+    setMostrarFormulasComb(false);
+    setModalArbolCombAbierto(false);
     setFase('en_curso');
   };
 
@@ -859,6 +875,67 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
 
                 {abierto && (
                   <div className="px-4 pb-5 pt-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-4">
+                    {item.apartado.evaluacion?.clasificacionCombinatoria && (
+                      <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-2 text-xs">
+                        <p className="font-semibold text-slate-700 dark:text-slate-300">
+                          Clasificación combinatoria (3 preguntas clave)
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          {(
+                            [
+                              {
+                                key: 'usanTodos',
+                                label: '¿Se usan todos?',
+                                esperado:
+                                  item.apartado.evaluacion.clasificacionCombinatoria.usanTodos,
+                              },
+                              {
+                                key: 'importaOrden',
+                                label: '¿Importa el orden?',
+                                esperado:
+                                  item.apartado.evaluacion.clasificacionCombinatoria.importaOrden,
+                              },
+                              {
+                                key: 'hayRepeticion',
+                                label: '¿Hay repetición?',
+                                esperado:
+                                  item.apartado.evaluacion.clasificacionCombinatoria.hayRepeticion,
+                              },
+                            ] as const
+                          ).map((q) => {
+                            const marcado =
+                              respuestas[item.apartado.id]?.clasificacionCombinatoria?.[q.key];
+                            const ok = marcado === q.esperado;
+                            return (
+                              <div
+                                key={q.key}
+                                className={`px-2.5 py-2 rounded-md border flex items-center justify-between gap-2 ${
+                                  omitido
+                                    ? 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                                    : ok
+                                      ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/25 text-emerald-900 dark:text-emerald-200'
+                                      : 'border-rose-300 dark:border-rose-800 bg-rose-50/60 dark:bg-rose-950/25 text-rose-900 dark:text-rose-200'
+                                }`}
+                              >
+                                <span className="font-medium">{q.label}</span>
+                                <span className="font-mono font-semibold shrink-0">
+                                  {q.esperado ? 'Sí' : 'No'}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        {item.apartado.evaluacion.clasificacionCombinatoria.formulaEsperada && (
+                          <div className="text-slate-700 dark:text-slate-300 pt-1">
+                            <MathText
+                              text={
+                                item.apartado.evaluacion.clasificacionCombinatoria.formulaEsperada
+                              }
+                            />
+                          </div>
+                        )}
+                      </div>
+                    )}
                     <ol className="list-decimal pl-5 space-y-1.5 text-sm text-slate-800 dark:text-slate-200">
                       {item.apartado.solucionPasos.map((paso, pIdx) => (
                         <li key={pIdx} className="leading-relaxed">
@@ -1160,10 +1237,53 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
               <VennExamDiagram preset={ejercicio.diagramaVennId} />
             </div>
           )}
+
+          {ejercicio.diagramaGrafoId && (
+            <div className="pt-2">
+              <ExerciseGraphDiagram id={ejercicio.diagramaGrafoId} />
+            </div>
+          )}
         </div>
 
         {/* Pregunta del apartado y zona de respuesta (+ calculadora lateral en ejercicios numéricos) */}
         <div className="p-5 md:p-6 space-y-5">
+          {/* Barra de apoyos permitidos en Combinatoria (Unidad 5): Formulario + Árbol en modal */}
+          {(ev.clasificacionCombinatoria || ejercicio.unidadId === 'unidad-5') && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Apoyos de combinatoria disponibles en el examen
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setMostrarFormulasComb((v) => !v)}
+                    aria-expanded={mostrarFormulasComb}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+                      mostrarFormulasComb
+                        ? 'border-sky-600 bg-sky-600 text-white hover:bg-sky-500'
+                        : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-sky-500 hover:text-sky-700 dark:hover:text-sky-300'
+                    }`}
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>{mostrarFormulasComb ? 'Ocultar fórmulas' : 'Ver fórmulas'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setModalArbolCombAbierto(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-sky-500 hover:text-sky-700 dark:hover:text-sky-300 transition-colors cursor-pointer"
+                  >
+                    <GitBranch className="w-3.5 h-3.5" />
+                    <span>Árbol de decisiones</span>
+                  </button>
+                </div>
+              </div>
+
+              {mostrarFormulasComb && <CombinatoricsFormulasPanel />}
+            </div>
+          )}
+
           <div
             className={
               ev.tipo === 'numero' || ev.tipo === 'numeros_multiples'
@@ -1175,6 +1295,237 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
               <div className="text-base md:text-lg font-medium text-slate-950 dark:text-slate-50 leading-relaxed">
                 <MathText text={apartado.enunciado} />
               </div>
+
+              {apartado.diagramaGrafoId && (
+                <div>
+                  <ExerciseGraphDiagram id={apartado.diagramaGrafoId} />
+                </div>
+              )}
+
+              {/* === PASO 1: CLASIFICACIÓN COMBINATORIA (3 PREGUNTAS SÍ/NO) === */}
+              {ev.clasificacionCombinatoria && (() => {
+                const clasifEsperada = ev.clasificacionCombinatoria;
+                const clasifUsr = respActual.clasificacionCombinatoria ?? {};
+                const ordenDesactivado = clasifUsr.usanTodos === true;
+                const preguntasComb = [
+                  {
+                    key: 'usanTodos' as const,
+                    pregunta: '1. ¿Se usan todos los elementos?',
+                    ayuda: 'k = n (se reorganiza todo el conjunto)',
+                    esperado: clasifEsperada.usanTodos,
+                  },
+                  {
+                    key: 'importaOrden' as const,
+                    pregunta: '2. ¿Importa el orden?',
+                    ayuda: 'Cambiar el orden produce un resultado distinto',
+                    esperado: clasifEsperada.importaOrden,
+                  },
+                  {
+                    key: 'hayRepeticion' as const,
+                    pregunta: '3. ¿Hay repetición?',
+                    ayuda: 'Un mismo elemento o opción puede repetirse',
+                    esperado: clasifEsperada.hayRepeticion,
+                  },
+                ];
+
+                const preguntasActivas = ordenDesactivado
+                  ? preguntasComb.filter((q) => q.key !== 'importaOrden')
+                  : preguntasComb;
+                const respondidas = preguntasActivas.filter(
+                  (q) => typeof clasifUsr[q.key] === 'boolean'
+                ).length;
+
+                const marcarClasif = (
+                  campo: 'usanTodos' | 'importaOrden' | 'hayRepeticion',
+                  valor: boolean
+                ) => {
+                  const next = {
+                    ...clasifUsr,
+                    [campo]: valor,
+                  };
+                  if (campo === 'usanTodos' && valor === true) {
+                    next.importaOrden = null;
+                  }
+                  actualizarRespuesta(apartado.id, {
+                    clasificacionCombinatoria: next,
+                  });
+                };
+
+                const guiaLive =
+                  !bloqueado &&
+                  typeof clasifUsr.usanTodos === 'boolean' &&
+                  typeof clasifUsr.hayRepeticion === 'boolean'
+                    ? obtenerGuiaCombinatoria(
+                        clasifUsr.usanTodos,
+                        clasifUsr.importaOrden,
+                        clasifUsr.hayRepeticion
+                      )
+                    : null;
+
+                return (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 p-4 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                        Paso 1 · Clasifica el problema
+                      </p>
+                      <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                        {respondidas}/{preguntasActivas.length} respondidas
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      {preguntasComb.map((q) => {
+                        const esOrdenOmitida = q.key === 'importaOrden' && ordenDesactivado;
+                        const selActual = esOrdenOmitida ? null : clasifUsr[q.key] ?? null;
+                        const acierto =
+                          bloqueado &&
+                          !(esOrdenOmitida && !clasifEsperada.usanTodos) &&
+                          (esOrdenOmitida ? clasifEsperada.usanTodos : selActual === q.esperado);
+                        const fallo =
+                          bloqueado &&
+                          !esOrdenOmitida &&
+                          selActual !== q.esperado;
+                        const ordenNoRespondidaPorErrorEnTodos =
+                          bloqueado && esOrdenOmitida && !clasifEsperada.usanTodos;
+
+                        const filaEstilo = esOrdenOmitida && !bloqueado
+                          ? 'border-slate-200/80 dark:border-slate-800/80 bg-slate-100/70 dark:bg-slate-900/50 opacity-60'
+                          : ordenNoRespondidaPorErrorEnTodos
+                            ? 'border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900/60'
+                            : acierto
+                              ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/25'
+                              : fallo
+                                ? 'border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/25'
+                                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
+
+                        const disabledFila = bloqueado || esOrdenOmitida;
+
+                        return (
+                          <div
+                            key={q.key}
+                            className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border transition-colors ${filaEstilo}`}
+                          >
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5 text-sm font-medium text-slate-900 dark:text-slate-100">
+                                {acierto && (
+                                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                                )}
+                                {fallo && (
+                                  <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                                )}
+                                <span
+                                  className={
+                                    esOrdenOmitida && !bloqueado
+                                      ? 'line-through decoration-slate-400 dark:decoration-slate-500 text-slate-500 dark:text-slate-400'
+                                      : ''
+                                  }
+                                >
+                                  {q.pregunta}
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                {esOrdenOmitida && !bloqueado
+                                  ? 'Desactivada: al usar todos los elementos son permutaciones (solo decide si hay repetición).'
+                                  : ordenNoRespondidaPorErrorEnTodos
+                                    ? `En este ejercicio no se usaban todos; la respuesta correcta aquí era ${
+                                        q.esperado ? 'Sí' : 'No'
+                                      }.`
+                                    : fallo
+                                      ? `Respuesta correcta: ${q.esperado ? 'Sí' : 'No'} · ${q.ayuda}`
+                                      : q.ayuda}
+                              </p>
+                            </div>
+
+                            <div className="inline-flex items-center gap-1.5 shrink-0">
+                              {[
+                                { val: true, label: 'Sí' },
+                                { val: false, label: 'No' },
+                              ].map((btn) => {
+                                const elegido = selActual === btn.val;
+                                let cls =
+                                  'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-slate-500';
+                                if (esOrdenOmitida && !bloqueado) {
+                                  cls =
+                                    'border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-400 dark:text-slate-600';
+                                } else if (bloqueado) {
+                                  if (btn.val === q.esperado && !(esOrdenOmitida && clasifEsperada.usanTodos)) {
+                                    cls =
+                                      'border-emerald-600 bg-emerald-600 text-white font-semibold';
+                                  } else if (elegido && btn.val !== q.esperado) {
+                                    cls = 'border-rose-600 bg-rose-600 text-white font-semibold';
+                                  } else {
+                                    cls =
+                                      'border-slate-200 dark:border-slate-800 text-slate-400 opacity-45';
+                                  }
+                                } else if (elegido) {
+                                  cls = 'border-sky-600 bg-sky-600 text-white font-semibold';
+                                }
+
+                                return (
+                                  <button
+                                    key={btn.label}
+                                    type="button"
+                                    disabled={disabledFila}
+                                    onClick={() => marcarClasif(q.key, btn.val)}
+                                    className={`min-w-12 px-3 py-1.5 rounded-md border text-xs transition-colors ${cls} ${
+                                      disabledFila ? 'cursor-not-allowed' : 'cursor-pointer'
+                                    }`}
+                                  >
+                                    {btn.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Guía en vivo basada únicamente en las respuestas seleccionadas (antes de corregir) */}
+                    {guiaLive && (
+                      <div className="rounded-lg border border-sky-200/90 dark:border-sky-800/80 bg-sky-50/75 dark:bg-sky-950/35 px-3.5 py-3">
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                          <div className="space-y-0.5">
+                            <p className="text-[11px] font-medium text-sky-700 dark:text-sky-400">
+                              Guía según tu selección
+                            </p>
+                            <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                              {guiaLive.nombre}
+                            </p>
+                          </div>
+                          <div className="px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-sky-200/80 dark:border-sky-800/70 text-slate-900 dark:text-slate-100 text-sm overflow-x-auto">
+                            <MathFormula formula={guiaLive.formulaLatex} />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {bloqueado && (clasifEsperada.formulaEsperada || clasifEsperada.notaAclaratoria) && (
+                      <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+                        {clasifEsperada.formulaEsperada && (
+                          <div className="font-medium text-slate-800 dark:text-slate-200">
+                            <MathText text={clasifEsperada.formulaEsperada} />
+                          </div>
+                        )}
+                        {clasifEsperada.notaAclaratoria && (
+                          <div className="flex items-start gap-1.5 text-slate-600 dark:text-slate-400">
+                            <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-sky-600 dark:text-sky-400" />
+                            <span className="leading-relaxed">
+                              <MathText text={clasifEsperada.notaAclaratoria} />
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
+              {ev.clasificacionCombinatoria && (
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  Paso 2 · Calcula el resultado numérico
+                </p>
+              )}
 
           {/* === INPUT: BOOLEANO (V/F o Sí/No) === */}
           {ev.tipo === 'booleano' && (
@@ -1703,6 +2054,84 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
             );
           })()}
 
+          {/* === INPUT: PROPIEDADES MÚLTIPLES (SÍ / NO POR PROPIEDAD) === */}
+          {ev.tipo === 'propiedades_multiples' && ev.propiedades && ev.propiedades.length > 0 && (
+            <div className="space-y-3">
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                Marca Sí o No para cada propiedad o clasificación de la relación:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {ev.propiedades.map((prop, pIdx) => {
+                  const selActual = respActual.propiedadesSeleccion?.[pIdx] ?? null;
+                  const bien = bloqueado && selActual === prop.valorCorrecto;
+                  const mal = bloqueado && selActual !== prop.valorCorrecto;
+
+                  const cardBorder = bien
+                    ? 'border-emerald-400 dark:border-emerald-700 bg-emerald-50/50 dark:bg-emerald-950/25'
+                    : mal
+                      ? 'border-rose-400 dark:border-rose-700 bg-rose-50/55 dark:bg-rose-950/25'
+                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40';
+
+                  const marcarPropiedad = (valor: boolean) => {
+                    const actual = Array.from(
+                      { length: ev.propiedades!.length },
+                      (_, i) => respActual.propiedadesSeleccion?.[i] ?? null
+                    );
+                    actual[pIdx] = valor;
+                    actualizarRespuesta(apartado.id, { propiedadesSeleccion: actual });
+                  };
+
+                  return (
+                    <div
+                      key={prop.etiqueta}
+                      className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border transition-colors ${cardBorder}`}
+                    >
+                      <span className="text-xs md:text-sm font-medium text-slate-800 dark:text-slate-200">
+                        {prop.etiqueta}
+                      </span>
+                      <div className="inline-flex items-center gap-1.5 shrink-0">
+                        {[
+                          { val: true, label: 'Sí' },
+                          { val: false, label: 'No' },
+                        ].map((btn) => {
+                          const elegido = selActual === btn.val;
+                          let cls =
+                            'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-500';
+                          if (bloqueado) {
+                            if (btn.val === prop.valorCorrecto) {
+                              cls = 'border-emerald-600 bg-emerald-600 text-white font-semibold';
+                            } else if (elegido && btn.val !== prop.valorCorrecto) {
+                              cls = 'border-rose-600 bg-rose-600 text-white font-semibold';
+                            } else {
+                              cls =
+                                'border-slate-200 dark:border-slate-800 text-slate-400 opacity-45';
+                            }
+                          } else if (elegido) {
+                            cls = 'border-sky-600 bg-sky-600 text-white font-semibold';
+                          }
+
+                          return (
+                            <button
+                              key={btn.label}
+                              type="button"
+                              disabled={bloqueado}
+                              onClick={() => marcarPropiedad(btn.val)}
+                              className={`px-3 py-1 rounded-md border text-xs transition-colors ${cls} ${
+                                bloqueado ? 'cursor-default' : 'cursor-pointer'
+                              }`}
+                            >
+                              {btn.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* === INPUT: AUTOEVALUACIÓN EN PAPEL (Opción A) === */}
           {ev.tipo === 'autoevaluacion' && (
             <div className="space-y-4">
@@ -1964,6 +2393,12 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                       <VennThreeSetsDiagram preset={ejercicio.diagramaVennId} />
                     </div>
                   )}
+
+                  {apartado.diagramaGrafoSolucionId && (
+                    <div className="pt-2">
+                      <ExerciseGraphDiagram id={apartado.diagramaGrafoSolucionId} />
+                    </div>
+                  )}
                 </div>
 
                 {/* Botones de autocorrección honesta (solo para autoevaluacion tras mostrar solución) */}
@@ -2079,6 +2514,11 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
           </div>
         </div>
       </article>
+
+      <CombinatoricsTreeModal
+        open={modalArbolCombAbierto}
+        onClose={() => setModalArbolCombAbierto(false)}
+      />
     </div>
   );
 };

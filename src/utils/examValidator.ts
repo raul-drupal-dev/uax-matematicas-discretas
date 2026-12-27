@@ -1,5 +1,11 @@
 import { EvaluacionApartado } from '../types';
 
+export interface RespuestaClasificacionCombinatoria {
+  usanTodos?: boolean | null;
+  importaOrden?: boolean | null;
+  hayRepeticion?: boolean | null;
+}
+
 export interface RespuestaExamenUsuario {
   booleano?: boolean | null;
   numero?: string;
@@ -11,6 +17,8 @@ export interface RespuestaExamenUsuario {
   expresionTexto?: string;
   expresionTokens?: string[];
   tablaSeleccion?: Array<Array<boolean | null>>;
+  propiedadesSeleccion?: Array<boolean | null>;
+  clasificacionCombinatoria?: RespuestaClasificacionCombinatoria;
   notasPapel?: string;
 }
 
@@ -18,6 +26,8 @@ export interface ResultadoValidacion {
   correcto: boolean;
   detalle?: string;
   veredictoBooleanoCorrecto?: boolean;
+  clasificacionCorrecta?: boolean;
+  calculoCorrecto?: boolean;
 }
 
 function normalizarBasico(str: string): string {
@@ -165,12 +175,27 @@ function normalizarExpresion(raw: string): string {
     .toLowerCase();
 }
 
+export function tieneClasificacionCompleta(
+  respuesta: RespuestaExamenUsuario | undefined,
+  evaluacion?: EvaluacionApartado
+): boolean {
+  if (!evaluacion?.clasificacionCombinatoria) return true;
+  const c = respuesta?.clasificacionCombinatoria;
+  if (typeof c?.usanTodos !== 'boolean' || typeof c?.hayRepeticion !== 'boolean') {
+    return false;
+  }
+  // Si se usan todos los elementos, la pregunta de orden se desactiva (siempre son permutaciones)
+  if (c.usanTodos === true) return true;
+  return typeof c?.importaOrden === 'boolean';
+}
+
 export function tieneRespuestaIngresada(
   respuesta: RespuestaExamenUsuario | undefined,
   evaluacion?: EvaluacionApartado
 ): boolean {
   if (!evaluacion || evaluacion.tipo === 'autoevaluacion') return true;
   if (!respuesta) return false;
+  if (!tieneClasificacionCompleta(respuesta, evaluacion)) return false;
 
   switch (evaluacion.tipo) {
     case 'booleano':
@@ -203,12 +228,71 @@ export function tieneRespuestaIngresada(
         tv.columnasPasos.every((__, cIdx) => typeof sel[fIdx]?.[cIdx] === 'boolean')
       );
     }
+    case 'propiedades_multiples': {
+      const props = evaluacion.propiedades ?? [];
+      const sel = respuesta.propiedadesSeleccion ?? [];
+      return props.length > 0 && props.every((_, idx) => typeof sel[idx] === 'boolean');
+    }
     default:
       return true;
   }
 }
 
+function combinarConClasificacionCombinatoria(
+  base: ResultadoValidacion,
+  respuesta: RespuestaExamenUsuario,
+  evaluacion: EvaluacionApartado
+): ResultadoValidacion {
+  const esperada = evaluacion.clasificacionCombinatoria;
+  if (!esperada) return base;
+
+  const usr = respuesta.clasificacionCombinatoria ?? {};
+  const fallos: string[] = [];
+
+  if (usr.usanTodos !== esperada.usanTodos) {
+    fallos.push(`¿Se usan todos? (era ${esperada.usanTodos ? 'Sí' : 'No'})`);
+  }
+  // Solo evaluamos ¿Importa el orden? cuando aplica (no se usan todos los elementos)
+  if (!esperada.usanTodos && usr.usanTodos !== true && usr.importaOrden !== esperada.importaOrden) {
+    fallos.push(`¿Importa el orden? (era ${esperada.importaOrden ? 'Sí' : 'No'})`);
+  }
+  if (usr.hayRepeticion !== esperada.hayRepeticion) {
+    fallos.push(`¿Hay repetición? (era ${esperada.hayRepeticion ? 'Sí' : 'No'})`);
+  }
+
+  const clasificacionCorrecta = fallos.length === 0;
+  const calculoCorrecto = base.correcto;
+  const correcto = clasificacionCorrecta && calculoCorrecto;
+
+  let detalle: string;
+  if (correcto) {
+    detalle = 'Clasificación y resultado numérico exactos.';
+  } else if (clasificacionCorrecta && !calculoCorrecto) {
+    detalle = `Clasificación correcta, pero revisa el cálculo: ${base.detalle ?? ''}`;
+  } else if (!clasificacionCorrecta && calculoCorrecto) {
+    detalle = `El resultado numérico es correcto, pero revisa la clasificación: ${fallos.join(', ')}.`;
+  } else {
+    detalle = `Revisa la clasificación (${fallos.join(', ')}) y el cálculo: ${base.detalle ?? ''}`;
+  }
+
+  return {
+    ...base,
+    correcto,
+    detalle,
+    clasificacionCorrecta,
+    calculoCorrecto,
+  };
+}
+
 export function validarRespuestaApartado(
+  respuesta: RespuestaExamenUsuario,
+  evaluacion: EvaluacionApartado
+): ResultadoValidacion {
+  const resultadoBase = validarRespuestaBase(respuesta, evaluacion);
+  return combinarConClasificacionCombinatoria(resultadoBase, respuesta, evaluacion);
+}
+
+function validarRespuestaBase(
   respuesta: RespuestaExamenUsuario,
   evaluacion: EvaluacionApartado
 ): ResultadoValidacion {
@@ -227,7 +311,7 @@ export function validarRespuestaApartado(
     }
 
     case 'numero': {
-      const limpio = (respuesta.numero ?? '').trim().replace(',', '.');
+      const limpio = (respuesta.numero ?? '').replace(/\s+/g, '').replace(',', '.');
       const num = Number(limpio);
       const correcto = limpio.length > 0 && !Number.isNaN(num) && num === evaluacion.respuestaNumero;
       return {
@@ -247,7 +331,7 @@ export function validarRespuestaApartado(
       const errores: string[] = [];
 
       campos.forEach((campo, idx) => {
-        const limpio = (vals[idx] ?? '').trim().replace(',', '.');
+        const limpio = (vals[idx] ?? '').replace(/\s+/g, '').replace(',', '.');
         const num = Number(limpio);
         if (limpio.length === 0 || Number.isNaN(num) || num !== campo.valorCorrecto) {
           todosBien = false;
@@ -381,6 +465,26 @@ export function validarRespuestaApartado(
           : `Hay ${celdasErroneas} ${celdasErroneas === 1 ? 'celda incorrecta' : 'celdas incorrectas'} (en ${
               listaFilas.length === 1 ? 'la fila' : 'las filas'
             } ${listaFilas.join(', ')}). Revisa las celdas marcadas en rojo.`,
+      };
+    }
+
+    case 'propiedades_multiples': {
+      const props = evaluacion.propiedades ?? [];
+      const sel = respuesta.propiedadesSeleccion ?? [];
+      const falladas: string[] = [];
+
+      props.forEach((prop, idx) => {
+        if (sel[idx] !== prop.valorCorrecto) {
+          falladas.push(`${prop.etiqueta} (era ${prop.valorCorrecto ? 'Sí' : 'No'})`);
+        }
+      });
+
+      const correcto = props.length > 0 && falladas.length === 0;
+      return {
+        correcto,
+        detalle: correcto
+          ? `Todas las ${props.length} propiedades son correctas.`
+          : `Revisa: ${falladas.join(', ')}.`,
       };
     }
 

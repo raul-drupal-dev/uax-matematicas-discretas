@@ -55,11 +55,30 @@ export interface TablaFila {
   celdas: string[];
 }
 
+export type TheoryGraphDiagramId =
+  | 'grafo-vs-digrafo'
+  | 'tipos-grafos'
+  | 'conexo-vs-disconexo'
+  | 'euler-ejemplo-subgrafos'
+  | 'planos-k5-k33';
+
+export type ExerciseGraphDiagramId =
+  | 'u6-ej1-a'
+  | 'u6-ej1-b'
+  | 'u6-ej1-c'
+  | 'u6-ej2'
+  | 'u6-ej4'
+  | 'u6-ej7'
+  | 'u6-ej9-a'
+  | 'u6-ej9-b'
+  | 'u6-ej10-sol';
+
 export interface BloqueTeoria {
   id: string;
   tipo: TipoBloqueTeoria;
   diapositiva: number;
   titulo: string;
+  fueraDeExamen?: boolean;
   contenido?: string;
   lista?: string[];
   formulaDestacada?: string;
@@ -72,7 +91,12 @@ export interface BloqueTeoria {
     compacta?: boolean;
   };
   leyes?: LeyItem[];
-  diagramaId?: 'mapeo-funciones' | 'venn-teoria-2' | 'venn-teoria-3';
+  diagramaId?:
+    | 'mapeo-funciones'
+    | 'venn-teoria-2'
+    | 'venn-teoria-3'
+    | 'arbol-combinatoria'
+    | TheoryGraphDiagramId;
   gridCartesiano?: {
     filas: string[];
     columnas: string[];
@@ -109,6 +133,7 @@ export type TipoEvaluacionApartado =
   | 'tuplas'
   | 'expresion'
   | 'tabla_verdad'
+  | 'propiedades_multiples'
   | 'autoevaluacion';
 
 export interface EvaluacionApartado {
@@ -137,7 +162,20 @@ export interface EvaluacionApartado {
       valoresCorrectos: boolean[];
     }>;
   };
+  propiedades?: Array<{
+    etiqueta: string;
+    valorCorrecto: boolean;
+  }>;
+  clasificacionCombinatoria?: ClasificacionCombinatoria;
   placeholder?: string;
+}
+
+export interface ClasificacionCombinatoria {
+  usanTodos: boolean;
+  importaOrden: boolean;
+  hayRepeticion: boolean;
+  formulaEsperada?: string;
+  notaAclaratoria?: string;
 }
 
 export interface ApartadoEjercicio {
@@ -152,6 +190,9 @@ export interface ApartadoEjercicio {
   };
   resultadoFinal: string;
   notaErrata?: string;
+  noHacer?: boolean;
+  diagramaGrafoId?: ExerciseGraphDiagramId;
+  diagramaGrafoSolucionId?: ExerciseGraphDiagramId;
   examenMeta: ExamenMeta;
   evaluacion?: EvaluacionApartado;
   pasosDemostracion?: {
@@ -181,7 +222,9 @@ export interface EjercicioClase {
   datosEnunciado?: DatosEnunciado;
   desglosePrevio?: string[];
   diagramaVennId?: 'ej4-estudiantes' | 'ej5-streaming';
+  diagramaGrafoId?: ExerciseGraphDiagramId;
   notaErrataGeneral?: string;
+  noHacer?: boolean;
   examenMeta: ExamenMeta;
   apartados: ApartadoEjercicio[];
 }
@@ -279,6 +322,7 @@ export interface EntradaGlosario {
   aliases: string[];
   definicion: string;
   ejemploCorto?: string;
+  fueraDeExamen?: boolean;
 }
 
 export interface GlosarioData {

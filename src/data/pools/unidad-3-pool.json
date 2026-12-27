@@ -1,0 +1,693 @@
+{
+  "unidadId": "unidad-3",
+  "preguntas": [
+    {
+      "id": "u3-p01",
+      "unidadId": "unidad-3",
+      "subtema": "Sistemas Matemáticos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En un sistema matemático, ¿cómo se denominan las proposiciones que se asumen verdaderas sin demostración?",
+      "opciones": ["Axiomas", "Teoremas", "Lemas", "Corolarios"],
+      "respuestaCorrecta": "Axiomas",
+      "explicacion": "Los axiomas son las proposiciones iniciales que se asumen verdaderas; los teoremas, lemas y corolarios deben ser demostrados."
+    },
+    {
+      "id": "u3-p02",
+      "unidadId": "unidad-3",
+      "subtema": "Sistemas Matemáticos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la diferencia principal entre un **lema** y un **corolario**?",
+      "opciones": [
+        "Un lema sirve como resultado auxiliar para demostrar otros teoremas; un corolario se sigue fácilmente de otro teorema ya demostrado.",
+        "Un lema no necesita demostración; un corolario sí necesita demostración.",
+        "Un lema es una definición implícita; un corolario es un axioma.",
+        "Un lema se demuestra por contradicción; un corolario siempre se demuestra por inducción."
+      ],
+      "respuestaCorrecta": "Un lema sirve como resultado auxiliar para demostrar otros teoremas; un corolario se sigue fácilmente de otro teorema ya demostrado.",
+      "explicacion": "Ambos son tipos especiales de teoremas: los lemas ayudan a probar otros teoremas, mientras que los corolarios se deducen de forma casi inmediata de un teorema previo."
+    },
+    {
+      "id": "u3-p03",
+      "unidadId": "unidad-3",
+      "subtema": "Sistemas Matemáticos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En la Geometría Euclidiana, ¿cuáles de los siguientes conceptos son **términos no definidos (implícitos)**?",
+      "opciones": [
+        "Punto, línea y plano",
+        "Triángulo, cuadrado y congruente",
+        "Teorema de Tales y Teorema de Pitágoras",
+        "Ángulo recto y círculo"
+      ],
+      "respuestaCorrecta": "Punto, línea y plano",
+      "explicacion": "En la Geometría Euclidiana, punto, línea y plano son términos implícitos (definidos mediante los axiomas), mientras que triángulo, cuadrado y congruente son definiciones."
+    },
+    {
+      "id": "u3-p04",
+      "unidadId": "unidad-3",
+      "subtema": "Sistemas Matemáticos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En el sistema matemático de la Probabilidad, ¿cuál es el **término implícito (no definido)**?",
+      "opciones": [
+        "Espacio muestral",
+        "Evento",
+        "Teorema de Bayes",
+        "Experimento"
+      ],
+      "respuestaCorrecta": "Espacio muestral",
+      "explicacion": "En Probabilidad, «espacio muestral» es el término implícito (no definido); experimento, resultado y evento son definiciones; y la Ley de la Probabilidad Total y el Teorema de Bayes son teoremas."
+    },
+    {
+      "id": "u3-p05",
+      "unidadId": "unidad-3",
+      "subtema": "Sistemas Matemáticos",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "En un sistema matemático, los términos no definidos carecen por completo de relación con los axiomas.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Aunque no se definen explícitamente, los términos no definidos quedan definidos **implícitamente** mediante los axiomas del sistema."
+    },
+    {
+      "id": "u3-p06",
+      "unidadId": "unidad-3",
+      "subtema": "Sistemas Matemáticos",
+      "dificultad": "basico",
+      "tipo": "respuesta_corta",
+      "enunciado": "¿Cómo se llama el argumento que establece la verdad de un teorema dentro de un sistema matemático?",
+      "respuestaCorrecta": "demostración",
+      "respuestasAceptadas": ["demostracion", "demostración", "una demostracion", "una demostración"],
+      "explicacion": "Un argumento que establece la verdad de un teorema se denomina **demostración**."
+    },
+    {
+      "id": "u3-p07",
+      "unidadId": "unidad-3",
+      "subtema": "Sistemas Matemáticos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes afirmaciones es uno de los tres axiomas de la Probabilidad?",
+      "opciones": [
+        "La probabilidad del espacio muestral es $1$.",
+        "Teorema de Bayes.",
+        "Ley de la Probabilidad Total.",
+        "Todo evento tiene probabilidad estrictamente positiva."
+      ],
+      "respuestaCorrecta": "La probabilidad del espacio muestral es $1$.",
+      "explicacion": "Los tres axiomas de Probabilidad son: las probabilidades son reales no negativos, la probabilidad del espacio muestral es $1$, y son contablemente aditivas."
+    },
+    {
+      "id": "u3-p08",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones directas",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Para realizar una **demostración directa** de $\\forall x(p(x) \\to q(x))$, ¿cuál es el punto de partida?",
+      "opciones": [
+        "Asumir que $p(x)$ es verdadera para un $x$ arbitrario y deducir directamente que $q(x)$ es verdadera.",
+        "Asumir que $p(x) \\land \\neg q(x)$ es verdadera hasta llegar a una contradicción.",
+        "Asumir que $\\neg q(x)$ es verdadera y deducir $\\neg p(x)$.",
+        "Asumir que $q(x)$ es verdadera y comprobar si se cumple $p(x)$."
+      ],
+      "respuestaCorrecta": "Asumir que $p(x)$ es verdadera para un $x$ arbitrario y deducir directamente que $q(x)$ es verdadera.",
+      "explicacion": "En una demostración directa de $p \\to q$, partimos de la hipótesis $p$ y, usando definiciones, axiomas y teoremas previos, derivamos directamente $q$."
+    },
+    {
+      "id": "u3-p09",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones directas",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para demostrar directamente que si $m$ y $n$ son enteros pares entonces $m + n$ es par, es válido escribir $m = 2k$ y $n = 2k$ con el mismo entero $k$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Usar la misma letra $k$ para ambos obliga a que $m = n$, lo cual es uno de los errores comunes en demostraciones. Deben usarse enteros potencialmente distintos: $m = 2k_1$ y $n = 2k_2$."
+    },
+    {
+      "id": "u3-p10",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones directas",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si $a = 3k_1 + 2$ y $b = 3k_2 + 2$ con $k_1, k_2 \\in \\mathbb{Z}$, ¿de qué forma es siempre el producto $ab$?",
+      "opciones": [
+        "$3k_3 + 1$ para algún $k_3 \\in \\mathbb{Z}$",
+        "$3k_3 + 2$ para algún $k_3 \\in \\mathbb{Z}$",
+        "$3k_3$ para algún $k_3 \\in \\mathbb{Z}$",
+        "$6k_3 + 2$ para algún $k_3 \\in \\mathbb{Z}$"
+      ],
+      "respuestaCorrecta": "$3k_3 + 1$ para algún $k_3 \\in \\mathbb{Z}$",
+      "explicacion": "$ab = 9k_1k_2 + 6k_1 + 6k_2 + 4 = 3(3k_1k_2 + 2k_1 + 2k_2 + 1) + 1 = 3k_3 + 1$."
+    },
+    {
+      "id": "u3-p11",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones directas",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al demostrar directamente que si $x \\in \\mathbb{Q}$ y $x \\neq 0$ entonces $1/x \\in \\mathbb{Q}$, escribimos $x = p/q$ con $q \\neq 0$. ¿Para qué resulta imprescindible la hipótesis $x \\neq 0$?",
+      "opciones": [
+        "Para garantizar que el numerador $p \\neq 0$, de modo que el nuevo denominador de $q/p$ no sea cero.",
+        "Para garantizar que $p$ y $q$ sean números positivos.",
+        "Para asegurar que $q/p$ sea un número entero.",
+        "No hace falta usarla; $q/p$ siempre está definido porque $q \\neq 0$."
+      ],
+      "respuestaCorrecta": "Para garantizar que el numerador $p \\neq 0$, de modo que el nuevo denominador de $q/p$ no sea cero.",
+      "explicacion": "Un número racional exige denominador no nulo. Al invertir $p/q$ a $q/p$, necesitamos asegurar que $p \\neq 0$, lo cual se deduce precisamente de $x \\neq 0$."
+    },
+    {
+      "id": "u3-p12",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones directas",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la idea clave de la demostración directa de «si $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$, entonces $A \\subseteq B$»?",
+      "opciones": [
+        "Usar que $A \\subseteq A$, luego $A \\in \\mathcal{P}(A)$; por la hipótesis $A \\in \\mathcal{P}(B)$, y por definición de conjunto potencia esto equivale a $A \\subseteq B$.",
+        "Probar que $|\\mathcal{P}(A)| \\le |\\mathcal{P}(B)|$ implica directamente que todos los elementos de $A$ están en $B$.",
+        "Suponer que $A = \\emptyset$ y aplicar inducción sobre el tamaño de $B$.",
+        "Usar que $\\emptyset \\in \\mathcal{P}(A)$ y deducir $A \\subseteq B$."
+      ],
+      "respuestaCorrecta": "Usar que $A \\subseteq A$, luego $A \\in \\mathcal{P}(A)$; por la hipótesis $A \\in \\mathcal{P}(B)$, y por definición de conjunto potencia esto equivale a $A \\subseteq B$.",
+      "explicacion": "Como todo conjunto es subconjunto de sí mismo, $A \\in \\mathcal{P}(A)$. Al estar $\\mathcal{P}(A)$ incluido en $\\mathcal{P}(B)$, resulta $A \\in \\mathcal{P}(B)$, lo que significa exactamente $A \\subseteq B$."
+    },
+    {
+      "id": "u3-p13",
+      "unidadId": "unidad-3",
+      "subtema": "Contraejemplos",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para demostrar que un enunciado universalmente cuantificado $\\forall x P(x)$ es falso, basta encontrar un único elemento $x$ del dominio de discurso para el cual $P(x)$ sea falso.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Como $\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)$, un solo contraejemplo del dominio basta para refutar la proposición universal."
+    },
+    {
+      "id": "u3-p14",
+      "unidadId": "unidad-3",
+      "subtema": "Contraejemplos",
+      "dificultad": "basico",
+      "tipo": "respuesta_corta",
+      "enunciado": "¿Cuál es el menor entero positivo $n \\in \\mathbb{Z}^+$ que sirve como contraejemplo para refutar «$\\forall n \\in \\mathbb{Z}^+(2^n + 1 \\text{ es primo})$»?",
+      "respuestaCorrecta": "3",
+      "respuestasAceptadas": ["3", "n=3", "n = 3"],
+      "explicacion": "Para $n = 1$ da $3$ (primo), para $n = 2$ da $5$ (primo), y para $n = 3$ da $2^3 + 1 = 9 = 3 \\cdot 3$, que es compuesto."
+    },
+    {
+      "id": "u3-p15",
+      "unidadId": "unidad-3",
+      "subtema": "Contraejemplos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes ternas de conjuntos sirve como **contraejemplo** para refutar la igualdad $(A \\cap B) \\cup C = A \\cap (B \\cup C)$?",
+      "opciones": [
+        "$A = \\emptyset,\\; B = \\emptyset,\\; C = \\{1\\}$",
+        "$A = \\{1\\},\\; B = \\{1\\},\\; C = \\{1\\}$",
+        "$A = \\{1, 2\\},\\; B = \\{1\\},\\; C = \\emptyset$",
+        "$A = \\{1, 2\\},\\; B = \\{2\\},\\; C = \\{1\\}$"
+      ],
+      "respuestaCorrecta": "$A = \\emptyset,\\; B = \\emptyset,\\; C = \\{1\\}$",
+      "explicacion": "Con $A = \\emptyset, B = \\emptyset, C = \\{1\\}$ tenemos $(A \\cap B) \\cup C = \\{1\\}$ mientras que $A \\cap (B \\cup C) = \\emptyset$. En las otras tres opciones ambos lados coinciden."
+    },
+    {
+      "id": "u3-p16",
+      "unidadId": "unidad-3",
+      "subtema": "Contraejemplos",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si una propiedad $\\forall n \\in \\mathbb{Z}^+ P(n)$ se cumple para $n = 1, 2, 3, 4$ y $5$, entonces queda demostrada para todos los enteros positivos.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Comprobar algunos casos particulares **nunca** demuestra una proposición universalmente cuantificada; es uno de los errores clásicos en demostraciones."
+    },
+    {
+      "id": "u3-p17",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contradicción",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Para demostrar $p \\to q$ mediante una **demostración por contradicción** (*Reductio ad absurdum*), ¿qué proposición se asume inicialmente como verdadera?",
+      "opciones": [
+        "$p \\land \\neg q$",
+        "$\\neg p \\land q$",
+        "$\\neg q \\to \\neg p$",
+        "$p \\lor \\neg q$"
+      ],
+      "respuestaCorrecta": "$p \\land \\neg q$",
+      "explicacion": "La negación de $p \\to q$ es lógicamente equivalente a $p \\land \\neg q$. Al asumir $p \\land \\neg q$ y llegar a una contradicción, queda demostrado $p \\to q$."
+    },
+    {
+      "id": "u3-p18",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contradicción",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la demostración por contradicción de que $\\sqrt{2}$ es irracional, se supone $\\sqrt{2} = a/b$ como fracción irreducible. ¿A qué contradicción se llega?",
+      "opciones": [
+        "Se deduce que tanto $a$ como $b$ son pares, contradiciendo que la fracción $a/b$ era irreducible.",
+        "Se deduce que $b = 0$, contradiciendo la definición de número racional.",
+        "Se deduce que $2$ es un número impar.",
+        "Se deduce que $a^2 < 0$, lo cual es imposible en $\\mathbb{Z}$."
+      ],
+      "respuestaCorrecta": "Se deduce que tanto $a$ como $b$ son pares, contradiciendo que la fracción $a/b$ era irreducible.",
+      "explicacion": "De $a^2 = 2b^2$ se deduce que $a$ es par ($a = 2k$), y al sustituir queda $b^2 = 2k^2$, luego $b$ también es par, contradiciendo que $a/b$ no tenía factores comunes."
+    },
+    {
+      "id": "u3-p19",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contradicción",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para probar por contradicción que «si $x + y \\ge 2$, entonces $x \\ge 1$ o $y \\ge 1$», ¿qué se asume como negación de la conclusión?",
+      "opciones": [
+        "$x < 1$ y $y < 1$",
+        "$x < 1$ o $y < 1$",
+        "$x \\le 1$ y $y \\le 1$",
+        "$x + y < 2$"
+      ],
+      "respuestaCorrecta": "$x < 1$ y $y < 1$",
+      "explicacion": "Por De Morgan, negar la disyunción «$x \\ge 1$ o $y \\ge 1$» produce la conjunción «$x < 1$ y $y < 1$», cuya suma da $x + y < 2$, contradiciendo $x + y \\ge 2$."
+    },
+    {
+      "id": "u3-p20",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contradicción",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al demostrar por contradicción que si se colocan $100$ bolas en $9$ cajas entonces alguna caja contiene $12$ o más bolas, ¿qué cota superior se obtiene al suponer lo contrario?",
+      "opciones": [
+        "Cada caja tendría a lo sumo $11$ bolas, sumando como máximo $9 \\times 11 = 99 < 100$ bolas.",
+        "Cada caja tendría a lo sumo $12$ bolas, sumando como máximo $9 \\times 12 = 108$ bolas.",
+        "Cada caja tendría exactamente $10$ bolas, sumando $90$ bolas.",
+        "Al menos una caja quedaría vacía."
+      ],
+      "respuestaCorrecta": "Cada caja tendría a lo sumo $11$ bolas, sumando como máximo $9 \\times 11 = 99 < 100$ bolas.",
+      "explicacion": "Negar «alguna caja tiene $\\ge 12$ bolas» equivale a que todas las cajas tengan $\\le 11$ bolas, lo que implica $\\sum_{i=1}^9 c_i \\le 99$, contradiciendo el total de $100$ bolas."
+    },
+    {
+      "id": "u3-p21",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contradicción",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si un subconjunto $S$ de $26$ cartas de una baraja de $52$ tiene exactamente $7$ cartas de un palo, ¿cuál es la contradicción que demuestra que otro palo tiene al menos $7$ cartas?",
+      "opciones": [
+        "Quedan $19$ cartas para $3$ palos; si cada uno tuviera $\\le 6$, sumarían como máximo $18 < 19$.",
+        "Quedan $26$ cartas para $4$ palos; si cada uno tuviera $\\le 7$, sumarían $28 > 26$.",
+        "Cada palo tiene $13$ cartas y $13 - 7 = 6$, que es menor que $7$.",
+        "Quedan $19$ cartas para $3$ palos y $19$ es un número primo."
+      ],
+      "respuestaCorrecta": "Quedan $19$ cartas para $3$ palos; si cada uno tuviera $\\le 6$, sumarían como máximo $18 < 19$.",
+      "explicacion": "Descontando las $7$ cartas del primer palo quedan $26 - 7 = 19$ cartas en los otros $3$ palos. Si ninguno alcanzara $7$, entre los tres tendrían a lo sumo $3 \\times 6 = 18 < 19$ cartas."
+    },
+    {
+      "id": "u3-p22",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contradicción",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para todos los conjuntos $A$ y $B$, la igualdad $(A - B) \\cap (B - A) = \\emptyset$ es verdadera.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Si existiera $x \\in (A - B) \\cap (B - A)$, tendríamos simultáneamente $x \\in A$ (por $x \\in A - B$) y $x \\notin A$ (por $x \\in B - A$), contradicción."
+    },
+    {
+      "id": "u3-p23",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contradicción",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la demostración por contradicción de que si $x$ es racional e $y$ es irracional entonces $x + y$ es irracional, al suponer $s = x + y \\in \\mathbb{Q}$, ¿cómo se obtiene la contradicción?",
+      "opciones": [
+        "Despejando $y = s - x$: la diferencia de dos racionales es racional, contradiciendo que $y$ es irracional.",
+        "Despejando $x = s - y$: se deduce que $x$ es irracional.",
+        "Elevando al cuadrado $s^2 = x^2 + 2xy + y^2$.",
+        "Multiplicando $s \\cdot x$ para obtener un entero."
+      ],
+      "respuestaCorrecta": "Despejando $y = s - x$: la diferencia de dos racionales es racional, contradiciendo que $y$ es irracional.",
+      "explicacion": "Si $x = a/b$ y $s = c/d$ con $b, d \\neq 0$, entonces $y = s - x = (cb - ad)/(bd) \\in \\mathbb{Q}$, contradiciendo que $y \\notin \\mathbb{Q}$."
+    },
+    {
+      "id": "u3-p24",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contrarrecíproco",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué implicación se demuestra realmente cuando se aplica una **demostración por contrarrecíproco** al teorema $p \\to q$?",
+      "opciones": [
+        "$\\neg q \\to \\neg p$",
+        "$q \\to p$",
+        "$\\neg p \\to \\neg q$",
+        "$p \\land \\neg q$"
+      ],
+      "respuestaCorrecta": "$\\neg q \\to \\neg p$",
+      "explicacion": "La demostración por contrarrecíproco aprovecha la equivalencia lógica $p \\to q \\equiv \\neg q \\to \\neg p$."
+    },
+    {
+      "id": "u3-p25",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contrarrecíproco",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el contrarrecíproco del enunciado «para todo $n \\in \\mathbb{Z}$, si $n^2$ es impar, entonces $n$ es impar»?",
+      "opciones": [
+        "Si $n$ es par, entonces $n^2$ es par.",
+        "Si $n$ es impar, entonces $n^2$ es impar.",
+        "Si $n^2$ es par, entonces $n$ es par.",
+        "$n^2$ es impar y $n$ es par."
+      ],
+      "respuestaCorrecta": "Si $n$ es par, entonces $n^2$ es par.",
+      "explicacion": "Al invertir y negar antecedente y consecuente, «$n^2$ impar $\\to n$ impar» pasa a «$n$ par $\\to n^2$ par», que se demuestra directamente escribiendo $n = 2k$."
+    },
+    {
+      "id": "u3-p26",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contrarrecíproco",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Demostrar $q \\to p$ es equivalente a demostrar $p \\to q$ por contrarrecíproco.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. $q \\to p$ es la **recíproca**, que NO es lógicamente equivalente a $p \\to q$. El contrarrecíproco es $\\neg q \\to \\neg p$."
+    },
+    {
+      "id": "u3-p27",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones por contrarrecíproco",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el contrarrecíproco de «si $xy \\le 2$, entonces $x \\le \\sqrt{2}$ o $y \\le \\sqrt{2}$»?",
+      "opciones": [
+        "Si $x > \\sqrt{2}$ y $y > \\sqrt{2}$, entonces $xy > 2$.",
+        "Si $x > \\sqrt{2}$ o $y > \\sqrt{2}$, entonces $xy > 2$.",
+        "Si $xy > 2$, entonces $x > \\sqrt{2}$ y $y > \\sqrt{2}$.",
+        "Si $x < \\sqrt{2}$ y $y < \\sqrt{2}$, entonces $xy < 2$."
+      ],
+      "respuestaCorrecta": "Si $x > \\sqrt{2}$ y $y > \\sqrt{2}$, entonces $xy > 2$.",
+      "explicacion": "La negación de la conclusión ($x \\le \\sqrt{2} \\lor y \\le \\sqrt{2}$) es $x > \\sqrt{2} \\land y > \\sqrt{2}$, y la negación de la hipótesis ($xy \\le 2$) es $xy > 2$."
+    },
+    {
+      "id": "u3-p28",
+      "unidadId": "unidad-3",
+      "subtema": "Demostración por casos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Si una hipótesis se descompone como $p = p_1 \\lor p_2 \\lor \\cdots \\lor p_n$, ¿en qué consiste una **demostración por casos** de $p \\to q$?",
+      "opciones": [
+        "Demostrar $(p_1 \\to q) \\land (p_2 \\to q) \\land \\cdots \\land (p_n \\to q)$.",
+        "Demostrar que al menos uno de los casos $p_i$ implica $q$.",
+        "Demostrar $(p_1 \\land p_2 \\land \\cdots \\land p_n) \\to q$.",
+        "Probar únicamente el caso más difícil $p_n \\to q$."
+      ],
+      "respuestaCorrecta": "Demostrar $(p_1 \\to q) \\land (p_2 \\to q) \\land \\cdots \\land (p_n \\to q)$.",
+      "explicacion": "Una demostración por casos es exhaustiva: debe cubrir todos los casos posibles y probar que la conclusión $q$ se sigue en cada uno de ellos."
+    },
+    {
+      "id": "u3-p29",
+      "unidadId": "unidad-3",
+      "subtema": "Demostración por casos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para demostrar por casos que $2m + 5n^2 = 20$ no tiene solución en enteros positivos $m, n \\in \\mathbb{Z}^+$, ¿qué valores posibles de $n$ hay que comprobar tras acotar $5n^2 \\le 18$?",
+      "opciones": [
+        "Solo $n = 1$",
+        "$n = 1$ y $n = 2$",
+        "$n = 0$ y $n = 1$",
+        "$n = 1, 2$ y $3$"
+      ],
+      "respuestaCorrecta": "Solo $n = 1$",
+      "explicacion": "Como $m \\ge 1$, tenemos $5n^2 = 20 - 2m \\le 18$, luego $n^2 \\le 3{,}6$. El único entero positivo con $n^2 \\le 3{,}6$ es $n = 1$, que da $2m = 15$ ($m = 7{,}5 \\notin \\mathbb{Z}$)."
+    },
+    {
+      "id": "u3-p30",
+      "unidadId": "unidad-3",
+      "subtema": "Demostración por casos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para demostrar por casos que $2m^2 + 3n^2 = 40$ no tiene solución en enteros positivos, ¿qué valores de $n \\in \\mathbb{Z}^+$ hay que analizar?",
+      "opciones": [
+        "$n = 1, 2$ y $3$",
+        "$n = 1$ y $2$",
+        "$n = 1, 2, 3$ y $4$",
+        "$n = 0, 1, 2$ y $3$"
+      ],
+      "respuestaCorrecta": "$n = 1, 2$ y $3$",
+      "explicacion": "Como $2m^2 \\ge 2$, debe cumplirse $3n^2 \\le 38$, es decir $n^2 \\le 12{,}67$. Los únicos enteros positivos posibles son $n = 1, 2, 3$, y ninguno da un entero positivo para $m$."
+    },
+    {
+      "id": "u3-p31",
+      "unidadId": "unidad-3",
+      "subtema": "Demostración por casos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Al demostrar por casos que $|x| = \\operatorname{sgn}(x)x$ para todo $x \\in \\mathbb{R}$, ¿cuántos casos exhaustivos se estudian siguiendo la definición de $\\operatorname{sgn}(x)$?",
+      "opciones": [
+        "3 casos: $x > 0$, $x = 0$ y $x < 0$",
+        "2 casos: $x > 0$ y $x < 0$",
+        "4 casos según la paridad de $x$",
+        "Infinitos casos, uno por cada entero"
+      ],
+      "respuestaCorrecta": "3 casos: $x > 0$, $x = 0$ y $x < 0$",
+      "explicacion": "La función signo se define en tres ramas ($1$ si $x > 0$, $0$ si $x = 0$, $-1$ si $x < 0$), y las tres cubren todo $\\mathbb{R}$."
+    },
+    {
+      "id": "u3-p32",
+      "unidadId": "unidad-3",
+      "subtema": "Demostración por casos",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para todos los números reales $x$ e $y$, se cumple que $\\min\\{x, y\\} = \\frac{x + y - |x - y|}{2}$.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Si $x \\ge y$, $|x - y| = x - y$ y la fórmula da $\\frac{2y}{2} = y = \\min\\{x, y\\}$; si $x < y$, $|x - y| = y - x$ y la fórmula da $\\frac{2x}{2} = x = \\min\\{x, y\\}$."
+    },
+    {
+      "id": "u3-p33",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones de equivalencia",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué debemos probar para realizar una **demostración de equivalencia** de $p \\leftrightarrow q$?",
+      "opciones": [
+        "Ambas implicaciones: $(p \\to q)$ y $(q \\to p)$.",
+        "Únicamente la implicación directa $p \\to q$.",
+        "Únicamente el contrarrecíproco $\\neg q \\to \\neg p$.",
+        "Que $p$ y $q$ son ambas verdaderas para un caso particular."
+      ],
+      "respuestaCorrecta": "Ambas implicaciones: $(p \\to q)$ y $(q \\to p)$.",
+      "explicacion": "Un enunciado «$p$ si y solo si $q$» equivale a $(p \\to q) \\land (q \\to p)$, por lo que requiere probar tanto la ida como la vuelta."
+    },
+    {
+      "id": "u3-p34",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones de equivalencia",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para demostrar que tres proposiciones (1), (2) y (3) son mutuamente equivalentes, ¿cuál es el número mínimo de implicaciones necesarias mediante una cadena cíclica?",
+      "opciones": [
+        "3 implicaciones: $(1) \\to (2)$, $(2) \\to (3)$ y $(3) \\to (1)$.",
+        "2 implicaciones: $(1) \\to (2)$ y $(2) \\to (3)$.",
+        "6 implicaciones, todas las posibles parejas.",
+        "1 implicación: $(1) \\to (3)$."
+      ],
+      "respuestaCorrecta": "3 implicaciones: $(1) \\to (2)$, $(2) \\to (3)$ y $(3) \\to (1)$.",
+      "explicacion": "Con el ciclo cerrado $(1) \\to (2) \\to (3) \\to (1)$ cualquier afirmación implica a las otras dos por transitividad."
+    },
+    {
+      "id": "u3-p35",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones de equivalencia",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para cualesquiera conjuntos $A$ y $B$, las tres afirmaciones $A \\subseteq B$, $A \\cap B = A$ y $A \\cup B = B$ son equivalentes entre sí.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Se demuestra mediante el ciclo $(A \\subseteq B) \\implies (A \\cap B = A) \\implies (A \\cup B = B) \\implies (A \\subseteq B)$."
+    },
+    {
+      "id": "u3-p36",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones de existencia",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuándo se dice que una demostración de existencia $\\exists x P(x)$ es **constructiva**?",
+      "opciones": [
+        "Cuando exhibe explícitamente un elemento $a$ del dominio de discurso que hace verdadera a $P(a)$.",
+        "Cuando demuestra la existencia por reducción al absurdo sin indicar qué elemento cumple $P(x)$.",
+        "Cuando utiliza Inducción Matemática sobre $n \\ge 1$.",
+        "Cuando analiza todos los elementos del dominio uno por uno."
+      ],
+      "respuestaCorrecta": "Cuando exhibe explícitamente un elemento $a$ del dominio de discurso que hace verdadera a $P(a)$.",
+      "explicacion": "Una demostración constructiva proporciona un testigo concreto $a$; si prueba que existe sin exhibirlo, es no constructiva."
+    },
+    {
+      "id": "u3-p37",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones de existencia",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Para demostrar «existe un primo $p$ tal que $2^p - 1$ es compuesto», ¿qué primo exhibe la demostración constructiva clásica?",
+      "opciones": [
+        "$p = 11$ ($2^{11} - 1 = 2047 = 23 \\cdot 89$)",
+        "$p = 5$ ($2^5 - 1 = 31$)",
+        "$p = 7$ ($2^7 - 1 = 127$)",
+        "$p = 3$ ($2^3 - 1 = 7$)"
+      ],
+      "respuestaCorrecta": "$p = 11$ ($2^{11} - 1 = 2047 = 23 \\cdot 89$)",
+      "explicacion": "Para $p = 2, 3, 5, 7$, $2^p - 1$ vale $3, 7, 31, 127$ (todos primos). El primer primo que produce un compuesto es $p = 11$, con $2047 = 23 \\times 89$."
+    },
+    {
+      "id": "u3-p38",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones de existencia",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Sea $A = \\frac{s_1 + \\cdots + s_n}{n}$ el promedio de $s_1, \\dots, s_n$. Si demostramos «existe $i$ tal que $s_i \\ge A$» asumiendo por contradicción que $s_i < A$ para todo $i$ y llegando a $A < A$, ¿qué tipo de demostración de existencia es?",
+      "opciones": [
+        "Demostración de existencia no constructiva",
+        "Demostración de existencia constructiva",
+        "Demostración por inducción",
+        "Refutación por contraejemplo"
+      ],
+      "respuestaCorrecta": "Demostración de existencia no constructiva",
+      "explicacion": "El argumento por contradicción prueba que algún índice $i$ debe cumplir $s_i \\ge A$, pero no exhibe cuál es ese índice concreto."
+    },
+    {
+      "id": "u3-p39",
+      "unidadId": "unidad-3",
+      "subtema": "Demostraciones de existencia",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para cualesquiera números reales $s_1, \\dots, s_n$ con promedio $A$, siempre existe un índice $i$ tal que $s_i < A$ (desigualdad estricta).",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Si todos los números son iguales (por ejemplo $s_1 = s_2 = 5$), entonces $A = 5$ y ningún $s_i$ es estrictamente menor que $A$. Lo que siempre se garantiza es $s_i \\le A$."
+    },
+    {
+      "id": "u3-p40",
+      "unidadId": "unidad-3",
+      "subtema": "Inducción Matemática",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuáles son los dos pasos que exige el Principio de Inducción Matemática para demostrar $S(n)$ para todo entero positivo $n$?",
+      "opciones": [
+        "Paso Base ($S(1)$ verdadera) y Paso Inductivo ($\\forall n \\ge 1$, $S(n) \\to S(n + 1)$).",
+        "Comprobar $S(1)$ y comprobar $S(2)$.",
+        "Asumir $S(n)$ para todo $n$ y deducir $S(1)$.",
+        "Exhibir un contraejemplo y probar el contrarrecíproco."
+      ],
+      "respuestaCorrecta": "Paso Base ($S(1)$ verdadera) y Paso Inductivo ($\\forall n \\ge 1$, $S(n) \\to S(n + 1)$).",
+      "explicacion": "La Inducción Matemática requiere probar el Paso Base (el punto de partida) y el Paso Inductivo (que la validez en $n$ implica la validez en $n + 1$)."
+    },
+    {
+      "id": "u3-p41",
+      "unidadId": "unidad-3",
+      "subtema": "Inducción Matemática",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si se demuestra correctamente el Paso Inductivo ($S(n) \\to S(n + 1)$ para todo $n \\ge 1$), pero no se verifica el Paso Base, queda igualmente demostrado que $S(n)$ es verdadera para todo $n \\ge 1$.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Sin Paso Base no existe ningún punto de partida verdadero desde el cual encadenar la implicación inductiva (por ejemplo, $n = n + 1$ cumple el paso inductivo pero es falsa para todo $n$)."
+    },
+    {
+      "id": "u3-p42",
+      "unidadId": "unidad-3",
+      "subtema": "Inducción Matemática",
+      "dificultad": "basico",
+      "tipo": "respuesta_corta",
+      "enunciado": "Para demostrar por inducción la desigualdad $2n + 1 \\le 2^n$ para $n = 3, 4, 5, \\dots$, ¿con qué valor de $n$ debe realizarse el Paso Base?",
+      "respuestaCorrecta": "3",
+      "respuestasAceptadas": ["3", "n=3", "n = 3"],
+      "explicacion": "La desigualdad comienza en $n = 3$ (de hecho para $n = 1$ da $3 \\le 2$ y para $n = 2$ da $5 \\le 4$, ambas falsas), por lo que el Paso Base es $n = 3$ ($7 \\le 8$)."
+    },
+    {
+      "id": "u3-p43",
+      "unidadId": "unidad-3",
+      "subtema": "Inducción Matemática",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al demostrar por inducción que $11^n - 6$ es divisible por $5$ para todo $n \\ge 1$, asumimos $11^k - 6 = 5m$. ¿Cómo se reescribe $11^{k+1} - 6$ al sustituir $11^k = 5m + 6$?",
+      "opciones": [
+        "$55m + 60 = 5(11m + 12)$",
+        "$11m + 60 = 5(2m + 12)$",
+        "$55m + 6 = 5(11m + 1) + 1$",
+        "$55m - 60 = 5(11m - 12)$"
+      ],
+      "respuestaCorrecta": "$55m + 60 = 5(11m + 12)$",
+      "explicacion": "$11^{k+1} - 6 = 11 \\cdot 11^k - 6 = 11(5m + 6) - 6 = 55m + 66 - 6 = 55m + 60 = 5(11m + 12)$."
+    },
+    {
+      "id": "u3-p44",
+      "unidadId": "unidad-3",
+      "subtema": "Inducción Matemática",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Experimentando con valores pequeños de $n$, ¿qué fórmula cerrada satisface la suma $\\frac{1}{1 \\cdot 2} + \\frac{1}{2 \\cdot 3} + \\cdots + \\frac{1}{n(n + 1)}$ para todo $n \\ge 1$?",
+      "opciones": [
+        "$\\frac{n}{n + 1}$",
+        "$\\frac{n + 1}{n + 2}$",
+        "$\\frac{1}{n + 1}$",
+        "$\\frac{n}{2n + 1}$"
+      ],
+      "respuestaCorrecta": "$\\frac{n}{n + 1}$",
+      "explicacion": "$S(1) = \\frac{1}{2}$, $S(2) = \\frac{2}{3}$, $S(3) = \\frac{3}{4}$, y en general $S(n) = \\frac{n}{n + 1}$, lo cual se verifica por inducción matemática."
+    },
+    {
+      "id": "u3-p45",
+      "unidadId": "unidad-3",
+      "subtema": "Inducción Matemática",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la demostración por inducción de $|\\mathcal{P}(A)| = 2^{|A|}$ cuando pasamos de un conjunto de tamaño $n$ a un conjunto $A$ de tamaño $n + 1$ retirando un elemento $a_0$, ¿por qué se duplica el número de subconjuntos?",
+      "opciones": [
+        "Porque hay $2^n$ subconjuntos que no contienen a $a_0$ y otros $2^n$ subconjuntos obtenidos al añadir $a_0$ a cada uno de ellos.",
+        "Porque cada elemento de $A$ puede estar dos veces en un mismo subconjunto.",
+        "Porque el conjunto vacío se cuenta dos veces al añadir $a_0$.",
+        "Porque $|A| \\cdot 2 = 2^{n+1}$."
+      ],
+      "respuestaCorrecta": "Porque hay $2^n$ subconjuntos que no contienen a $a_0$ y otros $2^n$ subconjuntos obtenidos al añadir $a_0$ a cada uno de ellos.",
+      "explicacion": "Los subconjuntos de $A$ se particionan en dos familias disjuntas de igual tamaño $2^n$ (los que excluyen a $a_0$ y los que lo incluyen), sumando $2^n + 2^n = 2^{n+1}$."
+    },
+    {
+      "id": "u3-p46",
+      "unidadId": "unidad-3",
+      "subtema": "Errores comunes en demostraciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Si queremos demostrar $p \\to q$ y comenzamos asumiendo precisamente que $q$ es verdadera, ¿qué error lógico estamos cometiendo?",
+      "opciones": [
+        "Razonamiento circular",
+        "Demostración por contrarrecíproco",
+        "Demostración por casos exhaustivos",
+        "Demostración constructiva"
+      ],
+      "respuestaCorrecta": "Razonamiento circular",
+      "explicacion": "Asumir la conclusión $q$ que se pretende demostrar es la definición exacta de **razonamiento circular**."
+    },
+    {
+      "id": "u3-p47",
+      "unidadId": "unidad-3",
+      "subtema": "Errores comunes en demostraciones",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes NO es uno de los errores comunes en demostraciones estudiados en la unidad?",
+      "opciones": [
+        "Demostrar $\\neg q \\to \\neg p$ en lugar de $p \\to q$.",
+        "Usar la misma letra para dos elementos potencialmente diferentes (ej. $n = 2k$ y $m = 2k$).",
+        "Intentar probar $\\forall x P(x)$ comprobando solo algunos casos.",
+        "Terminar demostrando $p \\to p$ en lugar de $p \\to q$."
+      ],
+      "respuestaCorrecta": "Demostrar $\\neg q \\to \\neg p$ en lugar de $p \\to q$.",
+      "explicacion": "Demostrar $\\neg q \\to \\neg p$ es completamente válido: es el método de demostración por contrarrecíproco. Las otras tres opciones sí son errores clásicos que invalidan una prueba."
+    },
+    {
+      "id": "u3-p48",
+      "unidadId": "unidad-3",
+      "subtema": "Demostración por casos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al demostrar que $n^3 + n$ es par para todo $n \\in \\mathbb{Z}$ factorizando $n^3 + n = n(n^2 + 1)$, ¿por qué el producto es par cuando $n$ es impar ($n = 2k + 1$)?",
+      "opciones": [
+        "Porque $n^2 + 1 = 4k^2 + 4k + 2 = 2(2k^2 + 2k + 1)$ es par, luego el producto $n(n^2 + 1)$ es múltiplo de $2$.",
+        "Porque todo número impar elevado al cubo es par.",
+        "Porque $n = 2k + 1$ ya contiene el factor $2$.",
+        "Porque $n^3 + n$ solo es par para enteros positivos."
+      ],
+      "respuestaCorrecta": "Porque $n^2 + 1 = 4k^2 + 4k + 2 = 2(2k^2 + 2k + 1)$ es par, luego el producto $n(n^2 + 1)$ es múltiplo de $2$.",
+      "explicacion": "Si $n$ es par el primer factor es par; si $n = 2k + 1$ es impar, entonces $n^2$ es impar y $n^2 + 1 = 2(2k^2 + 2k + 1)$ es par, haciendo par todo el producto."
+    }
+  ]
+}

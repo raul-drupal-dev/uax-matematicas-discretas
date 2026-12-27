@@ -268,7 +268,376 @@ const FLASHCARDS_U2: FlashcardItem[] = [
   },
 ];
 
-const ALL_FLASHCARDS: FlashcardItem[] = [...FLASHCARDS_U1, ...FLASHCARDS_U2];
+const FLASHCARDS_U3: FlashcardItem[] = [
+  {
+    id: 'fc-u3-1',
+    unidadId: 'unidad-3',
+    categoria: 'Sistemas Matemáticos',
+    frente: '¿Qué diferencia a los **axiomas**, las **definiciones** y los **términos no definidos**?',
+    reverso: '**Axiomas:** proposiciones asumidas verdaderas. **Definiciones:** conceptos rigurosos creados a partir de los existentes. **Términos no definidos:** conceptos definidos implícitamente por los axiomas (ej. punto, línea, plano, espacio muestral).',
+  },
+  {
+    id: 'fc-u3-2',
+    unidadId: 'unidad-3',
+    categoria: 'Sistemas Matemáticos',
+    frente: 'Diferencia entre **teorema**, **lema** y **corolario**',
+    reverso: 'Un **teorema** es una proposición demostrada. Un **lema** es un teorema auxiliar útil para demostrar otros teoremas. Un **corolario** es un teorema que se sigue fácilmente de otro.',
+  },
+  {
+    id: 'fc-u3-3',
+    unidadId: 'unidad-3',
+    categoria: 'Demostración directa',
+    frente: '¿Cómo se estructura una **demostración directa** de $p \\to q$?',
+    reverso: 'Se asume que la hipótesis $p$ es verdadera y, usando axiomas, definiciones, teoremas previos y reglas de inferencia, se deduce directamente que $q$ es verdadera.',
+  },
+  {
+    id: 'fc-u3-4',
+    unidadId: 'unidad-3',
+    categoria: 'Contraejemplos',
+    frente: '¿Cómo se refuta un enunciado universal $\\forall x P(x)$?',
+    reverso: 'Exhibiendo **un único contraejemplo** $x$ del dominio de discurso para el cual $P(x)$ sea falso (p. ej., $n = 3$ refuta «$2^n + 1$ es primo» porque $2^3 + 1 = 9$).',
+  },
+  {
+    id: 'fc-u3-5',
+    unidadId: 'unidad-3',
+    categoria: 'Contradicción',
+    frente: '¿En qué consiste la **demostración por contradicción** (*Reductio ad absurdum*)?',
+    reverso: 'Para demostrar $p \\to q$, se asume que $p \\land \\neg q$ es verdadera y se deriva una contradicción lógica.',
+  },
+  {
+    id: 'fc-u3-6',
+    unidadId: 'unidad-3',
+    categoria: 'Contradicción',
+    frente: 'Idea clave de la demostración de que $\\sqrt{2}$ es irracional',
+    reverso: 'Suponer $\\sqrt{2} = a/b$ irreducible conduce a $a^2 = 2b^2 \\implies a$ par $\\implies b^2 = 2k^2 \\implies b$ par, contradiciendo que la fracción era irreducible.',
+  },
+  {
+    id: 'fc-u3-7',
+    unidadId: 'unidad-3',
+    categoria: 'Contrarrecíproco',
+    frente: '¿En qué consiste una **demostración por contrarrecíproco**?',
+    reverso: 'En demostrar $p \\to q$ probando en su lugar la implicación lógicamente equivalente $\\neg q \\to \\neg p$.',
+  },
+  {
+    id: 'fc-u3-8',
+    unidadId: 'unidad-3',
+    categoria: 'Por casos',
+    frente: '¿Cómo funciona una **demostración por casos** (demostración exhaustiva)?',
+    reverso: 'Si $p = p_1 \\lor p_2 \\lor \\cdots \\lor p_n$, se prueba $p \\to q$ demostrando todas las implicaciones $(p_1 \\to q) \\land \\cdots \\land (p_n \\to q)$ sin omitir ningún caso.',
+  },
+  {
+    id: 'fc-u3-9',
+    unidadId: 'unidad-3',
+    categoria: 'Equivalencia',
+    frente: '¿Cómo se demuestra un bicondicional $p \\leftrightarrow q$ y una equivalencia entre tres proposiciones?',
+    reverso: 'Para $p \\leftrightarrow q$ se prueban $(p \\to q)$ y $(q \\to p)$. Para tres proposiciones (1), (2), (3) basta probar el ciclo $(1) \\to (2) \\to (3) \\to (1)$.',
+  },
+  {
+    id: 'fc-u3-10',
+    unidadId: 'unidad-3',
+    categoria: 'Existencia',
+    frente: 'Diferencia entre **demostración constructiva** y **no constructiva** de $\\exists x P(x)$',
+    reverso: '**Constructiva:** exhibe un elemento concreto $a$ con $P(a)$ verdadera (ej. $p = 11$ para $2^p - 1 = 2047 = 23 \\cdot 89$). **No constructiva:** prueba que existe sin exhibirlo (ej. por contradicción).',
+  },
+  {
+    id: 'fc-u3-11',
+    unidadId: 'unidad-3',
+    categoria: 'Inducción Matemática',
+    frente: 'Enuncia los dos pasos del **Principio de Inducción Matemática**',
+    reverso: '1) **Paso Base:** probar $S(1)$ (o $S(n_0)$). 2) **Paso Inductivo:** probar que para todo $n \\ge 1$, si $S(n)$ es verdadera (hipótesis de inducción), entonces $S(n + 1)$ es verdadera.',
+  },
+  {
+    id: 'fc-u3-12',
+    unidadId: 'unidad-3',
+    categoria: 'Inducción Matemática',
+    frente: '¿Por qué es imprescindible comprobar el **Paso Base** en inducción?',
+    reverso: 'Porque el Paso Inductivo solo demuestra una implicación ($S(n) \\to S(n + 1)$); sin un primer caso verdadero $S(n_0)$, la cadena nunca arranca.',
+  },
+  {
+    id: 'fc-u3-13',
+    unidadId: 'unidad-3',
+    categoria: 'Errores comunes',
+    frente: '¿Por qué es erróneo escribir $n = 2k$ y $m = 2k$ para dos enteros pares $n$ y $m$?',
+    reverso: 'Porque reutilizar la misma letra $k$ fuerza implícitamente $n = m$. Hay que usar variables distintas: $n = 2k_1$ y $m = 2k_2$.',
+  },
+  {
+    id: 'fc-u3-14',
+    unidadId: 'unidad-3',
+    categoria: 'Errores comunes',
+    frente: '¿Qué es el **razonamiento circular** y cuáles son los otros errores comunes en demostraciones?',
+    reverso: '**Razonamiento circular:** empezar asumiendo que $q$ es verdadera para probar $p \\to q$. Otros errores: probar $\\forall x P(x)$ solo con ejemplos, reutilizar notación o acabar probando $p \\to p$.',
+  },
+];
+
+const FLASHCARDS_U4: FlashcardItem[] = [
+  {
+    id: 'fc-u4-1',
+    unidadId: 'unidad-4',
+    categoria: 'Secuencias',
+    frente: '¿Qué es una **secuencia** y cuándo es finita o infinita?',
+    reverso: 'Es una función $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$, denotada $s_n$. Es **finita** si $D$ es finito, e **infinita** en caso contrario.',
+  },
+  {
+    id: 'fc-u4-2',
+    unidadId: 'unidad-4',
+    categoria: 'Secuencias',
+    frente: '¿Qué requisito imprescindible debe cumplir una **subsecuencia** de $s$?',
+    reverso: 'Se obtiene eligiendo ciertos términos de $s$ conservando exactamente el **mismo orden** en que aparecen en $s$.',
+  },
+  {
+    id: 'fc-u4-3',
+    unidadId: 'unidad-4',
+    categoria: 'Monotonía',
+    frente: 'Diferencia entre **creciente** y **no decreciente** (y entre **decreciente** y **no creciente**)',
+    reverso: '**Creciente** exige desigualdad estricta ($s_i < s_j$); **no decreciente** permite términos iguales ($s_i \\le s_j$). Análogamente, **decreciente** ($s_i > s_j$) frente a **no creciente** ($s_i \\ge s_j$).',
+  },
+  {
+    id: 'fc-u4-4',
+    unidadId: 'unidad-4',
+    categoria: 'Monotonía (trampa)',
+    frente: '¿Cómo se clasifica la secuencia de un único término $u : 100$?',
+    reverso: 'Es **creciente, decreciente, no decreciente y no creciente** a la vez, porque no existen $i < j$ en $D$ y las cuatro implicaciones son verdaderas por vacuidad.',
+  },
+  {
+    id: 'fc-u4-5',
+    unidadId: 'unidad-4',
+    categoria: 'Notación $\\sum$ y $\\prod$',
+    frente: 'Define la **notación de suma (sigma)** y la **notación de producto**',
+    reverso: '$\\sum_{i=m}^n a_i := a_m + a_{m+1} + \\cdots + a_n$ y $\\prod_{i=m}^n a_i := a_m \\cdot a_{m+1} \\cdots a_n$.',
+  },
+  {
+    id: 'fc-u4-6',
+    unidadId: 'unidad-4',
+    categoria: 'Relaciones binarias',
+    frente: '¿Qué es una **relación binaria** $R$ de $X$ a $Y$ y cuál es su **inversa** $R^{-1}$?',
+    reverso: '$R$ es cualquier subconjunto de $X \\times Y$ (si $(x, y) \\in R$, escribimos $xRy$). Su inversa es $R^{-1} = \\{(y, x) : (x, y) \\in R\\} \\subseteq Y \\times X$.',
+  },
+  {
+    id: 'fc-u4-7',
+    unidadId: 'unidad-4',
+    categoria: 'Propiedades',
+    frente: 'Enuncia las cuatro propiedades básicas de una relación $R$ en $X$',
+    reverso: '**Reflexiva:** $\\forall x,\\; xRx$. **Simétrica:** $xRy \\implies yRx$. **Antisimétrica:** $xRy \\land yRx \\implies x = y$. **Transitiva:** $xRy \\land yRz \\implies xRz$.',
+  },
+  {
+    id: 'fc-u4-8',
+    unidadId: 'unidad-4',
+    categoria: 'Propiedades (trampa)',
+    frente: '¿Puede una relación ser **simétrica y antisimétrica** a la vez? ¿Y por qué $x > y$ es antisimétrica?',
+    reverso: 'Sí: la igualdad ($x = y$) es simétrica y antisimétrica a la vez. Además, $x > y$ es antisimétrica **por vacuidad**, porque nunca se cumple $x > y \\land y > x$.',
+  },
+  {
+    id: 'fc-u4-9',
+    unidadId: 'unidad-4',
+    categoria: 'Órdenes',
+    frente: '¿Qué diferencia un **orden parcial** de un **orden total**?',
+    reverso: 'Un **orden parcial** es reflexivo, antisimétrico y transitivo (puede tener pares incomparables, como «divide» en $\\mathbb{Z}^+$). Un **orden total** exige además que **todo** par de elementos sea comparable ($x \\preceq y$ o $y \\preceq x$, como $\\le$).',
+  },
+  {
+    id: 'fc-u4-10',
+    unidadId: 'unidad-4',
+    categoria: 'Equivalencia',
+    frente: '¿Qué define una **relación de equivalencia** y qué es la **clase de equivalencia** $[a]$?',
+    reverso: 'Es una relación **reflexiva, simétrica y transitiva**. Para cada $a \\in X$, su clase de equivalencia es $[a] = \\{x \\in X \\mid xRa\\}$, y las clases particionan $X$ en subconjuntos disjuntos.',
+  },
+  {
+    id: 'fc-u4-11',
+    unidadId: 'unidad-4',
+    categoria: 'Conservación de propiedades',
+    frente: 'Si $R$ y $S$ cumplen cierta propiedad, ¿qué conservan $R^{-1}$, $R \\cap S$ y $R \\cup S$?',
+    reverso: 'Si $R$ es transitiva $\\implies R^{-1}$ transitiva; si $R, S$ reflexivas $\\implies R \\cap S$ reflexiva; si $R, S$ simétricas $\\implies R \\cup S$ simétrica; si $R, S$ antisimétricas $\\implies R \\cap S$ antisimétrica.',
+  },
+  {
+    id: 'fc-u4-12',
+    unidadId: 'unidad-4',
+    categoria: 'Ejemplos clave',
+    frente: 'Clasifica la relación de igualdad ($x = y$) en $\\mathbb{Z}^+$ respecto a orden parcial, orden total y equivalencia',
+    reverso: 'Es **orden parcial** y **relación de equivalencia** a la vez (cumple las 4 propiedades), pero **no es orden total** porque $1$ y $2$ son incomparables.',
+  },
+];
+
+const FLASHCARDS_U5: FlashcardItem[] = [
+  {
+    id: 'fc-u5-1',
+    unidadId: 'unidad-5',
+    categoria: 'Permutaciones',
+    frente: '¿Qué miden las **permutaciones** $P(n)$ y cuál es el caso base del factorial?',
+    reverso: 'El número de formas de organizar todos los $n$ elementos distintos: $P(n) = n! = n \\cdot (n - 1) \\cdots 1$, con $0! = 1$. Ejemplo: $4$ amigos en fila $\\implies 4! = 24$.',
+  },
+  {
+    id: 'fc-u5-2',
+    unidadId: 'unidad-5',
+    categoria: 'Variaciones',
+    frente: '¿Cuándo se usan las **variaciones sin repetición** $V(n, k)$ y cuál es su fórmula?',
+    reverso: 'Para selecciones **ordenadas** de $k$ elementos elegidos entre $n$ sin repetición: $V(n, k) = \\frac{n!}{(n - k)!} = n(n - 1)\\cdots(n - k + 1)$. Ejemplo: podios de $3$ entre $8$ velocistas $\\implies V(8, 3) = 336$.',
+  },
+  {
+    id: 'fc-u5-3',
+    unidadId: 'unidad-5',
+    categoria: 'Combinaciones',
+    frente: '¿Cuándo se usan las **combinaciones sin repetición** $C(n, k)$ y cómo se relacionan con el triángulo de Pascal?',
+    reverso: 'Para selecciones **no ordenadas** de $k$ elementos distintos de $n$: $C(n, k) = \\binom{n}{k} = \\frac{n!}{k!(n - k)!}$. Cumplen la simetría $\\binom{n}{k} = \\binom{n}{n - k}$.',
+  },
+  {
+    id: 'fc-u5-4',
+    unidadId: 'unidad-5',
+    categoria: 'Conteo con repetición',
+    frente: 'Fórmula de las **permutaciones con repetición** $PR(n_1, \\dots, n_k)$',
+    reverso: '$PR(n_1, \\dots, n_k) = \\dfrac{m!}{n_1! \\cdots n_k!}$, donde $m = n_1 + \\cdots + n_k$. Ejemplo: «MISSISSIPPI» $\\implies \\frac{11!}{1!\\,4!\\,4!\\,2!} = 34\\,650$.',
+  },
+  {
+    id: 'fc-u5-5',
+    unidadId: 'unidad-5',
+    categoria: 'Conteo con repetición',
+    frente: 'Fórmula de las **variaciones con repetición** $VR(n, k)$',
+    reverso: '$VR(n, k) = n^k$ (importa el orden y se permiten repeticiones). Ejemplo: números de $4$ dígitos con $0$–$9$ $\\implies 10^4 = 10\\,000$.',
+  },
+  {
+    id: 'fc-u5-6',
+    unidadId: 'unidad-5',
+    categoria: 'Conteo con repetición',
+    frente: 'Fórmula de las **combinaciones con repetición** $CR(n, k)$',
+    reverso: '$CR(n, k) = \\binom{n + k - 1}{k}$ (no importa el orden y se permiten repeticiones). Ejemplo: $8$ sabores de helado para $5$ amigos $\\implies CR(8, 5) = \\binom{12}{5} = 792$.',
+  },
+  {
+    id: 'fc-u5-7',
+    unidadId: 'unidad-5',
+    categoria: 'Estrategia',
+    frente: '¿Qué **tres preguntas** debes hacerte siempre para elegir la fórmula combinatoria correcta?',
+    reverso: '**¿Orden? ¿Repetición? ¿Todos los elementos?** Si entran todos: $P$ o $PR$. Si eliges $k$ de $n$: (Orden Sí, Rep No) $\\to V$; (No, No) $\\to C$; (Sí, Sí) $\\to VR$; (No, Sí) $\\to CR$.',
+  },
+  {
+    id: 'fc-u5-8',
+    unidadId: 'unidad-5',
+    categoria: 'Clásicos',
+    frente: '¿Cuántas manos de póker de $5$ cartas existen en una baraja de $52$?',
+    reverso: '$C(52, 5) = \\binom{52}{5} = 2\\,598\\,960$ (no importa el orden ni hay cartas repetidas).',
+  },
+  {
+    id: 'fc-u5-9',
+    unidadId: 'unidad-5',
+    categoria: 'Clásicos',
+    frente: '¿Cómo se plantea la **paradoja del cumpleaños** para $k$ personas ($n = 365$ días)?',
+    reverso: 'Por complemento: $\\text{Prob}(365, k) = 1 - \\dfrac{V(365, k)}{VR(365, k)} = 1 - \\dfrac{365!}{(365 - k)!\\cdot 365^k}$. Para $k = 23$, vale $\\approx 0.507$.',
+  },
+  {
+    id: 'fc-u5-10',
+    unidadId: 'unidad-5',
+    categoria: 'Clásicos',
+    frente: '¿Cuántos partidos se juegan en un **torneo round-robin** de $n$ equipos?',
+    reverso: '$C(n, 2) = \\binom{n}{2} = \\dfrac{n(n - 1)}{2}$, ya que cada partido único elige $2$ equipos de entre $n$ sin orden.',
+  },
+  {
+    id: 'fc-u5-11',
+    unidadId: 'unidad-5',
+    categoria: 'Bolas en cajas',
+    frente: 'Resume los 4 casos de colocar $k = 3$ bolas en $n = 5$ cajas diferentes',
+    reverso: 'Diferentes, máx. 1/caja: $V(5,3) = 60$. Iguales, máx. 1/caja: $C(5,3) = 10$. Diferentes, sin límite: $VR(5,3) = 125$. Iguales, sin límite: $CR(5,3) = \\binom{7}{3} = 35$.',
+  },
+  {
+    id: 'fc-u5-12',
+    unidadId: 'unidad-5',
+    categoria: 'Simetría y complemento',
+    frente: '¿Por qué un conjunto de $10$ elementos tiene tantos subconjuntos de $4$ como de $6$ elementos?',
+    reverso: 'Por la simetría $\\binom{n}{k} = \\binom{n}{n - k}$: $\\binom{10}{4} = \\binom{10}{6} = 210$, pues elegir $4$ elementos equivale a dejar fuera exactamente $6$.',
+  },
+];
+
+const FLASHCARDS_U6: FlashcardItem[] = [
+  {
+    id: 'fc-u6-1',
+    unidadId: 'unidad-6',
+    categoria: 'Definiciones',
+    frente: 'Diferencia entre **grafo** $G = (V, E)$ y **digrafo** (grafo dirigido)',
+    reverso: 'En un **grafo** cada arista conecta un par **no ordenado** de vértices; en un **digrafo** cada arista conecta un par **ordenado** (con dirección).',
+  },
+  {
+    id: 'fc-u6-2',
+    unidadId: 'unidad-6',
+    categoria: 'Tipos de grafos',
+    frente: '¿Qué define a un **grafo simple** y qué cota cumplen sus grados?',
+    reverso: 'No tiene **aristas paralelas** ni **bucles**. Si tiene $n$ vértices, todo vértice satisface $0 \\le \\delta(v) \\le n - 1$.',
+  },
+  {
+    id: 'fc-u6-3',
+    unidadId: 'unidad-6',
+    categoria: 'Tipos de grafos',
+    frente: 'Define **grafo completo $K_n$** y **grafo bipartito completo $K_{m,n}$**',
+    reverso: '$K_n$ es un grafo simple con $n$ vértices y todas las $\\binom{n}{2}$ aristas posibles ($\\delta = n - 1$). $K_{m,n}$ particiona en $V_1$ ($m$) y $V_2$ ($n$) con todas las $m \\cdot n$ aristas entre ambos conjuntos.',
+  },
+  {
+    id: 'fc-u6-4',
+    unidadId: 'unidad-6',
+    categoria: 'Conectividad y ciclos',
+    frente: 'Diferencia entre **camino simple**, **ciclo** y **ciclo simple**',
+    reverso: '**Camino simple:** sin vértices repetidos. **Ciclo:** camino cerrado ($v_0 = v_k$, $k \\ge 1$) sin repetir aristas. **Ciclo simple:** ciclo sin vértices repetidos salvo $v_0 = v_k$.',
+  },
+  {
+    id: 'fc-u6-5',
+    unidadId: 'unidad-6',
+    categoria: 'Grado de un vértice',
+    frente: '¿Qué es el grado $\\delta(v)$ y cuánto aporta un **bucle**?',
+    reverso: 'Es el número de aristas incidentes en $v$. **Cada bucle cuenta como $2$**. Un vértice es par si $\\delta(v)$ es par e impar si $\\delta(v)$ es impar.',
+  },
+  {
+    id: 'fc-u6-6',
+    unidadId: 'unidad-6',
+    categoria: 'Apretón de manos',
+    frente: 'Enuncia el **Teorema del Apretón de Manos** y su corolario',
+    reverso: '$\\sum_{v \\in V} \\delta(v) = 2m$ (siendo $m = |E|$ aristas). **Corolario:** en cualquier grafo, el número de vértices con grado impar es siempre **par**.',
+  },
+  {
+    id: 'fc-u6-7',
+    unidadId: 'unidad-6',
+    categoria: 'Ciclos',
+    frente: 'Diferencia entre **camino/ciclo euleriano** y **camino/ciclo hamiltoniano**',
+    reverso: '**Euleriano:** recorre cada **arista** exactamente una vez. **Hamiltoniano:** visita cada **vértice** exactamente una vez. Es ciclo si comienza y termina en el mismo vértice.',
+  },
+  {
+    id: 'fc-u6-8',
+    unidadId: 'unidad-6',
+    categoria: 'Teorema de Euler',
+    frente: 'Enuncia las dos condiciones del **Teorema de Euler (1736)**',
+    reverso: 'En un grafo **conexo**: existe **ciclo euleriano** $\\iff$ todos los vértices tienen grado par; existe **camino euleriano (no ciclo)** $\\iff$ exactamente dos vértices tienen grado impar (origen y fin).',
+  },
+  {
+    id: 'fc-u6-9',
+    unidadId: 'unidad-6',
+    categoria: 'Teorema de Euler',
+    frente: '¿Cuándo contiene $K_{m,n}$ un ciclo de Euler?',
+    reverso: 'Si y solo si **$m$ y $n$ son ambos enteros pares positivos**, pues $K_{m,n}$ es conexo y los grados de sus vértices son $n$ (en $V_1$) y $m$ (en $V_2$).',
+  },
+  {
+    id: 'fc-u6-10',
+    unidadId: 'unidad-6',
+    categoria: 'Matriz de adyacencia',
+    frente: '¿Cómo se construye la **matriz de adyacencia $A$** y qué mide $(A^n)_{i,j}$?',
+    reverso: '$a_{ij}$ ($i \\neq j$) es el nº de aristas entre $i$ y $j$; $a_{ii}$ es el **doble del nº de bucles** en $i$ (la suma de fila $i$ es $\\delta(v_i)$). $(A^n)_{i,j}$ es el número de caminos de longitud $n$ entre $i$ y $j$.',
+  },
+  {
+    id: 'fc-u6-11',
+    unidadId: 'unidad-6',
+    categoria: 'Grafos planos',
+    frente: '¿Qué es un **grafo plano** y qué afirma la **Fórmula de Euler**?',
+    reverso: 'Un grafo es **plano** si puede dibujarse sin cruces de aristas. Si es plano y conexo, cumple $f = e - v + 2$ ($f$ caras, $e$ aristas, $v$ vértices).',
+  },
+  {
+    id: 'fc-u6-12',
+    unidadId: 'unidad-6',
+    categoria: 'Grafos planos',
+    frente: '¿Por qué son no planos $K_5$ y $K_{3,3}$, y qué dice la caracterización de planaridad?',
+    reverso: '$K_5$ incumple $e \\le 3v - 6$ ($10 > 9$) y $K_{3,3}$ (sin triángulos) incumple $e \\le 2v - 4$ ($9 > 8$). Un grafo $G$ es plano $\\iff$ no contiene ningún subgrafo homeomorfo a $K_5$ ni a $K_{3,3}$.',
+  },
+];
+
+const ALL_FLASHCARDS: FlashcardItem[] = [
+  ...FLASHCARDS_U1,
+  ...FLASHCARDS_U2,
+  ...FLASHCARDS_U3,
+  ...FLASHCARDS_U4,
+  ...FLASHCARDS_U5,
+  ...FLASHCARDS_U6,
+];
 
 interface ParEmparejar {
   id: string;
@@ -276,7 +645,19 @@ interface ParEmparejar {
   derecha: string;
 }
 
-type ModoEmparejar = 'leyes' | 'analogias' | 'conectivas_u2' | 'equivalencias_u2';
+type ModoEmparejar =
+  | 'leyes'
+  | 'analogias'
+  | 'conectivas_u2'
+  | 'equivalencias_u2'
+  | 'metodos_u3'
+  | 'sistemas_u3'
+  | 'secuencias_u4'
+  | 'relaciones_u4'
+  | 'formulas_u5'
+  | 'clasicos_u5'
+  | 'tipos_u6'
+  | 'teoremas_u6';
 
 const PARES_LEYES: ParEmparejar[] = [
   { id: 'ley-1', izquierda: '1. Leyes asociativas', derecha: '$(A \\cup B) \\cup C = A \\cup (B \\cup C)$' },
@@ -330,6 +711,79 @@ const PARES_EQUIVALENCIAS_U2: ParEmparejar[] = [
   { id: 'e2-6', izquierda: 'De Morgan generalizada ($\\exists$)', derecha: '$\\neg(\\exists x P(x)) \\equiv \\forall x \\neg P(x)$' },
 ];
 
+const PARES_METODOS_U3: ParEmparejar[] = [
+  { id: 'm3-1', izquierda: 'Demostración directa', derecha: 'Asumir $p$ verdadera y deducir directamente $q$.' },
+  { id: 'm3-2', izquierda: 'Contraejemplo', derecha: 'Exhibir un $x$ del dominio donde $P(x)$ es falsa para refutar $\\forall x P(x)$.' },
+  { id: 'm3-3', izquierda: 'Contradicción (*Reductio ad absurdum*)', derecha: 'Asumir $p \\land \\neg q$ verdadera y llegar a una contradicción.' },
+  { id: 'm3-4', izquierda: 'Contrarrecíproco', derecha: 'Deducir $p \\to q$ demostrando la implicación equivalente $\\neg q \\to \\neg p$.' },
+  { id: 'm3-5', izquierda: 'Demostración por casos', derecha: 'Para $p = p_1 \\lor \\cdots \\lor p_n$, demostrar $(p_1 \\to q) \\land \\cdots \\land (p_n \\to q)$.' },
+  { id: 'm3-6', izquierda: 'Demostración de equivalencia', derecha: 'Demostrar $p \\leftrightarrow q$ probando $(p \\to q) \\land (q \\to p)$.' },
+  { id: 'm3-7', izquierda: 'Inducción Matemática', derecha: 'Verificar el Paso Base $S(1)$ y el Paso Inductivo $S(n) \\to S(n + 1)$.' },
+];
+
+const PARES_SISTEMAS_U3: ParEmparejar[] = [
+  { id: 's3-1', izquierda: 'Axioma', derecha: 'Proposición que se asume verdadera sin demostración.' },
+  { id: 's3-2', izquierda: 'Término no definido', derecha: 'Concepto definido implícitamente por los axiomas (ej. punto, espacio muestral).' },
+  { id: 's3-3', izquierda: 'Lema', derecha: 'Teorema auxiliar útil para demostrar otros teoremas.' },
+  { id: 's3-4', izquierda: 'Corolario', derecha: 'Teorema que se sigue fácilmente de otro teorema ya demostrado.' },
+  { id: 's3-5', izquierda: 'Demostración constructiva', derecha: 'Prueba $\\exists x P(x)$ exhibiendo explícitamente un elemento $a$ tal que $P(a)$.' },
+  { id: 's3-6', izquierda: 'Razonamiento circular', derecha: 'Error lógico de comenzar asumiendo la conclusión $q$ al intentar probar $p \\to q$.' },
+];
+
+const PARES_SECUENCIAS_U4: ParEmparejar[] = [
+  { id: 'seq4-1', izquierda: 'Secuencia creciente', derecha: '$\\forall i, j \\in D\\; ((i < j) \\to (s_i < s_j))$' },
+  { id: 'seq4-2', izquierda: 'Secuencia decreciente', derecha: '$\\forall i, j \\in D\\; ((i < j) \\to (s_i > s_j))$' },
+  { id: 'seq4-3', izquierda: 'Secuencia no decreciente', derecha: '$\\forall i, j \\in D\\; ((i < j) \\to (s_i \\le s_j))$' },
+  { id: 'seq4-4', izquierda: 'Secuencia no creciente', derecha: '$\\forall i, j \\in D\\; ((i < j) \\to (s_i \\ge s_j))$' },
+  { id: 'seq4-5', izquierda: 'Notación de suma (sigma)', derecha: '$\\sum_{i=m}^n a_i := a_m + a_{m+1} + \\cdots + a_n$' },
+  { id: 'seq4-6', izquierda: 'Notación de producto', derecha: '$\\prod_{i=m}^n a_i := a_m \\cdot a_{m+1} \\cdots a_n$' },
+];
+
+const PARES_RELACIONES_U4: ParEmparejar[] = [
+  { id: 'rel4-1', izquierda: 'Relación inversa $R^{-1}$', derecha: '$\\{(y, x) : (x, y) \\in R\\}$' },
+  { id: 'rel4-2', izquierda: 'Propiedad reflexiva', derecha: '$\\forall x \\in X,\\; (x, x) \\in R$' },
+  { id: 'rel4-3', izquierda: 'Propiedad antisimétrica', derecha: '$\\forall x, y \\in X,\\; (xRy \\land yRx) \\implies x = y$' },
+  { id: 'rel4-4', izquierda: 'Orden parcial', derecha: 'Reflexiva, antisimétrica y transitiva (puede haber incomparables).' },
+  { id: 'rel4-5', izquierda: 'Orden total', derecha: 'Orden parcial donde todo par de elementos es comparable.' },
+  { id: 'rel4-6', izquierda: 'Relación de equivalencia', derecha: 'Reflexiva, simétrica y transitiva; particiona $X$ en clases $[a]$.' },
+];
+
+const PARES_FORMULAS_U5: ParEmparejar[] = [
+  { id: 'f5-1', izquierda: 'Permutaciones sin repetición', derecha: '$P(n) = n!$ (todos los elementos, orden sí, rep. no)' },
+  { id: 'f5-2', izquierda: 'Permutaciones con repetición', derecha: '$PR(n_1, \\dots, n_k) = \\dfrac{m!}{n_1! \\cdots n_k!}$ (todos, orden sí, rep. sí)' },
+  { id: 'f5-3', izquierda: 'Variaciones sin repetición', derecha: '$V(n, k) = \\dfrac{n!}{(n - k)!}$ ($k$ de $n$, orden sí, rep. no)' },
+  { id: 'f5-4', izquierda: 'Combinaciones sin repetición', derecha: '$C(n, k) = \\binom{n}{k} = \\dfrac{n!}{k!(n - k)!}$ ($k$ de $n$, orden no, rep. no)' },
+  { id: 'f5-5', izquierda: 'Variaciones con repetición', derecha: '$VR(n, k) = n^k$ ($k$ de $n$, orden sí, rep. sí)' },
+  { id: 'f5-6', izquierda: 'Combinaciones con repetición', derecha: '$CR(n, k) = \\binom{n + k - 1}{k}$ ($k$ de $n$, orden no, rep. sí)' },
+];
+
+const PARES_CLASICOS_U5: ParEmparejar[] = [
+  { id: 'cl5-1', izquierda: 'Ordenar letras de «MISSISSIPPI»', derecha: '$PR(1, 4, 4, 2) = \\dfrac{11!}{1!\\,4!\\,4!\\,2!} = 34\\,650$' },
+  { id: 'cl5-2', izquierda: 'Matrículas: $3$ letras + $3$ dígitos', derecha: '$VR(26, 3) \\cdot VR(10, 3) = 26^3 \\cdot 10^3 = 17\\,576\\,000$' },
+  { id: 'cl5-3', izquierda: 'Mano de póker ($5$ cartas de $52$)', derecha: '$C(52, 5) = \\binom{52}{5} = 2\\,598\\,960$' },
+  { id: 'cl5-4', izquierda: 'Comité de $4$ con al menos $1$ mujer ($6$M, $4$H)', derecha: '$\\binom{10}{4} - \\binom{4}{4} = 209$' },
+  { id: 'cl5-5', izquierda: 'Paradoja del cumpleaños ($n = 365, k = 23$)', derecha: '$1 - \\dfrac{V(365, 23)}{VR(365, 23)} \\approx 0.507$' },
+  { id: 'cl5-6', izquierda: 'Torneo round-robin de $n$ equipos', derecha: '$\\binom{n}{2} = \\dfrac{n(n - 1)}{2}$ partidos' },
+];
+
+const PARES_TIPOS_U6: ParEmparejar[] = [
+  { id: 't6-1', izquierda: 'Grafo simple', derecha: 'Sin aristas paralelas ni bucles; cumple $0 \\le \\delta(v) \\le n - 1$.' },
+  { id: 't6-2', izquierda: 'Digrafo (grafo dirigido)', derecha: 'Cada arista conecta un par ordenado de vértices.' },
+  { id: 't6-3', izquierda: 'Grafo completo $K_n$', derecha: 'Grafo simple de $n$ vértices con una arista entre cada par ($\\binom{n}{2}$ aristas).' },
+  { id: 't6-4', izquierda: 'Grafo bipartito completo $K_{m,n}$', derecha: 'Particiones de tamaños $m$ y $n$ con todas las $m \\cdot n$ aristas entre ambas.' },
+  { id: 't6-5', izquierda: 'Grafo conexo', derecha: 'Existe un camino entre cualesquiera dos vértices del grafo.' },
+  { id: 't6-6', izquierda: 'Grafo plano', derecha: 'Puede dibujarse en el plano sin ningún cruce de aristas.' },
+];
+
+const PARES_TEOREMAS_U6: ParEmparejar[] = [
+  { id: 'th6-1', izquierda: 'Teorema del Apretón de Manos', derecha: '$\\sum_{v \\in V} \\delta(v) = 2m$ (el nº de vértices impares es siempre par).' },
+  { id: 'th6-2', izquierda: 'Ciclo euleriano (Euler, 1736)', derecha: 'Grafo conexo donde todos los vértices tienen grado par.' },
+  { id: 'th6-3', izquierda: 'Camino euleriano abierto', derecha: 'Grafo conexo con exactamente $2$ vértices de grado impar (origen y fin).' },
+  { id: 'th6-4', izquierda: 'Potencia de adyacencia $(A^n)_{i,j}$', derecha: 'Número de caminos de longitud $n$ del vértice $i$ al vértice $j$.' },
+  { id: 'th6-5', izquierda: 'Fórmula de Euler (grafos planos)', derecha: '$f = e - v + 2$ para todo grafo plano conexo.' },
+  { id: 'th6-6', izquierda: 'Caracterización de planaridad', derecha: '$G$ es plano $\\iff$ no contiene subgrafo homeomorfo a $K_5$ ni a $K_{3,3}$.' },
+];
+
 const TABLEROS_EMPAREJAR: Array<{
   id: ModoEmparejar;
   unidadId: string;
@@ -340,6 +794,14 @@ const TABLEROS_EMPAREJAR: Array<{
   { id: 'analogias', unidadId: 'unidad-1', label: 'U1 · Funciones ↔ Analogías', pares: PARES_ANALOGIAS },
   { id: 'conectivas_u2', unidadId: 'unidad-2', label: 'U2 · Conectivas lógicas', pares: PARES_CONECTIVAS_U2 },
   { id: 'equivalencias_u2', unidadId: 'unidad-2', label: 'U2 · Equivalencias y cuantificadores', pares: PARES_EQUIVALENCIAS_U2 },
+  { id: 'metodos_u3', unidadId: 'unidad-3', label: 'U3 · Métodos de demostración', pares: PARES_METODOS_U3 },
+  { id: 'sistemas_u3', unidadId: 'unidad-3', label: 'U3 · Sistemas matemáticos y errores', pares: PARES_SISTEMAS_U3 },
+  { id: 'secuencias_u4', unidadId: 'unidad-4', label: 'U4 · Secuencias y notación', pares: PARES_SECUENCIAS_U4 },
+  { id: 'relaciones_u4', unidadId: 'unidad-4', label: 'U4 · Propiedades y tipos de relaciones', pares: PARES_RELACIONES_U4 },
+  { id: 'formulas_u5', unidadId: 'unidad-5', label: 'U5 · 6 Fórmulas combinatorias', pares: PARES_FORMULAS_U5 },
+  { id: 'clasicos_u5', unidadId: 'unidad-5', label: 'U5 · Problemas clásicos de conteo', pares: PARES_CLASICOS_U5 },
+  { id: 'tipos_u6', unidadId: 'unidad-6', label: 'U6 · Tipos de grafos y conceptos', pares: PARES_TIPOS_U6 },
+  { id: 'teoremas_u6', unidadId: 'unidad-6', label: 'U6 · Teoremas y fórmulas de grafos', pares: PARES_TEOREMAS_U6 },
 ];
 
 interface DemoConMeta {
@@ -432,15 +894,17 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
       .filter((u) => u.disponible && unidadesActivas.includes(u.id))
       .flatMap((u) => {
         const ejs = EJERCICIOS_POR_UNIDAD[u.id]?.ejercicios ?? [];
-        return ejs.flatMap((ej) =>
-          ej.apartados
-            .filter((ap) => Boolean(ap.pasosDemostracion))
-            .map((apartado) => ({
-              unidadNumero: u.numero,
-              ejercicioNumero: ej.numero,
-              apartado,
-            }))
-        );
+        return ejs
+          .filter((ej) => !ej.noHacer)
+          .flatMap((ej) =>
+            ej.apartados
+              .filter((ap) => !ap.noHacer && Boolean(ap.pasosDemostracion))
+              .map((apartado) => ({
+                unidadNumero: u.numero,
+                ejercicioNumero: ej.numero,
+                apartado,
+              }))
+          );
       });
   }, [unidadesActivas]);
 

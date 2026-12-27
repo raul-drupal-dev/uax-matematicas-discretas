@@ -1,0 +1,887 @@
+{
+  "unidadId": "unidad-4",
+  "titulo": "Unidad 4: Ejercicios para hacer en clase",
+  "ejercicios": [
+    {
+      "id": "u4-ej1",
+      "numero": 1,
+      "titulo": "Términos, sumas, productos, reindexación y monotonía de $t_n = 2n - 1$",
+      "enunciadoGeneral": "Considera la sucesión $t_n = 2n - 1,\\; n \\ge 1$. Responde las siguientes preguntas:",
+      "datosEnunciado": {
+        "titulo": "Datos de la sucesión",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Fórmula general", "valor": "$t_n = 2n - 1$" },
+          { "clave": "Dominio", "valor": "$n \\ge 1$ ($n \\in \\mathbb{Z}^+$)" },
+          { "clave": "Primeros términos", "valor": "$1, 3, 5, 7, 9, 11, 13, \\dots$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u4-ej1-a",
+          "letra": "(a)",
+          "enunciado": "Encuentra $t_3$.",
+          "pista": "Sustituye $n = 3$ en la fórmula $t_n = 2n - 1$.",
+          "solucionPasos": [
+            "Sustituimos $n = 3$ en $t_n = 2n - 1$:",
+            "$t_3 = 2(3) - 1 = 6 - 1 = 5$."
+          ],
+          "resultadoFinal": "$t_3 = 5$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 5,
+            "placeholder": "Ej: 5"
+          }
+        },
+        {
+          "id": "u4-ej1-b",
+          "letra": "(b)",
+          "enunciado": "Encuentra $t_7$.",
+          "pista": "Sustituye $n = 7$ en la fórmula $t_n = 2n - 1$.",
+          "solucionPasos": [
+            "Sustituimos $n = 7$ en $t_n = 2n - 1$:",
+            "$t_7 = 2(7) - 1 = 14 - 1 = 13$."
+          ],
+          "resultadoFinal": "$t_7 = 13$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 13,
+            "placeholder": "Ej: 13"
+          }
+        },
+        {
+          "id": "u4-ej1-c",
+          "letra": "(c)",
+          "enunciado": "Encuentra $t_{100}$.",
+          "pista": "Sustituye $n = 100$ en $t_n = 2n - 1$.",
+          "solucionPasos": [
+            "Sustituimos $n = 100$ en $t_n = 2n - 1$:",
+            "$t_{100} = 2(100) - 1 = 200 - 1 = 199$."
+          ],
+          "resultadoFinal": "$t_{100} = 199$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 199,
+            "placeholder": "Ej: 199"
+          }
+        },
+        {
+          "id": "u4-ej1-d",
+          "letra": "(d)",
+          "enunciado": "Encuentra $t_{2077}$.",
+          "pista": "Sustituye $n = 2077$ en $t_n = 2n - 1$.",
+          "solucionPasos": [
+            "Sustituimos $n = 2077$ en $t_n = 2n - 1$:",
+            "$t_{2077} = 2(2077) - 1 = 4154 - 1 = 4153$."
+          ],
+          "resultadoFinal": "$t_{2077} = 4153$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 4153,
+            "placeholder": "Ej: 4153"
+          }
+        },
+        {
+          "id": "u4-ej1-e",
+          "letra": "(e)",
+          "enunciado": "Encuentra $\\sum_{i=1}^{3} t_i$.",
+          "pista": "Suma los tres primeros términos: $t_1 + t_2 + t_3$.",
+          "solucionPasos": [
+            "Calculamos los términos: $t_1 = 1$, $t_2 = 3$, $t_3 = 5$.",
+            "Sumamos: $\\sum_{i=1}^{3} t_i = t_1 + t_2 + t_3 = 1 + 3 + 5 = 9$."
+          ],
+          "resultadoFinal": "$\\sum_{i=1}^{3} t_i = 9$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 9,
+            "placeholder": "Ej: 9"
+          }
+        },
+        {
+          "id": "u4-ej1-f",
+          "letra": "(f)",
+          "enunciado": "Encuentra $\\sum_{i=1}^{7} t_i$.",
+          "pista": "Suma los siete primeros números impares $1 + 3 + 5 + 7 + 9 + 11 + 13$.",
+          "solucionPasos": [
+            "Listamos los términos desde $i = 1$ hasta $i = 7$: $1, 3, 5, 7, 9, 11, 13$.",
+            "Sumamos: $\\sum_{i=1}^{7} t_i = 1 + 3 + 5 + 7 + 9 + 11 + 13 = 7^2 = 49$."
+          ],
+          "resultadoFinal": "$\\sum_{i=1}^{7} t_i = 49$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 49,
+            "placeholder": "Ej: 49"
+          }
+        },
+        {
+          "id": "u4-ej1-g",
+          "letra": "(g)",
+          "enunciado": "Encuentra $\\prod_{i=1}^{3} t_i$.",
+          "pista": "Multiplica los tres primeros términos: $t_1 \\cdot t_2 \\cdot t_3$.",
+          "solucionPasos": [
+            "Identificamos los términos: $t_1 = 1$, $t_2 = 3$, $t_3 = 5$.",
+            "Multiplicamos: $\\prod_{i=1}^{3} t_i = t_1 \\cdot t_2 \\cdot t_3 = 1 \\cdot 3 \\cdot 5 = 15$."
+          ],
+          "resultadoFinal": "$\\prod_{i=1}^{3} t_i = 15$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 15,
+            "placeholder": "Ej: 15"
+          }
+        },
+        {
+          "id": "u4-ej1-h",
+          "letra": "(h)",
+          "enunciado": "Encuentra $\\prod_{i=3}^{7} t_i$.",
+          "pista": "Multiplica los términos desde $t_3 = 5$ hasta $t_7 = 13$.",
+          "solucionPasos": [
+            "Los términos desde $i = 3$ hasta $i = 7$ son $t_3 = 5$, $t_4 = 7$, $t_5 = 9$, $t_6 = 11$ y $t_7 = 13$.",
+            "Multiplicamos paso a paso: $5 \\cdot 7 = 35$; $35 \\cdot 9 = 315$; $11 \\cdot 13 = 143$.",
+            "Finalmente: $315 \\cdot 143 = 45045$."
+          ],
+          "resultadoFinal": "$\\prod_{i=3}^{7} t_i = 45045$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 45045,
+            "placeholder": "Ej: 45045"
+          }
+        },
+        {
+          "id": "u4-ej1-i",
+          "letra": "(i)",
+          "enunciado": "Encuentra una fórmula que represente esta sucesión como una sucesión cuyo índice inferior es $0$.",
+          "pista": "Queremos una sucesión $s_k$ con $k \\ge 0$ tal que $s_0 = t_1 = 1$, $s_1 = t_2 = 3$, etc. Haz el cambio $n = k + 1$.",
+          "solucionPasos": [
+            "Queremos definir una sucesión $\\{s_k\\}_{k \\ge 0}$ que genere exactamente los mismos valores en el mismo orden ($s_0 = t_1 = 1$, $s_1 = t_2 = 3$, $s_2 = t_3 = 5$, ...).",
+            "Realizamos el cambio de variable $n = k + 1$ (ya que $k \\ge 0 \\iff n \\ge 1$):",
+            "$s_k = t_{k+1} = 2(k + 1) - 1 = 2k + 2 - 1 = 2k + 1$, para $k \\ge 0$.",
+            "Comprobación: $s_0 = 1$, $s_1 = 3$, $s_2 = 5$."
+          ],
+          "resultadoFinal": "$s_k = 2k + 1,\\; k \\ge 0$ (o $2n + 1,\\; n \\ge 0$).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": ["2k+1", "2n+1", "1+2k", "1+2n", "s_k=2k+1", "t_n=2n+1"],
+            "simbolosExpresion": ["2", "k", "n", "+", "-", "1"]
+          }
+        },
+        {
+          "id": "u4-ej1-j",
+          "letra": "(j)",
+          "enunciado": "¿Es $t$ creciente?",
+          "pista": "Comprueba si $t_i < t_j$ siempre que $i < j$ (basta ver el signo de $t_{n+1} - t_n$).",
+          "solucionPasos": [
+            "Calculamos la diferencia entre dos términos consecutivos arbitrarios ($n \\ge 1$):",
+            "$t_{n+1} - t_n = (2(n + 1) - 1) - (2n - 1) = (2n + 1) - (2n - 1) = 2 > 0$.",
+            "Por tanto $t_n < t_{n+1}$ para todo $n \\ge 1$, lo que implica $t_i < t_j$ siempre que $i < j$."
+          ],
+          "resultadoFinal": "Sí, es creciente.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es creciente",
+            "etiquetaFalse": "No es creciente"
+          }
+        },
+        {
+          "id": "u4-ej1-k",
+          "letra": "(k)",
+          "enunciado": "¿Es $t$ decreciente?",
+          "pista": "Para ser decreciente debería cumplirse $t_i > t_j$ siempre que $i < j$.",
+          "solucionPasos": [
+            "Como $t_1 = 1 < 3 = t_2$, no se cumple $t_n > t_{n+1}$."
+          ],
+          "resultadoFinal": "No, no es decreciente.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es decreciente",
+            "etiquetaFalse": "No es decreciente"
+          }
+        },
+        {
+          "id": "u4-ej1-l",
+          "letra": "(l)",
+          "enunciado": "¿Es $t$ no creciente?",
+          "pista": "Para ser no creciente debería cumplirse $t_i \\ge t_j$ siempre que $i < j$.",
+          "solucionPasos": [
+            "No se cumple $t_n \\ge t_{n+1}$, por ejemplo $t_1 = 1 < 3 = t_2$."
+          ],
+          "resultadoFinal": "No, no es no creciente.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es no creciente",
+            "etiquetaFalse": "No es no creciente"
+          }
+        },
+        {
+          "id": "u4-ej1-m",
+          "letra": "(m)",
+          "enunciado": "¿Es $t$ no decreciente?",
+          "pista": "Recuerda que «no decreciente» significa $t_i \\le t_j$ para todo $i < j$. ¿Cumple $t_i < t_j$ esa condición?",
+          "solucionPasos": [
+            "Como toda sucesión estrictamente creciente ($t_i < t_j$) satisface automáticamente la desigualdad amplia ($t_i \\le t_j$), la condición se cumple para todo $i < j$."
+          ],
+          "resultadoFinal": "Sí, es no decreciente.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es no decreciente",
+            "etiquetaFalse": "No es no decreciente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4-ej2",
+      "numero": 2,
+      "titulo": "Sucesión alternante $b_n = n(-1)^n$: sumas, fórmulas cerradas y monotonía",
+      "enunciadoGeneral": "Para la sucesión $b$ definida por $b_n = n(-1)^n,\\; n \\ge 1$, responde las siguientes preguntas:",
+      "datosEnunciado": {
+        "titulo": "Datos de la sucesión",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Fórmula general", "valor": "$b_n = n(-1)^n$" },
+          { "clave": "Dominio", "valor": "$n \\ge 1$ ($n \\in \\mathbb{Z}^+$)" },
+          { "clave": "Primeros términos", "valor": "$-1, 2, -3, 4, -5, 6, \\dots$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u4-ej2-a",
+          "letra": "(a)",
+          "enunciado": "Encuentra $\\sum_{i=1}^{4} b_i$.",
+          "pista": "Calcula $b_1, b_2, b_3, b_4$ y agrúpalos por parejas.",
+          "solucionPasos": [
+            "Calculamos los cuatro primeros términos: $b_1 = -1$, $b_2 = 2$, $b_3 = -3$, $b_4 = 4$.",
+            "Agrupamos por parejas: $\\sum_{i=1}^{4} b_i = (-1 + 2) + (-3 + 4) = 1 + 1 = 2$."
+          ],
+          "resultadoFinal": "$\\sum_{i=1}^{4} b_i = 2$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 2,
+            "placeholder": "Ej: 2"
+          }
+        },
+        {
+          "id": "u4-ej2-b",
+          "letra": "(b)",
+          "enunciado": "Encuentra $\\sum_{i=1}^{10} b_i$.",
+          "pista": "Observa que cada pareja consecutiva $(b_{2k-1} + b_{2k}) = -(2k - 1) + 2k$ vale $+1$.",
+          "solucionPasos": [
+            "Agrupamos los $10$ términos en $5$ parejas consecutivas, donde cada pareja vale $-(2k - 1) + 2k = +1$:",
+            "$\\sum_{i=1}^{10} b_i = (-1 + 2) + (-3 + 4) + (-5 + 6) + (-7 + 8) + (-9 + 10) = 5 \\times 1 = 5$."
+          ],
+          "resultadoFinal": "$\\sum_{i=1}^{10} b_i = 5$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 5,
+            "placeholder": "Ej: 5"
+          }
+        },
+        {
+          "id": "u4-ej2-c",
+          "letra": "(c)",
+          "enunciado": "Encuentra una fórmula para la sucesión $c$ definida por $c_n = \\sum_{i=1}^{n} b_i$.",
+          "pista": "Distingue dos casos según la paridad de $n$: $n$ par (parejas completas de suma $+1$) y $n$ impar (parejas completas más el último término $-n$).",
+          "solucionPasos": [
+            "Analizamos dos casos según la paridad de $n \\ge 1$:",
+            "**Si $n$ es par ($n = 2k$):** hay exactamente $k = n/2$ parejas consecutivas que suman $+1$ cada una, por tanto $c_n = \\frac{n}{2}$.",
+            "**Si $n$ es impar ($n = 2k + 1$):** los primeros $n - 1$ términos forman $\\frac{n-1}{2}$ parejas que suman $+1$, y añadimos el último término $b_n = -n$: $c_n = \\frac{n-1}{2} - n = \\frac{n - 1 - 2n}{2} = -\\frac{n+1}{2}$.",
+            "En forma por partes: $c_n = \\begin{cases} \\frac{n}{2} & \\text{si } n \\text{ es par} \\\\ -\\frac{n+1}{2} & \\text{si } n \\text{ es impar} \\end{cases}$."
+          ],
+          "resultadoFinal": "$c_n = \\frac{n}{2}$ si $n$ es par, y $c_n = -\\frac{n+1}{2}$ si $n$ es impar.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        },
+        {
+          "id": "u4-ej2-d",
+          "letra": "(d)",
+          "enunciado": "Encuentra una fórmula para la sucesión $d$ definida por $d_n = \\prod_{i=1}^{n} b_i$.",
+          "pista": "Separa el producto de los factores $i$ (que da $n!$) y el producto de las potencias $(-1)^i$, sumando sus exponentes $1 + 2 + \\cdots + n$.",
+          "solucionPasos": [
+            "Separamos los factores numéricos de los signos en el producto:",
+            "$d_n = \\prod_{i=1}^{n} i(-1)^i = \\left(\\prod_{i=1}^{n} i\\right) \\cdot \\left(\\prod_{i=1}^{n} (-1)^i\\right) = n! \\cdot (-1)^{1 + 2 + \\cdots + n}$.",
+            "Recordando que la suma de los primeros $n$ enteros positivos es $1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}$, sustituimos en el exponente:",
+            "$d_n = n!\\,(-1)^{\\frac{n(n+1)}{2}}$."
+          ],
+          "resultadoFinal": "$d_n = n!\\,(-1)^{\\frac{n(n+1)}{2}}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        },
+        {
+          "id": "u4-ej2-e",
+          "letra": "(e)",
+          "enunciado": "¿Es $b$ creciente?",
+          "pista": "Compara $b_2 = 2$ con $b_3 = -3$.",
+          "solucionPasos": [
+            "No cumple $b_n < b_{n+1}$ para todo $n \\ge 1$: por ejemplo, $b_2 = 2 > -3 = b_3$.",
+            "La sucesión alterna de signo y oscila, así que no es creciente."
+          ],
+          "resultadoFinal": "No, no es creciente.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es creciente",
+            "etiquetaFalse": "No es creciente"
+          }
+        },
+        {
+          "id": "u4-ej2-f",
+          "letra": "(f)",
+          "enunciado": "¿Es $b$ decreciente?",
+          "pista": "Compara $b_1 = -1$ con $b_2 = 2$.",
+          "solucionPasos": [
+            "Para ser decreciente debería cumplirse $b_n > b_{n+1}$ para todo $n \\ge 1$.",
+            "Sin embargo, $b_1 = -1 < 2 = b_2$, luego falla la condición."
+          ],
+          "resultadoFinal": "No, no es decreciente.",
+          "notaErrata": "En el PDF de soluciones figura «No cumple $b_n < b_{n+1}$» por errata tipográfica; la definición de sucesión decreciente exige $b_n > b_{n+1}$, condición que incumplen $b_1 = -1$ y $b_2 = 2$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es decreciente",
+            "etiquetaFalse": "No es decreciente"
+          }
+        },
+        {
+          "id": "u4-ej2-g",
+          "letra": "(g)",
+          "enunciado": "¿Es $b$ no creciente?",
+          "pista": "Para ser no creciente se exige $b_n \\ge b_{n+1}$ para todo $n \\ge 1$.",
+          "solucionPasos": [
+            "No cumple $b_n \\ge b_{n+1}$: por ejemplo, $b_1 = -1 < 2 = b_2$."
+          ],
+          "resultadoFinal": "No, no es no creciente.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es no creciente",
+            "etiquetaFalse": "No es no creciente"
+          }
+        },
+        {
+          "id": "u4-ej2-h",
+          "letra": "(h)",
+          "enunciado": "¿Es $b$ no decreciente?",
+          "pista": "Para ser no decreciente se exige $b_n \\le b_{n+1}$ para todo $n \\ge 1$.",
+          "solucionPasos": [
+            "No cumple $b_n \\le b_{n+1}$: por ejemplo, $b_2 = 2 > -3 = b_3$.",
+            "En general, $b_n$ oscila entre positivos y negativos crecientes en valor absoluto, por lo que no cumple ninguno de los cuatro tipos de monotonía."
+          ],
+          "resultadoFinal": "No, no es no decreciente.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es no decreciente",
+            "etiquetaFalse": "No es no decreciente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4-ej3",
+      "numero": 3,
+      "titulo": "Relación de congruencia módulo 3 en $\\{1, 2, 3, 4, 5\\}$: elementos, inversa y propiedades",
+      "enunciadoGeneral": "Considera la relación $R$ en el conjunto $\\{1, 2, 3, 4, 5\\}$ definida por la regla $(x, y) \\in R$ si $3$ divide a $x - y$. Lista los elementos de $R$ y $R^{-1}$. ¿Es esta relación reflexiva, simétrica, antisimétrica, transitiva y/o un orden parcial?",
+      "datosEnunciado": {
+        "titulo": "Datos de la relación",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Conjunto", "valor": "$A = \\{1, 2, 3, 4, 5\\}$" },
+          { "clave": "Regla", "valor": "$(x, y) \\in R \\iff 3 \\text{ divide a } (x - y)$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u4-ej3-a",
+          "letra": "único",
+          "enunciado": "Lista $R$ y $R^{-1}$, y determina si $R$ es reflexiva, simétrica, antisimétrica, transitiva y/o un orden parcial.",
+          "pista": "Comprueba primero qué diferencias $x - y$ con $x, y \\in \\{1, 2, 3, 4, 5\\}$ son múltiplos de $3$ ($0, 3, -3$). Luego verifica las propiedades una a una.",
+          "solucionPasos": [
+            "**Elementos de $R$:** $x - y$ es divisible por $3$ cuando $x = y$ ($x - y = 0$) o cuando $|x - y| = 3$ (pares con $1$ y $4$, o con $2$ y $5$): $R = \\{(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (1, 4), (4, 1), (2, 5), (5, 2)\\}$.",
+            "**Elementos de $R^{-1}$:** invirtiendo cada par $(x, y) \\mapsto (y, x)$ obtenemos $R^{-1} = \\{(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (4, 1), (1, 4), (5, 2), (2, 5)\\} = R$.",
+            "**Reflexiva — Sí:** para todo $x \\in A$, $x - x = 0$ es divisible por $3$, por lo que $(1,1), (2,2), (3,3), (4,4), (5,5) \\in R$.",
+            "**Simétrica — Sí:** si $3$ divide a $x - y$, entonces $3$ divide a $-(x - y) = y - x$, luego $(y, x) \\in R$ (de hecho $R^{-1} = R$).",
+            "**Antisimétrica — No:** existen pares distintos con ambos sentidos en $R$, por ejemplo $(1, 4) \\in R$ y $(4, 1) \\in R$ con $1 \\neq 4$ (o $(2, 5)$ y $(5, 2)$).",
+            "**Transitiva — Sí:** si $(x, y) \\in R$ y $(y, z) \\in R$, existen $k_1, k_2 \\in \\mathbb{Z}$ tales que $x - y = 3k_1$ e $y - z = 3k_2$. Sumando: $x - z = 3(k_1 + k_2)$, luego $(x, z) \\in R$. En particular, en $A$ se verifica en todos los encadenamientos, como $(1, 4), (4, 1) \\in R \\implies (1, 1) \\in R$ y $(2, 5), (5, 2) \\in R \\implies (2, 2) \\in R$.",
+            "**Orden parcial — No:** para ser orden parcial debe ser reflexiva, antisimétrica y transitiva; al fallar la antisimetría, no es orden parcial (es una relación de equivalencia)."
+          ],
+          "resultadoFinal": "$R = R^{-1} = \\{(1,1),(2,2),(3,3),(4,4),(5,5),(1,4),(4,1),(2,5),(5,2)\\}$. Reflexiva: Sí · Simétrica: Sí · Antisimétrica: No · Transitiva: Sí · Orden parcial: No.",
+          "notaErrata": "En el PDF de soluciones se menciona para antisimetría «existen relaciones $(x, y)$ donde $x \\neq y$» (lo que realmente refuta la antisimetría es que estén ambos pares $(1, 4) \\in R$ y $(4, 1) \\in R$ con $1 \\neq 4$) y se comenta que en $A$ «no se observa la transitividad» (en realidad sí se comprueba directamente en $A$ con $(1, 4), (4, 1) \\in R \\implies (1, 1) \\in R$ y $(2, 5), (5, 2) \\in R \\implies (2, 2) \\in R$, además de la prueba general).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u4-ej4",
+      "numero": 4,
+      "titulo": "Demostración de conservación de propiedades en inversa, intersección y unión",
+      "enunciadoGeneral": "Determina si cada una de las siguientes afirmaciones es verdadera o falsa. Si la afirmación es verdadera, demuéstralo; en caso contrario, da un contraejemplo.",
+      "datosEnunciado": {
+        "titulo": "Contexto",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Relaciones", "valor": "$R, S \\subseteq A \\times A$ definidas sobre un mismo conjunto $A$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u4-ej4-a",
+          "letra": "(a)",
+          "enunciado": "Si $R$ es transitiva, entonces $R^{-1}$ es transitiva.",
+          "pista": "Asume $(x, y) \\in R^{-1}$ y $(y, z) \\in R^{-1}$, pásalos a $R$ invirtiendo el orden y aplica la transitividad de $R$ reordenando los pares.",
+          "solucionPasos": [
+            "La afirmación es **verdadera**.",
+            "Supongamos que $R$ es transitiva y sean $x, y, z \\in A$ tales que $(x, y) \\in R^{-1}$ y $(y, z) \\in R^{-1}$.",
+            "Por definición de relación inversa, $(y, x) \\in R$ y $(z, y) \\in R$.",
+            "Reordenando ambas pertenencias como $(z, y) \\in R$ y $(y, x) \\in R$, y aplicando la transitividad de $R$, concluimos que $(z, x) \\in R$.",
+            "Nuevamente por definición de inversa, $(z, x) \\in R \\implies (x, z) \\in R^{-1}$. Por tanto, $R^{-1}$ es transitiva."
+          ],
+          "resultadoFinal": "Verdadera (demostrada directamente usando la definición de $R^{-1}$).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (contraejemplo)"
+          },
+          "pasosDemostracion": {
+            "titulo": "Si $R$ es transitiva, entonces $R^{-1}$ es transitiva",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos que $R$ es transitiva y sean $(x, y) \\in R^{-1}$ y $(y, z) \\in R^{-1}$.",
+              "Por definición de relación inversa, $(y, x) \\in R$ y $(z, y) \\in R$.",
+              "Reordenando como $(z, y) \\in R$ y $(y, x) \\in R$, la transitividad de $R$ implica $(z, x) \\in R$.",
+              "Por definición de inversa, $(z, x) \\in R \\implies (x, z) \\in R^{-1}$, luego $R^{-1}$ es transitiva."
+            ]
+          }
+        },
+        {
+          "id": "u4-ej4-b",
+          "letra": "(b)",
+          "enunciado": "Si $R$ y $S$ son reflexivas, entonces $R \\cap S$ es reflexiva.",
+          "pista": "Toma un $x \\in A$ arbitrario y aplica la reflexividad de $R$ y de $S$ junto con la definición de intersección.",
+          "solucionPasos": [
+            "La afirmación es **verdadera**.",
+            "Supongamos que $R$ y $S$ son reflexivas sobre $A$, y sea $x \\in A$ un elemento arbitrario.",
+            "Como $R$ es reflexiva, $(x, x) \\in R$; como $S$ es reflexiva, $(x, x) \\in S$.",
+            "Como $R$ y $S$ son subconjuntos de $A \\times A$, por definición de intersección se tiene $(x, x) \\in R \\cap S$.",
+            "Al ser $x \\in A$ arbitrario, concluimos que $R \\cap S$ es reflexiva."
+          ],
+          "resultadoFinal": "Verdadera (demostrada directamente).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (contraejemplo)"
+          },
+          "pasosDemostracion": {
+            "titulo": "Si $R$ y $S$ son reflexivas, entonces $R \\cap S$ es reflexiva",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos que $R$ y $S$ son reflexivas sobre $A$ y sea $x \\in A$ arbitrario.",
+              "Por reflexividad de $R$ se cumple $(x, x) \\in R$, y por reflexividad de $S$ se cumple $(x, x) \\in S$.",
+              "Por definición de intersección de conjuntos, $(x, x) \\in R \\cap S$.",
+              "Como $x \\in A$ era arbitrario, $R \\cap S$ es reflexiva."
+            ]
+          }
+        },
+        {
+          "id": "u4-ej4-c",
+          "letra": "(c)",
+          "enunciado": "Si $R$ y $S$ son simétricas, entonces $R \\cup S$ es simétrica.",
+          "pista": "Toma $(x, y) \\in R \\cup S$ y haz una demostración por casos: $(x, y) \\in R$ o $(x, y) \\in S$.",
+          "solucionPasos": [
+            "La afirmación es **verdadera**.",
+            "Supongamos que $R$ y $S$ son simétricas sobre $A$, y sean $x, y \\in A$ tales que $(x, y) \\in R \\cup S$.",
+            "Por definición de unión, $(x, y) \\in R$ o $(x, y) \\in S$. Analizamos ambos casos:",
+            "**Caso 1 ($(x, y) \\in R$):** por simetría de $R$, $(y, x) \\in R$, luego $(y, x) \\in R \\cup S$.",
+            "**Caso 2 ($(x, y) \\in S$):** por simetría de $S$, $(y, x) \\in S$, luego $(y, x) \\in R \\cup S$.",
+            "En ambos casos $(y, x) \\in R \\cup S$, por lo que $R \\cup S$ es simétrica."
+          ],
+          "resultadoFinal": "Verdadera (demostrada por casos).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (contraejemplo)"
+          },
+          "pasosDemostracion": {
+            "titulo": "Si $R$ y $S$ son simétricas, entonces $R \\cup S$ es simétrica",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos que $R$ y $S$ son simétricas y sea $(x, y) \\in R \\cup S$.",
+              "Por definición de unión, se cumple $(x, y) \\in R$ o $(x, y) \\in S$.",
+              "Si $(x, y) \\in R$, por simetría de $R$ es $(y, x) \\in R \\subseteq R \\cup S$; si $(x, y) \\in S$, por simetría de $S$ es $(y, x) \\in S \\subseteq R \\cup S$.",
+              "En ambos casos $(y, x) \\in R \\cup S$, por lo que $R \\cup S$ es simétrica."
+            ]
+          }
+        },
+        {
+          "id": "u4-ej4-d",
+          "letra": "(d)",
+          "enunciado": "Si $R$ y $S$ son antisimétricas, entonces $R \\cap S$ es antisimétrica.",
+          "pista": "Supón $(x, y) \\in R \\cap S$ y $(y, x) \\in R \\cap S$; entonces ambos pares están en $R$ (y también en $S$).",
+          "solucionPasos": [
+            "La afirmación es **verdadera**.",
+            "Supongamos que $R$ y $S$ son antisimétricas sobre $A$, y sean $x, y \\in A$ tales que $(x, y) \\in R \\cap S$ y $(y, x) \\in R \\cap S$.",
+            "Por definición de intersección, se tiene $(x, y) \\in R$ y $(y, x) \\in R$ (y además $(x, y) \\in S$ y $(y, x) \\in S$).",
+            "Dado que $R$ (y $S$) es antisimétrica, se deduce inmediatamente que $x = y$.",
+            "Por tanto, $R \\cap S$ es antisimétrica."
+          ],
+          "resultadoFinal": "Verdadera (demostrada directamente).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (demostrar)",
+            "etiquetaFalse": "Falsa (contraejemplo)"
+          },
+          "pasosDemostracion": {
+            "titulo": "Si $R$ y $S$ son antisimétricas, entonces $R \\cap S$ es antisimétrica",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos que $R$ y $S$ son antisimétricas y sean $(x, y) \\in R \\cap S$ y $(y, x) \\in R \\cap S$.",
+              "Por definición de intersección, $(x, y) \\in R$ y $(y, x) \\in R$ (y también pertenecen a $S$).",
+              "Al ser $R$ antisimétrica, de $(x, y) \\in R$ y $(y, x) \\in R$ se deduce $x = y$.",
+              "Por tanto, $R \\cap S$ es antisimétrica."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4-ej5",
+      "numero": 5,
+      "titulo": "Clasificación de relaciones sobre $\\mathbb{Z}^+$ (propiedades, órdenes y equivalencia)",
+      "enunciadoGeneral": "Determina si cada una de las siguientes relaciones definidas sobre el conjunto de los enteros positivos es reflexiva, simétrica, antisimétrica, transitiva, un orden parcial, un orden total y/o una relación de equivalencia.",
+      "datosEnunciado": {
+        "titulo": "Conjunto base y propiedades a evaluar",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Conjunto", "valor": "$\\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$" },
+          { "clave": "Propiedades", "valor": "Reflexiva, Simétrica, Antisimétrica, Transitiva" },
+          { "clave": "Clasificaciones", "valor": "Orden parcial, Orden total, Relación de equivalencia" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u4-ej5-a",
+          "letra": "(a)",
+          "enunciado": "$(x, y) \\in R$ si $xy = 1$.",
+          "pista": "En $\\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$, ¿qué pares de enteros positivos cumplen $xy = 1$? Solo hay uno.",
+          "solucionPasos": [
+            "En $\\mathbb{Z}^+$, la única solución de $xy = 1$ es $x = 1, y = 1$, luego $R = \\{(1, 1)\\}$.",
+            "**Reflexiva — No:** $2 \\in \\mathbb{Z}^+$ pero $(2, 2) \\notin R$ ($2 \\cdot 2 = 4 \\neq 1$).",
+            "**Simétrica — Sí:** si $xy = 1$, entonces $yx = 1$.",
+            "**Antisimétrica — Sí:** el único par en $R$ es $(1, 1)$, donde $x = y = 1$.",
+            "**Transitiva — Sí:** si $(x, y), (y, z) \\in R$, entonces $x = y = z = 1$ y $(x, z) = (1, 1) \\in R$.",
+            "**Orden parcial / Orden total / Equivalencia — No:** al no ser reflexiva, no puede ser ninguna de las tres."
+          ],
+          "resultadoFinal": "Simétrica, antisimétrica y transitiva. No reflexiva, no orden parcial, no orden total, no equivalencia.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Reflexiva", "valorCorrecto": false },
+              { "etiqueta": "Simétrica", "valorCorrecto": true },
+              { "etiqueta": "Antisimétrica", "valorCorrecto": true },
+              { "etiqueta": "Transitiva", "valorCorrecto": true },
+              { "etiqueta": "Orden parcial", "valorCorrecto": false },
+              { "etiqueta": "Orden total", "valorCorrecto": false },
+              { "etiqueta": "Relación de equivalencia", "valorCorrecto": false }
+            ]
+          }
+        },
+        {
+          "id": "u4-ej5-b",
+          "letra": "(b)",
+          "enunciado": "$(x, y) \\in R$ si $xy \\ge 1$.",
+          "pista": "Como $x \\ge 1$ e $y \\ge 1$ para todo $x, y \\in \\mathbb{Z}^+$, ¿cuándo se cumple $xy \\ge 1$?",
+          "solucionPasos": [
+            "Para todos $x, y \\in \\mathbb{Z}^+$, se cumple $x \\ge 1$ e $y \\ge 1$, luego $xy \\ge 1$ siempre. Así, $R = \\mathbb{Z}^+ \\times \\mathbb{Z}^+$ (la relación universal sobre $\\mathbb{Z}^+$).",
+            "**Reflexiva — Sí:** para todo $x \\in \\mathbb{Z}^+$, $x^2 \\ge 1$.",
+            "**Simétrica — Sí:** si $xy \\ge 1$, entonces $yx \\ge 1$.",
+            "**Antisimétrica — No:** $(1, 2) \\in R$ y $(2, 1) \\in R$, pero $1 \\neq 2$.",
+            "**Transitiva — Sí:** para cualesquiera $x, y, z \\in \\mathbb{Z}^+$, $(x, z) \\in R$ se cumple siempre.",
+            "**Orden parcial / Orden total — No:** al no ser antisimétrica, no es orden parcial ni orden total.",
+            "**Relación de equivalencia — Sí:** es reflexiva, simétrica y transitiva."
+          ],
+          "resultadoFinal": "Reflexiva, simétrica, transitiva y relación de equivalencia. No antisimétrica, no orden parcial, no orden total.",
+          "notaErrata": "En el PDF de soluciones figura «Como no es transitiva no es Orden Parcial ni Orden Total»; se trata de una errata tipográfica del propio texto, ya que justo arriba demuestra que sí es transitiva y la propiedad que falla es la **antisimetría**.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Reflexiva", "valorCorrecto": true },
+              { "etiqueta": "Simétrica", "valorCorrecto": true },
+              { "etiqueta": "Antisimétrica", "valorCorrecto": false },
+              { "etiqueta": "Transitiva", "valorCorrecto": true },
+              { "etiqueta": "Orden parcial", "valorCorrecto": false },
+              { "etiqueta": "Orden total", "valorCorrecto": false },
+              { "etiqueta": "Relación de equivalencia", "valorCorrecto": true }
+            ]
+          }
+        },
+        {
+          "id": "u4-ej5-c",
+          "letra": "(c)",
+          "enunciado": "$(x, y) \\in R$ si $x > y$.",
+          "pista": "¡Cuidado con la antisimetría! Piensa si puede ocurrir a la vez $x > y$ e $y > x$ y qué valor de verdad tiene una implicación con antecedente falso.",
+          "solucionPasos": [
+            "**Reflexiva — No:** ningún número es estrictamente mayor que sí mismo ($1 > 1$ es falso).",
+            "**Simétrica — No:** $2 > 1$ es verdadero, pero $1 > 2$ es falso.",
+            "**Antisimétrica — Sí:** es imposible que se cumplan a la vez $x > y$ e $y > x$, por lo que la implicación $(x > y \\land y > x) \\to (x = y)$ tiene antecedente siempre falso y es verdadera por vacuidad.",
+            "**Transitiva — Sí:** si $x > y$ e $y > z$, entonces $x > z$.",
+            "**Orden parcial / Orden total / Equivalencia — No:** al no ser reflexiva, no es ninguna de las tres."
+          ],
+          "resultadoFinal": "Antisimétrica y transitiva. No reflexiva, no simétrica, no orden parcial, no orden total, no equivalencia.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Reflexiva", "valorCorrecto": false },
+              { "etiqueta": "Simétrica", "valorCorrecto": false },
+              { "etiqueta": "Antisimétrica", "valorCorrecto": true },
+              { "etiqueta": "Transitiva", "valorCorrecto": true },
+              { "etiqueta": "Orden parcial", "valorCorrecto": false },
+              { "etiqueta": "Orden total", "valorCorrecto": false },
+              { "etiqueta": "Relación de equivalencia", "valorCorrecto": false }
+            ]
+          }
+        },
+        {
+          "id": "u4-ej5-d",
+          "letra": "(d)",
+          "enunciado": "$(x, y) \\in R$ si $x = y$.",
+          "pista": "Comprueba si la igualdad cumple a la vez simetría y antisimetría, y si dos números distintos como $1$ y $2$ son comparables.",
+          "solucionPasos": [
+            "**Reflexiva — Sí:** $x = x$ para todo $x \\in \\mathbb{Z}^+$.",
+            "**Simétrica — Sí:** si $x = y$, entonces $y = x$.",
+            "**Antisimétrica — Sí:** si $x = y$ e $y = x$, entonces $x = y$.",
+            "**Transitiva — Sí:** si $x = y$ e $y = z$, entonces $x = z$.",
+            "**Orden parcial — Sí:** es reflexiva, antisimétrica y transitiva.",
+            "**Orden total — No:** existen pares incomparables, por ejemplo $1$ y $2$ ($1 \\neq 2$ y $2 \\neq 1$).",
+            "**Relación de equivalencia — Sí:** es reflexiva, simétrica y transitiva."
+          ],
+          "resultadoFinal": "Reflexiva, simétrica, antisimétrica, transitiva, orden parcial y relación de equivalencia. No es orden total.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Reflexiva", "valorCorrecto": true },
+              { "etiqueta": "Simétrica", "valorCorrecto": true },
+              { "etiqueta": "Antisimétrica", "valorCorrecto": true },
+              { "etiqueta": "Transitiva", "valorCorrecto": true },
+              { "etiqueta": "Orden parcial", "valorCorrecto": true },
+              { "etiqueta": "Orden total", "valorCorrecto": false },
+              { "etiqueta": "Relación de equivalencia", "valorCorrecto": true }
+            ]
+          }
+        },
+        {
+          "id": "u4-ej5-e",
+          "letra": "(e)",
+          "enunciado": "$(x, y) \\in R$ si $3$ divide a $x + 2y$.",
+          "pista": "Recuerda que $3 \\mid (x + 2y) \\iff x + 2y = 3k$. Para simetría observa que $(x + 2y) + (y + 2x) = 3(x + y)$.",
+          "solucionPasos": [
+            "Que $3$ divida a $x + 2y$ significa que existe $k \\in \\mathbb{Z}^+$ tal que $x + 2y = 3k$.",
+            "**Reflexiva — Sí:** para todo $x \\in \\mathbb{Z}^+$, $x + 2x = 3x$, que es divisible por $3$.",
+            "**Simétrica — Sí:** si $x + 2y = 3k$, entonces $y + 2x = 3(x + y) - (x + 2y) = 3(x + y - k)$, divisible por $3$.",
+            "**Antisimétrica — No:** $(1, 4) \\in R$ ($1 + 8 = 9$) y $(4, 1) \\in R$ ($4 + 2 = 6$), con $1 \\neq 4$.",
+            "**Transitiva — Sí:** si $x + 2y = 3k_1$ e $y + 2z = 3k_2$, sumando ambas ecuaciones resulta $x + 3y + 2z = 3(k_1 + k_2) \\implies x + 2z = 3(k_1 + k_2 - y)$, divisible por $3$.",
+            "**Orden parcial / Orden total — No:** falla la antisimetría.",
+            "**Relación de equivalencia — Sí:** es reflexiva, simétrica y transitiva."
+          ],
+          "resultadoFinal": "Reflexiva, simétrica, transitiva y relación de equivalencia. No antisimétrica, no orden parcial, no orden total.",
+          "notaErrata": "En el PDF de soluciones figura «$x + 2x = 3k$, divisible por 3 para todo $k \\in \\mathbb{Z}^+$» en la reflexividad; la expresión correcta es $x + 2x = 3x$, divisible por $3$ para todo $x \\in \\mathbb{Z}^+$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Reflexiva", "valorCorrecto": true },
+              { "etiqueta": "Simétrica", "valorCorrecto": true },
+              { "etiqueta": "Antisimétrica", "valorCorrecto": false },
+              { "etiqueta": "Transitiva", "valorCorrecto": true },
+              { "etiqueta": "Orden parcial", "valorCorrecto": false },
+              { "etiqueta": "Orden total", "valorCorrecto": false },
+              { "etiqueta": "Relación de equivalencia", "valorCorrecto": true }
+            ]
+          }
+        },
+        {
+          "id": "u4-ej5-f",
+          "letra": "(f)",
+          "enunciado": "$(x, y) \\in R$ si $|x - y| = 2$.",
+          "pista": "Comprueba $|x - x|$, $|y - x|$, los pares $(1, 3)$ y $(3, 1)$, y la cadena $(1, 3), (3, 5)$.",
+          "solucionPasos": [
+            "**Reflexiva — No:** $|x - x| = 0 \\neq 2$.",
+            "**Simétrica — Sí:** si $|x - y| = 2$, entonces $|y - x| = |-(x - y)| = |x - y| = 2$.",
+            "**Antisimétrica — No:** $(1, 3) \\in R$ y $(3, 1) \\in R$, con $1 \\neq 3$.",
+            "**Transitiva — No:** $(1, 3) \\in R$ ($|1 - 3| = 2$) y $(3, 5) \\in R$ ($|3 - 5| = 2$), pero $(1, 5) \\notin R$ porque $|1 - 5| = 4 \\neq 2$.",
+            "**Orden parcial / Orden total / Equivalencia — No:** no cumple ninguna de las tres."
+          ],
+          "resultadoFinal": "Solo es simétrica. No reflexiva, no antisimétrica, no transitiva, no orden parcial, no orden total, no equivalencia.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "propiedades_multiples",
+            "propiedades": [
+              { "etiqueta": "Reflexiva", "valorCorrecto": false },
+              { "etiqueta": "Simétrica", "valorCorrecto": true },
+              { "etiqueta": "Antisimétrica", "valorCorrecto": false },
+              { "etiqueta": "Transitiva", "valorCorrecto": false },
+              { "etiqueta": "Orden parcial", "valorCorrecto": false },
+              { "etiqueta": "Orden total", "valorCorrecto": false },
+              { "etiqueta": "Relación de equivalencia", "valorCorrecto": false }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u4-ej6",
+      "numero": 6,
+      "titulo": "Relaciones de equivalencia y clases de equivalencia en $\\{1, 2, 3, 4, 5\\}$",
+      "enunciadoGeneral": "Determina si cada una de las siguientes relaciones es una relación de equivalencia en $\\{1, 2, 3, 4, 5\\}$. Si la relación es de equivalencia, lista las clases de equivalencia.",
+      "datosEnunciado": {
+        "titulo": "Datos del ejercicio",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Conjunto", "valor": "$A = \\{1, 2, 3, 4, 5\\}$" },
+          { "clave": "Criterio", "valor": "Equivalencia $\\iff$ Reflexiva + Simétrica + Transitiva" },
+          { "clave": "Clase de equivalencia", "valor": "$[a] = \\{x \\in A \\mid (x, a) \\in R\\}$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u4-ej6-a",
+          "letra": "(a)",
+          "enunciado": "$\\{(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (1, 3), (3, 1)\\}$.",
+          "pista": "Comprueba que están los 5 pares diagonales, los recíprocos de $(1, 3)$ y $(3, 1)$, y sus composiciones $(1,3),(3,1) \\to (1,1)$ y $(3,1),(1,3) \\to (3,3)$.",
+          "solucionPasos": [
+            "**Reflexiva — Sí:** contiene los cinco pares diagonales $(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)$.",
+            "**Simétrica — Sí:** los únicos pares no diagonales son $(1, 3)$ y $(3, 1)$, que son recíprocos entre sí.",
+            "**Transitiva — Sí:** las únicas composiciones no triviales son $(1, 3), (3, 1) \\to (1, 1) \\in R_a$ y $(3, 1), (1, 3) \\to (3, 3) \\in R_a$.",
+            "**Sí es relación de equivalencia.**",
+            "**Clases de equivalencia:** $[1] = [3] = \\{1, 3\\}$, $[2] = \\{2\\}$, $[4] = \\{4\\}$, $[5] = \\{5\\}$."
+          ],
+          "resultadoFinal": "Sí es relación de equivalencia. Clases: $[1] = [3] = \\{1, 3\\}$, $[2] = \\{2\\}$, $[4] = \\{4\\}$, $[5] = \\{5\\}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí es relación de equivalencia (listar clases)",
+            "etiquetaFalse": "No es relación de equivalencia"
+          }
+        },
+        {
+          "id": "u4-ej6-b",
+          "letra": "(b)",
+          "enunciado": "$\\{(1, 1), (2, 2), (3, 3), (4, 4)\\}$.",
+          "pista": "Revisa si están todos los pares $(x, x)$ para los cinco elementos de $A = \\{1, 2, 3, 4, 5\\}$.",
+          "solucionPasos": [
+            "**Reflexiva — No:** $5 \\in A$, pero falta el par $(5, 5)$ en la relación.",
+            "Al fallar la reflexividad, **no es relación de equivalencia**."
+          ],
+          "resultadoFinal": "No es relación de equivalencia (falta $(5, 5)$ para ser reflexiva).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí es relación de equivalencia (listar clases)",
+            "etiquetaFalse": "No es relación de equivalencia"
+          }
+        },
+        {
+          "id": "u4-ej6-c",
+          "letra": "(c)",
+          "enunciado": "$\\{(x, y) \\mid 1 \\le x \\le 5 \\text{ y } 1 \\le y \\le 5\\}$.",
+          "pista": "Esta relación contiene todos los $25$ pares de $A \\times A$.",
+          "solucionPasos": [
+            "Esta relación es exactamente el producto cartesiano completo $R_c = A \\times A$ (todos los $25$ pares ordenados).",
+            "Es trivialmente reflexiva ($(x, x) \\in A \\times A$), simétrica ($(x, y) \\in A \\times A \\implies (y, x) \\in A \\times A$) y transitiva ($(x, z) \\in A \\times A$).",
+            "**Sí es relación de equivalencia.**",
+            "**Clases de equivalencia:** todos los elementos están relacionados entre sí, formando una única clase: $[1] = [2] = [3] = [4] = [5] = \\{1, 2, 3, 4, 5\\}$."
+          ],
+          "resultadoFinal": "Sí es relación de equivalencia. Única clase: $[1] = [2] = [3] = [4] = [5] = \\{1, 2, 3, 4, 5\\}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí es relación de equivalencia (listar clases)",
+            "etiquetaFalse": "No es relación de equivalencia"
+          }
+        },
+        {
+          "id": "u4-ej6-d",
+          "letra": "(d)",
+          "enunciado": "$\\{(x, y) \\mid 3 \\text{ divide a } x + y\\}$.",
+          "pista": "Comprueba la reflexividad tomando $x = 1$: ¿divide $3$ a $1 + 1$?",
+          "solucionPasos": [
+            "**Reflexiva — No:** para $x = 1 \\in A$, $1 + 1 = 2$, que no es divisible por $3$, por lo que $(1, 1) \\notin R_d$.",
+            "Al no ser reflexiva, **no es relación de equivalencia**."
+          ],
+          "resultadoFinal": "No es relación de equivalencia (falla la reflexividad: $(1, 1) \\notin R_d$).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí es relación de equivalencia (listar clases)",
+            "etiquetaFalse": "No es relación de equivalencia"
+          }
+        },
+        {
+          "id": "u4-ej6-e",
+          "letra": "(e)",
+          "enunciado": "$\\{(x, y) \\mid x \\text{ e } y \\text{ son ambos pares o } x \\text{ e } y \\text{ son ambos impares}\\}$.",
+          "pista": "La regla equivale a «$x$ e $y$ tienen la misma paridad». Agrupa los impares por un lado y los pares por otro.",
+          "solucionPasos": [
+            "La condición equivale a afirmar que $x$ e $y$ tienen la **misma paridad**.",
+            "**Reflexiva — Sí:** todo $x \\in A$ tiene la misma paridad que sí mismo, luego $(x, x) \\in R_e$.",
+            "**Simétrica — Sí:** si $x$ e $y$ tienen la misma paridad, $y$ y $x$ también la tienen, luego $(y, x) \\in R_e$.",
+            "**Transitiva — Sí:** si $x$ tiene la misma paridad que $y$, e $y$ la misma que $z$, entonces $x$ y $z$ comparten paridad, luego $(x, z) \\in R_e$.",
+            "**Sí es relación de equivalencia.**",
+            "**Clases de equivalencia:** divide a $A$ en impares y pares: $[1] = [3] = [5] = \\{1, 3, 5\\}$ y $[2] = [4] = \\{2, 4\\}$."
+          ],
+          "resultadoFinal": "Sí es relación de equivalencia. Clases: $[1] = [3] = [5] = \\{1, 3, 5\\}$ y $[2] = [4] = \\{2, 4\\}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí es relación de equivalencia (listar clases)",
+            "etiquetaFalse": "No es relación de equivalencia"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "unidadId": "unidad-5",
+  "titulo": "Unidad 5: Ejercicios para hacer en clase",
+  "ejercicios": [
+    {
+      "id": "u5-ej1",
+      "numero": 1,
+      "titulo": "Palabras de 5 letras con el alfabeto A–H (con y sin repetición)",
+      "enunciadoGeneral": "¿Cuántas formas posibles hay de formar palabras de cinco letras (no necesariamente significativas) usando solo las letras A–H? ¿Cuántas de esas palabras consisten en cinco letras distintas?",
+      "datosEnunciado": {
+        "titulo": "Datos del enunciado",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Letras disponibles", "valor": "A, B, C, D, E, F, G, H ($n = 8$)" },
+          { "clave": "Longitud de la palabra", "valor": "$k = 5$ letras" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u5-ej1-a",
+          "letra": "(a)",
+          "enunciado": "¿Cuántas formas posibles hay de formar palabras de cinco letras usando solo las letras A–H (permitiendo repetición)?",
+          "pista": "El orden importa y las letras se pueden repetir en las $5$ posiciones: usa variaciones con repetición $VR(n, k) = n^k$.",
+          "solucionPasos": [
+            "Identificamos los parámetros: hay $n = 8$ letras disponibles (A–H) y debemos rellenar $k = 5$ posiciones ordenadas.",
+            "Como importa el orden y se permiten repeticiones, aplicamos **variaciones con repetición**:",
+            "$VR(8, 5) = 8^5 = 8 \\times 8 \\times 8 \\times 8 \\times 8 = 32\\,768$."
+          ],
+          "resultadoFinal": "$32\\,768$ palabras.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 32768,
+            "unidadTexto": "palabras",
+            "placeholder": "Ej: 32768",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": true,
+              "hayRepeticion": true,
+              "formulaEsperada": "Variaciones con repetición: $VR(8, 5) = 8^5$"
+            }
+          }
+        },
+        {
+          "id": "u5-ej1-b",
+          "letra": "(b)",
+          "enunciado": "¿Cuántas de esas palabras consisten en cinco letras distintas (sin repetición)?",
+          "pista": "El orden sigue importando, pero no se pueden reutilizar letras: usa variaciones sin repetición $V(n, k) = \\frac{n!}{(n - k)!}$.",
+          "solucionPasos": [
+            "Sigue importando el orden, pero ahora no se permiten repeticiones entre las $n = 8$ letras al formar palabras de longitud $k = 5$.",
+            "Aplicamos **variaciones sin repetición**:",
+            "$V(8, 5) = \\dfrac{8!}{(8 - 5)!} = \\dfrac{8!}{3!} = 8 \\times 7 \\times 6 \\times 5 \\times 4 = 6\\,720$."
+          ],
+          "resultadoFinal": "$6\\,720$ palabras.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 6720,
+            "unidadTexto": "palabras",
+            "placeholder": "Ej: 6720",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": true,
+              "hayRepeticion": false,
+              "formulaEsperada": "Variaciones sin repetición: $V(8, 5) = \\frac{8!}{(8 - 5)!}$"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5-ej2",
+      "numero": 2,
+      "titulo": "Placas de matrícula con 4 dígitos y 3 consonantes",
+      "enunciadoGeneral": "¿Cuántas placas de matrícula diferentes para coches se pueden hacer si cada placa contiene cuatro dígitos (0–9) seguidos de tres letras (B–Z, sin vocales, Ñ ni Q)?",
+      "datosEnunciado": {
+        "titulo": "Estructura de la matrícula",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Bloque numérico", "valor": "$4$ dígitos de $0$–$9$ ($n_1 = 10,\\; k_1 = 4$)" },
+          { "clave": "Bloque alfabético", "valor": "$3$ letras de B–Z sin vocales, Ñ ni Q ($n_2 = 20,\\; k_2 = 3$)" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u5-ej2-u",
+          "letra": "único",
+          "enunciado": "Calcula el número total de placas de matrícula diferentes posibles.",
+          "pista": "Cuenta cuántas letras válidas quedan de las $26$ estándar al quitar las $5$ vocales y la Q, y aplica variaciones con repetición a cada bloque multiplicando ambos resultados.",
+          "solucionPasos": [
+            "**Bloque numérico (4 dígitos):** Con los dígitos $0$–$9$ tenemos $n_1 = 10$ opciones en cada una de las $k_1 = 4$ posiciones, con repetición permitida: $VR(10, 4) = 10^4 = 10\\,000$.",
+            "**Bloque alfabético (3 letras):** Del alfabeto estándar de $26$ letras (sin Ñ), eliminamos las $5$ vocales (A, E, I, O, U) y la consonante Q, quedando $n_2 = 26 - 5 - 1 = 20$ consonantes válidas.",
+            "Para las $k_2 = 3$ posiciones de letras con repetición: $VR(20, 3) = 20^3 = 8\\,000$.",
+            "Como el bloque numérico y el alfabético se eligen de forma independiente, multiplicamos ambos conteos: $\\text{Total} = 10^4 \\times 20^3 = 10\\,000 \\times 8\\,000 = 80\\,000\\,000$."
+          ],
+          "resultadoFinal": "$80\\,000\\,000$ placas de matrícula.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 80000000,
+            "unidadTexto": "placas",
+            "placeholder": "Ej: 80000000",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": true,
+              "hayRepeticion": true,
+              "formulaEsperada": "Variaciones con repetición (regla del producto): $VR(10, 4) \\cdot VR(20, 3) = 10^4 \\cdot 20^3$"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5-ej3",
+      "numero": 3,
+      "titulo": "Diseño de bandera de tres franjas horizontales",
+      "enunciadoGeneral": "Queremos diseñar una bandera que consiste en tres franjas horizontales; el color de la franja del medio debe ser diferente de las otras dos franjas. ¿Cuántas posibilidades hay, si se pueden usar los colores rojo, verde, azul, amarillo, negro y blanco?",
+      "datosEnunciado": {
+        "titulo": "Condiciones del diseño",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Colores disponibles", "valor": "Rojo, verde, azul, amarillo, negro, blanco ($n = 6$)" },
+          { "clave": "Franjas", "valor": "$3$ franjas horizontales (superior, media, inferior)" },
+          { "clave": "Restricción", "valor": "Franja media distinta de la superior y de la inferior" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u5-ej3-u",
+          "letra": "único",
+          "enunciado": "Calcula cuántas banderas distintas se pueden diseñar.",
+          "pista": "Divide en dos casos disjuntos: (1) los tres colores son diferentes, $V(6, 3)$; (2) arriba y abajo tienen el mismo color, distinto del centro, $V(6, 2)$.",
+          "solucionPasos": [
+            "Dividimos el problema en dos casos mutuamente excluyentes:",
+            "**Caso 1 (los tres colores son diferentes):** Variaciones sin repetición de $6$ colores tomados de $3$ en $3$: $V(6, 3) = \\dfrac{6!}{(6 - 3)!} = 6 \\times 5 \\times 4 = 120$ banderas.",
+            "**Caso 2 (la franja superior y la inferior tienen el mismo color, distinto del centro):** Elegimos $2$ colores distintos ordenados (uno para los extremos y otro para el centro): $V(6, 2) = \\dfrac{6!}{(6 - 2)!} = 6 \\times 5 = 30$ banderas.",
+            "Sumamos ambos casos: $\\text{Total} = V(6, 3) + V(6, 2) = 120 + 30 = 150$ posibilidades."
+          ],
+          "resultadoFinal": "$150$ banderas posibles.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 150,
+            "unidadTexto": "banderas",
+            "placeholder": "Ej: 150",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": true,
+              "hayRepeticion": true,
+              "formulaEsperada": "Suma de dos casos de variaciones: $V(6, 3) + V(6, 2)$",
+              "notaAclaratoria": "En la bandera completa sí se puede repetir color entre la franja superior y la inferior (por ejemplo rojo–azul–rojo); por eso se separa en el caso sin repetición $V(6, 3)$ y el caso con extremos repetidos $V(6, 2)$."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5-ej4",
+      "numero": 4,
+      "titulo": "Palíndromos de 9 letras usando A–Z",
+      "enunciadoGeneral": "Un palíndromo es una palabra que se puede leer igual en ambas direcciones (como RACECAR). ¿Cuántos palíndromos de 9 letras (no necesariamente significativos) se pueden formar usando las letras A–Z?",
+      "datosEnunciado": {
+        "titulo": "Datos del problema",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Alfabeto", "valor": "Letras A–Z ($n = 26$)" },
+          { "clave": "Estructura simétrica", "valor": "$L_1\\,L_2\\,L_3\\,L_4\\,L_5\\,L_4\\,L_3\\,L_2\\,L_1$" },
+          { "clave": "Posiciones libres", "valor": "$4$ primeras letras + $1$ letra central ($5$ en total)" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u5-ej4-u",
+          "letra": "único",
+          "enunciado": "Calcula el número total de palíndromos de $9$ letras que se pueden formar con A–Z.",
+          "pista": "Una vez fijadas las $4$ primeras letras y la letra central $L_5$, las $4$ últimas quedan determinadas automáticamente por simetría.",
+          "solucionPasos": [
+            "Todo palíndromo de $9$ letras tiene la estructura simétrica $L_1\\,L_2\\,L_3\\,L_4\\,L_5\\,L_4\\,L_3\\,L_2\\,L_1$.",
+            "Una vez elegidas $L_1, L_2, L_3, L_4$ y la letra central $L_5$, las últimas cuatro letras quedan fijadas automáticamente ($L_6 = L_4,\\; L_7 = L_3,\\; L_8 = L_2,\\; L_9 = L_1$).",
+            "La letra central $L_5$ tiene $26$ opciones, y las cuatro primeras letras forman una variación con repetición de $n = 26$ letras tomadas de $k = 4$ en $4$: $VR(26, 4) = 26^4$.",
+            "Multiplicando: $\\text{Total} = 26 \\cdot VR(26, 4) = 26 \\cdot 26^4 = 26^5 = 11\\,881\\,376$."
+          ],
+          "resultadoFinal": "$26^5 = 11\\,881\\,376$ palíndromos.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 11881376,
+            "unidadTexto": "palíndromos",
+            "placeholder": "Ej: 11881376",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": true,
+              "hayRepeticion": true,
+              "formulaEsperada": "Variaciones con repetición: $26 \\cdot VR(26, 4) = VR(26, 5) = 26^5$"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5-ej5",
+      "numero": 5,
+      "titulo": "Comparación de subconjuntos de 4 y 6 elementos en un conjunto de 10",
+      "enunciadoGeneral": "En un conjunto con 10 elementos, ¿hay más subconjuntos con 4 elementos o subconjuntos con 6 elementos?",
+      "datosEnunciado": {
+        "titulo": "Datos del conjunto",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Tamaño del conjunto", "valor": "$n = 10$ elementos" },
+          { "clave": "Subconjuntos a comparar", "valor": "$k_1 = 4$ frente a $k_2 = 6$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u5-ej5-u",
+          "letra": "único",
+          "enunciado": "Calcula cuántos subconjuntos de $4$ elementos y cuántos de $6$ elementos hay, e indica cuál es mayor.",
+          "pista": "Calcula $\\binom{10}{4}$ y $\\binom{10}{6}$ usando $C(n, k) = \\frac{n!}{k!(n - k)!}$ y observa la simetría $\\binom{n}{k} = \\binom{n}{n - k}$.",
+          "solucionPasos": [
+            "En un conjunto no importa el orden de sus elementos ni hay repeticiones, por lo que usamos combinaciones sin repetición $C(n, k) = \\binom{n}{k}$.",
+            "**Subconjuntos de $4$ elementos:** $C(10, 4) = \\binom{10}{4} = \\dfrac{10!}{4!\\cdot 6!} = \\dfrac{10 \\times 9 \\times 8 \\times 7}{4 \\times 3 \\times 2 \\times 1} = 210$.",
+            "**Subconjuntos de $6$ elementos:** $C(10, 6) = \\binom{10}{6} = \\dfrac{10!}{6!\\cdot 4!} = 210$.",
+            "**Conclusión:** Hay **exactamente la misma cantidad** ($210$ en ambos casos), debido a la propiedad de simetría $\\binom{n}{k} = \\binom{n}{n - k}$: elegir $4$ elementos para incluir en un subconjunto equivale a elegir los $6$ que quedan fuera."
+          ],
+          "resultadoFinal": "Hay exactamente la misma cantidad: $\\binom{10}{4} = \\binom{10}{6} = 210$ subconjuntos.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numeros_multiples",
+            "camposNumericos": [
+              {
+                "etiqueta": "Subconjuntos de $4$ elementos — $\\binom{10}{4}$",
+                "valorCorrecto": 210,
+                "placeholder": "Ej: 210"
+              },
+              {
+                "etiqueta": "Subconjuntos de $6$ elementos — $\\binom{10}{6}$",
+                "valorCorrecto": 210,
+                "placeholder": "Ej: 210"
+              }
+            ],
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": false,
+              "hayRepeticion": false,
+              "formulaEsperada": "Combinaciones sin repetición: $C(10, 4) = \\binom{10}{4}$ y $C(10, 6) = \\binom{10}{6}$"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5-ej6",
+      "numero": 6,
+      "titulo": "Extracción de 6 cartas de una baraja estándar de 52 cartas",
+      "enunciadoGeneral": "Una baraja estándar de 52 cartas comprende 13 rangos en cada uno de los cuatro palos franceses: tréboles ($\\clubsuit$), diamantes ($\\diamondsuit$), corazones ($\\heartsuit$) y picas ($\\spadesuit$). Si extraemos seis cartas, ¿cuántas posibilidades tenemos de hacerlo de tal manera que:",
+      "datosEnunciado": {
+        "titulo": "Datos de la baraja",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Total de cartas", "valor": "$52$ cartas ($4$ palos $\\times 13$ rangos)" },
+          { "clave": "Palos", "valor": "Tréboles ($\\clubsuit$), diamantes ($\\diamondsuit$), corazones ($\\heartsuit$), picas ($\\spadesuit$)" },
+          { "clave": "Mano extraída", "valor": "$k = 6$ cartas extraídas de la baraja" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u5-ej6-a",
+          "letra": "(a)",
+          "enunciado": "no haya picas.",
+          "pista": "Quita las $13$ cartas de picas de las $52$ totales y elige $6$ cartas entre las $39$ restantes.",
+          "solucionPasos": [
+            "Una mano de cartas es un subconjunto (no importa el orden y no se repiten cartas), por lo que usamos combinaciones sin repetición.",
+            "Al excluir las $13$ picas, quedan $52 - 13 = 39$ cartas válidas (corazones, diamantes y tréboles).",
+            "Elegimos $6$ cartas de entre esas $39$: $\\binom{39}{6} = \\dfrac{39!}{6!\\cdot 33!} = \\dfrac{39 \\times 38 \\times 37 \\times 36 \\times 35 \\times 34}{720} = 3\\,262\\,623$."
+          ],
+          "resultadoFinal": "$3\\,262\\,623$ posibilidades.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 3262623,
+            "unidadTexto": "posibilidades",
+            "placeholder": "Ej: 3262623",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": false,
+              "hayRepeticion": false,
+              "formulaEsperada": "Combinaciones sin repetición: $C(39, 6) = \\binom{39}{6}$"
+            }
+          }
+        },
+        {
+          "id": "u5-ej6-b",
+          "letra": "(b)",
+          "enunciado": "haya al menos un corazón y un diamante.",
+          "pista": "Aplica el principio de inclusión-exclusión: al total $\\binom{52}{6}$ réstale las manos sin corazones y las manos sin diamantes, y suma las manos sin corazones ni diamantes ($\\binom{26}{6}$).",
+          "solucionPasos": [
+            "Resolvemos mediante el principio de inclusión-exclusión (total de manos menos manos no válidas):",
+            "Total de manos de $6$ cartas sin restricciones: $|U| = \\binom{52}{6} = 20\\,358\\,520$.",
+            "Sea $A$ el conjunto de manos sin ningún corazón: $|A| = \\binom{39}{6} = 3\\,262\\,623$.",
+            "Sea $B$ el conjunto de manos sin ningún diamante: $|B| = \\binom{39}{6} = 3\\,262\\,623$.",
+            "Sea $A \\cap B$ el conjunto de manos sin corazones ni diamantes (elegimos $6$ cartas de las $26$ entre picas y tréboles): $|A \\cap B| = \\binom{26}{6} = 230\\,230$.",
+            "Restamos $|A \\cup B| = |A| + |B| - |A \\cap B|$ al total:",
+            "$\\binom{52}{6} - 2\\binom{39}{6} + \\binom{26}{6} = 20\\,358\\,520 - 2(3\\,262\\,623) + 230\\,230 = 14\\,063\\,504$."
+          ],
+          "resultadoFinal": "$14\\,063\\,504$ posibilidades.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 14063504,
+            "unidadTexto": "posibilidades",
+            "placeholder": "Ej: 14063504",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": false,
+              "hayRepeticion": false,
+              "formulaEsperada": "Combinaciones sin repetición (inclusión–exclusión): $\\binom{52}{6} - 2\\binom{39}{6} + \\binom{26}{6}$"
+            }
+          }
+        },
+        {
+          "id": "u5-ej6-c",
+          "letra": "(c)",
+          "enunciado": "haya al menos una carta de cada palo.",
+          "pista": "Para repartir $6$ cartas entre $4$ palos con al menos $1$ en cada uno, solo hay dos distribuciones posibles: $(3, 1, 1, 1)$ y $(2, 2, 1, 1)$. Calcula cada caso y súmalos.",
+          "solucionPasos": [
+            "Para que aparezcan los $4$ palos en $6$ cartas solo existen dos particiones posibles en $4$ sumandos positivos:",
+            "**Caso 1 — Distribución $(3, 1, 1, 1)$:** Elegimos cuál de los $4$ palos aporta $3$ cartas ($\\binom{4}{1} = 4$), luego $3$ cartas de ese palo ($\\binom{13}{3} = 286$) y $1$ de cada uno de los otros tres palos ($\\binom{13}{1}^3 = 13^3 = 2\\,197$):",
+            "$N_1 = \\binom{4}{1}\\binom{13}{3}\\binom{13}{1}^3 = 4 \\times 286 \\times 2\\,197 = 2\\,513\\,368$.",
+            "**Caso 2 — Distribución $(2, 2, 1, 1)$:** Elegimos qué $2$ palos aportan $2$ cartas ($\\binom{4}{2} = 6$), luego $2$ cartas de cada uno de ellos ($\\binom{13}{2}^2 = 78^2 = 6\\,084$) y $1$ de cada uno de los otros dos ($\\binom{13}{1}^2 = 13^2 = 169$):",
+            "$N_2 = \\binom{4}{2}\\binom{13}{2}^2\\binom{13}{1}^2 = 6 \\times 6\\,084 \\times 169 = 6\\,169\\,176$.",
+            "Sumamos ambos casos disjuntos: $\\text{Total} = N_1 + N_2 = 2\\,513\\,368 + 6\\,169\\,176 = 8\\,682\\,544$."
+          ],
+          "resultadoFinal": "$8\\,682\\,544$ posibilidades.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 8682544,
+            "unidadTexto": "posibilidades",
+            "placeholder": "Ej: 8682544",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": false,
+              "hayRepeticion": false,
+              "formulaEsperada": "Combinaciones sin repetición (dos casos por palos): $N_1 + N_2$"
+            }
+          }
+        },
+        {
+          "id": "u5-ej6-d",
+          "letra": "(d)",
+          "enunciado": "haya exactamente un trébol, dos picas y tres corazones.",
+          "pista": "Multiplica las elecciones independientes en cada palo: $\\binom{13}{1} \\times \\binom{13}{2} \\times \\binom{13}{3} \\times \\binom{13}{0}$.",
+          "solucionPasos": [
+            "Seleccionamos de forma independiente las cartas requeridas de cada palo ($13$ cartas disponibles por palo, y $0$ diamantes):",
+            "$\\binom{13}{1} \\times \\binom{13}{2} \\times \\binom{13}{3} \\times \\binom{13}{0} = 13 \\times 78 \\times 286 \\times 1 = 290\\,004$."
+          ],
+          "resultadoFinal": "$290\\,004$ posibilidades.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 290004,
+            "unidadTexto": "posibilidades",
+            "placeholder": "Ej: 290004",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": false,
+              "hayRepeticion": false,
+              "formulaEsperada": "Combinaciones sin repetición: $\\binom{13}{1}\\binom{13}{2}\\binom{13}{3}\\binom{13}{0}$"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5-ej7",
+      "numero": 7,
+      "titulo": "Colocar 3 bolas en 5 cajas diferentes (los 4 casos combinatorios)",
+      "enunciadoGeneral": "¿Cuántas posibilidades tenemos para colocar tres bolas en cinco cajas diferentes si:",
+      "datosEnunciado": {
+        "titulo": "Parámetros de distribución",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Cajas (distinguibles)", "valor": "$n = 5$ cajas diferentes" },
+          { "clave": "Bolas a colocar", "valor": "$k = 3$ bolas" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u5-ej7-a",
+          "letra": "(a)",
+          "enunciado": "Las bolas son diferentes y podemos colocar como máximo una bola en cada caja.",
+          "pista": "Bolas diferentes $\\implies$ importa el orden; máximo una bola por caja $\\implies$ sin repetición de cajas. Aplica $V(5, 3)$.",
+          "solucionPasos": [
+            "Al ser las bolas diferentes (Bola 1, Bola 2, Bola 3), importa qué caja se asigna a cada bola (**importa el orden**).",
+            "Al permitirse como máximo una bola por caja, **no se pueden repetir cajas**.",
+            "Son **variaciones sin repetición** de $n = 5$ cajas tomadas de $k = 3$ en $3$:",
+            "$V(5, 3) = \\dfrac{5!}{(5 - 3)!} = 5 \\times 4 \\times 3 = 60$."
+          ],
+          "resultadoFinal": "$60$ posibilidades.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 60,
+            "unidadTexto": "posibilidades",
+            "placeholder": "Ej: 60",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": true,
+              "hayRepeticion": false,
+              "formulaEsperada": "Variaciones sin repetición: $V(5, 3) = \\frac{5!}{(5 - 3)!}$"
+            }
+          }
+        },
+        {
+          "id": "u5-ej7-b",
+          "letra": "(b)",
+          "enunciado": "Las bolas son iguales y podemos colocar como máximo una bola en cada caja.",
+          "pista": "Bolas iguales $\\implies$ no importa el orden; máximo una por caja $\\implies$ sin repetición. Aplica $C(5, 3) = \\binom{5}{3}$.",
+          "solucionPasos": [
+            "Al ser las bolas idénticas, solo importa qué subconjunto de $3$ cajas queda ocupado (**no importa el orden**).",
+            "Al permitirse como máximo una bola por caja, **no se repiten cajas**.",
+            "Son **combinaciones sin repetición** de $n = 5$ cajas tomadas de $k = 3$ en $3$:",
+            "$C(5, 3) = \\binom{5}{3} = \\dfrac{5!}{3!\\cdot 2!} = \\dfrac{5 \\times 4}{2 \\times 1} = 10$."
+          ],
+          "resultadoFinal": "$10$ posibilidades.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 10,
+            "unidadTexto": "posibilidades",
+            "placeholder": "Ej: 10",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": false,
+              "hayRepeticion": false,
+              "formulaEsperada": "Combinaciones sin repetición: $C(5, 3) = \\binom{5}{3}$"
+            }
+          }
+        },
+        {
+          "id": "u5-ej7-c",
+          "letra": "(c)",
+          "enunciado": "Las bolas son diferentes (sin restricción de capacidad por caja).",
+          "pista": "Bolas diferentes $\\implies$ importa el orden; varias bolas pueden compartir caja $\\implies$ con repetición. Aplica $VR(5, 3) = 5^3$.",
+          "solucionPasos": [
+            "Cada una de las $3$ bolas distinguibles puede colocarse libremente en cualquiera de las $5$ cajas.",
+            "Importa qué bola va a qué caja (**orden sí**) y una misma caja puede recibir varias bolas (**repetición sí**).",
+            "Son **variaciones con repetición** de $n = 5$ cajas tomadas de $k = 3$ en $3$:",
+            "$VR(5, 3) = 5^3 = 5 \\times 5 \\times 5 = 125$."
+          ],
+          "resultadoFinal": "$125$ posibilidades.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 125,
+            "unidadTexto": "posibilidades",
+            "placeholder": "Ej: 125",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": true,
+              "hayRepeticion": true,
+              "formulaEsperada": "Variaciones con repetición: $VR(5, 3) = 5^3$"
+            }
+          }
+        },
+        {
+          "id": "u5-ej7-d",
+          "letra": "(d)",
+          "enunciado": "Las bolas son iguales (sin restricción de capacidad por caja).",
+          "pista": "Bolas iguales $\\implies$ no importa el orden; sin límite por caja $\\implies$ con repetición. Aplica $CR(5, 3) = \\binom{5 + 3 - 1}{3}$.",
+          "solucionPasos": [
+            "Como las bolas son idénticas, solo importa cuántas bolas recibe cada una de las $5$ cajas ($x_1 + x_2 + x_3 + x_4 + x_5 = 3$ con $x_i \\ge 0$).",
+            "**No importa el orden** y **se permiten repeticiones** de cajas.",
+            "Son **combinaciones con repetición** de $n = 5$ cajas tomadas de $k = 3$ en $3$:",
+            "$CR(5, 3) = \\binom{5 + 3 - 1}{3} = \\binom{7}{3} = \\dfrac{7!}{3!\\cdot 4!} = \\dfrac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$."
+          ],
+          "resultadoFinal": "$35$ posibilidades.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "numero",
+            "respuestaNumero": 35,
+            "unidadTexto": "posibilidades",
+            "placeholder": "Ej: 35",
+            "clasificacionCombinatoria": {
+              "usanTodos": false,
+              "importaOrden": false,
+              "hayRepeticion": true,
+              "formulaEsperada": "Combinaciones con repetición: $CR(5, 3) = \\binom{5 + 3 - 1}{3}$"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

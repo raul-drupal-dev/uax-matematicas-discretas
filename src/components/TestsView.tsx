@@ -23,6 +23,7 @@ import {
 } from '../types';
 import { MathText } from './MathText';
 import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
+import { ExerciseGraphDiagram } from './GraphDiagrams';
 
 type ModoTests = 'personalizado' | 'simulacro';
 
@@ -180,10 +181,14 @@ export const TestsView: React.FC<TestsViewProps> = ({
       TEMARIO.unidades
         .filter((u) => u.disponible)
         .flatMap((u) =>
-          (EJERCICIOS_POR_UNIDAD[u.id]?.ejercicios ?? []).map((ej) => ({
-            ...ej,
-            unidadNumero: u.numero,
-          }))
+          (EJERCICIOS_POR_UNIDAD[u.id]?.ejercicios ?? [])
+            .filter((ej) => !ej.noHacer)
+            .map((ej) => ({
+              ...ej,
+              apartados: ej.apartados.filter((ap) => !ap.noHacer),
+              unidadNumero: u.numero,
+            }))
+            .filter((ej) => ej.apartados.length > 0)
         )
     );
     const cuatroEjercicios = todosEjs.slice(0, TEMARIO.configExamen.ejerciciosPracticos);
@@ -805,11 +810,22 @@ export const TestsView: React.FC<TestsViewProps> = ({
 
                         {ej.datosEnunciado && <DatosEnunciadoPanel datos={ej.datosEnunciado} />}
 
-                        <ul className="space-y-1.5 text-sm text-slate-800 dark:text-slate-200 pl-4 list-disc">
+                        {ej.diagramaGrafoId && (
+                          <div className="pt-1">
+                            <ExerciseGraphDiagram id={ej.diagramaGrafoId} />
+                          </div>
+                        )}
+
+                        <ul className="space-y-2 text-sm text-slate-800 dark:text-slate-200 pl-4 list-disc">
                           {ej.apartados.map((ap) => (
-                            <li key={ap.id}>
-                              <span className="font-mono font-semibold mr-1.5">{ap.letra}</span>
-                              <MathText text={ap.enunciado} />
+                            <li key={ap.id} className="space-y-2">
+                              <div>
+                                <span className="font-mono font-semibold mr-1.5">{ap.letra}</span>
+                                <MathText text={ap.enunciado} />
+                              </div>
+                              {ap.diagramaGrafoId && (
+                                <ExerciseGraphDiagram id={ap.diagramaGrafoId} />
+                              )}
                             </li>
                           ))}
                         </ul>
@@ -943,6 +959,11 @@ export const TestsView: React.FC<TestsViewProps> = ({
                                         ))}
                                       </tbody>
                                     </table>
+                                  </div>
+                                )}
+                                {ap.diagramaGrafoSolucionId && (
+                                  <div className="pt-2">
+                                    <ExerciseGraphDiagram id={ap.diagramaGrafoSolucionId} />
                                   </div>
                                 )}
                               </div>

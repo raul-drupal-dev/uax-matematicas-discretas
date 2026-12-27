@@ -1,0 +1,1135 @@
+{
+  "unidadId": "unidad-3",
+  "titulo": "Ejercicios para hacer en clase — Unidad 3: Demostraciones",
+  "ejercicios": [
+    {
+      "id": "u3-ej1",
+      "numero": 1,
+      "titulo": "Suma de dos enteros pares (Demostración directa)",
+      "enunciadoGeneral": "Demuestra que para todos los enteros $m$ y $n$, si $m$ y $n$ son pares, entonces $m + n$ es par.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej1-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $m, n \\in \\mathbb{Z}$ son pares, entonces $m + n$ es par.",
+          "pista": "Usa letras distintas ($k_1$ y $k_2$) al escribir $m = 2k_1$ y $n = 2k_2$ para no forzar $m = n$, suma ambas expresiones y saca factor común $2$.",
+          "solucionPasos": [
+            "Sean $m, n \\in \\mathbb{Z}$ dos enteros arbitrarios tales que $m$ es par y $n$ es par.",
+            "Por definición de número par, existen $k_1 \\in \\mathbb{Z}$ y $k_2 \\in \\mathbb{Z}$ tales que $m = 2k_1$ y $n = 2k_2$.",
+            "Sumando ambas igualdades y aplicando la propiedad distributiva en $\\mathbb{Z}$: $m + n = 2k_1 + 2k_2 = 2(k_1 + k_2)$.",
+            "Como $k = k_1 + k_2 \\in \\mathbb{Z}$, se tiene que $m + n = 2k$ con $k \\in \\mathbb{Z}$."
+          ],
+          "resultadoFinal": "Queda demostrado por demostración directa que $m + n$ es par.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Directa: Si $m$ y $n$ son pares, entonces $m + n$ es par",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Sean $m, n \\in \\mathbb{Z}$ dos enteros arbitrarios tales que $m$ y $n$ son pares.",
+              "Por definición de número par, existen $k_1, k_2 \\in \\mathbb{Z}$ tales que $m = 2k_1$ y $n = 2k_2$.",
+              "Sumamos ambas igualdades y sacamos factor común: $m + n = 2k_1 + 2k_2 = 2(k_1 + k_2)$.",
+              "Como $k = k_1 + k_2 \\in \\mathbb{Z}$, obtenemos $m + n = 2k$, luego $m + n$ es par."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej2",
+      "numero": 2,
+      "titulo": "Producto de dos enteros pares (Demostración directa)",
+      "enunciadoGeneral": "Demuestra que para todos los enteros $m$ y $n$, si $m$ y $n$ son pares, entonces $mn$ es par.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej2-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $m, n \\in \\mathbb{Z}$ son pares, entonces $mn$ es par.",
+          "pista": "Expresa $m = 2k_1$ y $n = 2k_2$ con $k_1, k_2 \\in \\mathbb{Z}$, multiplica ambos y agrupa un factor $2$ fuera.",
+          "solucionPasos": [
+            "Sean $m, n \\in \\mathbb{Z}$ pares arbitrarios. Existen $k_1, k_2 \\in \\mathbb{Z}$ tales que $m = 2k_1$ y $n = 2k_2$.",
+            "Calculamos su producto usando las propiedades asociativa y conmutativa en $\\mathbb{Z}$: $mn = (2k_1)(2k_2) = 2(2k_1k_2)$.",
+            "Dado que $k = 2k_1k_2 \\in \\mathbb{Z}$, se tiene que $mn = 2k$ con $k \\in \\mathbb{Z}$."
+          ],
+          "resultadoFinal": "Queda demostrado por demostración directa que $mn$ es par.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej3",
+      "numero": 3,
+      "titulo": "Producto de un entero impar y uno par (Demostración directa)",
+      "enunciadoGeneral": "Demuestra que para todos los enteros $m$ y $n$, si $m$ es impar y $n$ es par, entonces $mn$ es par.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej3-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $m$ es impar y $n$ es par, entonces $mn$ es par.",
+          "pista": "Escribe $m = 2k_1 + 1$ y $n = 2k_2$, multiplica y deja el factor $2$ al principio sin necesidad de expandir del todo.",
+          "solucionPasos": [
+            "Sean $m, n \\in \\mathbb{Z}$ tales que $m$ es impar y $n$ es par. Existen enteros $k_1, k_2 \\in \\mathbb{Z}$ tales que $m = 2k_1 + 1$ y $n = 2k_2$.",
+            "Multiplicamos ambos enteros: $mn = (2k_1 + 1)(2k_2) = 2\\big((2k_1 + 1)k_2\\big)$.",
+            "Dado que $k = (2k_1 + 1)k_2 \\in \\mathbb{Z}$, se tiene que $mn = 2k$."
+          ],
+          "resultadoFinal": "Queda demostrado por demostración directa que $mn$ es par.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej4",
+      "numero": 4,
+      "titulo": "Suma de dos números racionales (Demostración directa)",
+      "enunciadoGeneral": "Demuestra que para todos los números racionales $x$ e $y$, $x + y$ es racional.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej4-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $x, y \\in \\mathbb{Q}$, entonces $x + y \\in \\mathbb{Q}$.",
+          "pista": "Escribe $x = \\frac{a}{b}$ e $y = \\frac{c}{d}$ con $a, b, c, d \\in \\mathbb{Z}$ y denominadores no nulos ($b \\neq 0, d \\neq 0$), suma con denominador común y justifica tanto que numerador y denominador son enteros como que $bd \\neq 0$.",
+          "solucionPasos": [
+            "Sean $x, y \\in \\mathbb{Q}$ arbitrarios. Por definición de número racional, existen $a, b, c, d \\in \\mathbb{Z}$ con $b \\neq 0$ y $d \\neq 0$ tales que $x = \\frac{a}{b}$ e $y = \\frac{c}{d}$.",
+            "Sumamos ambas fracciones mediante denominador común: $x + y = \\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}$.",
+            "Analizamos numerador y denominador: $p = ad + bc \\in \\mathbb{Z}$ y $q = bd \\in \\mathbb{Z}$ (por cerradura de suma y producto en $\\mathbb{Z}$).",
+            "Dado que $b \\neq 0$ y $d \\neq 0$, se cumple $q = bd \\neq 0$.",
+            "Por definición de número racional, $x + y = \\frac{p}{q} \\in \\mathbb{Q}$."
+          ],
+          "resultadoFinal": "Queda demostrado que $x + y \\in \\mathbb{Q}$ para cualesquiera $x, y \\in \\mathbb{Q}$.",
+          "notaErrata": "En el PDF de soluciones original aparece una errata tipográfica al final («Entonce $x + y = \\frac{p}{q} \\in \\mathbb{Z}$»). Lo correcto es $x + y = \\frac{p}{q} \\in \\mathbb{Q}$ (conjunto de los números racionales).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej5",
+      "numero": 5,
+      "titulo": "Inverso de un número racional no nulo (Demostración directa)",
+      "enunciadoGeneral": "Demuestra que para todo número racional $x$, si $x \\neq 0$, entonces $1/x$ es racional.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej5-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $x \\in \\mathbb{Q}$ y $x \\neq 0$, entonces $1/x \\in \\mathbb{Q}$.",
+          "pista": "Escribe $x = \\frac{p}{q}$ con $q \\neq 0$. Usa la hipótesis $x \\neq 0$ para garantizar que el numerador también es no nulo ($p \\neq 0$) antes de invertir la fracción.",
+          "solucionPasos": [
+            "Sea $x \\in \\mathbb{Q}$ tal que $x \\neq 0$. Por definición, existen enteros $p, q \\in \\mathbb{Z}$ con $q \\neq 0$ tales que $x = \\frac{p}{q}$.",
+            "Como por hipótesis $x \\neq 0$, necesariamente el numerador verifica $p \\neq 0$.",
+            "Calculamos el inverso: $\\frac{1}{x} = \\frac{1}{p/q} = \\frac{q}{p}$, donde $q, p \\in \\mathbb{Z}$ y $p \\neq 0$.",
+            "Por definición de número racional, $\\frac{1}{x} = \\frac{q}{p} \\in \\mathbb{Q}$."
+          ],
+          "resultadoFinal": "Queda demostrado que $1/x$ es racional para todo $x \\in \\mathbb{Q}$ con $x \\neq 0$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej6",
+      "numero": 6,
+      "titulo": "Producto de enteros de la forma $3k + 2$ (Demostración directa)",
+      "enunciadoGeneral": "Demuestra que el producto de dos enteros, uno de la forma $3k_1 + 2$ y el otro de la forma $3k_2 + 2$, donde $k_1$ y $k_2$ son enteros, es de la forma $3k_3 + 1$ para algún entero $k_3$.",
+      "datosEnunciado": {
+        "titulo": "Datos dados en el enunciado",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "$a$", "valor": "$3k_1 + 2 \\quad (k_1 \\in \\mathbb{Z})$" },
+          { "clave": "$b$", "valor": "$3k_2 + 2 \\quad (k_2 \\in \\mathbb{Z})$" },
+          { "clave": "Objetivo", "valor": "$ab = 3k_3 + 1$ para algún $k_3 \\in \\mathbb{Z}$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej6-a",
+          "letra": "único",
+          "enunciado": "Demuestra que $(3k_1 + 2)(3k_2 + 2) = 3k_3 + 1$ para algún $k_3 \\in \\mathbb{Z}$.",
+          "pista": "Desarrolla el producto, descompón el término independiente $4 = 3 + 1$ y saca factor común $3$.",
+          "solucionPasos": [
+            "Sean $a = 3k_1 + 2$ y $b = 3k_2 + 2$ con $k_1, k_2 \\in \\mathbb{Z}$.",
+            "Desarrollamos el producto: $ab = (3k_1 + 2)(3k_2 + 2) = 9k_1k_2 + 6k_1 + 6k_2 + 4$.",
+            "Descomponemos $4 = 3 + 1$ y sacamos factor común $3$: $ab = 9k_1k_2 + 6k_1 + 6k_2 + 3 + 1 = 3(3k_1k_2 + 2k_1 + 2k_2 + 1) + 1$.",
+            "Como $k_3 = 3k_1k_2 + 2k_1 + 2k_2 + 1 \\in \\mathbb{Z}$, se cumple $ab = 3k_3 + 1$."
+          ],
+          "resultadoFinal": "Queda demostrado que el producto es de la forma $3k_3 + 1$ con $k_3 = 3k_1k_2 + 2k_1 + 2k_2 + 1 \\in \\mathbb{Z}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej7",
+      "numero": 7,
+      "titulo": "Igualdad de productos cartesianos $A \\times B = B \\times A$",
+      "enunciadoGeneral": "Si $A$ y $B$ son conjuntos no vacíos y $A \\times B = B \\times A$, ¿qué podemos concluir sobre $A$ y $B$? Demuestra tu respuesta.",
+      "noHacer": true,
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej7-a",
+          "letra": "único",
+          "enunciado": "Si $A$ y $B$ son conjuntos no vacíos y $A \\times B = B \\times A$, ¿qué podemos concluir sobre $A$ y $B$? Demuestra tu respuesta.",
+          "noHacer": true,
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej8",
+      "numero": 8,
+      "titulo": "Inclusión en la unión ($A \\subseteq A \\cup B$)",
+      "enunciadoGeneral": "Demuestra que $A \\subseteq A \\cup B$ para todos los conjuntos $A$ y $B$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej8-a",
+          "letra": "único",
+          "enunciado": "Demuestra que $A \\subseteq A \\cup B$ para todos los conjuntos $A$ y $B$.",
+          "pista": "Toma un elemento arbitrario $x \\in A$ y aplica directamente la definición de unión $A \\cup B$.",
+          "solucionPasos": [
+            "Sean $A$ y $B$ dos conjuntos cualesquiera.",
+            "Para todo $x \\in A$, por definición de unión ($x \\in A \\text{ o } x \\in B$), se implica que $x \\in A \\cup B$.",
+            "Es decir, todo elemento de $A$ también es elemento de $A \\cup B$.",
+            "Por definición de subconjunto, se concluye $A \\subseteq A \\cup B$."
+          ],
+          "resultadoFinal": "Queda demostrado que $A \\subseteq A \\cup B$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej9",
+      "numero": 9,
+      "titulo": "Monotonía de la intersección respecto a la inclusión",
+      "enunciadoGeneral": "Demuestra que si $A \\subseteq B$, entonces $A \\cap C \\subseteq B \\cap C$ para todos $A, B$ y $C$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej9-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $A \\subseteq B$, entonces $A \\cap C \\subseteq B \\cap C$.",
+          "pista": "Toma un $x \\in A \\cap C$, separa las dos condiciones de la intersección y usa la hipótesis $A \\subseteq B$ sobre $x \\in A$.",
+          "solucionPasos": [
+            "Sean $A, B$ y $C$ conjuntos cualesquiera tales que $A \\subseteq B$.",
+            "Sea $x \\in A \\cap C$. Por definición de intersección, $x \\in A$ y $x \\in C$.",
+            "Como $x \\in A$ y $A \\subseteq B$, todo elemento de $A$ está en $B$, por lo que $x \\in B$.",
+            "Dado que $x \\in B$ y $x \\in C$, por definición de intersección se tiene $x \\in B \\cap C$.",
+            "Como todo elemento de $A \\cap C$ pertenece a $B \\cap C$, se concluye $A \\cap C \\subseteq B \\cap C$."
+          ],
+          "resultadoFinal": "Queda demostrado que si $A \\subseteq B$, entonces $A \\cap C \\subseteq B \\cap C$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej10",
+      "numero": 10,
+      "titulo": "Inversión de la inclusión en la diferencia de conjuntos",
+      "enunciadoGeneral": "Demuestra que si $A \\subseteq B$, entonces $C - B \\subseteq C - A$ para todos los conjuntos $A, B$ y $C$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej10-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $A \\subseteq B$, entonces $C - B \\subseteq C - A$.",
+          "pista": "De $A \\subseteq B$ ($x \\in A \\to x \\in B$), aplica la contraposición para obtener $x \\notin B \\to x \\notin A$, y aplícalo a un $x \\in C - B$.",
+          "solucionPasos": [
+            "Supongamos que $A \\subseteq B$, lo que significa que para todo $x$, si $x \\in A$ entonces $x \\in B$.",
+            "Por contraposición, para todo $x$, si $x \\notin B$ entonces $x \\notin A$.",
+            "Sea $x \\in C - B$. Por definición de diferencia de conjuntos, $x \\in C$ y $x \\notin B$.",
+            "Como $x \\notin B$ y $A \\subseteq B$, necesariamente $x \\notin A$.",
+            "Por tanto, al tener $x \\in C$ y $x \\notin A$, se concluye que $x \\in C - A$, demostrando así que $C - B \\subseteq C - A$."
+          ],
+          "resultadoFinal": "Queda demostrado que si $A \\subseteq B$, entonces $C - B \\subseteq C - A$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej11",
+      "numero": 11,
+      "titulo": "Unión de conjuntos potencia ($\\mathcal{P}(A) \\cup \\mathcal{P}(B) \\subseteq \\mathcal{P}(A \\cup B)$)",
+      "enunciadoGeneral": "Demuestra que $\\mathcal{P}(A) \\cup \\mathcal{P}(B) \\subseteq \\mathcal{P}(A \\cup B)$ para todos los conjuntos $A$ y $B$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej11-a",
+          "letra": "único",
+          "enunciado": "Demuestra que $\\mathcal{P}(A) \\cup \\mathcal{P}(B) \\subseteq \\mathcal{P}(A \\cup B)$ para todos los conjuntos $A$ y $B$.",
+          "pista": "Toma un elemento (conjunto) $X \\in \\mathcal{P}(A) \\cup \\mathcal{P}(B)$, analiza los dos casos ($X \\in \\mathcal{P}(A)$ o $X \\in \\mathcal{P}(B)$) y usa el Ejercicio 8 ($A \\subseteq A \\cup B$).",
+          "solucionPasos": [
+            "Sea $X \\in \\mathcal{P}(A) \\cup \\mathcal{P}(B)$. Por definición de unión, $X \\in \\mathcal{P}(A)$ o $X \\in \\mathcal{P}(B)$. Analizamos ambos casos:",
+            "**Caso 1 ($X \\in \\mathcal{P}(A)$):** Por definición de conjunto potencia, $X \\subseteq A$. Como $A \\subseteq A \\cup B$ (Ejercicio 8), por transitividad de la inclusión se tiene $X \\subseteq A \\cup B$, lo cual equivale a $X \\in \\mathcal{P}(A \\cup B)$.",
+            "**Caso 2 ($X \\in \\mathcal{P}(B)$):** De forma análoga, $X \\subseteq B$ y $B \\subseteq A \\cup B$, luego $X \\subseteq A \\cup B$, es decir, $X \\in \\mathcal{P}(A \\cup B)$.",
+            "Como en ambos casos $X \\in \\mathcal{P}(A \\cup B)$, se concluye que $\\mathcal{P}(A) \\cup \\mathcal{P}(B) \\subseteq \\mathcal{P}(A \\cup B)$."
+          ],
+          "resultadoFinal": "Queda demostrado que $\\mathcal{P}(A) \\cup \\mathcal{P}(B) \\subseteq \\mathcal{P}(A \\cup B)$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej12",
+      "numero": 12,
+      "titulo": "Inclusión inducida desde el conjunto potencia",
+      "enunciadoGeneral": "Demuestra que si $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$, entonces $A \\subseteq B$ para todos los conjuntos $A$ y $B$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej12-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$, entonces $A \\subseteq B$.",
+          "pista": "Recuerda que todo conjunto es subconjunto de sí mismo ($A \\subseteq A$), lo que implica que el propio $A$ es un elemento de $\\mathcal{P}(A)$.",
+          "solucionPasos": [
+            "Supongamos que $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$.",
+            "Sabemos que todo conjunto es subconjunto de sí mismo ($A \\subseteq A$), por lo que $A \\in \\mathcal{P}(A)$.",
+            "Aplicando la hipótesis $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$ al elemento $A$, deducimos que $A \\in \\mathcal{P}(B)$.",
+            "Por definición de conjunto potencia $\\mathcal{P}(B)$, que $A \\in \\mathcal{P}(B)$ significa exactamente que $A \\subseteq B$."
+          ],
+          "resultadoFinal": "Queda demostrado que si $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$, entonces $A \\subseteq B$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Directa: Si $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$, entonces $A \\subseteq B$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos la hipótesis $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$.",
+              "Como todo conjunto es subconjunto de sí mismo ($A \\subseteq A$), se cumple $A \\in \\mathcal{P}(A)$.",
+              "Aplicando $\\mathcal{P}(A) \\subseteq \\mathcal{P}(B)$ al elemento $A$, obtenemos $A \\in \\mathcal{P}(B)$.",
+              "Por definición de conjunto potencia $\\mathcal{P}(B)$, $A \\in \\mathcal{P}(B)$ equivale exactamente a $A \\subseteq B$."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej13",
+      "numero": 13,
+      "titulo": "Irracionalidad de $x$ a partir de $x^2$ (Contradicción)",
+      "enunciadoGeneral": "Usa demostración por contradicción para probar que para todo $x \\in \\mathbb{R}$, si $x^2$ es irracional, entonces $x$ es irracional.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej13-a",
+          "letra": "único",
+          "enunciado": "Prueba por contradicción que si $x^2$ es irracional, entonces $x$ es irracional ($x \\in \\mathbb{R}$).",
+          "pista": "Asume $p \\land \\neg q$: que $x^2$ es irracional pero $x$ es racional ($x = \\frac{p}{q}$), y eleva al cuadrado para contradecir la hipótesis.",
+          "solucionPasos": [
+            "Supongamos, por reducción al absurdo, que $x^2$ es irracional ($x^2 \\notin \\mathbb{Q}$) pero $x$ es racional ($x \\in \\mathbb{Q}$).",
+            "Al ser $x \\in \\mathbb{Q}$, existen enteros $p, q \\in \\mathbb{Z}$ con $q \\neq 0$ tales que $x = \\frac{p}{q}$.",
+            "Elevando al cuadrado ambos miembros: $x^2 = \\left(\\frac{p}{q}\\right)^2 = \\frac{p^2}{q^2}$.",
+            "Como $p, q \\in \\mathbb{Z}$ y $q \\neq 0$, se cumple $p^2 \\in \\mathbb{Z}$, $q^2 \\in \\mathbb{Z}$ y $q^2 \\neq 0$, por tanto $x^2 \\in \\mathbb{Q}$ ($x^2$ es racional).",
+            "Esto contradice directamente la hipótesis de que $x^2$ es irracional. Por tanto, $x$ tiene que ser irracional."
+          ],
+          "resultadoFinal": "Queda demostrado por contradicción que si $x^2$ es irracional, entonces $x$ es irracional.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Contradicción: Si $x^2$ es irracional, entonces $x$ es irracional",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Supongamos por reducción al absurdo que $x^2 \\notin \\mathbb{Q}$ pero $x \\in \\mathbb{Q}$.",
+              "Como $x \\in \\mathbb{Q}$, existen enteros $p, q \\in \\mathbb{Z}$ con $q \\neq 0$ tales que $x = \\frac{p}{q}$.",
+              "Elevando al cuadrado obtenemos $x^2 = \\frac{p^2}{q^2}$, con $p^2, q^2 \\in \\mathbb{Z}$ y $q^2 \\neq 0$.",
+              "Esto implica $x^2 \\in \\mathbb{Q}$, contradiciendo que $x^2$ es irracional; luego $x$ es irracional."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej14",
+      "numero": 14,
+      "titulo": "Paridad de $n$ a partir de $n^2$ impar (Contrarrecíproco)",
+      "enunciadoGeneral": "Demuestra que para todo $n \\in \\mathbb{Z}$, si $n^2$ es impar, entonces $n$ es impar.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej14-a",
+          "letra": "único",
+          "enunciado": "Demuestra que para todo $n \\in \\mathbb{Z}$, si $n^2$ es impar, entonces $n$ es impar.",
+          "pista": "Usa el contrarrecíproco: demuestra en su lugar que «si $n$ es par, entonces $n^2$ es par».",
+          "solucionPasos": [
+            "Usaremos demostración por contrarrecíproco.",
+            "Para todo $n \\in \\mathbb{Z}$, «si $n^2$ es impar, entonces $n$ es impar» ($P \\implies Q$) es lógicamente equivalente a su contrarrecíproco: «si $n$ es par, entonces $n^2$ es par» ($\\neg Q \\implies \\neg P$).",
+            "Supongamos que $n \\in \\mathbb{Z}$ es par. Por definición, existe $k \\in \\mathbb{Z}$ tal que $n = 2k$.",
+            "Elevando al cuadrado: $n^2 = (2k)^2 = 4k^2 = 2(2k^2)$. Como $2k^2 \\in \\mathbb{Z}$, por definición $n^2$ es par.",
+            "Habiendo demostrado el contrarrecíproco, queda probado que si $n^2$ es impar, entonces $n$ es impar."
+          ],
+          "resultadoFinal": "Queda demostrado por contrarrecíproco que si $n^2$ es impar, entonces $n$ es impar.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Contrarrecíproco: Si $n^2$ es impar, entonces $n$ es impar",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Formulamos el contrarrecíproco equivalente: «si $n$ es par, entonces $n^2$ es par».",
+              "Supongamos que $n \\in \\mathbb{Z}$ es par; por definición existe $k \\in \\mathbb{Z}$ tal que $n = 2k$.",
+              "Elevamos al cuadrado: $n^2 = (2k)^2 = 4k^2 = 2(2k^2)$, con $2k^2 \\in \\mathbb{Z}$.",
+              "Por tanto $n^2$ es par, y al cumplirse el contrarrecíproco queda probada la proposición original."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej15",
+      "numero": 15,
+      "titulo": "Desigualdad con producto $xy \\le 2$",
+      "enunciadoGeneral": "Demuestra que para todos los números reales $x$ e $y$, si $xy \\le 2$, entonces $x \\le \\sqrt{2}$ o $y \\le \\sqrt{2}$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej15-a",
+          "letra": "único",
+          "enunciado": "Demuestra que para todos $x, y \\in \\mathbb{R}$, si $xy \\le 2$, entonces $x \\le \\sqrt{2}$ o $y \\le \\sqrt{2}$.",
+          "pista": "Usa contrarrecíproco o contradicción: niega la disyunción con De Morgan para obtener $x > \\sqrt{2}$ y $y > \\sqrt{2}$, y multiplica ambas desigualdades positivas.",
+          "solucionPasos": [
+            "Usamos contrarrecíproco (o contradicción): supongamos que la conclusión es falsa, es decir, que $x > \\sqrt{2}$ y $y > \\sqrt{2}$ (por De Morgan).",
+            "Como $\\sqrt{2} > 0$, tanto $x$ como $y$ son positivos, por lo que al multiplicar ambas desigualdades estrictas obtenemos: $x \\cdot y > \\sqrt{2} \\cdot \\sqrt{2} = (\\sqrt{2})^2 = 2$.",
+            "Esto contradice la hipótesis $xy \\le 2$ (es decir, prueba $\\neg q \\to \\neg p$).",
+            "Por tanto, no pueden cumplirse a la vez $x > \\sqrt{2}$ e $y > \\sqrt{2}$; necesariamente $x \\le \\sqrt{2}$ o $y \\le \\sqrt{2}$."
+          ],
+          "resultadoFinal": "Queda demostrado que si $xy \\le 2$, entonces $x \\le \\sqrt{2}$ o $y \\le \\sqrt{2}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej16",
+      "numero": 16,
+      "titulo": "Suma de un racional y un irracional (Contradicción)",
+      "enunciadoGeneral": "Demuestra que para todos $x, y \\in \\mathbb{R}$, si $x$ es racional e $y$ es irracional, entonces $x + y$ es irracional.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej16-a",
+          "letra": "único",
+          "enunciado": "Demuestra que si $x \\in \\mathbb{Q}$ e $y \\notin \\mathbb{Q}$, entonces $x + y \\notin \\mathbb{Q}$.",
+          "pista": "Supón por contradicción que $s = x + y$ es racional, despeja $y = s - x$ y comprueba que la diferencia de dos racionales es racional.",
+          "solucionPasos": [
+            "Supongamos que $x \\in \\mathbb{Q}$ e $y \\notin \\mathbb{Q}$, y asumamos por reducción al absurdo que la suma $s = x + y$ es racional ($s \\in \\mathbb{Q}$).",
+            "Como $x \\in \\mathbb{Q}$ y $s \\in \\mathbb{Q}$, existen enteros $a, b, c, d \\in \\mathbb{Z}$ con $b \\neq 0$ y $d \\neq 0$ tales que $x = \\frac{a}{b}$ y $s = \\frac{c}{d}$.",
+            "Despejamos $y$ de $s = x + y$: $y = s - x = \\frac{c}{d} - \\frac{a}{b} = \\frac{cb - ad}{bd}$.",
+            "Puesto que $cb - ad \\in \\mathbb{Z}$, $bd \\in \\mathbb{Z}$ y $bd \\neq 0$, se deduce que $y \\in \\mathbb{Q}$.",
+            "Esto contradice la hipótesis de que $y$ es irracional. Por tanto, $x + y$ es irracional."
+          ],
+          "resultadoFinal": "Queda demostrado por contradicción que $x + y$ es irracional.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej17",
+      "numero": 17,
+      "titulo": "Disjunción de diferencias simétricas: $(A - B) \\cap (B - A) = \\emptyset$",
+      "enunciadoGeneral": "Demuestra o refuta: $(A - B) \\cap (B - A) = \\emptyset$ para todos los conjuntos $A$ y $B$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej17-a",
+          "letra": "único",
+          "enunciado": "Demuestra o refuta: $(A - B) \\cap (B - A) = \\emptyset$ para todos los conjuntos $A$ y $B$.",
+          "pista": "Es verdadera: supón por contradicción que existe algún elemento $x$ en la intersección y escribe qué significa pertenecer a $A - B$ y a $B - A$ a la vez.",
+          "solucionPasos": [
+            "La afirmación es **verdadera**; la demostramos por contradicción.",
+            "Supongamos que $(A - B) \\cap (B - A) \\neq \\emptyset$, es decir, que existe al menos un elemento $x \\in (A - B) \\cap (B - A)$.",
+            "Por definición de intersección, $x \\in A - B$ y $x \\in B - A$.",
+            "De $x \\in A - B$ se sigue que $x \\in A$ y $x \\notin B$.",
+            "De $x \\in B - A$ se sigue que $x \\in B$ y $x \\notin A$.",
+            "Obtenemos simultáneamente $x \\in A$ y $x \\notin A$ (y también $x \\in B$ y $x \\notin B$), lo cual es una contradicción.",
+            "Por tanto ningún elemento puede pertenecer a ambos conjuntos, es decir, $(A - B) \\cap (B - A) = \\emptyset$."
+          ],
+          "resultadoFinal": "**Verdadera** (demostrada por contradicción).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (se demuestra)",
+            "etiquetaFalse": "Falsa (se refuta con contraejemplo)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej18",
+      "numero": 18,
+      "titulo": "100 bolas en 9 cajas (Contradicción)",
+      "enunciadoGeneral": "Muestra, dando una demostración por contradicción, que si se colocan $100$ bolas en nueve cajas, alguna caja contiene $12$ o más bolas.",
+      "datosEnunciado": {
+        "titulo": "Datos dados en el enunciado",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Total de bolas", "valor": "$100$" },
+          { "clave": "Número de cajas", "valor": "$9$" },
+          { "clave": "Conclusión", "valor": "Alguna caja tiene $\\ge 12$ bolas" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej18-a",
+          "letra": "único",
+          "enunciado": "Demuestra por contradicción que si se colocan $100$ bolas en $9$ cajas, alguna caja contiene $12$ o más bolas.",
+          "pista": "Supón lo contrario: que ninguna caja llega a $12$ bolas (todas tienen $\\le 11$ bolas) y suma el máximo de bolas posible entre las $9$ cajas.",
+          "solucionPasos": [
+            "Sean $c_1, c_2, \\dots, c_9$ el número de bolas colocadas en cada una de las nueve cajas, de modo que $\\sum_{i=1}^{9} c_i = 100$.",
+            "Supongamos, por reducción al absurdo, que **ninguna caja** contiene $12$ o más bolas. Como el número de bolas es entero, cada caja contiene como máximo $11$ bolas: $c_i \\le 11$ para todo $i \\in \\{1, \\dots, 9\\}$.",
+            "Sumando las nueve desigualdades obtenemos una cota superior para el total de bolas: $\\sum_{i=1}^{9} c_i \\le \\underbrace{11 + 11 + \\cdots + 11}_{9 \\text{ veces}} = 9 \\times 11 = 99$.",
+            "Esto implica $100 \\le 99$, lo cual es falso y contradice la hipótesis de que se han colocado $100$ bolas.",
+            "Por tanto, al menos una caja debe contener $12$ o más bolas."
+          ],
+          "resultadoFinal": "Queda demostrado por contradicción que alguna caja contiene $12$ o más bolas.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Contradicción: 100 bolas en 9 cajas ⇒ alguna caja tiene ≥ 12 bolas",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Sean $c_1, \\dots, c_9$ las bolas en cada caja, cumpliendo $\\sum_{i=1}^{9} c_i = 100$.",
+              "Supongamos por reducción al absurdo que ninguna caja tiene $12$ o más bolas, es decir, $c_i \\le 11$ para todo $i = 1, \\dots, 9$.",
+              "Sumando las $9$ desigualdades resulta $\\sum_{i=1}^{9} c_i \\le 9 \\times 11 = 99$.",
+              "Esto conduce a $100 \\le 99$, una contradicción; luego al menos una caja contiene $12$ o más bolas."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej19",
+      "numero": 19,
+      "titulo": "Subconjunto de 26 cartas en una baraja de 52 (Contradicción)",
+      "enunciadoGeneral": "Sea $S$ un subconjunto de $26$ cartas de una baraja ordinaria de $52$ cartas. Supón que hay un palo en el que $S$ tiene exactamente $7$ cartas. Demuestra que hay otro palo en el que $S$ tiene al menos $7$ cartas.",
+      "datosEnunciado": {
+        "titulo": "Datos dados en el enunciado",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Baraja", "valor": "$52$ cartas ($4$ palos de $13$)" },
+          { "clave": "Tamaño de $S$", "valor": "$|S| = 26$ cartas" },
+          { "clave": "Primer palo", "valor": "$|S \\cap P_1| = 7$ cartas" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej19-a",
+          "letra": "único",
+          "enunciado": "Demuestra que hay otro palo en el que $S$ tiene al menos $7$ cartas.",
+          "pista": "Resta las $7$ cartas del primer palo al total de $26$ (quedan $19$ cartas en $3$ palos) y supón por contradicción que cada uno de esos $3$ palos tiene como máximo $6$ cartas.",
+          "solucionPasos": [
+            "Una baraja estándar tiene $4$ palos ($P_1, P_2, P_3, P_4$). Sin pérdida de generalidad, supongamos que en el primer palo $S$ tiene exactamente $7$ cartas ($|S \\cap P_1| = 7$).",
+            "Dado que $|S| = 26$, el número de cartas repartidas entre los otros tres palos restantes es: $|S \\cap P_2| + |S \\cap P_3| + |S \\cap P_4| = 26 - 7 = 19$ cartas.",
+            "Supongamos, por reducción al absurdo, que ninguno de esos tres palos tiene al menos $7$ cartas; es decir, cada uno tiene como máximo $6$: $|S \\cap P_2| \\le 6$, $|S \\cap P_3| \\le 6$, $|S \\cap P_4| \\le 6$.",
+            "Sumando las tres cotas: $|S \\cap P_2| + |S \\cap P_3| + |S \\cap P_4| \\le 6 + 6 + 6 = 18 < 19$.",
+            "Esto contradice que haya $19$ cartas distribuidas entre los tres palos restantes. Por tanto, existe al menos otro palo con al menos $7$ cartas en $S$."
+          ],
+          "resultadoFinal": "Queda demostrado por contradicción que existe otro palo en el que $S$ posee al menos $7$ cartas.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej20",
+      "numero": 20,
+      "titulo": "Puntuaciones posibles en fútbol americano",
+      "enunciadoGeneral": "En fútbol americano, un safety cuenta dos puntos, un field goal tres puntos, un touchdown seis puntos, una patada exitosa inmediatamente después de un touchdown un punto, y una carrera o pase exitoso inmediatamente después de un touchdown dos puntos. ¿Cuáles son los posibles puntos que un equipo puede anotar? Demuestra tu respuesta.",
+      "noHacer": true,
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej20-a",
+          "letra": "único",
+          "enunciado": "¿Cuáles son los posibles puntos que un equipo puede anotar? Demuestra tu respuesta.",
+          "noHacer": true,
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej21",
+      "numero": 21,
+      "titulo": "Ecuación diofántica $2m + 5n^2 = 20$ sin solución en $\\mathbb{Z}^+$",
+      "enunciadoGeneral": "Demuestra que $2m + 5n^2 = 20$ no tiene solución en enteros positivos.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej21-a",
+          "letra": "único",
+          "enunciado": "Demuestra que $2m + 5n^2 = 20$ no tiene solución para $m, n \\in \\mathbb{Z}^+$.",
+          "pista": "Como $m \\ge 1$, acota $5n^2 = 20 - 2m \\le 18$, identifica los únicos valores enteros positivos posibles para $n$ y comprueba cada caso.",
+          "solucionPasos": [
+            "Supongamos que existen enteros positivos $m, n \\in \\mathbb{Z}^+$ ($m \\ge 1, n \\ge 1$) tales que $2m + 5n^2 = 20$.",
+            "Como $m \\ge 1$, se cumple $2m \\ge 2$, por lo que $5n^2 = 20 - 2m \\le 18 \\implies n^2 \\le \\frac{18}{5} = 3{,}6$.",
+            "Dado que $n \\in \\mathbb{Z}^+$, el único valor posible para $n$ es $n = 1$ (ya que para $n \\ge 2$ se tiene $n^2 \\ge 4 > 3{,}6$).",
+            "Sustituyendo el único caso $n = 1$: $2m + 5(1)^2 = 20 \\implies 2m = 15 \\implies m = 7{,}5 \\notin \\mathbb{Z}$.",
+            "Por tanto, ningún par $(m, n) \\in \\mathbb{Z}^+ \\times \\mathbb{Z}^+$ satisface la ecuación."
+          ],
+          "resultadoFinal": "Queda demostrado por casos que $2m + 5n^2 = 20$ no tiene solución en enteros positivos.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej22",
+      "numero": 22,
+      "titulo": "Multiplicatividad del valor absoluto: $|xy| = |x||y|$ (Por casos)",
+      "enunciadoGeneral": "Usa demostración por casos para probar que $|xy| = |x||y|$ para todos los números reales $x$ e $y$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej22-a",
+          "letra": "único",
+          "enunciado": "Prueba por casos que $|xy| = |x||y|$ para todos $x, y \\in \\mathbb{R}$.",
+          "pista": "Divide en los cuatro casos posibles según el signo de $x$ y de $y$: ($x \\ge 0, y \\ge 0$), ($x \\ge 0, y < 0$), ($x < 0, y \\ge 0$) y ($x < 0, y < 0$).",
+          "solucionPasos": [
+            "Consideramos los cuatro casos exhaustivos según el signo de $x$ e $y$:",
+            "**Caso 1 ($x \\ge 0$ e $y \\ge 0$):** Entonces $xy \\ge 0$. Luego $|xy| = xy$, y $|x||y| = x \\cdot y = xy$. Coinciden.",
+            "**Caso 2 ($x \\ge 0$ e $y < 0$):** Entonces $xy \\le 0$. Por definición, $|xy| = -(xy) = -xy$. Por otro lado, $|x| = x$ y $|y| = -y$, luego $|x||y| = x(-y) = -xy$. Coinciden.",
+            "**Caso 3 ($x < 0$ e $y \\ge 0$):** Simétrico al Caso 2: $xy \\le 0 \\implies |xy| = -xy$, mientras que $|x||y| = (-x)y = -xy$. Coinciden.",
+            "**Caso 4 ($x < 0$ e $y < 0$):** El producto de dos negativos es positivo ($xy > 0$), así que $|xy| = xy$. Por su parte, $|x| = -x$ y $|y| = -y$, de modo que $|x||y| = (-x)(-y) = xy$. Coinciden.",
+            "En todos los casos posibles se cumple $|xy| = |x||y|$."
+          ],
+          "resultadoFinal": "Queda demostrado por casos que $|xy| = |x||y|$ para todos $x, y \\in \\mathbb{R}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej23",
+      "numero": 23,
+      "titulo": "Relación entre valor absoluto y función signo (Por casos)",
+      "enunciadoGeneral": "Define el signo del número real $x$, $\\operatorname{sgn}(x)$, mediante la función a trozos de abajo. Usa demostración por casos para probar que $|x| = \\operatorname{sgn}(x)x$ para todo número real $x$.",
+      "datosEnunciado": {
+        "titulo": "Definición de la función signo $\\operatorname{sgn}(x)$",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Si $x > 0$", "valor": "$\\operatorname{sgn}(x) = 1$" },
+          { "clave": "Si $x = 0$", "valor": "$\\operatorname{sgn}(x) = 0$" },
+          { "clave": "Si $x < 0$", "valor": "$\\operatorname{sgn}(x) = -1$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej23-a",
+          "letra": "único",
+          "enunciado": "Prueba por casos que $|x| = \\operatorname{sgn}(x)x$ para todo $x \\in \\mathbb{R}$.",
+          "pista": "Analiza los tres casos que definen $\\operatorname{sgn}(x)$: $x > 0$, $x = 0$ y $x < 0$.",
+          "solucionPasos": [
+            "Todo número real $x$ satisface exactamente una de las tres condiciones siguientes:",
+            "**Caso 1 ($x > 0$):** Por definición de valor absoluto, $|x| = x$. Por definición de signo, $\\operatorname{sgn}(x) = 1$. Luego $\\operatorname{sgn}(x)x = 1 \\cdot x = x = |x|$.",
+            "**Caso 2 ($x = 0$):** Por definición, $|0| = 0$ y $\\operatorname{sgn}(0) = 0$. Luego $\\operatorname{sgn}(0) \\cdot 0 = 0 \\cdot 0 = 0 = |0|$.",
+            "**Caso 3 ($x < 0$):** Por definición de valor absoluto, $|x| = -x$. Por definición de signo, $\\operatorname{sgn}(x) = -1$. Luego $\\operatorname{sgn}(x)x = (-1) \\cdot x = -x = |x|$.",
+            "Queda probado para todos los casos que $|x| = \\operatorname{sgn}(x)x$."
+          ],
+          "resultadoFinal": "Queda demostrado por casos que $|x| = \\operatorname{sgn}(x)x$ para todo $x \\in \\mathbb{R}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej24",
+      "numero": 24,
+      "titulo": "Identidad $\\max\\{x, y\\} + \\min\\{x, y\\} = x + y$ (Por casos)",
+      "enunciadoGeneral": "Usa demostración por casos para probar que $\\max\\{x, y\\} + \\min\\{x, y\\} = x + y$ para todos los números reales $x$ e $y$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej24-a",
+          "letra": "único",
+          "enunciado": "Prueba por casos que $\\max\\{x, y\\} + \\min\\{x, y\\} = x + y$ para todos $x, y \\in \\mathbb{R}$.",
+          "pista": "Solo hay dos casos posibles entre dos números reales $x$ e $y$: $x \\ge y$ o $x < y$.",
+          "solucionPasos": [
+            "Consideramos los dos casos exhaustivos para $x, y \\in \\mathbb{R}$:",
+            "**Caso 1 ($x \\ge y$):** Por definición, $\\max\\{x, y\\} = x$ y $\\min\\{x, y\\} = y$. Sumando ambos obtenemos: $\\max\\{x, y\\} + \\min\\{x, y\\} = x + y$.",
+            "**Caso 2 ($x < y$):** Por definición, $\\max\\{x, y\\} = y$ y $\\min\\{x, y\\} = x$. Por conmutatividad de la suma en $\\mathbb{R}$: $\\max\\{x, y\\} + \\min\\{x, y\\} = y + x = x + y$.",
+            "Queda demostrada la identidad para todos $x, y \\in \\mathbb{R}$."
+          ],
+          "resultadoFinal": "Queda demostrado por casos que $\\max\\{x, y\\} + \\min\\{x, y\\} = x + y$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Por casos: $\\max\\{x, y\\} + \\min\\{x, y\\} = x + y$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Para cualesquiera $x, y \\in \\mathbb{R}$, se cumple necesariamente $x \\ge y$ o bien $x < y$.",
+              "Caso 1 ($x \\ge y$): entonces $\\max\\{x, y\\} = x$ y $\\min\\{x, y\\} = y$, por lo que su suma es $x + y$.",
+              "Caso 2 ($x < y$): entonces $\\max\\{x, y\\} = y$ y $\\min\\{x, y\\} = x$, y por conmutatividad $y + x = x + y$.",
+              "Al verificarse en todos los casos posibles, la identidad es válida para todos $x, y \\in \\mathbb{R}$."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej25",
+      "numero": 25,
+      "titulo": "Fórmula cerrada para $\\min\\{x, y\\}$ (Por casos)",
+      "enunciadoGeneral": "Usa demostración por casos para probar que $\\min\\{x, y\\} = \\frac{x + y - |x - y|}{2}$ para todos los números reales $x$ e $y$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej25-a",
+          "letra": "único",
+          "enunciado": "Prueba por casos que $\\min\\{x, y\\} = \\frac{x + y - |x - y|}{2}$ para todos $x, y \\in \\mathbb{R}$.",
+          "pista": "Divide en $x \\ge y$ (donde $|x - y| = x - y$) y $x < y$ (donde $|x - y| = y - x$), simplifica la fracción y compara con $\\min\\{x, y\\}$.",
+          "solucionPasos": [
+            "Consideramos los dos casos exhaustivos:",
+            "**Caso 1 ($x \\ge y$):** Entonces $x - y \\ge 0$, por lo que $|x - y| = x - y$. Sustituyendo en la expresión: $\\frac{x + y - |x - y|}{2} = \\frac{x + y - (x - y)}{2} = \\frac{x + y - x + y}{2} = \\frac{2y}{2} = y$. Como $x \\ge y$, se tiene $\\min\\{x, y\\} = y$, luego ambos miembros coinciden.",
+            "**Caso 2 ($x < y$):** Entonces $x - y < 0$, por lo que $|x - y| = -(x - y) = y - x$. Sustituyendo: $\\frac{x + y - |x - y|}{2} = \\frac{x + y - (y - x)}{2} = \\frac{x + y - y + x}{2} = \\frac{2x}{2} = x$. Como $x < y$, se tiene $\\min\\{x, y\\} = x$, luego ambos miembros coinciden.",
+            "En ambos casos la igualdad se cumple para todos $x, y \\in \\mathbb{R}$."
+          ],
+          "resultadoFinal": "Queda demostrado por casos que $\\min\\{x, y\\} = \\frac{x + y - |x - y|}{2}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej26",
+      "numero": 26,
+      "titulo": "Equivalencia de paridad entre $n$ y $n + 2$",
+      "enunciadoGeneral": "Demuestra que para todo $n \\in \\mathbb{Z}$, $n$ es par si y solo si $n + 2$ es par.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej26-a",
+          "letra": "único",
+          "enunciado": "Demuestra que para todo $n \\in \\mathbb{Z}$, $n$ es par si y solo si $n + 2$ es par.",
+          "pista": "Al ser un «si y solo si» ($p \\leftrightarrow q$), debes probar las dos direcciones por separado: ($\\implies$) $n$ par $\\to n + 2$ par, y ($\\Longleftarrow$) $n + 2$ par $\\to n$ par.",
+          "solucionPasos": [
+            "**Dirección ($\\implies$):** Supongamos que $n$ es par. Existe $k \\in \\mathbb{Z}$ tal que $n = 2k$. Entonces $n + 2 = 2k + 2 = 2(k + 1)$. Como $k + 1 \\in \\mathbb{Z}$, se concluye que $n + 2$ es par.",
+            "**Dirección ($\\Longleftarrow$):** Supongamos que $n + 2$ es par. Existe $m \\in \\mathbb{Z}$ tal que $n + 2 = 2m$. Despejando $n$: $n = 2m - 2 = 2(m - 1)$. Como $m - 1 \\in \\mathbb{Z}$, se concluye que $n$ es par.",
+            "Al cumplirse ambas implicaciones, $n$ es par si y solo si $n + 2$ es par."
+          ],
+          "resultadoFinal": "Queda demostrada la equivalencia $n \\text{ es par} \\iff n + 2 \\text{ es par}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Equivalencia: $n$ es par $\\iff n + 2$ es par",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Para probar el «si y solo si», demostramos ambas implicaciones por separado.",
+              "($\\implies$) Si $n$ es par, existe $k \\in \\mathbb{Z}$ con $n = 2k$, luego $n + 2 = 2(k + 1)$ es par.",
+              "($\\Longleftarrow$) Si $n + 2$ es par, existe $m \\in \\mathbb{Z}$ con $n + 2 = 2m$, luego $n = 2(m - 1)$ es par.",
+              "Al quedar probadas ambas direcciones, $n$ es par si y solo si $n + 2$ es par."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej27",
+      "numero": 27,
+      "titulo": "Equivalencia de inclusión con complementos ($A \\subseteq B \\iff \\overline{B} \\subseteq \\overline{A}$)",
+      "enunciadoGeneral": "Demuestra que para todos los conjuntos $A$ y $B$, $A \\subseteq B$ si y solo si $\\overline{B} \\subseteq \\overline{A}$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej27-a",
+          "letra": "único",
+          "enunciado": "Demuestra que $A \\subseteq B \\iff \\overline{B} \\subseteq \\overline{A}$.",
+          "pista": "Prueba ambas direcciones por separado: en la primera toma $x \\in \\overline{B}$ (es decir, $x \\notin B$) y deduce $x \\notin A$; en la segunda toma $x \\in A$ (es decir, $x \\notin \\overline{A}$) y deduce $x \\in B$.",
+          "solucionPasos": [
+            "Sean $A, B \\subseteq U$ subconjuntos de un universo $U$.",
+            "**Dirección ($\\implies$) Si $A \\subseteq B$, entonces $\\overline{B} \\subseteq \\overline{A}$:** Supongamos $A \\subseteq B$. Sea $x \\in \\overline{B}$ arbitrario. Por definición de complemento, $x \\notin B$. Si ocurriera $x \\in A$, la hipótesis $A \\subseteq B$ implicaría $x \\in B$, lo cual es imposible. Por tanto $x \\notin A$, es decir, $x \\in \\overline{A}$. Luego $\\overline{B} \\subseteq \\overline{A}$.",
+            "**Dirección ($\\Longleftarrow$) Si $\\overline{B} \\subseteq \\overline{A}$, entonces $A \\subseteq B$:** Supongamos $\\overline{B} \\subseteq \\overline{A}$. Sea $x \\in A$ arbitrario. Por definición de complemento, $x \\notin \\overline{A}$. Si ocurriera $x \\in \\overline{B}$, la hipótesis $\\overline{B} \\subseteq \\overline{A}$ implicaría $x \\in \\overline{A}$, lo cual es imposible. Por tanto $x \\notin \\overline{B}$, es decir, $x \\in B$. Luego $A \\subseteq B$.",
+            "Por tanto, $A \\subseteq B \\iff \\overline{B} \\subseteq \\overline{A}$."
+          ],
+          "resultadoFinal": "Queda demostrada la equivalencia $A \\subseteq B \\iff \\overline{B} \\subseteq \\overline{A}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej28",
+      "numero": 28,
+      "titulo": "Existencia de racionales $a, b$ con $a^b$ racional",
+      "enunciadoGeneral": "Demuestra o refuta: Existen números racionales $a$ y $b$ tales que $a^b$ es racional. ¿Qué tipo de demostración diste?",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej28-a",
+          "letra": "único",
+          "enunciado": "Demuestra o refuta: Existen $a, b \\in \\mathbb{Q}$ tales que $a^b \\in \\mathbb{Q}$, e indica el tipo de demostración utilizada.",
+          "pista": "Es un enunciado existencial («existen...»): basta exhibir un par concreto sencillo de números racionales (por ejemplo, dos enteros como $a = 2$ y $b = 3$) y comprobar que $a^b \\in \\mathbb{Q}$.",
+          "solucionPasos": [
+            "La afirmación es **verdadera**.",
+            "Tomemos $a = 2$ y $b = 3$.",
+            "Comprobamos que ambos son racionales: $a = 2 = \\frac{2}{1} \\in \\mathbb{Q}$ y $b = 3 = \\frac{3}{1} \\in \\mathbb{Q}$.",
+            "La potencia resultante es $a^b = 2^3 = 8 = \\frac{8}{1} \\in \\mathbb{Q}$, que también es un número racional.",
+            "**Tipo de demostración:** Demostración **de existencia constructiva**, ya que se exhibe explícitamente un ejemplo concreto ($a = 2, b = 3$) que satisface el enunciado."
+          ],
+          "resultadoFinal": "**Verdadera** — Demostración de existencia **constructiva** (ejemplo testigo: $a = 2, b = 3 \\implies 2^3 = 8 \\in \\mathbb{Q}$).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (se demuestra)",
+            "etiquetaFalse": "Falsa (se refuta)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej29",
+      "numero": 29,
+      "titulo": "Existencia de un cero en una sucesión decreciente unitaria",
+      "enunciadoGeneral": "Sea $s_1, \\dots, s_n$ una sucesión que satisface las condiciones siguientes. Demuestra que existe $i$, $1 < i < n$, tal que $s_i = 0$.",
+      "datosEnunciado": {
+        "titulo": "Condiciones de la sucesión",
+        "disposicion": "lista",
+        "items": [
+          { "clave": "Extremos", "valor": "$s_1$ es un entero positivo y $s_n$ es un entero negativo." },
+          { "clave": "Recurrencia", "valor": "Para todo $i$ con $1 \\le i < n$, $s_{i+1} = s_i - 1$." }
+        ]
+      },
+      "noHacer": true,
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej29-a",
+          "letra": "único",
+          "enunciado": "Demuestra que existe $i$, $1 < i < n$, tal que $s_i = 0$.",
+          "noHacer": true,
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej30",
+      "numero": 30,
+      "titulo": "Demostraciones de existencia sobre el promedio $A$",
+      "enunciadoGeneral": "Sea $A = \\frac{s_1 + \\cdots + s_n}{n}$ el promedio de los números reales $s_1, \\dots, s_n$.",
+      "datosEnunciado": {
+        "titulo": "Dato del enunciado",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "Promedio", "valor": "$A = \\frac{s_1 + \\cdots + s_n}{n} \\quad (n \\ge 1)$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej30-a",
+          "letra": "(a)",
+          "enunciado": "Demuestra que existe $i$ tal que $s_i \\le A$.",
+          "pista": "Toma el mínimo $s_k = \\min\\{s_1, \\dots, s_n\\}$ (o razona por contradicción suponiendo $s_i > A$ para todo $i$). Recuerda que la desigualdad es $\\le$, porque todos los $s_i$ podrían ser iguales.",
+          "solucionPasos": [
+            "Consideremos el valor mínimo del conjunto finito: sea $s_k = \\min\\{s_1, \\dots, s_n\\}$ (con $1 \\le k \\le n$).",
+            "Por definición de mínimo, se cumple $s_i \\ge s_k$ para todo $i \\in \\{1, \\dots, n\\}$.",
+            "Sumando las $n$ desigualdades: $\\sum_{i=1}^{n} s_i \\ge \\underbrace{s_k + s_k + \\cdots + s_k}_{n \\text{ veces}} = n s_k$.",
+            "Dividiendo ambos lados entre $n > 0$: $A = \\frac{\\sum_{i=1}^{n} s_i}{n} \\ge s_k$, es decir, $s_k \\le A$.",
+            "Por tanto, existe al menos un índice $k$ tal que $s_k \\le A$."
+          ],
+          "resultadoFinal": "Queda demostrado que existe $i$ (por ejemplo el índice del mínimo) tal que $s_i \\le A$.",
+          "notaErrata": "En el PDF de soluciones original se escribió la desigualdad estricta ($\\sum s_i > n s_k$ y $A > s_k$). Eso es falso cuando todos los números son iguales (por ejemplo, $s_1 = s_2 = 5 \\implies A = 5 = s_k$). La desigualdad correcta es no estricta ($\\ge$ / $\\le$), exactamente como pide el enunciado ($s_i \\le A$).",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        },
+        {
+          "id": "u3-ej30-b",
+          "letra": "(b)",
+          "enunciado": "Supón que existe $i$ tal que $s_i < A$. Demuestra o refuta: «Existe $j$ tal que $s_j > A$».",
+          "pista": "Es verdadera: supón por contradicción que $s_j \\le A$ para todo $j$ (o toma $s_k = \\max\\{s_1, \\dots, s_n\\}$ usando que al menos un término cumple $s_i < A$) y suma las desigualdades.",
+          "solucionPasos": [
+            "La afirmación es **verdadera**.",
+            "Consideremos el máximo $s_k = \\max\\{s_1, \\dots, s_n\\}$. Para todo $j \\in \\{1, \\dots, n\\}$ se cumple $s_j \\le s_k$.",
+            "Además, como el promedio no supera al máximo ($A \\le s_k$) y por hipótesis existe un índice $i$ tal que $s_i < A$, se tiene necesariamente $s_i < A \\le s_k$, es decir, $s_i < s_k$ estrictamente.",
+            "Al sumar las $n$ desigualdades (al menos una de ellas estricta): $\\sum_{j=1}^{n} s_j < \\underbrace{s_k + s_k + \\cdots + s_k}_{n \\text{ veces}} = n s_k$.",
+            "Dividiendo entre $n > 0$: $A = \\frac{\\sum_{j=1}^{n} s_j}{n} < s_k$, es decir, $s_k > A$. (Equivalentemente, por contradicción: si fuera $s_j \\le A$ para todo $j$, como $s_i < A$, tendríamos $\\sum_{j=1}^{n} s_j < nA$, contradiciendo $\\sum_{j=1}^{n} s_j = nA$.)"
+          ],
+          "resultadoFinal": "**Verdadera** — Existe al menos un índice $j$ tal que $s_j > A$.",
+          "notaErrata": "En el PDF de soluciones original se escribió $\\sum s_i < n s_k$ directamente desde $s_k = \\max\\{s_1,\\dots,s_n\\}$ sin justificar por qué la desigualdad es estricta. Aquí se añade el paso clave usando la hipótesis $s_i < A \\le s_k$, que garantiza $s_i < s_k$ y hace estricta la suma.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera (se demuestra)",
+            "etiquetaFalse": "Falsa (se refuta con contraejemplo)"
+          }
+        },
+        {
+          "id": "u3-ej30-c",
+          "letra": "(c)",
+          "enunciado": "Supón que existen $i$ y $j$ tal que $s_i \\neq s_j$. Demuestra que existe $k$ tal que $s_k > A$.",
+          "noHacer": true,
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej31",
+      "numero": 31,
+      "titulo": "Verificación de sumas por inducción",
+      "enunciadoGeneral": "Verifica que cada una de las siguientes ecuaciones es verdadera para todo entero positivo $n$.",
+      "noHacer": true,
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej31-a",
+          "letra": "(a)",
+          "enunciado": "$1 + 3 + 5 + \\cdots + (2n - 1) = n^2$.",
+          "noHacer": true,
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u3-ej31-b",
+          "letra": "(b)",
+          "enunciado": "$1(1!) + 2(2!) + \\cdots + n(n!) = (n + 1)! - 1$.",
+          "noHacer": true,
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u3-ej31-c",
+          "letra": "(c)",
+          "enunciado": "$1^2 - 2^2 + 3^2 - \\cdots + (-1)^{n+1} n^2 = \\frac{(-1)^{n+1} n(n + 1)}{2}$.",
+          "noHacer": true,
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        },
+        {
+          "id": "u3-ej31-d",
+          "letra": "(d)",
+          "enunciado": "$\\frac{1}{1 \\cdot 3} + \\frac{1}{3 \\cdot 5} + \\frac{1}{5 \\cdot 7} + \\cdots + \\frac{1}{(2n - 1)(2n + 1)} = \\frac{n}{2n + 1}$.",
+          "noHacer": true,
+          "pista": "",
+          "solucionPasos": [],
+          "resultadoFinal": "",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej32",
+      "numero": 32,
+      "titulo": "Desigualdad $2n + 1 \\le 2^n$ para $n \\ge 3$ (Inducción)",
+      "enunciadoGeneral": "Verifica la siguiente desigualdad usando inducción: $2n + 1 \\le 2^n$, para $n = 3, 4, \\dots$",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej32-a",
+          "letra": "único",
+          "enunciado": "Demuestra por inducción que $2n + 1 \\le 2^n$ para todo $n \\ge 3$.",
+          "pista": "El caso base es $n = 3$ (no $n = 1$). En el paso inductivo escribe $2(k + 1) + 1 = (2k + 1) + 2$, aplica la hipótesis de inducción y usa que $2 < 2^k$ para $k \\ge 3$.",
+          "solucionPasos": [
+            "**Paso Base ($n = 3$):** Lado izquierdo: $2(3) + 1 = 7$. Lado derecho: $2^3 = 8$. Como $7 \\le 8$, $P(3)$ es verdadera.",
+            "**Hipótesis de inducción:** Supongamos que $2k + 1 \\le 2^k$ para algún entero $k \\ge 3$.",
+            "**Paso Inductivo ($n = k + 1$):** Queremos demostrar que $2(k + 1) + 1 \\le 2^{k + 1}$:",
+            "$2(k + 1) + 1 = (2k + 1) + 2 \\le 2^k + 2$ (por hipótesis de inducción).",
+            "Como $k \\ge 3$, se cumple $2 < 8 \\le 2^k$, luego $2^k + 2 < 2^k + 2^k = 2 \\cdot 2^k = 2^{k + 1}$.",
+            "Por tanto, $2(k + 1) + 1 \\le 2^{k + 1}$, y por inducción matemática la desigualdad se cumple para todo $n \\ge 3$."
+          ],
+          "resultadoFinal": "Queda demostrado por inducción que $2n + 1 \\le 2^n$ para todo $n \\ge 3$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Inducción: $2n + 1 \\le 2^n$ para todo $n \\ge 3$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Paso base ($n = 3$): $2(3) + 1 = 7 \\le 8 = 2^3$, por lo que $P(3)$ es verdadera.",
+              "Hipótesis de inducción: suponemos que $2k + 1 \\le 2^k$ para algún entero $k \\ge 3$.",
+              "Evaluamos para $k + 1$ aplicando la hipótesis: $2(k + 1) + 1 = (2k + 1) + 2 \\le 2^k + 2$.",
+              "Como $k \\ge 3$, tenemos $2 < 2^k$, luego $2^k + 2 < 2^k + 2^k = 2^{k + 1}$; queda probado por inducción."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej33",
+      "numero": 33,
+      "titulo": "Divisibilidad de $11^n - 6$ por $5$ (Inducción)",
+      "enunciadoGeneral": "Demuestra que $11^n - 6$ es divisible por $5$, para todo $n \\ge 1$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej33-a",
+          "letra": "único",
+          "enunciado": "Demuestra por inducción que $11^n - 6$ es divisible por $5$ para todo $n \\ge 1$.",
+          "pista": "En el paso inductivo, de $11^k - 6 = 5m$ despeja $11^k = 5m + 6$ y sustitúyelo en $11^{k+1} - 6 = 11 \\cdot 11^k - 6$.",
+          "solucionPasos": [
+            "**Paso Base ($n = 1$):** $11^1 - 6 = 5 = 5 \\cdot 1$, que es divisible por $5$. Se cumple.",
+            "**Hipótesis de inducción:** Supongamos que $11^k - 6$ es divisible por $5$ para algún $k \\ge 1$, es decir, existe $m \\in \\mathbb{Z}$ tal que $11^k - 6 = 5m$ (por tanto, $11^k = 5m + 6$).",
+            "**Paso Inductivo ($n = k + 1$):** $11^{k + 1} - 6 = 11 \\cdot 11^k - 6 = 11(5m + 6) - 6 = 55m + 66 - 6 = 55m + 60 = 5(11m + 12)$.",
+            "Como $11m + 12 \\in \\mathbb{Z}$, $11^{k + 1} - 6$ es divisible por $5$.",
+            "Por inducción matemática, $11^n - 6$ es divisible por $5$ para todo $n \\ge 1$."
+          ],
+          "resultadoFinal": "Queda demostrado por inducción que $11^n - 6$ es divisible por $5$ para todo $n \\ge 1$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Inducción: $11^n - 6$ es divisible por $5$ para todo $n \\ge 1$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Paso base ($n = 1$): $11^1 - 6 = 5$, que es divisible por $5$.",
+              "Hipótesis de inducción: existe $m \\in \\mathbb{Z}$ tal que $11^k - 6 = 5m$, es decir, $11^k = 5m + 6$.",
+              "Sustituimos en $k + 1$: $11^{k+1} - 6 = 11 \\cdot 11^k - 6 = 11(5m + 6) - 6 = 55m + 60$.",
+              "Factorizamos $55m + 60 = 5(11m + 12)$ con $11m + 12 \\in \\mathbb{Z}$; por inducción se cumple para todo $n \\ge 1$."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej34",
+      "numero": 34,
+      "titulo": "Divisibilidad de $3^n + 7^n - 2$ por $8$ (Inducción)",
+      "enunciadoGeneral": "Demuestra que $3^n + 7^n - 2$ es divisible por $8$, para todo $n \\ge 1$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej34-a",
+          "letra": "único",
+          "enunciado": "Demuestra por inducción que $3^n + 7^n - 2$ es divisible por $8$ para todo $n \\ge 1$.",
+          "pista": "De la hipótesis $3^k + 7^k - 2 = 8m$ despeja $7^k = 8m - 3^k + 2$, sustituye en $3 \\cdot 3^k + 7 \\cdot 7^k - 2$ y observa que $3^{k-1} - 1$ es siempre par porque $3^{k-1}$ es impar.",
+          "solucionPasos": [
+            "**Paso Base ($n = 1$):** $3^1 + 7^1 - 2 = 3 + 7 - 2 = 8$, que es divisible por $8$. Se cumple.",
+            "**Hipótesis de inducción:** Supongamos que $3^k + 7^k - 2$ es divisible por $8$ para algún $k \\ge 1$; existe $m \\in \\mathbb{Z}$ tal que $3^k + 7^k - 2 = 8m$, luego $7^k = 8m - 3^k + 2$.",
+            "**Paso Inductivo ($n = k + 1$):** $3^{k+1} + 7^{k+1} - 2 = 3 \\cdot 3^k + 7 \\cdot 7^k - 2 = 3 \\cdot 3^k + 7(8m - 3^k + 2) - 2$.",
+            "Simplificando: $= 3 \\cdot 3^k + 56m - 7 \\cdot 3^k + 14 - 2 = 56m - 4 \\cdot 3^k + 12 = 56m - 4(3^k - 3) = 56m - 12(3^{k-1} - 1)$.",
+            "Para todo $k \\ge 1$, $3^{k-1}$ es un entero impar (potencia de un impar), luego $3^{k-1} - 1$ es par: existe $r \\in \\mathbb{Z}$ tal que $3^{k-1} - 1 = 2r$.",
+            "Sustituyendo: $3^{k+1} + 7^{k+1} - 2 = 56m - 12(2r) = 56m - 24r = 8(7m - 3r)$. Como $7m - 3r \\in \\mathbb{Z}$, es divisible por $8$."
+          ],
+          "resultadoFinal": "Queda demostrado por inducción que $3^n + 7^n - 2$ es divisible por $8$ para todo $n \\ge 1$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej35",
+      "numero": 35,
+      "titulo": "Cardinalidad del producto cartesiano de $n$ conjuntos (Inducción)",
+      "enunciadoGeneral": "Usa inducción para probar que si $A_1, \\dots, A_n$ son conjuntos finitos, entonces $|A_1 \\times A_2 \\times \\cdots \\times A_n| = |A_1||A_2| \\cdots |A_n|$.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej35-a",
+          "letra": "único",
+          "enunciado": "Demuestra por inducción que $|A_1 \\times A_2 \\times \\cdots \\times A_n| = |A_1||A_2| \\cdots |A_n|$.",
+          "pista": "Usa la Regla del Producto para dos conjuntos ($|X \\times Y| = |X||Y|$) en el caso base ($n = 2$, o trivialmente $n = 1$) y en el paso inductivo agrupando $(A_1 \\times \\cdots \\times A_k) \\times A_{k+1}$.",
+          "solucionPasos": [
+            "Partimos de la Regla del Producto elemental para dos conjuntos finitos: $|X \\times Y| = |X||Y|$.",
+            "**Paso Base:** Para $n = 1$, $|A_1| = |A_1|$ es inmediato. Para $n = 2$, $|A_1 \\times A_2| = |A_1||A_2|$ se cumple directamente por la Regla del Producto.",
+            "**Hipótesis de inducción:** Supongamos que para $k \\ge 2$ conjuntos finitos se cumple $|A_1 \\times A_2 \\times \\cdots \\times A_k| = |A_1||A_2| \\cdots |A_k|$.",
+            "**Paso Inductivo ($k + 1$):** Agrupamos el producto cartesiano de $k + 1$ conjuntos como dos factores: $X = A_1 \\times \\cdots \\times A_k$ e $Y = A_{k+1}$. Existe una biyección natural entre $A_1 \\times \\cdots \\times A_k \\times A_{k+1}$ y $(A_1 \\times \\cdots \\times A_k) \\times A_{k+1}$.",
+            "Aplicando la Regla del Producto y después la hipótesis de inducción: $|A_1 \\times \\cdots \\times A_k \\times A_{k+1}| = |(A_1 \\times \\cdots \\times A_k) \\times A_{k+1}| = |A_1 \\times \\cdots \\times A_k| \\cdot |A_{k+1}| = |A_1||A_2| \\cdots |A_k||A_{k+1}|$.",
+            "Por inducción matemática, la identidad es válida para todo $n \\ge 1$."
+          ],
+          "resultadoFinal": "Queda demostrado por inducción que $|A_1 \\times A_2 \\times \\cdots \\times A_n| = |A_1||A_2| \\cdots |A_n|$.",
+          "notaErrata": "En el PDF de soluciones original esta demostración aparece resumida en dos viñetas informales sin separar explícitamente el Paso Base y el Paso Inductivo. Aquí se presenta con la estructura formal completa de inducción usando la misma Regla del Producto.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej36",
+      "numero": 36,
+      "titulo": "Conjetura e inducción para la suma $\\sum_{i=1}^{n} \\frac{1}{i(i+1)}$",
+      "enunciadoGeneral": "Experimentando con valores pequeños de $n$, encuentra una fórmula para la suma dada y luego usa inducción para verificar tu fórmula:",
+      "datosEnunciado": {
+        "titulo": "Suma a estudiar",
+        "disposicion": "tarjetas",
+        "items": [
+          { "clave": "$S(n)$", "valor": "$\\frac{1}{1 \\cdot 2} + \\frac{1}{2 \\cdot 3} + \\cdots + \\frac{1}{n(n + 1)}$" }
+        ]
+      },
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej36-a",
+          "letra": "único",
+          "enunciado": "Encuentra una fórmula cerrada para $S(n)$ experimentando con valores pequeños de $n$, y demuéstrala por inducción matemática.",
+          "pista": "Calcula $S(1) = \\frac{1}{2}$, $S(2) = \\frac{2}{3}$, $S(3) = \\frac{3}{4}$ y $S(4) = \\frac{4}{5}$ para identificar el patrón $\\frac{n}{n+1}$; luego pruébalo por inducción sumando $\\frac{1}{(k+1)(k+2)}$.",
+          "solucionPasos": [
+            "**Fase 1 (Experimentación y conjetura):** Calculamos los primeros valores: $S(1) = \\frac{1}{1 \\cdot 2} = \\frac{1}{2}$; $S(2) = \\frac{1}{2} + \\frac{1}{6} = \\frac{2}{3}$; $S(3) = \\frac{2}{3} + \\frac{1}{12} = \\frac{3}{4}$; $S(4) = \\frac{3}{4} + \\frac{1}{20} = \\frac{4}{5}$.",
+            "**Conjetura:** $S(n) = \\frac{n}{n + 1}$ para todo $n \\ge 1$.",
+            "**Paso Base ($n = 1$):** $S(1) = \\frac{1}{1 \\cdot 2} = \\frac{1}{2}$, y la fórmula da $\\frac{1}{1 + 1} = \\frac{1}{2}$. Se cumple.",
+            "**Hipótesis de inducción:** Supongamos que $S(k) = \\frac{k}{k + 1}$ para un $k \\ge 1$.",
+            "**Paso Inductivo ($k + 1$):** $S(k + 1) = S(k) + \\frac{1}{(k + 1)(k + 2)} = \\frac{k}{k + 1} + \\frac{1}{(k + 1)(k + 2)} = \\frac{k(k + 2) + 1}{(k + 1)(k + 2)} = \\frac{k^2 + 2k + 1}{(k + 1)(k + 2)} = \\frac{(k + 1)^2}{(k + 1)(k + 2)} = \\frac{k + 1}{k + 2} = \\frac{k + 1}{(k + 1) + 1}$.",
+            "Queda demostrado por inducción matemática que $\\sum_{i=1}^{n} \\frac{1}{i(i + 1)} = \\frac{n}{n + 1}$ para todo $n \\ge 1$."
+          ],
+          "resultadoFinal": "Fórmula: $S(n) = \\frac{n}{n + 1}$, verificada por inducción para todo $n \\ge 1$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" },
+          "pasosDemostracion": {
+            "titulo": "Inducción: $\\frac{1}{1\\cdot 2} + \\cdots + \\frac{1}{n(n+1)} = \\frac{n}{n+1}$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Experimentando ($S(1)=\\frac{1}{2}, S(2)=\\frac{2}{3}, S(3)=\\frac{3}{4}$) conjeturamos $S(n) = \\frac{n}{n+1}$.",
+              "Paso base ($n = 1$): $S(1) = \\frac{1}{1 \\cdot 2} = \\frac{1}{2} = \\frac{1}{1+1}$.",
+              "Paso inductivo: suponemos $S(k) = \\frac{k}{k+1}$ y calculamos $S(k+1) = \\frac{k}{k+1} + \\frac{1}{(k+1)(k+2)}$.",
+              "Operamos: $\\frac{k^2 + 2k + 1}{(k+1)(k+2)} = \\frac{(k+1)^2}{(k+1)(k+2)} = \\frac{k+1}{k+2}$, completando la inducción."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3-ej37",
+      "numero": 37,
+      "titulo": "Paridad de $n^3 + n$ para todo $n \\in \\mathbb{Z}$ (Por casos)",
+      "enunciadoGeneral": "Demuestra que para todo $n \\in \\mathbb{Z}$, $n^3 + n$ es par.",
+      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "apartados": [
+        {
+          "id": "u3-ej37-a",
+          "letra": "único",
+          "enunciado": "Demuestra que para todo $n \\in \\mathbb{Z}$, $n^3 + n$ es par.",
+          "pista": "Factoriza $n^3 + n = n(n^2 + 1)$ y aplica demostración por casos distinguiendo si $n$ es par ($n = 2k$) o impar ($n = 2k + 1$).",
+          "solucionPasos": [
+            "Factorizamos la expresión algebraica: $n^3 + n = n(n^2 + 1)$. Todo entero $n \\in \\mathbb{Z}$ es o bien par o bien impar.",
+            "**Caso 1 ($n$ es par):** Existe $k \\in \\mathbb{Z}$ tal que $n = 2k$. Entonces $n^3 + n = 2k\\big((2k)^2 + 1\\big) = 2\\big[k(4k^2 + 1)\\big]$. Como $k(4k^2 + 1) \\in \\mathbb{Z}$, $n^3 + n$ es par.",
+            "**Caso 2 ($n$ es impar):** Existe $k \\in \\mathbb{Z}$ tal que $n = 2k + 1$. Evaluamos el segundo factor: $n^2 + 1 = (2k + 1)^2 + 1 = 4k^2 + 4k + 1 + 1 = 4k^2 + 4k + 2 = 2(2k^2 + 2k + 1)$.",
+            "Sustituyendo en el producto: $n^3 + n = (2k + 1) \\cdot 2(2k^2 + 2k + 1) = 2\\big[(2k + 1)(2k^2 + 2k + 1)\\big]$. Como $(2k + 1)(2k^2 + 2k + 1) \\in \\mathbb{Z}$, $n^3 + n$ es par.",
+            "Al cumplirse en ambos casos, $n^3 + n$ es par para todo $n \\in \\mathbb{Z}$."
+          ],
+          "resultadoFinal": "Queda demostrado por casos que $n^3 + n$ es par para todo $n \\in \\mathbb{Z}$.",
+          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "evaluacion": { "tipo": "autoevaluacion" }
+        }
+      ]
+    }
+  ]
+}

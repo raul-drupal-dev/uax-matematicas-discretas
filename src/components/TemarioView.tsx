@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
+  Ban,
 } from 'lucide-react';
 import { TEMARIO, TEORIA_POR_UNIDAD } from '../data';
 import { BloqueTeoria } from '../types';
@@ -16,6 +17,8 @@ import {
   VennTwoSetsDiagram,
   VennThreeSetsDiagram,
 } from './SvgDiagrams';
+import { CombinatoricsDecisionTreeCard } from './CombinatoricsHelper';
+import { TheoryGraphDiagram } from './GraphDiagrams';
 
 interface TemarioViewProps {
   unidadSeleccionada: string;
@@ -271,16 +274,37 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
                         <article
                           key={bloque.id}
                           id={`bloque-${bloque.id}`}
-                          className={`rounded-xl border p-5 md:p-6 space-y-3.5 scroll-mt-24 transition-shadow ${TIPO_SURFACE[bloque.tipo]} ${
+                          className={`rounded-xl border p-5 md:p-6 space-y-3.5 scroll-mt-24 transition-shadow ${
+                            bloque.fueraDeExamen
+                              ? 'bg-slate-50/85 dark:bg-slate-900/60 border-slate-300/90 dark:border-slate-700'
+                              : TIPO_SURFACE[bloque.tipo]
+                          } ${
                             destacado ? 'ring-2 ring-sky-500/70 dark:ring-sky-400/70' : ''
                           }`}
                         >
                           {/* Encabezado limpio sin pills */}
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 text-xs">
-                              <span className={`font-semibold ${TIPO_KICKER_COLOR[bloque.tipo]}`}>
+                            <div className="flex flex-wrap items-center gap-2 text-xs">
+                              <span
+                                className={`font-semibold ${
+                                  bloque.fueraDeExamen
+                                    ? 'text-slate-600 dark:text-slate-400'
+                                    : TIPO_KICKER_COLOR[bloque.tipo]
+                                }`}
+                              >
                                 {TIPO_LABEL[bloque.tipo]}
                               </span>
+                              {bloque.fueraDeExamen && (
+                                <>
+                                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+                                    ·
+                                  </span>
+                                  <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400">
+                                    <Ban className="w-3.5 h-3.5" />
+                                    <span>Fuera del examen</span>
+                                  </span>
+                                </>
+                              )}
                             </div>
 
                             {bloque.referenciaEjercicio && (
@@ -455,6 +479,16 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
                           {bloque.diagramaId === 'venn-teoria-3' && (
                             <VennThreeSetsDiagram preset="venn-teoria-3" />
                           )}
+                          {bloque.diagramaId === 'arbol-combinatoria' && (
+                            <CombinatoricsDecisionTreeCard />
+                          )}
+                          {(bloque.diagramaId === 'grafo-vs-digrafo' ||
+                            bloque.diagramaId === 'tipos-grafos' ||
+                            bloque.diagramaId === 'conexo-vs-disconexo' ||
+                            bloque.diagramaId === 'euler-ejemplo-subgrafos' ||
+                            bloque.diagramaId === 'planos-k5-k33') && (
+                            <TheoryGraphDiagram id={bloque.diagramaId} />
+                          )}
 
                           {/* Ejemplos con solución oculta por defecto (Diapos 8, 9, 10, 12, 13, 14 y 23) */}
                           {bloque.subEjemplos && (
@@ -533,6 +567,15 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
                                   );
                                 })}
                               </div>
+                            </div>
+                          )}
+
+                          {bloque.fueraDeExamen && (
+                            <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/50 text-xs text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                              <Ban className="w-3.5 h-3.5 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+                              <span>
+                                Contenido incluido como referencia del temario oficial, pero <strong>no entra en el examen</strong> y queda excluido de ejercicios evaluables, tests, simulacros y juegos.
+                              </span>
                             </div>
                           )}
                         </article>

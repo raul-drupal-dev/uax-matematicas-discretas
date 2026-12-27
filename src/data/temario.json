@@ -3,7 +3,7 @@
   "grado": "Grado en Inteligencia Artificial y Computación",
   "universidad": "Universidad Alfonso X el Sabio (UAX)",
   "profesor": "Robert Monjo",
-  "fechaMaterial": "26 de octubre de 2025",
+  "fechaMaterial": "29 de diciembre de 2025",
   "configExamen": {
     "duracionMinutos": 120,
     "preguntasTest": 12,
@@ -35,34 +35,42 @@
     {
       "id": "unidad-3",
       "numero": 3,
-      "titulo": "Unidad 3",
-      "subtitulo": "Pendiente de material oficial de clase",
-      "disponible": false,
-      "estado": "Pendiente de material"
+      "titulo": "Unidad 3: Demostraciones",
+      "subtitulo": "Sistemas matemáticos, demostración directa, contraejemplos, contradicción, contrarrecíproco, casos, equivalencia, existencia, inducción y errores comunes",
+      "disponible": true,
+      "estado": "Disponible",
+      "totalDiapositivas": 29,
+      "totalEjercicios": 37
     },
     {
       "id": "unidad-4",
       "numero": 4,
-      "titulo": "Unidad 4",
-      "subtitulo": "Pendiente de material oficial de clase",
-      "disponible": false,
-      "estado": "Pendiente de material"
+      "titulo": "Unidad 4: Secuencias y relaciones",
+      "subtitulo": "Secuencias, subsecuencias, monotonía, suma y producto, relaciones binarias, propiedades, órdenes parciales/totales y equivalencia",
+      "disponible": true,
+      "estado": "Disponible",
+      "totalDiapositivas": 12,
+      "totalEjercicios": 6
     },
     {
       "id": "unidad-5",
       "numero": 5,
-      "titulo": "Unidad 5",
-      "subtitulo": "Pendiente de material oficial de clase",
-      "disponible": false,
-      "estado": "Pendiente de material"
+      "titulo": "Unidad 5: Probabilidad discreta: Combinatoria (breve)",
+      "subtitulo": "Permutaciones, variaciones, combinaciones (sin y con repetición), regla de las tres preguntas y siete problemas clásicos",
+      "disponible": true,
+      "estado": "Disponible",
+      "totalDiapositivas": 7,
+      "totalEjercicios": 7
     },
     {
       "id": "unidad-6",
       "numero": 6,
-      "titulo": "Unidad 6",
-      "subtitulo": "Pendiente de material oficial de clase",
-      "disponible": false,
-      "estado": "Pendiente de material"
+      "titulo": "Unidad 6: Teoría de Grafos",
+      "subtitulo": "Grafos, digrafos, grados, caminos y ciclos eulerianos, matriz de adyacencia y grafos planos",
+      "disponible": true,
+      "estado": "Disponible",
+      "totalDiapositivas": 10,
+      "totalEjercicios": 12
     }
   ]
 }

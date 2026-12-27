@@ -10,12 +10,14 @@ import {
   Lock,
   BookOpen,
   ClipboardCheck,
+  Ban,
 } from 'lucide-react';
 import { TEMARIO, EJERCICIOS_POR_UNIDAD } from '../data';
 import { EstadoApartado, ProgresoUsuario } from '../types';
 import { MathText } from './MathText';
 import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
 import { VennThreeSetsDiagram } from './SvgDiagrams';
+import { ExerciseGraphDiagram } from './GraphDiagrams';
 import { EjerciciosExamenView, EjercicioConUnidad } from './EjerciciosExamenView';
 
 type FiltroEjercicio = 'todos' | 'me_cuesta' | 'dominado' | 'errata';
@@ -70,20 +72,36 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
     });
   }, [unidadFiltro]);
 
+  const ejerciciosEvaluablesParaExamen = useMemo<EjercicioConUnidad[]>(() => {
+    return ejerciciosPorFiltroUnidad
+      .filter((ej) => !ej.noHacer)
+      .map((ej) => ({
+        ...ej,
+        apartados: ej.apartados.filter((ap) => !ap.noHacer),
+      }))
+      .filter((ej) => ej.apartados.length > 0);
+  }, [ejerciciosPorFiltroUnidad]);
+
   const conteos = useMemo(() => {
-    const todos = ejerciciosPorFiltroUnidad.flatMap((e) => e.apartados);
+    const evaluables = ejerciciosPorFiltroUnidad
+      .filter((e) => !e.noHacer)
+      .flatMap((e) => e.apartados.filter((a) => !a.noHacer));
     return {
-      todos: todos.length,
-      me_cuesta: todos.filter((a) => progreso.ejerciciosEstado[a.id] === 'me_cuesta').length,
-      dominado: todos.filter((a) => progreso.ejerciciosEstado[a.id] === 'dominado').length,
-      errata: todos.filter((a) => Boolean(a.notaErrata)).length,
+      todos: evaluables.length,
+      me_cuesta: evaluables.filter((a) => progreso.ejerciciosEstado[a.id] === 'me_cuesta').length,
+      dominado: evaluables.filter((a) => progreso.ejerciciosEstado[a.id] === 'dominado').length,
+      errata: evaluables.filter((a) => Boolean(a.notaErrata)).length,
     };
   }, [ejerciciosPorFiltroUnidad, progreso.ejerciciosEstado]);
 
   const ejerciciosFiltrados = useMemo(() => {
     return ejerciciosPorFiltroUnidad
       .map((ej) => {
+        if (ej.noHacer) {
+          return filtro === 'todos' ? ej : { ...ej, apartados: [] };
+        }
         const apartados = ej.apartados.filter((ap) => {
+          if (ap.noHacer) return filtro === 'todos';
           const st = progreso.ejerciciosEstado[ap.id] ?? 'pendiente';
           if (filtro === 'me_cuesta') return st === 'me_cuesta';
           if (filtro === 'dominado') return st === 'dominado';
@@ -237,7 +255,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
       {modoEjercicios === 'examen' ? (
         <EjerciciosExamenView
           key={unidadFiltro}
-          ejerciciosDisponibles={ejerciciosPorFiltroUnidad}
+          ejerciciosDisponibles={ejerciciosEvaluablesParaExamen}
           unidadLabel={unidadLabel}
           progreso={progreso}
           onRegistrarIntento={onRegistrarIntentoExamenApartado}
@@ -260,38 +278,81 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
         <div className="space-y-8">
           {ejerciciosFiltrados.map((ej) => {
             const desgloseAbierto = Boolean(desglosesAbiertos[ej.id]);
+            const esEjercicioNoHacer = Boolean(ej.noHacer);
             return (
               <section
                 key={ej.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
+                className={`rounded-xl border overflow-hidden ${
+                  esEjercicioNoHacer
+                    ? 'border-slate-200/90 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50 opacity-85'
+                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                }`}
               >
                 {/* Enunciado general del ejercicio */}
-                <div className="p-5 md:p-6 space-y-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90">
+                <div
+                  className={`p-5 md:p-6 space-y-4 border-b border-slate-200 dark:border-slate-800 ${
+                    esEjercicioNoHacer
+                      ? 'bg-slate-100/70 dark:bg-slate-900/70'
+                      : 'bg-slate-50/70 dark:bg-slate-900/90'
+                  }`}
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-slate-700 dark:text-slate-300">
                         Unidad {ej.unidadNumero}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">
+                      <span
+                        className={`font-mono font-semibold ${
+                          esEjercicioNoHacer
+                            ? 'text-slate-500 dark:text-slate-400'
+                            : 'text-sky-700 dark:text-sky-400'
+                        }`}
+                      >
                         Ejercicio {ej.numero}
                       </span>
+                      {esEjercicioNoHacer && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="inline-flex items-center gap-1 font-semibold text-slate-600 dark:text-slate-300">
+                            <Ban className="w-3.5 h-3.5" />
+                            <span>No hacer · No entra en el examen</span>
+                          </span>
+                        </>
+                      )}
                     </div>
-                    <span className="tabular-nums">
-                      {ej.apartados.length}{' '}
-                      {ej.apartados.length === 1 ? 'apartado visible' : 'apartados visibles'}
-                    </span>
+                    {!esEjercicioNoHacer && (
+                      <span className="tabular-nums">
+                        {ej.apartados.length}{' '}
+                        {ej.apartados.length === 1 ? 'apartado visible' : 'apartados visibles'}
+                      </span>
+                    )}
                   </div>
 
-                  <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-slate-50">
+                  <h2
+                    className={`font-serif text-xl font-semibold ${
+                      esEjercicioNoHacer
+                        ? 'text-slate-600 dark:text-slate-300'
+                        : 'text-slate-900 dark:text-slate-50'
+                    }`}
+                  >
                     <MathText text={ej.titulo} />
                   </h2>
 
-                  <div className="text-sm md:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200">
+                  <div className="text-sm md:text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
                     <MathText text={ej.enunciadoGeneral} block />
                   </div>
 
                   {ej.datosEnunciado && <DatosEnunciadoPanel datos={ej.datosEnunciado} />}
+
+                  {esEjercicioNoHacer && (
+                    <div className="p-3.5 rounded-lg border border-slate-300/80 dark:border-slate-700 bg-white/80 dark:bg-slate-950/50 text-xs md:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                      <Ban className="w-4 h-4 shrink-0 mt-0.5 text-slate-500 dark:text-slate-400" />
+                      <span>
+                        Ejercicio marcado como <strong>NO HACER</strong> en el material oficial. No entra en el examen ni cuenta para tu progreso, por lo que no se incluye resolución.
+                      </span>
+                    </div>
+                  )}
 
                   {ej.notaErrataGeneral && (
                     <div className="p-3.5 rounded-lg border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 text-xs md:text-sm text-amber-950 dark:text-amber-200 space-y-1">
@@ -348,11 +409,48 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                       <VennThreeSetsDiagram preset={ej.diagramaVennId} />
                     </div>
                   )}
+
+                  {/* Diagrama de grafo SVG para ejercicios de Teoría de Grafos */}
+                  {ej.diagramaGrafoId && (
+                    <div className="pt-2">
+                      <ExerciseGraphDiagram id={ej.diagramaGrafoId} />
+                    </div>
+                  )}
                 </div>
 
                 {/* Lista de apartados */}
+                {(!esEjercicioNoHacer || ej.apartados.length > 1) && (
                 <div className="divide-y divide-slate-200 dark:divide-slate-800">
                   {ej.apartados.map((ap) => {
+                    const esNoHacer = esEjercicioNoHacer || Boolean(ap.noHacer);
+                    if (esNoHacer) {
+                      return (
+                        <div
+                          key={ap.id}
+                          className="p-5 md:p-6 space-y-2.5 bg-slate-50/60 dark:bg-slate-950/30"
+                        >
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                            <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">
+                              Apartado {ap.letra}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1 font-medium text-slate-600 dark:text-slate-300">
+                              <Ban className="w-3.5 h-3.5" />
+                              <span>No hacer · No entra en el examen</span>
+                            </span>
+                          </div>
+                          <div className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                            <MathText text={ap.enunciado} />
+                          </div>
+                          {!esEjercicioNoHacer && (
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                              Este apartado está marcado como «NO HACER» en las soluciones oficiales y queda excluido del examen y del progreso.
+                            </p>
+                          )}
+                        </div>
+                      );
+                    }
+
                     const estado: EstadoApartado = progreso.ejerciciosEstado[ap.id] ?? 'pendiente';
                     const histExamen = progreso.ejerciciosExamenHistorial[ap.id];
                     const pistaAbierta = Boolean(pistasAbiertas[ap.id]);
@@ -403,6 +501,12 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                             <div className="text-sm md:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed">
                               <MathText text={ap.enunciado} />
                             </div>
+
+                            {ap.diagramaGrafoId && (
+                              <div className="pt-2">
+                                <ExerciseGraphDiagram id={ap.diagramaGrafoId} />
+                              </div>
+                            )}
                           </div>
 
                           {/* Marcadores de estado */}
@@ -556,6 +660,11 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                                 </table>
                               </div>
                             )}
+                            {ap.diagramaGrafoSolucionId && (
+                              <div className="pt-2">
+                                <ExerciseGraphDiagram id={ap.diagramaGrafoSolucionId} />
+                              </div>
+                            )}
                             <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 text-sm font-semibold text-emerald-800 dark:text-emerald-400">
                               Resultado final: <MathText text={ap.resultadoFinal} />
                             </div>
@@ -565,6 +674,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                     );
                   })}
                 </div>
+                )}
               </section>
             );
           })}
