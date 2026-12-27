@@ -5,6 +5,7 @@ import { MathFormula } from './MathText';
 export type CombinatoricsLeafId = 'P' | 'PR' | 'V' | 'VR' | 'C' | 'CR';
 
 export interface CombinatoricsGuideResult {
+  id: CombinatoricsLeafId;
   nombre: string;
   formulaLatex: string;
 }
@@ -22,10 +23,12 @@ export function obtenerGuiaCombinatoria(
   if (usanTodos) {
     return hayRepeticion
       ? {
+          id: 'PR',
           nombre: 'Permutaciones con repetición',
           formulaLatex: 'PR(n_1, \\dots, n_k) = \\dfrac{m!}{n_1! \\cdots n_k!}',
         }
       : {
+          id: 'P',
           nombre: 'Permutaciones (sin repetición)',
           formulaLatex: 'P(n) = n!',
         };
@@ -36,10 +39,12 @@ export function obtenerGuiaCombinatoria(
   if (importaOrden) {
     return hayRepeticion
       ? {
+          id: 'VR',
           nombre: 'Variaciones con repetición',
           formulaLatex: 'VR(n, k) = n^k',
         }
       : {
+          id: 'V',
           nombre: 'Variaciones (sin repetición)',
           formulaLatex: 'V(n, k) = \\dfrac{n!}{(n - k)!}',
         };
@@ -47,10 +52,12 @@ export function obtenerGuiaCombinatoria(
 
   return hayRepeticion
     ? {
+        id: 'CR',
         nombre: 'Combinaciones con repetición',
         formulaLatex: 'CR(n, k) = \\binom{n + k - 1}{k}',
       }
     : {
+        id: 'C',
         nombre: 'Combinaciones (sin repetición)',
         formulaLatex: 'C(n, k) = \\binom{n}{k} = \\dfrac{n!}{k!(n - k)!}',
       };

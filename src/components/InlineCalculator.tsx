@@ -1,9 +1,103 @@
-import React, { useState } from 'react';
-import { Delete, CornerDownLeft } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Delete, CornerDownLeft, Plus, Minus, Wand2, RotateCcw } from 'lucide-react';
+import type { CombinatoricsGuideResult, CombinatoricsLeafId } from './CombinatoricsHelper';
 
 interface InlineCalculatorProps {
   onUsarResultado?: (valor: string) => void;
   disabled?: boolean;
+  formulaCombinatoria?: CombinatoricsGuideResult | null;
+  formulaMountSeq?: number;
+}
+
+const SUBINDICES = ['₁', '₂', '₃', '₄', '₅', '₆'];
+
+const FORMULA_META: Record<
+  CombinatoricsLeafId,
+  { tituloCorto: string; plantillaTexto: string }
+> = {
+  P: { tituloCorto: 'P(n)', plantillaTexto: 'n!' },
+  PR: { tituloCorto: 'PR', plantillaTexto: 'm! ÷ (n₁! · n₂! …)' },
+  V: { tituloCorto: 'V(n, k)', plantillaTexto: 'n V k' },
+  VR: { tituloCorto: 'VR(n, k)', plantillaTexto: 'n^k' },
+  C: { tituloCorto: 'C(n, k)', plantillaTexto: 'n C k' },
+  CR: { tituloCorto: 'CR(n, k)', plantillaTexto: '(n + k − 1) C k' },
+};
+
+function esFormulaDosParams(id: CombinatoricsLeafId | null): boolean {
+  return id === 'V' || id === 'VR' || id === 'C' || id === 'CR';
+}
+
+interface TerminoPlantilla {
+  exprEvaluable: string | null;
+  exprVisual: string;
+  tieneAlgunDato: boolean;
+  avisoInvalido?: string;
+}
+
+function construirTerminoPlantilla(
+  id: CombinatoricsLeafId,
+  valN: string,
+  valK: string,
+  valDenoms: string[]
+): TerminoPlantilla {
+  switch (id) {
+    case 'P':
+      return {
+        tieneAlgunDato: valN !== '',
+        exprVisual: `${valN || 'n'}!`,
+        exprEvaluable: valN !== '' ? `${valN}!` : null,
+      };
+    case 'V': {
+      const ambos = valN !== '' && valK !== '';
+      return {
+        tieneAlgunDato: valN !== '' || valK !== '',
+        exprVisual: `${valN || 'n'}V${valK || 'k'}`,
+        exprEvaluable: ambos ? `${valN}V${valK}` : null,
+        avisoInvalido:
+          ambos && Number(valK) > Number(valN) ? 'k no puede ser mayor que n' : undefined,
+      };
+    }
+    case 'VR':
+      return {
+        tieneAlgunDato: valN !== '' || valK !== '',
+        exprVisual: `${valN || 'n'}^${valK || 'k'}`,
+        exprEvaluable: valN !== '' && valK !== '' ? `${valN}^${valK}` : null,
+      };
+    case 'C': {
+      const ambos = valN !== '' && valK !== '';
+      return {
+        tieneAlgunDato: valN !== '' || valK !== '',
+        exprVisual: `${valN || 'n'}C${valK || 'k'}`,
+        exprEvaluable: ambos ? `${valN}C${valK}` : null,
+        avisoInvalido:
+          ambos && Number(valK) > Number(valN) ? 'k no puede ser mayor que n' : undefined,
+      };
+    }
+    case 'CR': {
+      const ambos = valN !== '' && valK !== '';
+      return {
+        tieneAlgunDato: valN !== '' || valK !== '',
+        exprVisual: `(${valN || 'n'}+${valK || 'k'}−1)C${valK || 'k'}`,
+        exprEvaluable: ambos ? `(${valN}+${valK}−1)C${valK}` : null,
+        avisoInvalido: ambos && Number(valN) < 1 ? 'n debe ser al menos 1' : undefined,
+      };
+    }
+    case 'PR': {
+      const llenos = valDenoms.filter((d) => d !== '');
+      const denomVisual =
+        llenos.length > 0
+          ? llenos.map((d) => `${d}!`).join('×')
+          : valDenoms.map((_, idx) => `n${SUBINDICES[idx] ?? idx + 1}!`).join('×');
+      return {
+        tieneAlgunDato: valN !== '' || llenos.length > 0,
+        exprVisual: `${valN || 'm'}!÷(${denomVisual})`,
+        exprEvaluable:
+          valN !== '' && llenos.length > 0
+            ? `${valN}!÷(${llenos.map((d) => `${d}!`).join('×')})`
+            : null,
+      };
+    }
+  }
 }
 
 /**
@@ -171,43 +265,303 @@ function formatearNumero(n: number): string {
 export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
   onUsarResultado,
   disabled = false,
+  formulaCombinatoria = null,
+  formulaMountSeq = 0,
 }) => {
   const [expresion, setExpresion] = useState('');
   const [ultimaExpresion, setUltimaExpresion] = useState('');
   const [error, setError] = useState(false);
 
-  const resultadoPrevio = expresion ? evaluarExpresionSegura(expresion) : null;
+  const [formulaIdMontada, setFormulaIdMontada] = useState<CombinatoricsLeafId | null>(
+    () => formulaCombinatoria?.id ?? null
+  );
+  const [modoPlantilla, setModoPlantilla] = useState<boolean>(() =>
+    Boolean(formulaCombinatoria)
+  );
+  const [prefijoPlantilla, setPrefijoPlantilla] = useState('');
+  const [valN, setValN] = useState('');
+  const [valK, setValK] = useState('');
+  const [valDenoms, setValDenoms] = useState<string[]>(['', '']);
+  const [slotActivo, setSlotActivo] = useState<string>('n');
+
+  const prevFormulaIdRef = useRef<CombinatoricsLeafId | null>(
+    formulaCombinatoria?.id ?? null
+  );
+  const prevMountSeqRef = useRef<number>(formulaMountSeq);
+  const slotInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+
+  // Sincroniza automáticamente la fórmula de "Guía según tu selección" con la calculadora
+  useEffect(() => {
+    const nextId = formulaCombinatoria?.id ?? null;
+    const seqCambio = formulaMountSeq !== prevMountSeqRef.current;
+    const idCambio = nextId !== prevFormulaIdRef.current;
+
+    prevMountSeqRef.current = formulaMountSeq;
+
+    if (disabled && !seqCambio) {
+      return;
+    }
+
+    if (seqCambio && nextId) {
+      prevFormulaIdRef.current = nextId;
+      setFormulaIdMontada(nextId);
+      setModoPlantilla(true);
+      setPrefijoPlantilla('');
+      setExpresion('');
+      setUltimaExpresion('');
+      setError(false);
+      setSlotActivo('n');
+      requestAnimationFrame(() => {
+        slotInputRefs.current['n']?.focus();
+      });
+      return;
+    }
+
+    if (!idCambio) return;
+
+    const prevId = prevFormulaIdRef.current;
+    prevFormulaIdRef.current = nextId;
+
+    if (!nextId) {
+      setFormulaIdMontada(null);
+      setModoPlantilla(false);
+      return;
+    }
+
+    setFormulaIdMontada(nextId);
+    setModoPlantilla(true);
+    setPrefijoPlantilla('');
+    setExpresion('');
+    setUltimaExpresion('');
+    setError(false);
+
+    if (!esFormulaDosParams(nextId)) {
+      setValK('');
+    }
+    if (nextId === 'PR' && prevId !== 'PR') {
+      setValDenoms(['', '']);
+    }
+    setSlotActivo((actual) => {
+      if (nextId === 'P') return 'n';
+      if (nextId === 'PR') return actual.startsWith('d') ? actual : 'n';
+      if (esFormulaDosParams(nextId)) return actual === 'k' ? 'k' : 'n';
+      return 'n';
+    });
+  }, [formulaCombinatoria?.id, formulaMountSeq, disabled]);
+
+  const plantillaActiva = modoPlantilla && formulaIdMontada !== null;
+  const terminoPlantilla =
+    plantillaActiva && formulaIdMontada
+      ? construirTerminoPlantilla(formulaIdMontada, valN, valK, valDenoms)
+      : null;
+
+  const expresionParaEvaluar = plantillaActiva
+    ? terminoPlantilla?.exprEvaluable
+      ? `${prefijoPlantilla}${terminoPlantilla.exprEvaluable}`
+      : prefijoPlantilla && !terminoPlantilla?.tieneAlgunDato
+        ? prefijoPlantilla
+        : ''
+    : expresion;
+
+  const resultadoPrevio = expresionParaEvaluar
+    ? evaluarExpresionSegura(expresionParaEvaluar)
+    : null;
+
+  const valorParaUsar =
+    resultadoPrevio !== null ? formatearNumero(resultadoPrevio) : null;
+
+  const limpiarSlots = () => {
+    setValN('');
+    setValK('');
+    setValDenoms(['', '']);
+    setSlotActivo('n');
+  };
+
+  const montarFormulaManual = () => {
+    const targetId = formulaCombinatoria?.id ?? formulaIdMontada;
+    if (!targetId) return;
+    setFormulaIdMontada(targetId);
+    setModoPlantilla(true);
+    setPrefijoPlantilla('');
+    setExpresion('');
+    setUltimaExpresion('');
+    setError(false);
+    limpiarSlots();
+    requestAnimationFrame(() => {
+      slotInputRefs.current['n']?.focus();
+    });
+  };
+
+  const pasarAModoLibre = (sufijoExtra = '') => {
+    const base = plantillaActiva
+      ? `${prefijoPlantilla}${terminoPlantilla?.exprEvaluable ?? ''}`
+      : expresion;
+    setModoPlantilla(false);
+    setPrefijoPlantilla('');
+    setExpresion(`${base}${sufijoExtra}`);
+    setError(false);
+  };
+
+  const actualizarSlot = (slotKey: string, raw: string) => {
+    const limpio = raw.replace(/[^0-9]/g, '').slice(0, 6);
+    setError(false);
+    if (slotKey === 'n') {
+      setValN(limpio);
+    } else if (slotKey === 'k') {
+      setValK(limpio);
+    } else if (slotKey.startsWith('d')) {
+      const idx = Number(slotKey.slice(1));
+      setValDenoms((prev) => prev.map((v, i) => (i === idx ? limpio : v)));
+    }
+  };
+
+  const obtenerValorSlot = (slotKey: string): string => {
+    if (slotKey === 'n') return valN;
+    if (slotKey === 'k') return valK;
+    if (slotKey.startsWith('d')) {
+      const idx = Number(slotKey.slice(1));
+      return valDenoms[idx] ?? '';
+    }
+    return '';
+  };
+
+  const listaSlotsActuales = (): string[] => {
+    if (!formulaIdMontada) return [];
+    if (formulaIdMontada === 'P') return ['n'];
+    if (formulaIdMontada === 'PR') {
+      return ['n', ...valDenoms.map((_, idx) => `d${idx}`)];
+    }
+    return ['n', 'k'];
+  };
+
+  const enfocarSlot = (slotKey: string) => {
+    setSlotActivo(slotKey);
+    requestAnimationFrame(() => {
+      slotInputRefs.current[slotKey]?.focus();
+    });
+  };
 
   const agregar = (token: string) => {
     setError(false);
-    setExpresion((prev) => prev + token);
+
+    if (!plantillaActiva) {
+      setExpresion((prev) => prev + token);
+      return;
+    }
+
+    // Dígitos rellenan directamente el parámetro activo de la fórmula montada
+    if (/^[0-9]$/.test(token)) {
+      const actual = obtenerValorSlot(slotActivo);
+      actualizarSlot(slotActivo, actual + token);
+      return;
+    }
+
+    // Operadores aritméticos encadenan otro término de la fórmula (ej. 10^4 × 20^3 o 6V3 + 6V2)
+    if (token === '+' || token === '−' || token === '×' || token === '÷') {
+      if (terminoPlantilla?.exprEvaluable) {
+        setPrefijoPlantilla((prev) => `${prev}${terminoPlantilla.exprEvaluable}${token}`);
+        limpiarSlots();
+        return;
+      }
+      if (prefijoPlantilla) {
+        setPrefijoPlantilla((prev) =>
+          /[+−×÷]$/.test(prev) ? `${prev.slice(0, -1)}${token}` : `${prev}${token}`
+        );
+        return;
+      }
+      return;
+    }
+
+    // Cualquier operador libre (^, !, C, V, paréntesis, decimal) pasa a modo libre sin perder nada
+    pasarAModoLibre(token);
   };
 
   const borrarUltimo = () => {
     setError(false);
-    setExpresion((prev) => prev.slice(0, -1));
+
+    if (!plantillaActiva) {
+      setExpresion((prev) => prev.slice(0, -1));
+      return;
+    }
+
+    const actual = obtenerValorSlot(slotActivo);
+    if (actual.length > 0) {
+      actualizarSlot(slotActivo, actual.slice(0, -1));
+      return;
+    }
+
+    const slots = listaSlotsActuales();
+    const idxActual = slots.indexOf(slotActivo);
+    for (let i = idxActual - 1; i >= 0; i--) {
+      const v = obtenerValorSlot(slots[i]);
+      if (v.length > 0) {
+        setSlotActivo(slots[i]);
+        actualizarSlot(slots[i], v.slice(0, -1));
+        return;
+      }
+    }
+
+    if (prefijoPlantilla.length > 0) {
+      setPrefijoPlantilla((prev) => prev.slice(0, -1));
+    }
   };
 
   const limpiar = () => {
     setError(false);
     setExpresion('');
     setUltimaExpresion('');
+    setPrefijoPlantilla('');
+    limpiarSlots();
   };
 
   const calcular = () => {
-    if (!expresion.trim()) return;
-    const val = evaluarExpresionSegura(expresion);
+    if (!expresionParaEvaluar.trim()) return;
+    const val = evaluarExpresionSegura(expresionParaEvaluar);
     if (val === null) {
       setError(true);
       return;
     }
     setError(false);
-    setUltimaExpresion(`${expresion} =`);
+    setUltimaExpresion(`${expresionParaEvaluar} =`);
     setExpresion(formatearNumero(val));
+    if (plantillaActiva) {
+      setModoPlantilla(false);
+      setPrefijoPlantilla('');
+      limpiarSlots();
+    }
   };
 
-  const valorParaUsar =
-    resultadoPrevio !== null ? formatearNumero(resultadoPrevio) : null;
+  const handleSlotKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement>,
+    slotKey: string
+  ) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const slots = listaSlotsActuales();
+      const idx = slots.indexOf(slotKey);
+      if (idx >= 0 && idx < slots.length - 1) {
+        enfocarSlot(slots[idx + 1]);
+      } else {
+        calcular();
+      }
+    }
+  };
+
+  const agregarDenominadorPR = () => {
+    if (valDenoms.length >= 6) return;
+    const nuevoIdx = valDenoms.length;
+    setValDenoms((prev) => [...prev, '']);
+    enfocarSlot(`d${nuevoIdx}`);
+  };
+
+  const quitarDenominadorPR = () => {
+    if (valDenoms.length <= 2) return;
+    const ultimoIdx = valDenoms.length - 1;
+    setValDenoms((prev) => prev.slice(0, -1));
+    if (slotActivo === `d${ultimoIdx}`) {
+      setSlotActivo(`d${ultimoIdx - 1}`);
+    }
+  };
 
   const botones: Array<{
     label: string;
@@ -254,6 +608,18 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
     { label: '+', accion: () => agregar('+'), variante: 'op' },
   ];
 
+  const metaActiva = formulaIdMontada ? FORMULA_META[formulaIdMontada] : null;
+  const formulaDisponibleParaMontar = formulaCombinatoria?.id ?? formulaIdMontada;
+
+  const lineaSuperiorPantalla = error
+    ? 'Expresión no válida'
+    : terminoPlantilla?.avisoInvalido
+      ? terminoPlantilla.avisoInvalido
+      : ultimaExpresion ||
+        (resultadoPrevio !== null && expresionParaEvaluar !== valorParaUsar
+          ? `= ${valorParaUsar}`
+          : '');
+
   return (
     <aside
       aria-label="Calculadora auxiliar"
@@ -263,27 +629,247 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
         <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
           Calculadora
         </span>
-        {onUsarResultado && valorParaUsar !== null && !disabled && (
-          <button
-            type="button"
-            onClick={() => onUsarResultado(valorParaUsar)}
-            className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-md bg-sky-600 text-white hover:bg-sky-500 transition-colors cursor-pointer"
-          >
-            <CornerDownLeft className="w-3 h-3" />
-            <span>Usar {valorParaUsar}</span>
-          </button>
-        )}
+        <div className="flex items-center gap-1.5">
+          {!plantillaActiva && formulaDisponibleParaMontar && (
+            <button
+              type="button"
+              onClick={montarFormulaManual}
+              title={`Montar plantilla ${FORMULA_META[formulaDisponibleParaMontar].tituloCorto}`}
+              className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-md border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-950/80 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>{FORMULA_META[formulaDisponibleParaMontar].tituloCorto}</span>
+            </button>
+          )}
+          {onUsarResultado && valorParaUsar !== null && !disabled && (
+            <button
+              type="button"
+              onClick={() => onUsarResultado(valorParaUsar)}
+              className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-md bg-sky-600 text-white hover:bg-sky-500 transition-colors cursor-pointer"
+            >
+              <CornerDownLeft className="w-3 h-3" />
+              <span>Usar {valorParaUsar}</span>
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Fórmula montada automáticamente desde "Guía según tu selección" */}
+      {plantillaActiva && formulaIdMontada && metaActiva && (
+        <div className="rounded-lg border border-sky-200 dark:border-sky-800/80 bg-sky-50/80 dark:bg-sky-950/35 p-2.5 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Wand2 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+              <span className="text-[11px] font-semibold text-sky-800 dark:text-sky-300 truncate">
+                {metaActiva.tituloCorto}
+              </span>
+              <span className="text-[10px] font-mono text-sky-700/80 dark:text-sky-400/80 truncate">
+                · {metaActiva.plantillaTexto}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => pasarAModoLibre()}
+              className="text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 underline underline-offset-2 shrink-0 cursor-pointer"
+            >
+              Modo libre
+            </button>
+          </div>
+
+          {formulaIdMontada === 'P' && (
+            <div className="flex items-center gap-2">
+              <label className="flex items-center gap-1.5 flex-1">
+                <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+                  n =
+                </span>
+                <input
+                  ref={(el) => {
+                    slotInputRefs.current['n'] = el;
+                  }}
+                  type="text"
+                  inputMode="numeric"
+                  value={valN}
+                  onFocus={() => setSlotActivo('n')}
+                  onChange={(e) => actualizarSlot('n', e.target.value)}
+                  onKeyDown={(e) => handleSlotKeyDown(e, 'n')}
+                  placeholder="n"
+                  aria-label="Valor de n"
+                  className={`w-full px-2 py-1 text-sm font-mono font-semibold rounded-md border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none ${
+                    slotActivo === 'n'
+                      ? 'border-sky-500 ring-1 ring-sky-500'
+                      : 'border-slate-300 dark:border-slate-700'
+                  }`}
+                />
+              </label>
+            </div>
+          )}
+
+          {esFormulaDosParams(formulaIdMontada) && (
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex items-center gap-1.5">
+                <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+                  n
+                </span>
+                <input
+                  ref={(el) => {
+                    slotInputRefs.current['n'] = el;
+                  }}
+                  type="text"
+                  inputMode="numeric"
+                  value={valN}
+                  onFocus={() => setSlotActivo('n')}
+                  onChange={(e) => actualizarSlot('n', e.target.value)}
+                  onKeyDown={(e) => handleSlotKeyDown(e, 'n')}
+                  placeholder="n"
+                  aria-label="Valor de n"
+                  className={`w-full min-w-0 px-2 py-1 text-sm font-mono font-semibold rounded-md border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none ${
+                    slotActivo === 'n'
+                      ? 'border-sky-500 ring-1 ring-sky-500'
+                      : 'border-slate-300 dark:border-slate-700'
+                  }`}
+                />
+              </label>
+              <label className="flex items-center gap-1.5">
+                <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+                  k
+                </span>
+                <input
+                  ref={(el) => {
+                    slotInputRefs.current['k'] = el;
+                  }}
+                  type="text"
+                  inputMode="numeric"
+                  value={valK}
+                  onFocus={() => setSlotActivo('k')}
+                  onChange={(e) => actualizarSlot('k', e.target.value)}
+                  onKeyDown={(e) => handleSlotKeyDown(e, 'k')}
+                  placeholder="k"
+                  aria-label="Valor de k"
+                  className={`w-full min-w-0 px-2 py-1 text-sm font-mono font-semibold rounded-md border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none ${
+                    slotActivo === 'k'
+                      ? 'border-sky-500 ring-1 ring-sky-500'
+                      : 'border-slate-300 dark:border-slate-700'
+                  }`}
+                />
+              </label>
+            </div>
+          )}
+
+          {formulaIdMontada === 'PR' && (
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <label className="flex items-center gap-1.5 flex-1">
+                  <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+                    m
+                  </span>
+                  <input
+                    ref={(el) => {
+                      slotInputRefs.current['n'] = el;
+                    }}
+                    type="text"
+                    inputMode="numeric"
+                    value={valN}
+                    onFocus={() => setSlotActivo('n')}
+                    onChange={(e) => actualizarSlot('n', e.target.value)}
+                    onKeyDown={(e) => handleSlotKeyDown(e, 'n')}
+                    placeholder="total"
+                    aria-label="Valor total m"
+                    className={`w-full min-w-0 px-2 py-1 text-sm font-mono font-semibold rounded-md border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none ${
+                      slotActivo === 'n'
+                        ? 'border-sky-500 ring-1 ring-sky-500'
+                        : 'border-slate-300 dark:border-slate-700'
+                    }`}
+                  />
+                </label>
+                <div className="inline-flex items-center gap-1 shrink-0">
+                  {valDenoms.length > 2 && (
+                    <button
+                      type="button"
+                      onClick={quitarDenominadorPR}
+                      title="Quitar último grupo"
+                      aria-label="Quitar último grupo"
+                      className="w-6 h-6 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer"
+                    >
+                      <Minus className="w-3 h-3" />
+                    </button>
+                  )}
+                  {valDenoms.length < 6 && (
+                    <button
+                      type="button"
+                      onClick={agregarDenominadorPR}
+                      title="Añadir otro grupo repetido"
+                      aria-label="Añadir otro grupo repetido"
+                      className="w-6 h-6 rounded border border-sky-300 dark:border-sky-800 bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/60 flex items-center justify-center cursor-pointer"
+                    >
+                      <Plus className="w-3 h-3" />
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {valDenoms.map((val, idx) => {
+                  const key = `d${idx}`;
+                  const sub = SUBINDICES[idx] ?? String(idx + 1);
+                  return (
+                    <label key={key} className="flex items-center gap-1">
+                      <span className="text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400">
+                        n{sub}
+                      </span>
+                      <input
+                        ref={(el) => {
+                          slotInputRefs.current[key] = el;
+                        }}
+                        type="text"
+                        inputMode="numeric"
+                        value={val}
+                        onFocus={() => setSlotActivo(key)}
+                        onChange={(e) => actualizarSlot(key, e.target.value)}
+                        onKeyDown={(e) => handleSlotKeyDown(e, key)}
+                        placeholder={`n${sub}`}
+                        aria-label={`Repeticiones n${idx + 1}`}
+                        className={`w-full min-w-0 px-2 py-1 text-xs font-mono font-semibold rounded-md border bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none ${
+                          slotActivo === key
+                            ? 'border-sky-500 ring-1 ring-sky-500'
+                            : 'border-slate-300 dark:border-slate-700'
+                        }`}
+                      />
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Pantalla */}
       <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2.5 text-right space-y-0.5 min-h-[60px] flex flex-col justify-center overflow-hidden">
-        <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate min-h-[16px]">
-          {error
-            ? 'Expresión no válida'
-            : ultimaExpresion || (resultadoPrevio !== null && expresion !== valorParaUsar ? `= ${valorParaUsar}` : '')}
+        <div
+          className={`text-[11px] font-mono truncate min-h-[16px] ${
+            error || terminoPlantilla?.avisoInvalido
+              ? 'text-rose-600 dark:text-rose-400'
+              : 'text-slate-400 dark:text-slate-500'
+          }`}
+        >
+          {lineaSuperiorPantalla}
         </div>
         <div className="text-lg font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums truncate">
-          {expresion || '0'}
+          {plantillaActiva && terminoPlantilla ? (
+            <>
+              {prefijoPlantilla && <span>{prefijoPlantilla}</span>}
+              <span
+                className={
+                  terminoPlantilla.exprEvaluable
+                    ? ''
+                    : 'text-slate-400 dark:text-slate-500 font-normal'
+                }
+              >
+                {terminoPlantilla.exprVisual}
+              </span>
+            </>
+          ) : (
+            expresion || '0'
+          )}
         </div>
       </div>
 

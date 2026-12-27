@@ -18,6 +18,7 @@ import {
   Eraser,
   BookOpen,
   GitBranch,
+  Calculator,
 } from 'lucide-react';
 import { ApartadoEjercicio, EjercicioClase, ProgresoUsuario } from '../types';
 import { MathText, MathFormula } from './MathText';
@@ -103,6 +104,8 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
   const [desgloseAbierto, setDesgloseAbierto] = useState<Record<string, boolean>>({});
   const [mostrarFormulasComb, setMostrarFormulasComb] = useState(false);
   const [modalArbolCombAbierto, setModalArbolCombAbierto] = useState(false);
+  const [sesionExamenId, setSesionExamenId] = useState(0);
+  const [formulaMountSeq, setFormulaMountSeq] = useState(0);
 
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
 
@@ -176,6 +179,8 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
     setDesgloseAbierto({});
     setMostrarFormulasComb(false);
     setModalArbolCombAbierto(false);
+    setSesionExamenId((s) => s + 1);
+    setFormulaMountSeq(0);
     setFase('en_curso');
   };
 
@@ -1284,10 +1289,27 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
             </div>
           )}
 
+          {(() => {
+            const tieneCalculadora =
+              ev.tipo === 'numero' || ev.tipo === 'numeros_multiples';
+            const clasifUsrParaGuia = respActual.clasificacionCombinatoria ?? {};
+            const guiaLive =
+              ev.clasificacionCombinatoria &&
+              !bloqueado &&
+              typeof clasifUsrParaGuia.usanTodos === 'boolean' &&
+              typeof clasifUsrParaGuia.hayRepeticion === 'boolean'
+                ? obtenerGuiaCombinatoria(
+                    clasifUsrParaGuia.usanTodos,
+                    clasifUsrParaGuia.importaOrden,
+                    clasifUsrParaGuia.hayRepeticion
+                  )
+                : null;
+
+            return (
           <div
             className={
-              ev.tipo === 'numero' || ev.tipo === 'numeros_multiples'
-                ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_272px] gap-6 items-start'
+              tieneCalculadora
+                ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_288px] gap-6 items-start'
                 : ''
             }
           >
@@ -1350,17 +1372,6 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                     clasificacionCombinatoria: next,
                   });
                 };
-
-                const guiaLive =
-                  !bloqueado &&
-                  typeof clasifUsr.usanTodos === 'boolean' &&
-                  typeof clasifUsr.hayRepeticion === 'boolean'
-                    ? obtenerGuiaCombinatoria(
-                        clasifUsr.usanTodos,
-                        clasifUsr.importaOrden,
-                        clasifUsr.hayRepeticion
-                      )
-                    : null;
 
                 return (
                   <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 p-4 space-y-3">
@@ -1492,10 +1503,27 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                             <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
                               {guiaLive.nombre}
                             </p>
+                            {tieneCalculadora && (
+                              <p className="text-[11px] text-sky-700/90 dark:text-sky-300/90 flex items-center gap-1 pt-0.5">
+                                <Calculator className="w-3 h-3 shrink-0" />
+                                <span>Fórmula montada automáticamente en la calculadora</span>
+                              </p>
+                            )}
                           </div>
-                          <div className="px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-sky-200/80 dark:border-sky-800/70 text-slate-900 dark:text-slate-100 text-sm overflow-x-auto">
-                            <MathFormula formula={guiaLive.formulaLatex} />
-                          </div>
+                          {tieneCalculadora ? (
+                            <button
+                              type="button"
+                              onClick={() => setFormulaMountSeq((s) => s + 1)}
+                              title="Volver a montar y enfocar esta fórmula en la calculadora"
+                              className="px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-sky-200/80 dark:border-sky-800/70 hover:border-sky-500 dark:hover:border-sky-500 text-slate-900 dark:text-slate-100 text-sm overflow-x-auto transition-colors cursor-pointer"
+                            >
+                              <MathFormula formula={guiaLive.formulaLatex} />
+                            </button>
+                          ) : (
+                            <div className="px-3 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-sky-200/80 dark:border-sky-800/70 text-slate-900 dark:text-slate-100 text-sm overflow-x-auto">
+                              <MathFormula formula={guiaLive.formulaLatex} />
+                            </div>
+                          )}
                         </div>
                       </div>
                     )}
@@ -2220,10 +2248,12 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
           )}
             </div>
 
-            {(ev.tipo === 'numero' || ev.tipo === 'numeros_multiples') && (
+            {tieneCalculadora && (
               <InlineCalculator
-                key={ejercicio.id}
+                key={`${sesionExamenId}-${indiceActual}-${apartado.id}`}
                 disabled={bloqueado}
+                formulaCombinatoria={guiaLive}
+                formulaMountSeq={formulaMountSeq}
                 onUsarResultado={
                   ev.tipo === 'numero'
                     ? (val) => actualizarRespuesta(apartado.id, { numero: val })
@@ -2232,6 +2262,8 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
               />
             )}
           </div>
+            );
+          })()}
 
           {/* === RESULTADO (VERDE O ROJO) + EXPLICACIÓN COMPLETA === */}
           {flujo === 'instante' &&

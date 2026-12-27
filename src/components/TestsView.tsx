@@ -35,7 +35,7 @@ import {
   obtenerEstadoColorUnidad,
   seleccionarPreguntasAdaptativas,
 } from '../utils/testScheduler';
-import { generarMasPreguntas } from '../utils/questionGenerator';
+import { GenerarPreguntasModal } from './GenerarPreguntasModal';
 import { MathText } from './MathText';
 import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
 import { ExerciseGraphDiagram } from './GraphDiagrams';
@@ -132,6 +132,8 @@ export const TestsView: React.FC<TestsViewProps> = ({
   const [timerActivoTest, setTimerActivoTest] = useState(false);
   const [minutosTest, setMinutosTest] = useState(15);
   const [mensajeGeneracion, setMensajeGeneracion] = useState<string | null>(null);
+  const [modalGenerarAbierto, setModalGenerarAbierto] = useState(false);
+  const [cantidadModalInicial, setCantidadModalInicial] = useState<number>(8);
 
   // --- Sesión Test Personalizado ---
   const [testPreguntas, setTestPreguntas] = useState<PreguntaPool[] | null>(null);
@@ -225,17 +227,29 @@ export const TestsView: React.FC<TestsViewProps> = ({
     };
   }, [progreso.historialTests]);
 
-  const handleGenerarPreguntas = (cuantas: number, unidadesObjetivo?: string[]) => {
-    const destino = unidadesObjetivo && unidadesObjetivo.length > 0 ? unidadesObjetivo : unidadesSel;
-    const nuevas = generarMasPreguntas(destino, cuantas, todasLasPreguntasGlobal);
-    if (nuevas.length === 0) {
-      setMensajeGeneracion('No se pudieron generar nuevas variantes distintas ahora mismo.');
-      return;
-    }
+  const abrirModalGenerar = (cantidadSugerida = 8) => {
+    setCantidadModalInicial(cantidadSugerida);
+    setModalGenerarAbierto(true);
+  };
+
+  const handlePreguntasGeneradasModal = (nuevas: PreguntaPool[]) => {
+    if (nuevas.length === 0) return;
     onAgregarPreguntasGeneradas(nuevas);
     setMensajeGeneracion(
-      `Se han añadido ${nuevas.length} preguntas nuevas al banco para las unidades seleccionadas.`
+      `Se han añadido ${nuevas.length} preguntas nuevas personalizadas a tu banco de tests.`
     );
+  };
+
+  const iniciarTestConPreguntas = (preguntas: PreguntaPool[]) => {
+    if (preguntas.length === 0) return;
+    setModo('personalizado');
+    setTestPreguntas(barajar(preguntas).map(barajarOpcionesPregunta));
+    setTestRespuestas({});
+    setTestCorregidas({});
+    setTestEntregado(false);
+    setTestHistorialGuardado(false);
+    setTestSegundosRestantes(timerActivoTest ? minutosTest * 60 : null);
+    setMensajeGeneracion(null);
   };
 
   const iniciarTestPersonalizado = () => {
@@ -764,18 +778,11 @@ export const TestsView: React.FC<TestsViewProps> = ({
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button
                       type="button"
-                      onClick={() => handleGenerarPreguntas(12)}
+                      onClick={() => abrirModalGenerar(12)}
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-sky-600 hover:bg-sky-500 text-white cursor-pointer whitespace-nowrap"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Generar +12 preguntas</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleGenerarPreguntas(24)}
-                      className="px-3 py-2 text-xs font-medium rounded-lg border border-sky-400 dark:border-sky-700 text-sky-800 dark:text-sky-200 hover:bg-sky-100/70 dark:hover:bg-sky-900/40 cursor-pointer whitespace-nowrap"
-                    >
-                      +24 preguntas
+                      <span>Generar nuevas preguntas...</span>
                     </button>
                   </div>
                 </div>
@@ -997,11 +1004,11 @@ export const TestsView: React.FC<TestsViewProps> = ({
                     </p>
                     <button
                       type="button"
-                      onClick={() => handleGenerarPreguntas(12)}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 dark:text-sky-400 hover:underline cursor-pointer"
+                      onClick={() => abrirModalGenerar(8)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-sky-300 dark:border-sky-800 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Generar +12 preguntas</span>
+                      <span>Generar preguntas a medida...</span>
                     </button>
                   </div>
                   <button
@@ -1095,14 +1102,11 @@ export const TestsView: React.FC<TestsViewProps> = ({
                       </p>
                       <button
                         type="button"
-                        onClick={() => {
-                          handleGenerarPreguntas(12);
-                          setTestPreguntas(null);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-sky-600 hover:bg-sky-500 text-white cursor-pointer"
+                        onClick={() => abrirModalGenerar(12)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-sky-600 hover:bg-sky-500 text-white cursor-pointer whitespace-nowrap"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
-                        <span>Generar +12 preguntas nuevas</span>
+                        <span>Generar nuevas preguntas...</span>
                       </button>
                     </div>
                   )}
@@ -1671,6 +1675,18 @@ export const TestsView: React.FC<TestsViewProps> = ({
           )}
         </div>
       )}
+
+      <GenerarPreguntasModal
+        abierto={modalGenerarAbierto}
+        onCerrar={() => setModalGenerarAbierto(false)}
+        unidadesIniciales={unidadesSel}
+        dificultadInicial={dificultad}
+        cantidadInicial={cantidadModalInicial}
+        progreso={progreso}
+        preguntasExistentes={todasLasPreguntasGlobal}
+        onPreguntasGeneradas={handlePreguntasGeneradasModal}
+        onIniciarTestConPreguntas={iniciarTestConPreguntas}
+      />
     </div>
   );
 };
