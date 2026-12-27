@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   RotateCcw,
   Shuffle,
@@ -13,10 +13,11 @@ import {
 import {
   TEMARIO,
   TEORIA_POR_UNIDAD,
+  EJERCICIOS_POR_UNIDAD,
   obtenerTodasLasPreguntas,
-  obtenerTodosLosEjercicios,
+  obtenerUnidadesDisponibles,
 } from '../data';
-import { ProgresoUsuario } from '../types';
+import { ApartadoEjercicio, ProgresoUsuario } from '../types';
 import { MathText, MathFormula } from './MathText';
 
 type SubJuego = 'flashcards' | 'racha_vf' | 'emparejar' | 'demostraciones';
@@ -159,11 +160,123 @@ const FLASHCARDS_U1: FlashcardItem[] = [
   },
 ];
 
+const FLASHCARDS_U2: FlashcardItem[] = [
+  {
+    id: 'fc-u2-1',
+    unidadId: 'unidad-2',
+    categoria: 'Proposiciones',
+    frente: '¿Qué es una **proposición**?',
+    reverso: 'Una oración declarativa que es verdadera o falsa, pero no ambas (no son proposiciones las órdenes, preguntas, sintagmas sin verbo ni ecuaciones con variables libres).',
+  },
+  {
+    id: 'fc-u2-2',
+    unidadId: 'unidad-2',
+    categoria: 'Tablas de verdad',
+    frente: '¿Cuántas filas tiene la tabla de verdad de una proposición formada por $n$ variables individuales?',
+    reverso: '$2^n$ filas, una por cada combinación posible de valores de verdad. Para $n = 2$ son $4$ filas; para $n = 3$ son $8$ filas.',
+  },
+  {
+    id: 'fc-u2-3',
+    unidadId: 'unidad-2',
+    categoria: 'Conectivas básicas',
+    frente: 'Diferencia entre conjunción ($p \\land q$) y disyunción ($p \\lor q$, o inclusivo)',
+    reverso: '$p \\land q$ sólo es $V$ cuando ambas son $V$. $p \\lor q$ es $V$ cuando al menos una (o ambas) es $V$, y sólo es $F$ cuando ambas son $F$.',
+  },
+  {
+    id: 'fc-u2-4',
+    unidadId: 'unidad-2',
+    categoria: 'Precedencia',
+    frente: '¿Cuál es la precedencia de los operadores $\\neg, \\land, \\lor$ sin paréntesis?',
+    reverso: 'De mayor a menor prioridad: primero $\\neg$, después $\\land$ y por último $\\lor$. Por ejemplo, $\\neg p \\land q \\lor r$ equivale a $((\\neg p) \\land q) \\lor r$.',
+  },
+  {
+    id: 'fc-u2-5',
+    unidadId: 'unidad-2',
+    categoria: 'Condicional',
+    frente: '¿Cuándo es **falsa** la proposición condicional $p \\to q$?',
+    reverso: 'Únicamente cuando el antecedente (hipótesis) $p$ es **verdadero** y el consecuente (conclusión) $q$ es **falso** ($V \\to F \\equiv F$). En los otros $3$ casos es verdadera.',
+  },
+  {
+    id: 'fc-u2-6',
+    unidadId: 'unidad-2',
+    categoria: 'Formas verbales',
+    frente: '¿Cómo se formalizan «$p$ sólo si $q$», «$q$ es condición necesaria para $p$» y «$p$ es condición suficiente para $q$»?',
+    reverso: 'Las tres formas verbales se representan simbólicamente exactamente igual: $p \\to q$.',
+  },
+  {
+    id: 'fc-u2-7',
+    unidadId: 'unidad-2',
+    categoria: 'Recíproca',
+    frente: '¿Qué es la **recíproca** de $p \\to q$ y es lógicamente equivalente a la original?',
+    reverso: 'Es $q \\to p$. **No** es lógicamente equivalente a $p \\to q$: una puede ser verdadera mientras la otra es falsa.',
+  },
+  {
+    id: 'fc-u2-8',
+    unidadId: 'unidad-2',
+    categoria: 'Bicondicional',
+    frente: '¿Cuándo es verdadera la proposición bicondicional $p \\leftrightarrow q$ («$p$ si y sólo si $q$»)?',
+    reverso: 'Cuando $p$ y $q$ tienen exactamente el **mismo** valor de verdad (ambas $V$ o ambas $F$).',
+  },
+  {
+    id: 'fc-u2-9',
+    unidadId: 'unidad-2',
+    categoria: 'Equivalencia lógica',
+    frente: '¿Cuándo decimos que $P \\equiv Q$ y cuál es la negación equivalente de $p \\to q$?',
+    reverso: '$P \\equiv Q$ si toman los mismos valores de verdad para todas las asignaciones de sus variables. Además, $\\neg(p \\to q) \\equiv p \\land \\neg q$.',
+  },
+  {
+    id: 'fc-u2-10',
+    unidadId: 'unidad-2',
+    categoria: 'De Morgan (Lógica)',
+    frente: 'Enuncia las dos **Leyes de De Morgan para la Lógica**',
+    reverso: '$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ y $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$.',
+  },
+  {
+    id: 'fc-u2-11',
+    unidadId: 'unidad-2',
+    categoria: 'Contrapositiva',
+    frente: '¿Qué es la **contrapositiva** (o transposición) de $p \\to q$?',
+    reverso: 'Es $\\neg q \\to \\neg p$, y por teorema es siempre lógicamente equivalente a la original: $p \\to q \\equiv \\neg q \\to \\neg p$.',
+  },
+  {
+    id: 'fc-u2-12',
+    unidadId: 'unidad-2',
+    categoria: 'Predicados',
+    frente: '¿Qué es una **función proposicional** (predicado) $P(x)$ y qué es su **dominio de discurso** $D$?',
+    reverso: 'Es un enunciado con variable $x$ tal que para cada $x \\in D$, $P(x)$ se convierte en una proposición. El conjunto $D$ es el dominio de discurso.',
+  },
+  {
+    id: 'fc-u2-13',
+    unidadId: 'unidad-2',
+    categoria: 'Cuantificadores',
+    frente: '¿Cómo se demuestra o refuta $\\forall x P(x)$ frente a $\\exists x P(x)$?',
+    reverso: '$\\forall x P(x)$ es falsa si basta **un contraejemplo** que incumpla $P(x)$. $\\exists x P(x)$ es verdadera si basta **un testigo** que cumpla $P(x)$.',
+  },
+  {
+    id: 'fc-u2-14',
+    unidadId: 'unidad-2',
+    categoria: 'De Morgan Generalizadas',
+    frente: 'Enuncia las **Leyes de De Morgan Generalizadas** para cuantificadores',
+    reverso: '$\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)$ y $\\neg(\\exists x P(x)) \\equiv \\forall x \\neg P(x)$.',
+  },
+  {
+    id: 'fc-u2-15',
+    unidadId: 'unidad-2',
+    categoria: 'Cuantificadores anidados',
+    frente: 'Diferencia clave entre $\\forall x \\exists y\\; P(x, y)$ y $\\exists x \\forall y\\; P(x, y)$',
+    reverso: 'En $\\forall x \\exists y\\; P(x, y)$ la elección de $y$ puede **depender de $x$**. En $\\exists x \\forall y\\; P(x, y)$ un único $x$ **fijo** debe servir para todo $y$.',
+  },
+];
+
+const ALL_FLASHCARDS: FlashcardItem[] = [...FLASHCARDS_U1, ...FLASHCARDS_U2];
+
 interface ParEmparejar {
   id: string;
   izquierda: string;
   derecha: string;
 }
+
+type ModoEmparejar = 'leyes' | 'analogias' | 'conectivas_u2' | 'equivalencias_u2';
 
 const PARES_LEYES: ParEmparejar[] = [
   { id: 'ley-1', izquierda: '1. Leyes asociativas', derecha: '$(A \\cup B) \\cup C = A \\cup (B \\cup C)$' },
@@ -199,18 +312,68 @@ const PARES_ANALOGIAS: ParEmparejar[] = [
   },
 ];
 
+const PARES_CONECTIVAS_U2: ParEmparejar[] = [
+  { id: 'c2-1', izquierda: 'Conjunción ($p \\land q$)', derecha: 'Sólo es verdadera cuando $p$ y $q$ son ambas verdaderas.' },
+  { id: 'c2-2', izquierda: 'Disyunción ($p \\lor q$)', derecha: 'O inclusivo: sólo es falsa cuando $p$ y $q$ son ambas falsas.' },
+  { id: 'c2-3', izquierda: 'Condicional ($p \\to q$)', derecha: 'Sólo es falsa cuando el antecedente es $V$ y el consecuente es $F$.' },
+  { id: 'c2-4', izquierda: 'Bicondicional ($p \\leftrightarrow q$)', derecha: 'Verdadera únicamente cuando $p$ y $q$ tienen el mismo valor de verdad.' },
+  { id: 'c2-5', izquierda: 'Recíproca ($q \\to p$)', derecha: 'Invierte antecedente y consecuente; no equivale a $p \\to q$.' },
+  { id: 'c2-6', izquierda: 'Contrapositiva ($\\neg q \\to \\neg p$)', derecha: 'Invierte y niega ambos términos; siempre equivale a $p \\to q$.' },
+];
+
+const PARES_EQUIVALENCIAS_U2: ParEmparejar[] = [
+  { id: 'e2-1', izquierda: 'De Morgan (conjunción)', derecha: '$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$' },
+  { id: 'e2-2', izquierda: 'De Morgan (disyunción)', derecha: '$\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$' },
+  { id: 'e2-3', izquierda: 'Negación del condicional', derecha: '$\\neg(p \\to q) \\equiv p \\land \\neg q$' },
+  { id: 'e2-4', izquierda: 'Transposición / Contrapositiva', derecha: '$p \\to q \\equiv \\neg q \\to \\neg p$' },
+  { id: 'e2-5', izquierda: 'De Morgan generalizada ($\\forall$)', derecha: '$\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)$' },
+  { id: 'e2-6', izquierda: 'De Morgan generalizada ($\\exists$)', derecha: '$\\neg(\\exists x P(x)) \\equiv \\forall x \\neg P(x)$' },
+];
+
+const TABLEROS_EMPAREJAR: Array<{
+  id: ModoEmparejar;
+  unidadId: string;
+  label: string;
+  pares: ParEmparejar[];
+}> = [
+  { id: 'leyes', unidadId: 'unidad-1', label: 'U1 · 8 Leyes de conjuntos', pares: PARES_LEYES },
+  { id: 'analogias', unidadId: 'unidad-1', label: 'U1 · Funciones ↔ Analogías', pares: PARES_ANALOGIAS },
+  { id: 'conectivas_u2', unidadId: 'unidad-2', label: 'U2 · Conectivas lógicas', pares: PARES_CONECTIVAS_U2 },
+  { id: 'equivalencias_u2', unidadId: 'unidad-2', label: 'U2 · Equivalencias y cuantificadores', pares: PARES_EQUIVALENCIAS_U2 },
+];
+
+interface DemoConMeta {
+  unidadNumero: number;
+  ejercicioNumero: number;
+  apartado: ApartadoEjercicio;
+}
+
 export const JuegosView: React.FC<JuegosViewProps> = ({
   progreso,
   onActualizarProgreso,
   onRegistrarRespuestaPool,
 }) => {
-  const [unidadesActivas, setUnidadesActivas] = useState<string[]>(['unidad-1']);
+  const [unidadesActivas, setUnidadesActivas] = useState<string[]>(() =>
+    obtenerUnidadesDisponibles()
+  );
   const [juegoActivo, setJuegoActivo] = useState<SubJuego>('flashcards');
 
   // --- Estado Flashcards ---
-  const [cards, setCards] = useState<FlashcardItem[]>(FLASHCARDS_U1);
+  const flashcardsBase = useMemo(
+    () => ALL_FLASHCARDS.filter((f) => unidadesActivas.includes(f.unidadId)),
+    [unidadesActivas]
+  );
+  const [cards, setCards] = useState<FlashcardItem[]>(() =>
+    ALL_FLASHCARDS.filter((f) => obtenerUnidadesDisponibles().includes(f.unidadId))
+  );
   const [cardIdx, setCardIdx] = useState(0);
   const [volteada, setVolteada] = useState(false);
+
+  useEffect(() => {
+    setCards(flashcardsBase);
+    setCardIdx(0);
+    setVolteada(false);
+  }, [flashcardsBase]);
 
   // --- Estado Racha V/F ---
   const preguntasVF = useMemo(
@@ -227,33 +390,87 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
     correcta: boolean;
   } | null>(null);
 
+  useEffect(() => {
+    setOrdenVF(barajarArray(preguntasVF.map((p) => p.id)));
+    setVfIdx(0);
+    setVfFeedback(null);
+  }, [preguntasVF]);
+
   // --- Estado Emparejar ---
-  const [modoEmparejar, setModoEmparejar] = useState<'leyes' | 'analogias'>('leyes');
-  const paresBase = modoEmparejar === 'leyes' ? PARES_LEYES : PARES_ANALOGIAS;
+  const tablerosDisponibles = useMemo(
+    () => TABLEROS_EMPAREJAR.filter((t) => unidadesActivas.includes(t.unidadId)),
+    [unidadesActivas]
+  );
+  const [modoEmparejar, setModoEmparejar] = useState<ModoEmparejar>('leyes');
+  const tableroActual =
+    tablerosDisponibles.find((t) => t.id === modoEmparejar) ?? tablerosDisponibles[0] ?? TABLEROS_EMPAREJAR[0];
+  const paresBase = tableroActual.pares;
+
   const [derechaBarajada, setDerechaBarajada] = useState<ParEmparejar[]>(() =>
-    barajarArray(PARES_LEYES)
+    barajarArray(tableroActual.pares)
   );
   const [selIzq, setSelIzq] = useState<string | null>(null);
   const [emparejados, setEmparejados] = useState<string[]>([]);
   const [errorEmparejar, setErrorEmparejar] = useState<string | null>(null);
   const [intentosEmparejar, setIntentosEmparejar] = useState(0);
 
+  useEffect(() => {
+    if (!tablerosDisponibles.some((t) => t.id === modoEmparejar) && tablerosDisponibles[0]) {
+      const primero = tablerosDisponibles[0];
+      setModoEmparejar(primero.id);
+      setDerechaBarajada(barajarArray(primero.pares));
+      setSelIzq(null);
+      setEmparejados([]);
+      setErrorEmparejar(null);
+      setIntentosEmparejar(0);
+    }
+  }, [tablerosDisponibles, modoEmparejar]);
+
   // --- Estado Constructor de Demostraciones ---
-  const demostraciones = useMemo(() => {
-    const ejercicios = obtenerTodosLosEjercicios(unidadesActivas);
-    return ejercicios
-      .flatMap((ej) => ej.apartados)
-      .filter((ap) => Boolean(ap.pasosDemostracion));
+  const demostraciones = useMemo<DemoConMeta[]>(() => {
+    return TEMARIO.unidades
+      .filter((u) => u.disponible && unidadesActivas.includes(u.id))
+      .flatMap((u) => {
+        const ejs = EJERCICIOS_POR_UNIDAD[u.id]?.ejercicios ?? [];
+        return ejs.flatMap((ej) =>
+          ej.apartados
+            .filter((ap) => Boolean(ap.pasosDemostracion))
+            .map((apartado) => ({
+              unidadNumero: u.numero,
+              ejercicioNumero: ej.numero,
+              apartado,
+            }))
+        );
+      });
   }, [unidadesActivas]);
 
-  const [demoId, setDemoId] = useState<string>(() => demostraciones[1]?.id ?? demostraciones[0]?.id ?? '');
-  const demoActual = demostraciones.find((d) => d.id === demoId) ?? demostraciones[0];
+  const [demoId, setDemoId] = useState<string>(
+    () => demostraciones[0]?.apartado.id ?? ''
+  );
+  const demoActual =
+    demostraciones.find((d) => d.apartado.id === demoId) ?? demostraciones[0];
 
   const [pasosDisponibles, setPasosDisponibles] = useState<string[]>(() =>
-    demoActual?.pasosDemostracion ? barajarArray(demoActual.pasosDemostracion.pasosOrdenados) : []
+    demoActual?.apartado.pasosDemostracion
+      ? barajarArray(demoActual.apartado.pasosDemostracion.pasosOrdenados)
+      : []
   );
   const [pasosConstruidos, setPasosConstruidos] = useState<string[]>([]);
   const [resultadoDemo, setResultadoDemo] = useState<'correcto' | 'incorrecto' | null>(null);
+
+  useEffect(() => {
+    if (!demostraciones.some((d) => d.apartado.id === demoId) && demostraciones[0]) {
+      const primero = demostraciones[0];
+      setDemoId(primero.apartado.id);
+      setPasosDisponibles(
+        primero.apartado.pasosDemostracion
+          ? barajarArray(primero.apartado.pasosDemostracion.pasosOrdenados)
+          : []
+      );
+      setPasosConstruidos([]);
+      setResultadoDemo(null);
+    }
+  }, [demostraciones, demoId]);
 
   // --- Handlers ---
   const toggleUnidad = (id: string) => {
@@ -265,9 +482,10 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
     });
   };
 
-  const cambiarModoEmparejar = (nuevo: 'leyes' | 'analogias') => {
-    setModoEmparejar(nuevo);
-    setDerechaBarajada(barajarArray(nuevo === 'leyes' ? PARES_LEYES : PARES_ANALOGIAS));
+  const cambiarModoEmparejar = (nuevo: ModoEmparejar) => {
+    const tab = TABLEROS_EMPAREJAR.find((t) => t.id === nuevo) ?? TABLEROS_EMPAREJAR[0];
+    setModoEmparejar(tab.id);
+    setDerechaBarajada(barajarArray(tab.pares));
     setSelIzq(null);
     setEmparejados([]);
     setErrorEmparejar(null);
@@ -295,9 +513,9 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
 
   const seleccionarDemo = (id: string) => {
     setDemoId(id);
-    const d = demostraciones.find((x) => x.id === id);
+    const d = demostraciones.find((x) => x.apartado.id === id);
     setPasosDisponibles(
-      d?.pasosDemostracion ? barajarArray(d.pasosDemostracion.pasosOrdenados) : []
+      d?.apartado.pasosDemostracion ? barajarArray(d.apartado.pasosDemostracion.pasosOrdenados) : []
     );
     setPasosConstruidos([]);
     setResultadoDemo(null);
@@ -313,8 +531,8 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
   };
 
   const comprobarDemo = () => {
-    if (!demoActual?.pasosDemostracion) return;
-    const esperados = demoActual.pasosDemostracion.pasosOrdenados;
+    if (!demoActual?.apartado.pasosDemostracion) return;
+    const esperados = demoActual.apartado.pasosDemostracion.pasosOrdenados;
     const ok =
       pasosConstruidos.length === esperados.length &&
       pasosConstruidos.every((p, idx) => p === esperados[idx]);
@@ -323,7 +541,7 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
       onActualizarProgreso((prev) => ({
         ...prev,
         demostracionesCompletadas: Array.from(
-          new Set([...prev.demostracionesCompletadas, demoActual.id])
+          new Set([...prev.demostracionesCompletadas, demoActual.apartado.id])
         ),
       }));
     }
@@ -375,7 +593,9 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
           <span className="tabular-nums">Mejor racha V/F: {progreso.mejorRachaVF}</span>
           <span aria-hidden="true">·</span>
           <span className="tabular-nums">
-            Demostraciones completadas: {progreso.demostracionesCompletadas.length}/{demostraciones.length}
+            Demostraciones completadas:{' '}
+            {demostraciones.filter((d) => progreso.demostracionesCompletadas.includes(d.apartado.id)).length}
+            /{demostraciones.length}
           </span>
         </div>
 
@@ -445,7 +665,7 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
             <button
               type="button"
               onClick={() => {
-                setCards(barajarArray(FLASHCARDS_U1));
+                setCards(barajarArray(flashcardsBase));
                 setCardIdx(0);
                 setVolteada(false);
               }}
@@ -629,29 +849,21 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
       {juegoActivo === 'emparejar' && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg">
-              <button
-                type="button"
-                onClick={() => cambiarModoEmparejar('leyes')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                  modoEmparejar === 'leyes'
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                8 Leyes de conjuntos ↔ Fórmulas
-              </button>
-              <button
-                type="button"
-                onClick={() => cambiarModoEmparejar('analogias')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                  modoEmparejar === 'analogias'
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                Tipos de función ↔ Analogías
-              </button>
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg">
+              {tablerosDisponibles.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => cambiarModoEmparejar(tab.id)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    tableroActual.id === tab.id
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
             <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
@@ -717,7 +929,9 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium">{p.izquierda}</span>
+                      <span className="font-medium">
+                        <MathText text={p.izquierda} disableGlossaryRefs />
+                      </span>
                       {hecho && <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />}
                     </div>
                   </button>
@@ -754,25 +968,28 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
         </div>
       )}
 
-      {/* ================= 4. CONSTRUCTOR DE DEMOSTRACIONES (EJ. 10) ================= */}
-      {juegoActivo === 'demostraciones' && demoActual?.pasosDemostracion && (
+      {/* ================= 4. CONSTRUCTOR DE DEMOSTRACIONES ================= */}
+      {juegoActivo === 'demostraciones' && demoActual?.apartado.pasosDemostracion && (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-1.5">
             {demostraciones.map((d) => {
-              const completada = progreso.demostracionesCompletadas.includes(d.id);
-              const activa = d.id === demoActual.id;
+              const completada = progreso.demostracionesCompletadas.includes(d.apartado.id);
+              const activa = d.apartado.id === demoActual.apartado.id;
               return (
                 <button
-                  key={d.id}
+                  key={d.apartado.id}
                   type="button"
-                  onClick={() => seleccionarDemo(d.id)}
+                  onClick={() => seleccionarDemo(d.apartado.id)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
                     activa
                       ? 'border-slate-900 bg-slate-900 text-white dark:border-sky-600 dark:bg-sky-600'
                       : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                   }`}
                 >
-                  <span>Ej. 10{d.letra}</span>
+                  <span>
+                    U{d.unidadNumero} · Ej. {d.ejercicioNumero}
+                    {d.apartado.letra}
+                  </span>
                   {completada && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
                 </button>
               );
@@ -782,13 +999,14 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 md:p-6 space-y-5">
             <div className="space-y-1">
               <div className="text-xs text-slate-500 dark:text-slate-400">
-                {demoActual.pasosDemostracion.tipo === 'demostracion'
+                {demoActual.apartado.pasosDemostracion.tipo === 'demostracion'
                   ? 'Demostración formal'
                   : 'Refutación por contraejemplo'}{' '}
-                · Ejercicio 10{demoActual.letra}
+                · Unidad {demoActual.unidadNumero} · Ejercicio {demoActual.ejercicioNumero}
+                {demoActual.apartado.letra}
               </div>
               <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                <MathText text={demoActual.pasosDemostracion.titulo} />
+                <MathText text={demoActual.apartado.pasosDemostracion.titulo} />
               </h3>
             </div>
 
@@ -825,11 +1043,11 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Tu orden lógico ({pasosConstruidos.length}/
-                    {demoActual.pasosDemostracion.pasosOrdenados.length})
+                    {demoActual.apartado.pasosDemostracion.pasosOrdenados.length})
                   </p>
                   <button
                     type="button"
-                    onClick={() => seleccionarDemo(demoActual.id)}
+                    onClick={() => seleccionarDemo(demoActual.apartado.id)}
                     className="text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer"
                   >
                     Reiniciar pasos
@@ -845,7 +1063,7 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
                     {pasosConstruidos.map((paso, idx) => {
                       const pasoCorrecto =
                         resultadoDemo &&
-                        demoActual.pasosDemostracion!.pasosOrdenados[idx] === paso;
+                        demoActual.apartado.pasosDemostracion!.pasosOrdenados[idx] === paso;
                       return (
                         <div
                           key={idx}

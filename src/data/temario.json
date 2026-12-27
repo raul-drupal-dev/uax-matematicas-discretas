@@ -25,10 +25,12 @@
     {
       "id": "unidad-2",
       "numero": 2,
-      "titulo": "Unidad 2",
-      "subtitulo": "Pendiente de material oficial de clase",
-      "disponible": false,
-      "estado": "Pendiente de material"
+      "titulo": "Unidad 2: Lógica",
+      "subtitulo": "Proposiciones, tablas de verdad, condicionales, equivalencias, De Morgan, predicados y cuantificadores anidados",
+      "disponible": true,
+      "estado": "Disponible",
+      "totalDiapositivas": 24,
+      "totalEjercicios": 14
     },
     {
       "id": "unidad-3",

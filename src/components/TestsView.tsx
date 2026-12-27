@@ -11,8 +11,9 @@ import {
 } from 'lucide-react';
 import {
   TEMARIO,
+  EJERCICIOS_POR_UNIDAD,
   obtenerTodasLasPreguntas,
-  obtenerTodosLosEjercicios,
+  obtenerUnidadesDisponibles,
 } from '../data';
 import {
   DificultadPregunta,
@@ -21,6 +22,7 @@ import {
   ProgresoUsuario,
 } from '../types';
 import { MathText } from './MathText';
+import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
 
 type ModoTests = 'personalizado' | 'simulacro';
 
@@ -82,7 +84,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
   const [modo, setModo] = useState<ModoTests>('personalizado');
 
   // --- Configuración Test Personalizado ---
-  const [unidadesSel, setUnidadesSel] = useState<string[]>(['unidad-1']);
+  const [unidadesSel, setUnidadesSel] = useState<string[]>(() => obtenerUnidadesDisponibles());
   const [dificultad, setDificultad] = useState<'todas' | DificultadPregunta>('todas');
   const [cantidad, setCantidad] = useState<'5' | '10' | '20' | 'todas'>('10');
   const [soloFalladas, setSoloFalladas] = useState(false);
@@ -98,7 +100,9 @@ export const TestsView: React.FC<TestsViewProps> = ({
   // --- Simulacro Oficial 12+4 ---
   const [timerSimulacroActivo, setTimerSimulacroActivo] = useState(false); // Desactivado por defecto
   const [simPreguntas, setSimPreguntas] = useState<PreguntaPool[] | null>(null);
-  const [simEjercicios, setSimEjercicios] = useState<EjercicioClase[]>([]);
+  const [simEjercicios, setSimEjercicios] = useState<
+    Array<EjercicioClase & { unidadNumero: number }>
+  >([]);
   const [simRespuestas, setSimRespuestas] = useState<Record<string, string | boolean>>({});
   const [simAutoEval, setSimAutoEval] = useState<Record<string, 'bien' | 'repasar'>>({});
   const [simSolucionesVisibles, setSimSolucionesVisibles] = useState<Record<string, boolean>>({});
@@ -172,7 +176,16 @@ export const TestsView: React.FC<TestsViewProps> = ({
     });
     const docePreguntas = barajar(seleccionTest).slice(0, TEMARIO.configExamen.preguntasTest);
 
-    const todosEjs = barajar(obtenerTodosLosEjercicios(disponibles));
+    const todosEjs = barajar(
+      TEMARIO.unidades
+        .filter((u) => u.disponible)
+        .flatMap((u) =>
+          (EJERCICIOS_POR_UNIDAD[u.id]?.ejercicios ?? []).map((ej) => ({
+            ...ej,
+            unidadNumero: u.numero,
+          }))
+        )
+    );
     const cuatroEjercicios = todosEjs.slice(0, TEMARIO.configExamen.ejerciciosPracticos);
 
     setSimPreguntas(docePreguntas);
@@ -774,7 +787,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                           <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">
-                            Ejercicio práctico {idx + 1} (Clase Ej. {ej.numero})
+                            Ejercicio práctico {idx + 1} (Unidad {ej.unidadNumero} · Ej. {ej.numero})
                           </span>
                           <span className="tabular-nums">
                             {ej.apartados.length}{' '}
@@ -789,6 +802,8 @@ export const TestsView: React.FC<TestsViewProps> = ({
                         <div className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
                           <MathText text={ej.enunciadoGeneral} block />
                         </div>
+
+                        {ej.datosEnunciado && <DatosEnunciadoPanel datos={ej.datosEnunciado} />}
 
                         <ul className="space-y-1.5 text-sm text-slate-800 dark:text-slate-200 pl-4 list-disc">
                           {ej.apartados.map((ap) => (
@@ -894,6 +909,42 @@ export const TestsView: React.FC<TestsViewProps> = ({
                                     </li>
                                   ))}
                                 </ol>
+                                {ap.tablaSolucion && (
+                                  <div className="overflow-x-auto pt-1.5">
+                                    <table className="w-auto min-w-[260px] text-center border-collapse text-xs border border-slate-200 dark:border-slate-700">
+                                      <thead>
+                                        <tr className="bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+                                          {ap.tablaSolucion.encabezados.map((h, hIdx) => (
+                                            <th
+                                              key={hIdx}
+                                              className="py-1.5 px-2.5 font-semibold text-slate-900 dark:text-slate-100 border-r last:border-r-0 border-slate-200 dark:border-slate-700 whitespace-nowrap"
+                                            >
+                                              <MathText text={h} disableGlossaryRefs />
+                                            </th>
+                                          ))}
+                                        </tr>
+                                      </thead>
+                                      <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                                        {ap.tablaSolucion.filas.map((fila, fIdx) => (
+                                          <tr key={fIdx} className="bg-white dark:bg-slate-900/60">
+                                            {fila.map((celda, cIdx) => (
+                                              <td
+                                                key={cIdx}
+                                                className={`py-1 px-2.5 border-r last:border-r-0 border-slate-200 dark:border-slate-800 ${
+                                                  cIdx === fila.length - 1
+                                                    ? 'font-bold text-emerald-800 dark:text-emerald-300'
+                                                    : 'text-slate-700 dark:text-slate-300'
+                                                }`}
+                                              >
+                                                {celda}
+                                              </td>
+                                            ))}
+                                          </tr>
+                                        ))}
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                )}
                               </div>
                             ))}
                           </div>

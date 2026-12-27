@@ -12,10 +12,16 @@ import {
   ChevronDown,
   ChevronUp,
   ClipboardCheck,
+  SkipForward,
+  FastForward,
+  Delete,
+  Eraser,
 } from 'lucide-react';
 import { ApartadoEjercicio, EjercicioClase, ProgresoUsuario } from '../types';
 import { MathText } from './MathText';
-import { VennThreeSetsDiagram } from './SvgDiagrams';
+import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
+import { VennThreeSetsDiagram, VennExamDiagram } from './SvgDiagrams';
+import { InlineCalculator } from './InlineCalculator';
 import {
   RespuestaExamenUsuario,
   ResultadoValidacion,
@@ -36,6 +42,7 @@ interface ItemExamen {
 
 interface EstadoCorreccionItem {
   corregido: boolean;
+  omitido?: boolean;
   solucionReveladaParaAuto?: boolean;
   correcto?: boolean;
   detalle?: string;
@@ -223,6 +230,62 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
     }
   };
 
+  const agregarTokenExpresion = (apartadoId: string, simbolo: string) => {
+    setRespuestas((prev) => {
+      const actual = prev[apartadoId] ?? {};
+      const nuevos = [...(actual.expresionTokens ?? []), simbolo];
+      return {
+        ...prev,
+        [apartadoId]: {
+          ...actual,
+          expresionTokens: nuevos,
+          expresionTexto: nuevos.join(''),
+        },
+      };
+    });
+  };
+
+  const quitarUltimoTokenExpresion = (apartadoId: string) => {
+    setRespuestas((prev) => {
+      const actual = prev[apartadoId] ?? {};
+      const actuales = actual.expresionTokens ?? [];
+      if (actuales.length === 0) return prev;
+      const nuevos = actuales.slice(0, -1);
+      return {
+        ...prev,
+        [apartadoId]: {
+          ...actual,
+          expresionTokens: nuevos,
+          expresionTexto: nuevos.join(''),
+        },
+      };
+    });
+  };
+
+  const quitarTokenExpresionEn = (apartadoId: string, idx: number) => {
+    setRespuestas((prev) => {
+      const actual = prev[apartadoId] ?? {};
+      const actuales = actual.expresionTokens ?? [];
+      if (idx < 0 || idx >= actuales.length) return prev;
+      const nuevos = actuales.filter((_, i) => i !== idx);
+      return {
+        ...prev,
+        [apartadoId]: {
+          ...actual,
+          expresionTokens: nuevos,
+          expresionTexto: nuevos.join(''),
+        },
+      };
+    });
+  };
+
+  const limpiarTokensExpresion = (apartadoId: string) => {
+    actualizarRespuesta(apartadoId, {
+      expresionTokens: [],
+      expresionTexto: '',
+    });
+  };
+
   const comprobarApartadoDeterminista = (item: ItemExamen) => {
     const ev = item.apartado.evaluacion;
     if (!ev || ev.tipo === 'autoevaluacion') return;
@@ -234,6 +297,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
       ...prev,
       [item.apartado.id]: {
         corregido: true,
+        omitido: false,
         correcto: res.correcto,
         detalle: res.detalle,
         autoevaluado: false,
@@ -257,6 +321,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
       [item.apartado.id]: {
         ...(prev[item.apartado.id] ?? {}),
         corregido: false,
+        omitido: false,
         solucionReveladaParaAuto: true,
         veredictoBooleanoCorrecto,
         autoevaluado: true,
@@ -270,6 +335,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
       [apartadoId]: {
         ...(prev[apartadoId] ?? {}),
         corregido: true,
+        omitido: false,
         solucionReveladaParaAuto: true,
         correcto,
         detalle: correcto
@@ -282,8 +348,10 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
     onRegistrarIntento(apartadoId, correcto, true);
   };
 
-  const finalizarYCorregirTodo = () => {
-    const nuevasCorrecciones: Record<string, EstadoCorreccionItem> = { ...correcciones };
+  const finalizarYCorregirTodo = (correccionesBase?: Record<string, EstadoCorreccionItem>) => {
+    const nuevasCorrecciones: Record<string, EstadoCorreccionItem> = {
+      ...(correccionesBase ?? correcciones),
+    };
 
     let aciertosAuto = 0;
     let fallosAuto = 0;
@@ -292,14 +360,18 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
     for (const item of items) {
       const id = item.apartado.id;
       const existente = nuevasCorrecciones[id];
-      if (existente?.corregido) {
+      const ev = item.apartado.evaluacion;
+      const resp = respuestas[id] ?? {};
+
+      if (existente?.omitido && (ev?.tipo === 'autoevaluacion' || !tieneRespuestaIngresada(resp, ev))) {
+        continue;
+      }
+
+      if (existente?.corregido && !existente.omitido) {
         if (existente.correcto) aciertosAuto++;
         else fallosAuto++;
         continue;
       }
-
-      const ev = item.apartado.evaluacion;
-      const resp = respuestas[id] ?? {};
 
       if (!ev || ev.tipo === 'autoevaluacion') {
         hayPendientesAutoeval = true;
@@ -309,6 +381,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
         }
         nuevasCorrecciones[id] = {
           corregido: false,
+          omitido: false,
           solucionReveladaParaAuto: true,
           veredictoBooleanoCorrecto,
           autoevaluado: true,
@@ -317,6 +390,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
         const res = validarRespuestaApartado(resp, ev);
         nuevasCorrecciones[id] = {
           corregido: true,
+          omitido: false,
           correcto: res.correcto,
           detalle: res.detalle,
           autoevaluado: false,
@@ -329,8 +403,9 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
 
     setCorrecciones(nuevasCorrecciones);
 
-    if (!hayPendientesAutoeval && !sesionGuardada) {
-      onGuardarSesion(aciertosAuto, fallosAuto, items.length, unidadLabel);
+    const evaluados = aciertosAuto + fallosAuto;
+    if (!hayPendientesAutoeval && !sesionGuardada && evaluados > 0) {
+      onGuardarSesion(aciertosAuto, fallosAuto, evaluados, unidadLabel);
       setSesionGuardada(true);
     }
 
@@ -344,6 +419,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
       [apartadoId]: {
         ...(correcciones[apartadoId] ?? {}),
         corregido: true,
+        omitido: false,
         solucionReveladaParaAuto: true,
         correcto,
         detalle: correcto
@@ -357,10 +433,14 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
 
     const todosCorregidos = items.every((it) => siguiente[it.apartado.id]?.corregido);
     if (todosCorregidos && !sesionGuardada) {
-      const ac = items.filter((it) => siguiente[it.apartado.id]?.correcto).length;
-      const fa = items.length - ac;
-      onGuardarSesion(ac, fa, items.length, unidadLabel);
-      setSesionGuardada(true);
+      const ac = items.filter((it) => siguiente[it.apartado.id]?.correcto === true).length;
+      const fa = items.filter(
+        (it) => siguiente[it.apartado.id]?.correcto === false && !siguiente[it.apartado.id]?.omitido
+      ).length;
+      if (ac + fa > 0) {
+        onGuardarSesion(ac, fa, ac + fa, unidadLabel);
+        setSesionGuardada(true);
+      }
     }
   };
 
@@ -590,9 +670,17 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
   if (fase === 'resumen') {
     const pendientesAuto = items.filter((it) => !correcciones[it.apartado.id]?.corregido);
     const aciertos = items.filter((it) => correcciones[it.apartado.id]?.correcto === true).length;
-    const fallos = items.filter((it) => correcciones[it.apartado.id]?.correcto === false).length;
-    const itemsFallados = items.filter((it) => correcciones[it.apartado.id]?.correcto === false);
-    const porcentaje = items.length > 0 ? Math.round((aciertos / items.length) * 100) : 0;
+    const fallos = items.filter(
+      (it) =>
+        correcciones[it.apartado.id]?.correcto === false && !correcciones[it.apartado.id]?.omitido
+    ).length;
+    const itemsFallados = items.filter(
+      (it) =>
+        correcciones[it.apartado.id]?.correcto === false && !correcciones[it.apartado.id]?.omitido
+    );
+    const itemsSaltados = items.filter((it) => correcciones[it.apartado.id]?.omitido === true);
+    const evaluados = aciertos + fallos;
+    const porcentaje = evaluados > 0 ? Math.round((aciertos / evaluados) * 100) : 0;
 
     return (
       <div className="space-y-6">
@@ -605,7 +693,9 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
               <h2 className="font-serif text-2xl font-semibold text-slate-900 dark:text-slate-50">
                 {pendientesAuto.length > 0
                   ? `Faltan ${pendientesAuto.length} demostraciones por autocorregir`
-                  : `Resultado final: ${aciertos} de ${items.length} (${porcentaje}%)`}
+                  : evaluados === 0
+                    ? `Sesión finalizada (${itemsSaltados.length} saltados)`
+                    : `Resultado final: ${aciertos} de ${evaluados} (${porcentaje}%)`}
               </h2>
             </div>
 
@@ -617,7 +707,17 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                   className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-rose-600 text-white hover:bg-rose-500 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Repetir solo los fallados ({itemsFallados.length})</span>
+                  <span>Repetir fallados ({itemsFallados.length})</span>
+                </button>
+              )}
+              {itemsSaltados.length > 0 && pendientesAuto.length === 0 && (
+                <button
+                  type="button"
+                  onClick={() => iniciarExamen(itemsSaltados)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 dark:bg-sky-600 text-white hover:bg-slate-800 dark:hover:bg-sky-500 transition-colors cursor-pointer"
+                >
+                  <SkipForward className="w-3.5 h-3.5" />
+                  <span>Practicar saltados ({itemsSaltados.length})</span>
                 </button>
               )}
               <button
@@ -630,7 +730,11 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div
+            className={`grid gap-3 ${
+              itemsSaltados.length > 0 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'
+            }`}
+          >
             <div className="p-3.5 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/20">
               <p className="text-xs text-emerald-800 dark:text-emerald-400">Correctos</p>
               <p className="font-mono text-2xl font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums mt-0.5">
@@ -643,12 +747,20 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                 {fallos}
               </p>
             </div>
+            {itemsSaltados.length > 0 && (
+              <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50">
+                <p className="text-xs text-slate-500 dark:text-slate-400">Saltados</p>
+                <p className="font-mono text-2xl font-semibold text-slate-600 dark:text-slate-300 tabular-nums mt-0.5">
+                  {itemsSaltados.length}
+                </p>
+              </div>
+            )}
             <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50">
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {pendientesAuto.length > 0 ? 'Por autocorregir' : 'Precisión'}
               </p>
               <p className="font-mono text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
-                {pendientesAuto.length > 0 ? pendientesAuto.length : `${porcentaje}%`}
+                {pendientesAuto.length > 0 ? pendientesAuto.length : evaluados > 0 ? `${porcentaje}%` : '—'}
               </p>
             </div>
           </div>
@@ -668,12 +780,15 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
           {items.map((item, idx) => {
             const corr = correcciones[item.apartado.id];
             const pendiente = !corr?.corregido;
+            const omitido = Boolean(corr?.omitido);
             const abierto = Boolean(expandidosResumen[item.apartado.id]) || pendiente;
             const borderClass = pendiente
               ? 'border-amber-300 dark:border-amber-800'
-              : corr.correcto
-                ? 'border-emerald-300 dark:border-emerald-800/80'
-                : 'border-rose-300 dark:border-rose-800/80';
+              : omitido
+                ? 'border-slate-200 dark:border-slate-800'
+                : corr.correcto
+                  ? 'border-emerald-300 dark:border-emerald-800/80'
+                  : 'border-rose-300 dark:border-rose-800/80';
 
             return (
               <div
@@ -695,6 +810,11 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                       {pendiente ? (
                         <span className="font-medium text-amber-700 dark:text-amber-400">
                           Pendiente de autocorrección
+                        </span>
+                      ) : omitido ? (
+                        <span className="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400">
+                          <SkipForward className="w-3.5 h-3.5" />
+                          Saltado
                         </span>
                       ) : corr.correcto ? (
                         <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
@@ -746,6 +866,46 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                         </li>
                       ))}
                     </ol>
+                    {item.apartado.tablaSolucion && (
+                      <div className="overflow-x-auto pt-1">
+                        <table className="w-auto min-w-[280px] text-center border-collapse text-xs md:text-sm border border-slate-200 dark:border-slate-700">
+                          <thead>
+                            <tr className="bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+                              {item.apartado.tablaSolucion.encabezados.map((h, hIdx) => (
+                                <th
+                                  key={hIdx}
+                                  className={`py-2 px-3 font-semibold text-slate-900 dark:text-slate-100 border-r last:border-r-0 border-slate-200 dark:border-slate-700 whitespace-nowrap ${
+                                    hIdx === item.apartado.tablaSolucion!.encabezados.length - 1
+                                      ? 'bg-emerald-50/80 dark:bg-emerald-950/40'
+                                      : ''
+                                  }`}
+                                >
+                                  <MathText text={h} disableGlossaryRefs />
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                            {item.apartado.tablaSolucion.filas.map((fila, fIdx) => (
+                              <tr key={fIdx} className="bg-white dark:bg-slate-900/60">
+                                {fila.map((celda, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className={`py-1.5 px-3 border-r last:border-r-0 border-slate-200 dark:border-slate-800 ${
+                                      cIdx === fila.length - 1
+                                        ? 'font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-950/20'
+                                        : 'text-slate-700 dark:text-slate-300'
+                                    }`}
+                                  >
+                                    {celda}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
                     <div className="text-sm font-semibold text-emerald-800 dark:text-emerald-400">
                       Resultado final: <MathText text={item.apartado.resultadoFinal} />
                     </div>
@@ -805,14 +965,45 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
   const ev = apartado.evaluacion ?? { tipo: 'autoevaluacion' as const };
   const respActual = respuestas[apartado.id] ?? {};
   const corrActual = correcciones[apartado.id];
-  const bloqueado = Boolean(corrActual?.corregido);
+  const bloqueado = Boolean(corrActual?.corregido && !corrActual?.omitido);
   const esUltima = indiceActual === items.length - 1;
 
   const aciertosEnSesion = items.filter((it) => correcciones[it.apartado.id]?.correcto === true).length;
-  const fallosEnSesion = items.filter((it) => correcciones[it.apartado.id]?.correcto === false).length;
+  const fallosEnSesion = items.filter(
+    (it) =>
+      correcciones[it.apartado.id]?.correcto === false && !correcciones[it.apartado.id]?.omitido
+  ).length;
+  const omitidosEnSesion = items.filter((it) => correcciones[it.apartado.id]?.omitido === true).length;
   const respondidasAlFinal = items.filter((it) =>
     tieneRespuestaIngresada(respuestas[it.apartado.id], it.apartado.evaluacion)
   ).length;
+
+  const hayMasApartadosMismoEjercicio = items.some(
+    (it, idx) => idx > indiceActual && it.ejercicio.id === ejercicio.id
+  );
+  const siguienteOtroEjercicioIdx = items.findIndex(
+    (it, idx) => idx > indiceActual && it.ejercicio.id !== ejercicio.id
+  );
+  const restantesMismoEjercicio = items.filter(
+    (it, idx) => idx >= indiceActual && it.ejercicio.id === ejercicio.id
+  ).length;
+
+  const cerrarEnModoInstante = (mapaCorrecciones: Record<string, EstadoCorreccionItem>) => {
+    const todosCorregidos = items.every((it) => mapaCorrecciones[it.apartado.id]?.corregido);
+    if (todosCorregidos && !sesionGuardada) {
+      const ac = items.filter((it) => mapaCorrecciones[it.apartado.id]?.correcto === true).length;
+      const fa = items.filter(
+        (it) =>
+          mapaCorrecciones[it.apartado.id]?.correcto === false &&
+          !mapaCorrecciones[it.apartado.id]?.omitido
+      ).length;
+      if (ac + fa > 0) {
+        onGuardarSesion(ac, fa, ac + fa, unidadLabel);
+        setSesionGuardada(true);
+      }
+    }
+    setFase('resumen');
+  };
 
   const avanzarOSalirResumen = () => {
     if (!esUltima) {
@@ -823,15 +1014,57 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
       finalizarYCorregirTodo();
       return;
     }
-    // En modo al instante, guardar sesión si todos están corregidos y pasar al resumen
-    const todosCorregidos = items.every((it) => correcciones[it.apartado.id]?.corregido);
-    if (todosCorregidos && !sesionGuardada) {
-      const ac = items.filter((it) => correcciones[it.apartado.id]?.correcto).length;
-      const fa = items.length - ac;
-      onGuardarSesion(ac, fa, items.length, unidadLabel);
-      setSesionGuardada(true);
+    cerrarEnModoInstante(correcciones);
+  };
+
+  const saltarApartado = () => {
+    const nuevasCorrecciones: Record<string, EstadoCorreccionItem> = { ...correcciones };
+    const actualCorr = nuevasCorrecciones[apartado.id];
+    if (!actualCorr?.corregido || actualCorr.omitido) {
+      nuevasCorrecciones[apartado.id] = {
+        corregido: true,
+        omitido: true,
+        detalle: 'Apartado saltado (no contabilizado en el histórico).',
+      };
     }
-    setFase('resumen');
+    setCorrecciones(nuevasCorrecciones);
+
+    if (!esUltima) {
+      setIndiceActual((i) => i + 1);
+      return;
+    }
+    if (flujo === 'al_final') {
+      finalizarYCorregirTodo(nuevasCorrecciones);
+      return;
+    }
+    cerrarEnModoInstante(nuevasCorrecciones);
+  };
+
+  const saltarEjercicio = () => {
+    const nuevasCorrecciones: Record<string, EstadoCorreccionItem> = { ...correcciones };
+    items.forEach((it, idx) => {
+      if (idx >= indiceActual && it.ejercicio.id === ejercicio.id) {
+        const c = nuevasCorrecciones[it.apartado.id];
+        if (!c?.corregido || c.omitido) {
+          nuevasCorrecciones[it.apartado.id] = {
+            corregido: true,
+            omitido: true,
+            detalle: `Ejercicio ${ejercicio.numero} saltado (no contabilizado en el histórico).`,
+          };
+        }
+      }
+    });
+    setCorrecciones(nuevasCorrecciones);
+
+    if (siguienteOtroEjercicioIdx !== -1) {
+      setIndiceActual(siguienteOtroEjercicioIdx);
+      return;
+    }
+    if (flujo === 'al_final') {
+      finalizarYCorregirTodo(nuevasCorrecciones);
+      return;
+    }
+    cerrarEnModoInstante(nuevasCorrecciones);
   };
 
   return (
@@ -859,10 +1092,20 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                 <span className="text-rose-700 dark:text-rose-400 font-semibold">
                   {fallosEnSesion} mal
                 </span>
+                {omitidosEnSesion > 0 && (
+                  <>
+                    {' '}
+                    ·{' '}
+                    <span className="text-slate-500 dark:text-slate-400">
+                      {omitidosEnSesion} {omitidosEnSesion === 1 ? 'saltado' : 'saltados'}
+                    </span>
+                  </>
+                )}
               </span>
             ) : (
               <span className="font-mono text-slate-500 dark:text-slate-400 tabular-nums">
                 {respondidasAlFinal}/{items.length} respondidos
+                {omitidosEnSesion > 0 && ` · ${omitidosEnSesion} saltados`}
               </span>
             )}
 
@@ -909,13 +1152,29 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
           <div className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             <MathText text={ejercicio.enunciadoGeneral} block />
           </div>
+
+          {ejercicio.datosEnunciado && <DatosEnunciadoPanel datos={ejercicio.datosEnunciado} />}
+
+          {ejercicio.diagramaVennId && (
+            <div className="pt-2">
+              <VennExamDiagram preset={ejercicio.diagramaVennId} />
+            </div>
+          )}
         </div>
 
-        {/* Pregunta del apartado y zona de respuesta */}
+        {/* Pregunta del apartado y zona de respuesta (+ calculadora lateral en ejercicios numéricos) */}
         <div className="p-5 md:p-6 space-y-5">
-          <div className="text-base md:text-lg font-medium text-slate-950 dark:text-slate-50 leading-relaxed">
-            <MathText text={apartado.enunciado} />
-          </div>
+          <div
+            className={
+              ev.tipo === 'numero' || ev.tipo === 'numeros_multiples'
+                ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_272px] gap-6 items-start'
+                : ''
+            }
+          >
+            <div className="space-y-5">
+              <div className="text-base md:text-lg font-medium text-slate-950 dark:text-slate-50 leading-relaxed">
+                <MathText text={apartado.enunciado} />
+              </div>
 
           {/* === INPUT: BOOLEANO (V/F o Sí/No) === */}
           {ev.tipo === 'booleano' && (
@@ -1131,48 +1390,320 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
             </div>
           )}
 
-          {/* === INPUT: EXPRESIÓN SIMBÓLICA CORTA (Ej. 7) === */}
-          {ev.tipo === 'expresion' && (
-            <div className="space-y-3">
-              {ev.simbolosExpresion && !bloqueado && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs text-slate-500 dark:text-slate-400 mr-1">Símbolos:</span>
-                  {ev.simbolosExpresion.map((sim) => (
-                    <button
-                      key={sim}
-                      type="button"
-                      onClick={() => insertarSimboloEnCampo(apartado.id, 'expresionTexto', sim)}
-                      className="min-w-8 px-2.5 py-1 text-sm font-mono rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
-                    >
-                      {sim}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <input
-                ref={(el) => {
-                  inputRef.current = el;
-                }}
-                type="text"
-                disabled={bloqueado}
-                value={respActual.expresionTexto ?? ''}
-                onChange={(e) =>
-                  actualizarRespuesta(apartado.id, { expresionTexto: e.target.value })
-                }
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && flujo === 'instante' && !bloqueado) {
-                    if (tieneRespuestaIngresada(respActual, ev)) {
-                      comprobarApartadoDeterminista(itemActual);
-                    }
-                  }
-                }}
-                placeholder={ev.placeholder ?? 'Escribe la relación entre los conjuntos'}
-                className="w-full max-w-md px-3.5 py-2.5 text-base font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-70"
-              />
-            </div>
-          )}
+          {/* === INPUT: EXPRESIÓN SIMBÓLICA EN CAJITAS (Ej. 7) === */}
+          {ev.tipo === 'expresion' && (() => {
+            const tokens = respActual.expresionTokens ?? [];
+            const simbolos = ev.simbolosExpresion ?? [];
+            const esOperador = (s: string) =>
+              ['¬', '∧', '∨', '→', '↔', '⊆', '⊇', '=', '(', ')'].includes(s);
 
-          {/* === INPUT: AUTOEVALUACIÓN EN PAPEL (Ej. 10 — Opción A) === */}
+            if (simbolos.length === 0) {
+              return (
+                <input
+                  ref={(el) => {
+                    inputRef.current = el;
+                  }}
+                  type="text"
+                  disabled={bloqueado}
+                  value={respActual.expresionTexto ?? ''}
+                  onChange={(e) =>
+                    actualizarRespuesta(apartado.id, { expresionTexto: e.target.value })
+                  }
+                  placeholder={ev.placeholder ?? 'Escribe la expresión simbólica'}
+                  className="w-full max-w-md px-3.5 py-2.5 text-base font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-70"
+                />
+              );
+            }
+
+            const bordeBandeja = bloqueado
+              ? corrActual?.correcto
+                ? 'border-emerald-300 dark:border-emerald-700/70 bg-emerald-50/40 dark:bg-emerald-950/20'
+                : 'border-rose-300 dark:border-rose-700/70 bg-rose-50/40 dark:bg-rose-950/20'
+              : 'border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/70';
+
+            return (
+              <div className="space-y-4 max-w-xl">
+                {/* Bandeja visual con las cajitas construidas + controles de borrado */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      Tu expresión
+                    </span>
+                    {!bloqueado && (
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={tokens.length === 0}
+                          onClick={() => quitarUltimoTokenExpresion(apartado.id)}
+                          title="Borrar último símbolo"
+                          aria-label="Borrar último símbolo"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                        >
+                          <Delete className="w-3.5 h-3.5" />
+                          <span>Borrar último</span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={tokens.length === 0}
+                          onClick={() => limpiarTokensExpresion(apartado.id)}
+                          title="Borrar toda la expresión"
+                          aria-label="Borrar toda la expresión"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-rose-300 hover:text-rose-700 hover:bg-rose-50 dark:hover:border-rose-800 dark:hover:text-rose-300 dark:hover:bg-rose-950/30 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                        >
+                          <Eraser className="w-3.5 h-3.5" />
+                          <span>Limpiar</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <div
+                    className={`min-h-[60px] px-3.5 py-2.5 rounded-xl border flex flex-wrap items-center gap-2 transition-colors ${bordeBandeja}`}
+                  >
+                    {tokens.length === 0 ? (
+                      <span className="text-sm text-slate-400 dark:text-slate-500 select-none">
+                        Pulsa las cajitas de abajo para montar la expresión…
+                      </span>
+                    ) : (
+                      tokens.map((sim, idx) => (
+                        <button
+                          key={`${sim}-${idx}`}
+                          type="button"
+                          disabled={bloqueado}
+                          onClick={() => quitarTokenExpresionEn(apartado.id, idx)}
+                          title={bloqueado ? undefined : 'Pulsa para quitar esta cajita'}
+                          className={`min-w-10 h-10 px-3 inline-flex items-center justify-center font-mono text-base font-semibold rounded-lg border transition-all ${
+                            esOperador(sim)
+                              ? 'border-sky-300/90 dark:border-sky-700/80 bg-sky-50 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200'
+                              : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100'
+                          } ${
+                            bloqueado
+                              ? 'cursor-default'
+                              : 'cursor-pointer hover:border-rose-400 hover:bg-rose-50 hover:text-rose-700 dark:hover:border-rose-500/80 dark:hover:bg-rose-950/40 dark:hover:text-rose-200'
+                          }`}
+                        >
+                          {sim}
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                {/* Paleta de cajitas seleccionables */}
+                {!bloqueado && (
+                  <div className="space-y-2">
+                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">
+                      Símbolos disponibles
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {simbolos.map((sim) => (
+                        <button
+                          key={sim}
+                          type="button"
+                          onClick={() => agregarTokenExpresion(apartado.id, sim)}
+                          className={`min-w-11 h-11 px-3 inline-flex items-center justify-center text-base font-mono font-semibold rounded-lg border transition-all active:scale-95 cursor-pointer ${
+                            esOperador(sim)
+                              ? 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sky-800 dark:text-sky-300 hover:border-sky-500 hover:bg-sky-50 dark:hover:border-sky-500 dark:hover:bg-sky-950/40'
+                              : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 hover:border-sky-500 hover:bg-sky-50 dark:hover:border-sky-500 dark:hover:bg-sky-950/40'
+                          }`}
+                        >
+                          {sim}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Pulsa cada símbolo para añadirlo en orden. Puedes pulsar una cajita colocada para quitarla o usar «Borrar último» y «Limpiar».
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
+          {/* === INPUT: TABLA DE VERDAD INTERACTIVA PASO A PASO (Ej. 3 U2) === */}
+          {ev.tipo === 'tabla_verdad' && ev.tablaVerdad && (() => {
+            const tv = ev.tablaVerdad;
+            const totalFilas = tv.filasEntrada.length;
+            const totalPasos = tv.columnasPasos.length;
+            const totalCeldas = totalFilas * totalPasos;
+            let completadas = 0;
+            for (let f = 0; f < totalFilas; f++) {
+              for (let c = 0; c < totalPasos; c++) {
+                if (typeof respActual.tablaSeleccion?.[f]?.[c] === 'boolean') {
+                  completadas += 1;
+                }
+              }
+            }
+
+            const seleccionarCelda = (fIdx: number, cIdx: number, val: boolean) => {
+              const matriz: Array<Array<boolean | null>> = Array.from(
+                { length: totalFilas },
+                (_, f) =>
+                  Array.from(
+                    { length: totalPasos },
+                    (__, c) => respActual.tablaSeleccion?.[f]?.[c] ?? null
+                  )
+              );
+              matriz[fIdx][cIdx] = val;
+              actualizarRespuesta(apartado.id, { tablaSeleccion: matriz });
+            };
+
+            return (
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <p>
+                    Completa la tabla paso a paso eligiendo{' '}
+                    <strong className="font-mono text-slate-700 dark:text-slate-200">V</strong> o{' '}
+                    <strong className="font-mono text-slate-700 dark:text-slate-200">F</strong> en cada columna intermedia hasta llegar al resultado final:
+                  </p>
+                  <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300 shrink-0">
+                    {completadas}/{totalCeldas} celdas
+                  </span>
+                </div>
+
+                <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+                  <table className="w-full min-w-max text-center border-collapse text-sm">
+                    <thead>
+                      <tr className="bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+                        {tv.encabezadosEntrada.map((h, hIdx) => {
+                          const esUltimaEntrada = hIdx === tv.encabezadosEntrada.length - 1;
+                          return (
+                            <th
+                              key={`in-${hIdx}`}
+                              className={`py-2.5 px-3.5 font-semibold text-slate-900 dark:text-slate-100 border-r ${
+                                esUltimaEntrada
+                                  ? 'border-r-2 border-slate-300 dark:border-slate-600'
+                                  : 'border-slate-200 dark:border-slate-700'
+                              }`}
+                            >
+                              <div className="text-[10px] font-normal uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-0.5">
+                                Dato
+                              </div>
+                              <MathText text={h} disableGlossaryRefs />
+                            </th>
+                          );
+                        })}
+
+                        {tv.columnasPasos.map((col, cIdx) => {
+                          const esFinal = cIdx === totalPasos - 1;
+                          return (
+                            <th
+                              key={`step-${cIdx}`}
+                              className={`py-2.5 px-3 font-semibold whitespace-nowrap border-r last:border-r-0 border-slate-200 dark:border-slate-700 ${
+                                esFinal
+                                  ? 'border-l-2 border-l-slate-300 dark:border-l-slate-600 text-sky-900 dark:text-sky-200 bg-sky-50/80 dark:bg-sky-950/35'
+                                  : 'text-slate-800 dark:text-slate-200 bg-slate-50/90 dark:bg-slate-800/40'
+                              }`}
+                            >
+                              <div
+                                className={`text-[10px] font-medium uppercase tracking-wider mb-0.5 ${
+                                  esFinal
+                                    ? 'text-sky-700 dark:text-sky-400'
+                                    : 'text-slate-400 dark:text-slate-500'
+                                }`}
+                              >
+                                {esFinal ? 'Resultado' : `Paso ${cIdx + 1}`}
+                              </div>
+                              <MathText text={col.encabezado} disableGlossaryRefs />
+                            </th>
+                          );
+                        })}
+                      </tr>
+                    </thead>
+
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                      {tv.filasEntrada.map((fila, fIdx) => (
+                        <tr key={fIdx} className="bg-white dark:bg-slate-900/60">
+                          {fila.map((val, inIdx) => {
+                            const esUltimaEntrada = inIdx === tv.encabezadosEntrada.length - 1;
+                            return (
+                              <td
+                                key={`in-cell-${inIdx}`}
+                                className={`py-2 px-3.5 text-slate-800 dark:text-slate-200 bg-slate-50/40 dark:bg-slate-950/30 border-r ${
+                                  esUltimaEntrada
+                                    ? 'border-r-2 border-slate-300 dark:border-slate-600'
+                                    : 'border-slate-200 dark:border-slate-800'
+                                }`}
+                              >
+                                {val ? 'V' : 'F'}
+                              </td>
+                            );
+                          })}
+
+                          {tv.columnasPasos.map((col, cIdx) => {
+                            const esFinal = cIdx === totalPasos - 1;
+                            const selActual = respActual.tablaSeleccion?.[fIdx]?.[cIdx] ?? null;
+                            const esperado = col.valoresCorrectos[fIdx];
+                            const celdaBien = bloqueado && selActual === esperado;
+                            const celdaMal = bloqueado && selActual !== esperado;
+
+                            const cellBg = celdaBien
+                              ? 'bg-emerald-50/75 dark:bg-emerald-950/25'
+                              : celdaMal
+                                ? 'bg-rose-50/80 dark:bg-rose-950/30'
+                                : esFinal
+                                  ? 'bg-sky-50/30 dark:bg-sky-950/15'
+                                  : '';
+
+                            return (
+                              <td
+                                key={`step-cell-${cIdx}`}
+                                className={`py-2 px-2.5 border-r last:border-r-0 border-slate-200 dark:border-slate-800 ${
+                                  esFinal
+                                    ? 'border-l-2 border-l-slate-300 dark:border-l-slate-600'
+                                    : ''
+                                } ${cellBg}`}
+                              >
+                                <div className="inline-flex items-center gap-1">
+                                  {[
+                                    { val: true, label: 'V' },
+                                    { val: false, label: 'F' },
+                                  ].map((btn) => {
+                                    const elegido = selActual === btn.val;
+                                    let cls =
+                                      'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-slate-500';
+                                    if (bloqueado) {
+                                      if (btn.val === esperado) {
+                                        cls =
+                                          'border-emerald-600 bg-emerald-600 text-white font-bold';
+                                      } else if (elegido && btn.val !== esperado) {
+                                        cls = 'border-rose-600 bg-rose-600 text-white font-bold';
+                                      } else {
+                                        cls =
+                                          'border-slate-200 dark:border-slate-800 text-slate-400 opacity-45';
+                                      }
+                                    } else if (elegido) {
+                                      cls = 'border-sky-600 bg-sky-600 text-white font-bold';
+                                    }
+
+                                    return (
+                                      <button
+                                        key={btn.label}
+                                        type="button"
+                                        disabled={bloqueado}
+                                        onClick={() => seleccionarCelda(fIdx, cIdx, btn.val)}
+                                        className={`w-7 h-7 rounded border text-xs font-mono transition-colors ${cls} ${
+                                          bloqueado ? 'cursor-default' : 'cursor-pointer'
+                                        }`}
+                                      >
+                                        {btn.label}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* === INPUT: AUTOEVALUACIÓN EN PAPEL (Opción A) === */}
           {ev.tipo === 'autoevaluacion' && (
             <div className="space-y-4">
               <div className="p-4 rounded-lg border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 text-xs md:text-sm text-amber-950 dark:text-amber-200 flex items-start gap-2.5">
@@ -1258,6 +1789,20 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
               </button>
             </div>
           )}
+            </div>
+
+            {(ev.tipo === 'numero' || ev.tipo === 'numeros_multiples') && (
+              <InlineCalculator
+                key={ejercicio.id}
+                disabled={bloqueado}
+                onUsarResultado={
+                  ev.tipo === 'numero'
+                    ? (val) => actualizarRespuesta(apartado.id, { numero: val })
+                    : undefined
+                }
+              />
+            )}
+          </div>
 
           {/* === RESULTADO (VERDE O ROJO) + EXPLICACIÓN COMPLETA === */}
           {flujo === 'instante' &&
@@ -1315,6 +1860,46 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                       </li>
                     ))}
                   </ol>
+                  {apartado.tablaSolucion && (
+                    <div className="overflow-x-auto pt-1">
+                      <table className="w-auto min-w-[280px] text-center border-collapse text-xs md:text-sm border border-slate-200 dark:border-slate-700">
+                        <thead>
+                          <tr className="bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+                            {apartado.tablaSolucion.encabezados.map((h, hIdx) => (
+                              <th
+                                key={hIdx}
+                                className={`py-2 px-3 font-semibold text-slate-900 dark:text-slate-100 border-r last:border-r-0 border-slate-200 dark:border-slate-700 whitespace-nowrap ${
+                                  hIdx === apartado.tablaSolucion!.encabezados.length - 1
+                                    ? 'bg-emerald-50/80 dark:bg-emerald-950/40'
+                                    : ''
+                                }`}
+                              >
+                                <MathText text={h} disableGlossaryRefs />
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                          {apartado.tablaSolucion.filas.map((fila, fIdx) => (
+                            <tr key={fIdx} className="bg-white dark:bg-slate-900/60">
+                              {fila.map((celda, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`py-1.5 px-3 border-r last:border-r-0 border-slate-200 dark:border-slate-800 ${
+                                    cIdx === fila.length - 1
+                                      ? 'font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-950/20'
+                                      : 'text-slate-700 dark:text-slate-300'
+                                  }`}
+                                >
+                                  {celda}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
                   <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 text-sm font-semibold text-emerald-800 dark:text-emerald-400">
                     Resultado final: <MathText text={apartado.resultadoFinal} />
                   </div>
@@ -1413,7 +1998,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
             )}
         </div>
 
-        {/* Pie de navegación entre apartados */}
+        {/* Pie de navegación entre apartados y salto en dos niveles */}
         <div className="px-5 md:px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -1425,11 +2010,51 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
             <span>Anterior</span>
           </button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Nivel 1: Saltar apartado actual (subejercicio) */}
+            {!bloqueado && (
+              <button
+                type="button"
+                onClick={saltarApartado}
+                title={
+                  hayMasApartadosMismoEjercicio
+                    ? 'Saltar este apartado y pasar al siguiente subejercicio'
+                    : 'Saltar este ejercicio sin contabilizarlo en el histórico'
+                }
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer"
+              >
+                <SkipForward className="w-3.5 h-3.5" />
+                <span>
+                  {hayMasApartadosMismoEjercicio || ejercicio.apartados.length > 1
+                    ? 'Saltar apartado'
+                    : 'Saltar ejercicio'}
+                </span>
+              </button>
+            )}
+
+            {/* Nivel 2: Saltar ejercicio completo (todos los apartados restantes del ejercicio actual) */}
+            {hayMasApartadosMismoEjercicio && (
+              <button
+                type="button"
+                onClick={saltarEjercicio}
+                title={`Saltar los ${
+                  bloqueado ? restantesMismoEjercicio - 1 : restantesMismoEjercicio
+                } apartados restantes del Ejercicio ${ejercicio.numero} e ir al siguiente ejercicio`}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors cursor-pointer"
+              >
+                <FastForward className="w-3.5 h-3.5" />
+                <span>
+                  {bloqueado
+                    ? `Saltar resto de Ej. ${ejercicio.numero}`
+                    : `Saltar Ej. ${ejercicio.numero}`}
+                </span>
+              </button>
+            )}
+
             {flujo === 'al_final' && !esUltima && (
               <button
                 type="button"
-                onClick={finalizarYCorregirTodo}
+                onClick={() => finalizarYCorregirTodo()}
                 className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 Entregar ahora

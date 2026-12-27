@@ -14,6 +14,7 @@ import {
 import { TEMARIO, EJERCICIOS_POR_UNIDAD } from '../data';
 import { EstadoApartado, ProgresoUsuario } from '../types';
 import { MathText } from './MathText';
+import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
 import { VennThreeSetsDiagram } from './SvgDiagrams';
 import { EjerciciosExamenView, EjercicioConUnidad } from './EjerciciosExamenView';
 
@@ -290,6 +291,8 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                     <MathText text={ej.enunciadoGeneral} block />
                   </div>
 
+                  {ej.datosEnunciado && <DatosEnunciadoPanel datos={ej.datosEnunciado} />}
+
                   {ej.notaErrataGeneral && (
                     <div className="p-3.5 rounded-lg border border-amber-300/80 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 text-xs md:text-sm text-amber-950 dark:text-amber-200 space-y-1">
                       <div className="font-semibold flex items-center gap-1.5">
@@ -513,6 +516,46 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                                 </li>
                               ))}
                             </ol>
+                            {ap.tablaSolucion && (
+                              <div className="overflow-x-auto pt-1">
+                                <table className="w-auto min-w-[280px] text-center border-collapse text-xs md:text-sm border border-slate-200 dark:border-slate-700">
+                                  <thead>
+                                    <tr className="bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+                                      {ap.tablaSolucion.encabezados.map((h, hIdx) => (
+                                        <th
+                                          key={hIdx}
+                                          className={`py-2 px-3 font-semibold text-slate-900 dark:text-slate-100 border-r last:border-r-0 border-slate-200 dark:border-slate-700 whitespace-nowrap ${
+                                            hIdx === ap.tablaSolucion!.encabezados.length - 1
+                                              ? 'bg-emerald-50/80 dark:bg-emerald-950/40'
+                                              : ''
+                                          }`}
+                                        >
+                                          <MathText text={h} disableGlossaryRefs />
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                                    {ap.tablaSolucion.filas.map((fila, fIdx) => (
+                                      <tr key={fIdx} className="bg-white dark:bg-slate-900/60">
+                                        {fila.map((celda, cIdx) => (
+                                          <td
+                                            key={cIdx}
+                                            className={`py-1.5 px-3 border-r last:border-r-0 border-slate-200 dark:border-slate-800 ${
+                                              cIdx === fila.length - 1
+                                                ? 'font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-950/20'
+                                                : 'text-slate-700 dark:text-slate-300'
+                                            }`}
+                                          >
+                                            {celda}
+                                          </td>
+                                        ))}
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            )}
                             <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 text-sm font-semibold text-emerald-800 dark:text-emerald-400">
                               Resultado final: <MathText text={ap.resultadoFinal} />
                             </div>

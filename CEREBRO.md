@@ -13,21 +13,22 @@ Documento maestro de arquitectura, reglas de contenido y decisiones pedagógicas
 7. **Redacción autocontenida (prohibido citar números de diapositiva):** Ninguna pregunta de test, flashcard, juego, pista, ejercicio ni explicación debe mencionar números de diapositiva (por ejemplo, nunca escribir «según la diapositiva 3» o «(Diapositiva 20)»). Todo debe formularse de forma directa, natural y autocontenida para que no se pierda contexto.
 
 ## 2. Estructura de la Asignatura y Modelo de Examen
-- **Total de unidades:** 6 unidades (actualmente disponible Unidad 1; Unidades 2 a 6 bloqueadas como "Pendiente de material").
+- **Total de unidades:** 6 unidades (actualmente disponibles Unidades 1 y 2; Unidades 3 a 6 bloqueadas como "Pendiente de material").
 - **Formato oficial del examen (máx. 2 horas):**
   - **Parte Test:** 12 preguntas tipo test (2 preguntas por cada unidad).
   - **Parte Práctica:** 4 ejercicios prácticos idénticos a los de "Ejercicios para hacer en clase" de cualquiera de las 6 unidades.
 - **Módulo futuro de probabilidad:** Cada ejercicio del JSON debe incluir un objeto `examenMeta` (`probabilidadEstimada: null`, `tipoExamen`) para calcular probabilidades cuando estén cargadas las 6 unidades.
 
-## 3. Stack Tecnológico y Persistencia (Sin Base de Datos)
+## 3. Stack Tecnológico, Persistencia y Despliegue (Sin Base de Datos)
 - **Frontend:** React + Vite + Tailwind CSS + `lucide-react` + `KaTeX` (para todo el LaTeX).
 - **Modo Oscuro/Claro:** Soportado en toda la interfaz.
 - **Almacenamiento sin BD:** Guardar todo el progreso en `localStorage` + botones de **Exportar / Importar `progreso.json`** (para copia de seguridad).
+- **Despliegue en servidor (Docker + Makefile):** `Dockerfile` multi-stage (Node 22 + Nginx Alpine), `docker-compose.yml` y `Makefile` donde **todo comando limpia automáticamente primero los archivos temporales de macOS** (`._*`, `.DS_Store`, `.AppleDouble`, `.LSOverride`, `__MACOSX`).
 
 ## 4. Arquitectura de Datos en JSON (`src/data/`)
 - `temario.json`: Índice de las 6 unidades y configuración del examen.
 - `unidades/unidad-X-teoria.json`: Secciones -> bloques (`definicion`, `ejemplo`, `nota`, `tabla`, `leyes`, `diagrama`).
-- `unidades/unidad-X-ejercicios.json`: 100% de ejercicios y apartados (`enunciado`, `pista`, `solucionPasos`, `resultadoFinal`, `notaErrata` si aplica, `examenMeta`, y `evaluacion` para el Modo Examen: `booleano`, `numero`, `numeros_multiples`, `conjunto_finito`, `tuplas`, `expresion` o `autoevaluacion`).
+- `unidades/unidad-X-ejercicios.json`: 100% de ejercicios y apartados (`enunciadoGeneral`, `datosEnunciado` opcional para presentar los datos dados de forma limpia y separada, `enunciado`, `pista`, `solucionPasos`, `tablaSolucion` opcional, `resultadoFinal`, `notaErrata` si aplica, `examenMeta`, y `evaluacion` para el Modo Examen: `booleano`, `numero`, `numeros_multiples`, `conjunto_finito`, `tuplas`, `expresion`, `tabla_verdad` o `autoevaluacion`).
 - `pools/unidad-X-pool.json`: Gran pool de preguntas sin límite artificial cubriendo cada definición, símbolo, ejemplo, variante y trampa del temario.
   - Etiquetas obligatorias: `unidadId`, `subtema`, `dificultad` (`"basico"` | `"medio"` | `"trampa"`), `tipo` (`"multiple"` | `"verdadero_falso"` | `"respuesta_corta"`), `explicacion`.
 - `glosario.json`: Glosario final unificado de todas las unidades cargadas. Cada entrada incluye `id`, `numero` (correlativo según orden de aparición en los apuntes), `unidadId`, `unidadTitulo`, `temaId`, `temaTitulo`, `diapositiva`, `seccionId`, `bloqueId` (enlace directo al punto exacto del Temario), `termino`, `aliases` (formas lingüísticas para detección de citas), `definicion` y `ejemploCorto` (opcional, sólo cuando aporta claridad).
@@ -37,7 +38,14 @@ Documento maestro de arquitectura, reglas de contenido y decisiones pedagógicas
 2. **Ejercicios de Clase (Modo Estudio + Modo Examen):**
    - Filtro por **unidad** (`Todas las unidades` o unidad concreta, indicando siempre a qué unidad pertenece cada ejercicio).
    - **Modo Estudio (Active Recall):** filtros de estado (`Todos`, `Me cuesta`, `Dominados`, `Con errata corregida`), botón `Ver pista`, botón `Mostrar solución paso a paso` y marcadores de estado por apartado.
-   - **Modo Examen (sin pistas):** oculta pistas, desgloses y diagramas resueltos hasta corregir; adapta la entrada a cada tipo de ejercicio (botones Verdadero/Falso o Sí/No, cuadro numérico, selector/escritura de conjuntos finitos sin importar el orden, tuplas ordenadas y relaciones simbólicas); marca el resultado en verde o rojo y despliega siempre la explicación paso a paso. Para demostraciones y contraejemplos abiertos, el alumno lo resuelve en papel, muestra la solución oficial y se autocorrige honestamente (con aviso explícito de la importancia de decir la verdad para el histórico), guardando todo en `localStorage` y `progreso.json`.
+   - **Modo Examen (sin pistas):** oculta pistas y desgloses resueltos hasta corregir; adapta la entrada a cada tipo de ejercicio (botones Verdadero/Falso o Sí/No, cuadro numérico, selector/escritura de conjuntos finitos sin importar el orden, tuplas ordenadas, tablas de verdad paso a paso y relaciones simbólicas); permite saltar en **dos niveles** (**Saltar apartado** al siguiente subejercicio o **Saltar ejercicio completo** al siguiente ejercicio, sin penalizar el histórico y con opción de practicar los saltados al final); marca el resultado en verde o rojo y despliega siempre la explicación paso a paso.
+   - **Presentación limpia de datos del enunciado:** Se conserva siempre el enunciado oficial completo del profesor, pero en todo ejercicio que proporcione datos, asignaciones de verdad ($p = F$, $q = V$, ...), definiciones de conjuntos ($U, A, B, C$), proposiciones verbales o predicados y dominios de discurso, se añade debajo un bloque visual limpio y separado (`datosEnunciado`, en tarjetas compactas o lista alineada) para que se lea de un vistazo tanto en Modo Estudio como en Modo Examen y Simulacro.
+   - **Apoyos visuales y de cálculo en Modo Examen (sin spoilers):**
+     - En ejercicios basados en diagramas (como diagramas de Venn, árboles, grafos o tablas en futuras unidades), mostrar debajo del enunciado general el **diagrama ya montado a tamaño amplio y rellenado directamente con todos los datos que proporciona el enunciado** (sin poner interrogantes innecesarios; solo dejando marcada con `x` la incógnita si el enunciado la pide explícitamente) acompañado a su derecha de una **leyenda clara con los conjuntos y relaciones dadas**.
+     - En ejercicios de **tablas de verdad** (`tabla_verdad`), montar siempre la tabla completa con todas las combinaciones de entrada pre-rellenadas y **una columna interactiva de botones `V`/`F` por cada paso intermedio** (desde las negaciones y paréntesis internos hasta la expresión final), corrigiendo celda por celda en verde o rojo.
+     - En ejercicios de **expresiones simbólicas** (`expresion`), mostrar una bandeja visual donde la fórmula se construye mediante **cajitas de símbolos** (en lugar de un campo de texto), con botón de **borrar último** (marcha atrás), botón de **limpiar** (borrador) y posibilidad de quitar cualquier cajita pulsándola.
+     - En ejercicios de cálculo numérico (`numero` / `numeros_multiples`), mostrar una **calculadora auxiliar integrada** justo al lado del campo de respuesta (con botón rápido para trasladar el resultado al cuadro de respuesta).
+   - **Demostraciones y contraejemplos abiertos:** el alumno lo resuelve en papel, muestra la solución oficial y se autocorrige honestamente (con aviso explícito de la importancia de decir la verdad para el histórico), guardando todo en `localStorage` y `progreso.json`.
 3. **Juegos (con selector de unidades y SIN cronómetro):**
    - **Flashcards** (definiciones, notaciones, leyes).
    - **Racha V/F** (preguntas rápidas tipo trampa contando racha actual y mejor racha).

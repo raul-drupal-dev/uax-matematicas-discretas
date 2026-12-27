@@ -771,3 +771,288 @@ export const VennThreeSetsDiagram: React.FC<{ preset: Venn3Preset }> = ({ preset
     </div>
   );
 };
+
+// ============================================================================
+// 4. DIAGRAMA DE VENN PARA MODO EXAMEN (DATOS DEL ENUNCIADO + LEYENDA, SIN SPOILERS)
+// ============================================================================
+
+interface VennExamConfig {
+  universoFormula: string;
+  conjuntos: Array<{
+    simbolo: string;
+    nombre: string;
+    total: number;
+    dotClass: string;
+  }>;
+  relaciones: Array<{
+    etiqueta: string;
+    formula: string;
+  }>;
+  notaRelaciones: string;
+  labelTop: string;
+  labelLeft: string;
+  labelRight: string;
+  regiones: Array<{
+    id: string;
+    x: number;
+    y: number;
+    valorDado: string;
+    esDatoFijo: boolean;
+    etiqueta: string;
+  }>;
+}
+
+const VENN_EXAM_PRESETS: Record<'ej4-estudiantes' | 'ej5-streaming', VennExamConfig> = {
+  'ej4-estudiantes': {
+    universoFormula: '$|U| = 191$ estudiantes',
+    labelTop: 'F · Francés',
+    labelLeft: 'N · Negocios',
+    labelRight: 'M · Música',
+    conjuntos: [
+      { simbolo: 'F', nombre: 'Francés', total: 65, dotClass: 'bg-sky-500' },
+      { simbolo: 'N', nombre: 'Negocios', total: 76, dotClass: 'bg-emerald-500' },
+      { simbolo: 'M', nombre: 'Música', total: 63, dotClass: 'bg-amber-500' },
+    ],
+    relaciones: [
+      { etiqueta: 'Francés y negocios', formula: '$|F \\cap N| = 36$' },
+      { etiqueta: 'Francés y música', formula: '$|F \\cap M| = 20$' },
+      { etiqueta: 'Negocios y música', formula: '$|N \\cap M| = 18$' },
+      { etiqueta: 'Las tres asignaturas', formula: '$|F \\cap N \\cap M| = 10$' },
+    ],
+    notaRelaciones:
+      'Los números en el diagrama son los datos totales del enunciado (cada círculo e intersección doble incluye las intersecciones interiores).',
+    regiones: [
+      { id: 'onlyT', x: 210, y: 80, valorDado: '65', esDatoFijo: true, etiqueta: '|F| = 65 (total Francés)' },
+      { id: 'onlyL', x: 120, y: 210, valorDado: '76', esDatoFijo: true, etiqueta: '|N| = 76 (total Negocios)' },
+      { id: 'onlyR', x: 300, y: 210, valorDado: '63', esDatoFijo: true, etiqueta: '|M| = 63 (total Música)' },
+      { id: 'TL', x: 164, y: 146, valorDado: '36', esDatoFijo: true, etiqueta: '|F ∩ N| = 36 (Francés y Negocios, incluye el centro)' },
+      { id: 'TR', x: 256, y: 146, valorDado: '20', esDatoFijo: true, etiqueta: '|F ∩ M| = 20 (Francés y Música, incluye el centro)' },
+      { id: 'LR', x: 210, y: 220, valorDado: '18', esDatoFijo: true, etiqueta: '|N ∩ M| = 18 (Negocios y Música, incluye el centro)' },
+      { id: 'all', x: 210, y: 175, valorDado: '10', esDatoFijo: true, etiqueta: '|F ∩ N ∩ M| = 10 (las tres asignaturas)' },
+    ],
+  },
+  'ej5-streaming': {
+    universoFormula: '$|U| = 150$ personas',
+    labelTop: 'S · Stranger Things',
+    labelLeft: 'A · Anillos de poder',
+    labelRight: 'C · Casa del Dragón',
+    conjuntos: [
+      { simbolo: 'S', nombre: 'Stranger Things', total: 68, dotClass: 'bg-sky-500' },
+      { simbolo: 'A', nombre: 'Los anillos de poder', total: 61, dotClass: 'bg-emerald-500' },
+      { simbolo: 'C', nombre: 'La Casa del Dragón', total: 52, dotClass: 'bg-amber-500' },
+    ],
+    relaciones: [
+      { etiqueta: 'S y A', formula: '$|S \\cap A| = 16$' },
+      { etiqueta: 'S y C', formula: '$|S \\cap C| = 25$' },
+      { etiqueta: 'A y C', formula: '$|A \\cap C| = 19$' },
+      { etiqueta: 'Ninguna serie', formula: '$|\\overline{S \\cup A \\cup C}| = 26$' },
+      { etiqueta: 'Las tres series', formula: '$|S \\cap A \\cap C| = x$' },
+    ],
+    notaRelaciones:
+      'Los números en el diagrama son los datos totales del enunciado; la única incógnita es $x = |S \\cap A \\cap C|$ en el centro.',
+    regiones: [
+      { id: 'onlyT', x: 210, y: 80, valorDado: '68', esDatoFijo: true, etiqueta: '|S| = 68 (total Stranger Things)' },
+      { id: 'onlyL', x: 120, y: 210, valorDado: '61', esDatoFijo: true, etiqueta: '|A| = 61 (total Los anillos de poder)' },
+      { id: 'onlyR', x: 300, y: 210, valorDado: '52', esDatoFijo: true, etiqueta: '|C| = 52 (total La Casa del Dragón)' },
+      { id: 'TL', x: 164, y: 146, valorDado: '16', esDatoFijo: true, etiqueta: '|S ∩ A| = 16 (Stranger Things y Anillos de poder)' },
+      { id: 'TR', x: 256, y: 146, valorDado: '25', esDatoFijo: true, etiqueta: '|S ∩ C| = 25 (Stranger Things y Casa del Dragón)' },
+      { id: 'LR', x: 210, y: 220, valorDado: '19', esDatoFijo: true, etiqueta: '|A ∩ C| = 19 (Anillos de poder y Casa del Dragón)' },
+      { id: 'all', x: 210, y: 175, valorDado: 'x', esDatoFijo: false, etiqueta: '|S ∩ A ∩ C| = x (incógnita: las tres series)' },
+      { id: 'out', x: 374, y: 274, valorDado: '26', esDatoFijo: true, etiqueta: 'Fuera de los círculos = 26 (ninguna serie)' },
+    ],
+  },
+};
+
+export const VennExamDiagram: React.FC<{ preset: 'ej4-estudiantes' | 'ej5-streaming' }> = ({
+  preset,
+}) => {
+  const cfg = VENN_EXAM_PRESETS[preset];
+  const [regionActiva, setRegionActiva] = useState<string | null>(null);
+
+  const regInfo = cfg.regiones.find((r) => r.id === regionActiva) ?? null;
+
+  return (
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 p-4 md:p-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        {/* Diagrama SVG amplio y legible */}
+        <div className="lg:col-span-7 space-y-1.5">
+          <svg
+            viewBox="0 0 420 306"
+            className="w-full max-w-lg mx-auto h-auto select-none"
+            role="img"
+            aria-label={`Diagrama de Venn con los datos del enunciado: ${cfg.labelTop}, ${cfg.labelLeft}, ${cfg.labelRight}`}
+          >
+            {/* Universo U */}
+            <rect
+              x="8"
+              y="8"
+              width="404"
+              height="290"
+              rx="12"
+              className="fill-slate-50 dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-700"
+              strokeWidth="1.5"
+            />
+            <text
+              x="22"
+              y="28"
+              className="fill-slate-600 dark:fill-slate-300 text-[12px] font-mono font-semibold"
+            >
+              {preset === 'ej4-estudiantes' ? '|U| = 191' : '|U| = 150'}
+            </text>
+
+            {/* Tres círculos grandes */}
+            <circle
+              cx="210"
+              cy="118"
+              r="78"
+              className="fill-sky-500/16 stroke-sky-600 dark:stroke-sky-400"
+              strokeWidth="2"
+            />
+            <circle
+              cx="160"
+              cy="196"
+              r="78"
+              className="fill-emerald-500/16 stroke-emerald-600 dark:stroke-emerald-400"
+              strokeWidth="2"
+            />
+            <circle
+              cx="260"
+              cy="196"
+              r="78"
+              className="fill-amber-500/16 stroke-amber-600 dark:stroke-amber-400"
+              strokeWidth="2"
+            />
+
+            {/* Etiquetas de los tres conjuntos */}
+            <text
+              x="210"
+              y="32"
+              textAnchor="middle"
+              className="fill-sky-800 dark:fill-sky-300 text-[12px] font-semibold"
+            >
+              {cfg.labelTop}
+            </text>
+            <text
+              x="96"
+              y="288"
+              textAnchor="middle"
+              className="fill-emerald-800 dark:fill-emerald-300 text-[12px] font-semibold"
+            >
+              {cfg.labelLeft}
+            </text>
+            <text
+              x="286"
+              y="288"
+              textAnchor="middle"
+              className="fill-amber-800 dark:fill-amber-300 text-[12px] font-semibold"
+            >
+              {cfg.labelRight}
+            </text>
+
+            {/* Datos del enunciado directamente sobre cada zona */}
+            {cfg.regiones.map((reg) => {
+              const activa = reg.id === regionActiva;
+              return (
+                <g
+                  key={reg.id}
+                  onClick={() => setRegionActiva((prev) => (prev === reg.id ? null : reg.id))}
+                  className="cursor-pointer"
+                >
+                  <circle
+                    cx={reg.x}
+                    cy={reg.y}
+                    r={17}
+                    className={
+                      activa
+                        ? 'fill-slate-900 dark:fill-sky-500 transition-all'
+                        : reg.esDatoFijo
+                          ? 'fill-white/95 dark:fill-slate-900/95 stroke-slate-300 dark:stroke-slate-600 hover:stroke-sky-500 transition-all'
+                          : 'fill-amber-50 dark:fill-amber-950/90 stroke-amber-500 dark:stroke-amber-400 transition-all'
+                    }
+                    strokeWidth={activa ? 0 : 1.5}
+                  />
+                  <text
+                    x={reg.x}
+                    y={reg.y + 4.5}
+                    textAnchor="middle"
+                    className={`font-mono text-[13px] font-semibold tabular-nums ${
+                      activa
+                        ? 'fill-white'
+                        : reg.esDatoFijo
+                          ? 'fill-slate-900 dark:fill-slate-100'
+                          : 'fill-amber-800 dark:fill-amber-300'
+                    }`}
+                  >
+                    {reg.valorDado}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+
+          <p className="text-[11px] text-center text-slate-500 dark:text-slate-400">
+            {regInfo
+              ? `Dato seleccionado: ${regInfo.etiqueta}`
+              : 'Pulsa cualquier número del diagrama para ver exactamente qué dato del enunciado representa.'}
+          </p>
+        </div>
+
+        {/* Leyenda de datos y relaciones del enunciado */}
+        <div className="lg:col-span-5 space-y-3.5 text-xs">
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200 dark:border-slate-800">
+              <span className="font-semibold text-slate-800 dark:text-slate-200">
+                Datos del enunciado
+              </span>
+              <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                <MathText text={cfg.universoFormula} disableGlossaryRefs />
+              </span>
+            </div>
+
+            <ul className="space-y-1.5 pt-1">
+              {cfg.conjuntos.map((c) => (
+                <li
+                  key={c.simbolo}
+                  className="flex items-center justify-between gap-2 text-slate-700 dark:text-slate-300"
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${c.dotClass}`} />
+                    <span className="truncate">
+                      <strong className="font-mono">{c.simbolo}</strong> — {c.nombre}
+                    </span>
+                  </span>
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 shrink-0 tabular-nums">
+                    |{c.simbolo}| = {c.total}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <p className="font-semibold text-slate-800 dark:text-slate-200">
+              Relaciones e intersecciones
+            </p>
+            <ul className="space-y-1">
+              {cfg.relaciones.map((rel, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-center justify-between gap-2 text-slate-600 dark:text-slate-300"
+                >
+                  <span>{rel.etiqueta}</span>
+                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 shrink-0">
+                    <MathText text={rel.formula} disableGlossaryRefs />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <MathText text={cfg.notaRelaciones} disableGlossaryRefs />
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};

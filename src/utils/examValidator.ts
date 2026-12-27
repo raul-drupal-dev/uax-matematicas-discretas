@@ -9,6 +9,8 @@ export interface RespuestaExamenUsuario {
   conjuntoVacioMarcado?: boolean;
   tuplasTexto?: string;
   expresionTexto?: string;
+  expresionTokens?: string[];
+  tablaSeleccion?: Array<Array<boolean | null>>;
   notasPapel?: string;
 }
 
@@ -138,6 +140,16 @@ function normalizarExpresion(raw: string): string {
     .replace(/\\subseteq/gi, '⊆')
     .replace(/\\supseteq/gi, '⊇')
     .replace(/\\subset/gi, '⊂')
+    .replace(/\\leftrightarrow/gi, '↔')
+    .replace(/\\rightarrow|\\to/gi, '→')
+    .replace(/\\land/gi, '∧')
+    .replace(/\\lor/gi, '∨')
+    .replace(/\\neg|\\lnot/gi, '¬')
+    .replace(/<->|<=>/g, '↔')
+    .replace(/->|=>/g, '→')
+    .replace(/&&|&|\/\\|\^/g, '∧')
+    .replace(/\|\||\||\\\//g, '∨')
+    .replace(/[~!]/g, '¬')
     .replace(/ā/gi, 'a\'')
     .replace(/ā/gi, 'a\'')
     .replace(/Ā/g, 'A\'')
@@ -179,7 +191,18 @@ export function tieneRespuestaIngresada(
     case 'tuplas':
       return (respuesta.tuplasTexto ?? '').trim().length > 0;
     case 'expresion':
-      return (respuesta.expresionTexto ?? '').trim().length > 0;
+      return (
+        (respuesta.expresionTokens?.length ?? 0) > 0 ||
+        (respuesta.expresionTexto ?? '').trim().length > 0
+      );
+    case 'tabla_verdad': {
+      const tv = evaluacion.tablaVerdad;
+      if (!tv || tv.filasEntrada.length === 0 || tv.columnasPasos.length === 0) return false;
+      const sel = respuesta.tablaSeleccion ?? [];
+      return tv.filasEntrada.every((_, fIdx) =>
+        tv.columnasPasos.every((__, cIdx) => typeof sel[fIdx]?.[cIdx] === 'boolean')
+      );
+    }
     default:
       return true;
   }
@@ -314,14 +337,50 @@ export function validarRespuestaApartado(
     }
 
     case 'expresion': {
-      const normUsuario = normalizarExpresion(respuesta.expresionTexto ?? '');
+      const rawExpresion =
+        respuesta.expresionTokens && respuesta.expresionTokens.length > 0
+          ? respuesta.expresionTokens.join('')
+          : respuesta.expresionTexto ?? '';
+      const normUsuario = normalizarExpresion(rawExpresion);
       const aceptadas = (evaluacion.expresionesAceptadas ?? []).map(normalizarExpresion);
       const correcto = normUsuario.length > 0 && aceptadas.includes(normUsuario);
       return {
         correcto,
         detalle: correcto
-          ? 'Relación correcta.'
-          : 'La relación introducida no equivale a la solución esperada.',
+          ? 'Expresión simbólica correcta.'
+          : 'La expresión introducida no coincide con la solución esperada.',
+      };
+    }
+
+    case 'tabla_verdad': {
+      const tv = evaluacion.tablaVerdad;
+      if (!tv || tv.columnasPasos.length === 0) {
+        return { correcto: false, detalle: 'Tabla de verdad no configurada.' };
+      }
+      const sel = respuesta.tablaSeleccion ?? [];
+      let totalCeldas = 0;
+      let celdasErroneas = 0;
+      const filasConError = new Set<number>();
+
+      tv.filasEntrada.forEach((_, fIdx) => {
+        tv.columnasPasos.forEach((col, cIdx) => {
+          totalCeldas += 1;
+          if (sel[fIdx]?.[cIdx] !== col.valoresCorrectos[fIdx]) {
+            celdasErroneas += 1;
+            filasConError.add(fIdx + 1);
+          }
+        });
+      });
+
+      const correcto = celdasErroneas === 0;
+      const listaFilas = [...filasConError].sort((a, b) => a - b);
+      return {
+        correcto,
+        detalle: correcto
+          ? `Tabla de verdad completa y exacta (${totalCeldas}/${totalCeldas} celdas correctas paso a paso).`
+          : `Hay ${celdasErroneas} ${celdasErroneas === 1 ? 'celda incorrecta' : 'celdas incorrectas'} (en ${
+              listaFilas.length === 1 ? 'la fila' : 'las filas'
+            } ${listaFilas.join(', ')}). Revisa las celdas marcadas en rojo.`,
       };
     }
 

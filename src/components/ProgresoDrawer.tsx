@@ -116,7 +116,7 @@ export const ProgresoDrawer: React.FC<ProgresoDrawerProps> = ({
           {/* Dominio del curso */}
           <div className="space-y-4">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Dominio de Unidad 1
+              Dominio del curso
             </p>
 
             <div className="space-y-3">

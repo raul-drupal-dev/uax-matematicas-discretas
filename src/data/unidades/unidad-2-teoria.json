@@ -1,0 +1,645 @@
+{
+  "unidadId": "unidad-2",
+  "titulo": "Unidad 2: Lógica",
+  "profesor": "Robert Monjo",
+  "fecha": "26 de octubre de 2025",
+  "totalDiapositivas": 24,
+  "secciones": [
+    {
+      "id": "proposiciones",
+      "titulo": "1. Proposiciones",
+      "diapositivas": "3–7",
+      "resumen": "Definición de proposición, construcción de tablas de verdad, operadores lógicos básicos (conjunción, disyunción y negación) y precedencia de operadores.",
+      "bloques": [
+        {
+          "id": "u2-d3-def",
+          "tipo": "definicion",
+          "diapositiva": 3,
+          "titulo": "Proposición",
+          "contenido": "Una oración que es verdadera o falsa, pero no ambas, se llama **proposición**."
+        },
+        {
+          "id": "u2-d3-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 3,
+          "titulo": "Determinar si una oración es una proposición",
+          "contenido": "Determina si las siguientes oraciones son proposiciones:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Los únicos divisores de $3$ son $1$ y $3$ mismo.",
+              "pasos": [
+                "Es una oración declarativa cuyo valor de verdad está completamente determinado.",
+                "En los enteros positivos, $3$ es un número primo cuyos únicos divisores son $1$ y $3$, por lo que la afirmación es verdadera."
+              ],
+              "resultado": "**Sí es proposición** (verdadera)."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "Taylor Swift nació en 1990.",
+              "pasos": [
+                "Es una oración declarativa con un valor de verdad bien definido.",
+                "Como nació en 1989, la afirmación es falsa, pero ser falsa no impide que sea una proposición."
+              ],
+              "resultado": "**Sí es proposición** (falsa)."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "La Tierra es el único planeta en el universo que contiene vida.",
+              "pasos": [
+                "Es una oración declarativa sobre un hecho objetivo.",
+                "Aunque actualmente desconozcamos su valor de verdad, objetivamente es o bien verdadera o bien falsa, pero no ambas."
+              ],
+              "resultado": "**Sí es proposición** (su valor de verdad existe, aunque no se conozca)."
+            },
+            {
+              "etiqueta": "4",
+              "enunciado": "Dime tu película favorita.",
+              "pasos": [
+                "Es una oración imperativa (una petición u orden), no una afirmación declarativa.",
+                "No tiene sentido calificarla como verdadera o falsa."
+              ],
+              "resultado": "**No es proposición**."
+            },
+            {
+              "etiqueta": "5",
+              "enunciado": "$x + 4 = 10$.",
+              "pasos": [
+                "Contiene una variable libre $x$ cuyo valor no está fijado ni cuantificado.",
+                "Es verdadera si $x = 6$ y falsa si $x = 1$, por lo que no posee un valor de verdad único."
+              ],
+              "resultado": "**No es proposición** (es un predicado o función proposicional)."
+            }
+          ]
+        },
+        {
+          "id": "u2-d4-def",
+          "tipo": "definicion",
+          "diapositiva": 4,
+          "titulo": "Tablas de verdad",
+          "contenido": "La **tabla de verdad** de una proposición $P$ formada por las proposiciones individuales $p_1, p_2, \\dots, p_n$ enumera todas las combinaciones posibles de valores de verdad para $p_1, p_2, \\dots, p_n$ ($2^n$ filas en total)."
+        },
+        {
+          "id": "u2-d4-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 4,
+          "titulo": "Estructura de una tabla de verdad para $n = 3$",
+          "contenido": "Para $n = 3$ proposiciones individuales ($p_1, p_2, p_3$), existen $2^3 = 8$ combinaciones posibles de valores de verdad ($T$ = verdadero, $F$ = falso):",
+          "tabla": {
+            "compacta": true,
+            "encabezados": ["$p_1$", "$p_2$", "$p_3$", "$P$"],
+            "filas": [
+              { "celdas": ["$T$", "$T$", "$T$", "—"] },
+              { "celdas": ["$T$", "$T$", "$F$", "—"] },
+              { "celdas": ["$T$", "$F$", "$T$", "—"] },
+              { "celdas": ["$T$", "$F$", "$F$", "—"] },
+              { "celdas": ["$F$", "$T$", "$T$", "—"] },
+              { "celdas": ["$F$", "$T$", "$F$", "—"] },
+              { "celdas": ["$F$", "$F$", "$T$", "—"] },
+              { "celdas": ["$F$", "$F$", "$F$", "—"] }
+            ]
+          }
+        },
+        {
+          "id": "u2-d5-def",
+          "tipo": "definicion",
+          "diapositiva": 5,
+          "titulo": "Conjunción ($p \\land q$)",
+          "contenido": "Sean $p$ y $q$ proposiciones. La **conjunción** de $p$ y $q$, denotada $p \\land q$, es la proposición «$p$ y $q$». Sólo es verdadera cuando tanto $p$ como $q$ son verdaderas.",
+          "tabla": {
+            "compacta": true,
+            "encabezados": ["$p$", "$q$", "$p \\land q$"],
+            "filas": [
+              { "celdas": ["$T$", "$T$", "$T$"] },
+              { "celdas": ["$T$", "$F$", "$F$"] },
+              { "celdas": ["$F$", "$T$", "$F$"] },
+              { "celdas": ["$F$", "$F$", "$F$"] }
+            ]
+          }
+        },
+        {
+          "id": "u2-d5-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 5,
+          "titulo": "Ejemplo de conjunción",
+          "contenido": "Sea $p$: «Está lloviendo» y $q$: «Hace frío». Entonces, $p \\land q$ es «Está lloviendo y hace frío»."
+        },
+        {
+          "id": "u2-d6-def",
+          "tipo": "definicion",
+          "diapositiva": 6,
+          "titulo": "Disyunción ($p \\lor q$) — o inclusivo",
+          "contenido": "Sean $p$ y $q$ proposiciones. La **disyunción** de $p$ y $q$, denotada $p \\lor q$, es la proposición «$p$ o $q$». Su tabla de verdad corresponde al **o inclusivo** de $p$ y $q$: es verdadera si al menos una de las dos (o ambas) es verdadera, y sólo es falsa cuando ambas son falsas.",
+          "tabla": {
+            "compacta": true,
+            "encabezados": ["$p$", "$q$", "$p \\lor q$"],
+            "filas": [
+              { "celdas": ["$T$", "$T$", "$T$"] },
+              { "celdas": ["$T$", "$F$", "$T$"] },
+              { "celdas": ["$F$", "$T$", "$T$"] },
+              { "celdas": ["$F$", "$F$", "$F$"] }
+            ]
+          }
+        },
+        {
+          "id": "u2-d6-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 6,
+          "titulo": "Ejemplo de disyunción",
+          "contenido": "Sea $p$: «Está lloviendo» y $q$: «Hace frío». Entonces, $p \\lor q$ es «Está lloviendo o hace frío»."
+        },
+        {
+          "id": "u2-d7-def-neg",
+          "tipo": "definicion",
+          "diapositiva": 7,
+          "titulo": "Negación ($\\neg p$)",
+          "contenido": "La **negación** de $p$, denotada $\\neg p$, es la proposición «no $p$». Invierte el valor de verdad de $p$ (si $p$ es verdadera, $\\neg p$ es falsa; si $p$ es falsa, $\\neg p$ es verdadera)."
+        },
+        {
+          "id": "u2-d7-ej-neg",
+          "tipo": "ejemplo",
+          "diapositiva": 7,
+          "titulo": "Ejemplo de negación",
+          "contenido": "Sea $p$: «Madrid es la capital de España». Entonces $\\neg p$ es «Madrid no es la capital de España»."
+        },
+        {
+          "id": "u2-d7-def-prec",
+          "tipo": "definicion",
+          "diapositiva": 7,
+          "titulo": "Precedencia de operadores lógicos",
+          "contenido": "La **precedencia de operadores** en lógica (de mayor a menor prioridad cuando no hay paréntesis) es: primero $\\neg$, luego $\\land$ y por último $\\lor$.",
+          "formulaDestacada": "\\neg \\;>\\; \\land \\;>\\; \\lor"
+        },
+        {
+          "id": "u2-d7-ej-prec",
+          "tipo": "ejemplo",
+          "diapositiva": 7,
+          "titulo": "Evaluación aplicando precedencia de operadores",
+          "contenido": "Si $p$ es falsa, $q$ es verdadera y $r$ es falsa, determina si $\\neg p \\land q \\lor r$ es verdadera o falsa.",
+          "referenciaEjercicio": "Ejercicios 1–4",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Evaluar $\\neg p \\land q \\lor r$ con $p = F,\\; q = V,\\; r = F$.",
+              "pasos": [
+                "Por precedencia ($\\neg, \\land, \\lor$), la expresión equivale a $((\\neg p) \\land q) \\lor r$.",
+                "Primero aplicamos la negación: $\\neg p = \\neg F = V$.",
+                "Luego la conjunción: $(\\neg p) \\land q = V \\land V = V$.",
+                "Por último la disyunción: $V \\lor r = V \\lor F = V$."
+              ],
+              "resultado": "**Verdadera ($V$)**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proposiciones-condicionales",
+      "titulo": "2. Proposiciones condicionales",
+      "diapositivas": "9–16",
+      "resumen": "Implicación condicional, recíproca, bicondicional, equivalencia lógica, leyes de De Morgan para la lógica y contrapositiva.",
+      "bloques": [
+        {
+          "id": "u2-d9-def",
+          "tipo": "definicion",
+          "diapositiva": 9,
+          "titulo": "Proposición condicional ($p \\to q$)",
+          "contenido": "Si $p$ y $q$ son proposiciones, la proposición «si $p$ entonces $q$» se llama **proposición condicional** y se denota $p \\to q$. La proposición $p$ se llama **hipótesis** (o **antecedente**), y la proposición $q$ se llama **conclusión** (o **consecuente**). Sólo es falsa cuando el antecedente es verdadero y el consecuente es falso.",
+          "tabla": {
+            "compacta": true,
+            "encabezados": ["$p$", "$q$", "$p \\to q$"],
+            "filas": [
+              { "celdas": ["$T$", "$T$", "$T$"] },
+              { "celdas": ["$T$", "$F$", "$F$"] },
+              { "celdas": ["$F$", "$T$", "$T$"] },
+              { "celdas": ["$F$", "$F$", "$T$"] }
+            ]
+          }
+        },
+        {
+          "id": "u2-d9-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 9,
+          "titulo": "Ejemplo de proposición condicional",
+          "contenido": "Sea $p$: «Hay humo» y $q$: «hay fuego». Entonces $p \\to q$ es «Cuando hay humo, hay fuego»."
+        },
+        {
+          "id": "u2-d10-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 10,
+          "titulo": "Ejemplos (I): Evaluar proposiciones condicionales",
+          "contenido": "Suponiendo que $p$ es verdadera ($V$), $q$ es falsa ($F$) y $r$ es verdadera ($V$), encuentra el valor de verdad de cada proposición:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$p \\land q \\to r$",
+              "pasos": [
+                "Evaluamos primero la conjunción del antecedente: $p \\land q = V \\land F = F$.",
+                "Evaluamos el condicional: $F \\to V = V$."
+              ],
+              "resultado": "**Verdadera ($V$)**."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$p \\lor q \\to \\neg r$",
+              "pasos": [
+                "Evaluamos el antecedente: $p \\lor q = V \\lor F = V$.",
+                "Evaluamos el consecuente: $\\neg r = \\neg V = F$.",
+                "Evaluamos el condicional: $V \\to F = F$."
+              ],
+              "resultado": "**Falsa ($F$)**."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$p \\lor (q \\to r)$",
+              "pasos": [
+                "Evaluamos el paréntesis: $q \\to r = F \\to V = V$.",
+                "Evaluamos la disyunción: $V \\lor V = V$."
+              ],
+              "resultado": "**Verdadera ($V$)**."
+            },
+            {
+              "etiqueta": "4",
+              "enunciado": "$p \\to (q \\to r)$",
+              "pasos": [
+                "Evaluamos el paréntesis: $q \\to r = F \\to V = V$.",
+                "Evaluamos el condicional exterior: $V \\to V = V$."
+              ],
+              "resultado": "**Verdadera ($V$)**."
+            }
+          ]
+        },
+        {
+          "id": "u2-d11-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 11,
+          "titulo": "Ejemplos (II): Formas verbales del condicional $p \\to q$",
+          "contenido": "Elige $p$ y $q$ de modo que cada proposición pueda representarse simbólicamente como $p \\to q$:",
+          "referenciaEjercicio": "Ejercicio 5",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Mary será una buena estudiante si estudia mucho.",
+              "pasos": [
+                "La cláusula encabezada por «si» es siempre la hipótesis (antecedente) $p$.",
+                "La consecuencia que se deduce es $q$."
+              ],
+              "resultado": "$p$: «Mary estudia mucho», $q$: «Mary será una buena estudiante»."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "John toma cálculo sólo si tiene estatus de estudiante de segundo, tercer o último año.",
+              "pasos": [
+                "Cuidado con «sólo si»: «$p$ sólo si $q$» se formaliza como $p \\to q$ (si toma cálculo, entonces necesariamente tiene ese estatus).",
+                "El orden se mantiene igual que en la frase."
+              ],
+              "resultado": "$p$: «John toma cálculo», $q$: «John tiene estatus de estudiante de segundo, tercer o último año»."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "Cuando cantas, me duelen los oídos.",
+              "pasos": [
+                "«Cuando $p$, $q$» equivale directamente a «si $p$, entonces $q$»."
+              ],
+              "resultado": "$p$: «Cantas», $q$: «Me duelen los oídos»."
+            },
+            {
+              "etiqueta": "4",
+              "enunciado": "Una condición necesaria para que los Cubs ganen la Serie Mundial es que firmen un lanzador de relevo diestro.",
+              "pasos": [
+                "«$q$ es una condición necesaria para $p$» significa que si ocurre $p$, entonces forzosamente ocurrió $q$, es decir $p \\to q$."
+              ],
+              "resultado": "$p$: «Los Cubs ganan la Serie Mundial», $q$: «Los Cubs firman un lanzador de relevo diestro»."
+            },
+            {
+              "etiqueta": "5",
+              "enunciado": "Una condición suficiente para que María visite Francia es que vaya a la Torre Eiffel.",
+              "pasos": [
+                "«$p$ es una condición suficiente para $q$» significa que basta que ocurra $p$ para garantizar $q$, es decir $p \\to q$."
+              ],
+              "resultado": "$p$: «María va a la Torre Eiffel», $q$: «María visita Francia»."
+            }
+          ]
+        },
+        {
+          "id": "u2-d12-def",
+          "tipo": "definicion",
+          "diapositiva": 12,
+          "titulo": "Recíproca ($q \\to p$)",
+          "contenido": "La proposición $q \\to p$ es la **recíproca** de la proposición condicional $p \\to q$. Una puede ser verdadera mientras la otra es falsa (no son lógicamente equivalentes)."
+        },
+        {
+          "id": "u2-d12-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 12,
+          "titulo": "Comparar una condicional con su recíproca",
+          "contenido": "Escribe la proposición condicional «Si Jerry recibe una beca, entonces irá a la universidad» y su recíproca simbólica y verbalmente. Además, suponiendo que Jerry no recibe una beca, pero gana la lotería y va a la universidad de todos modos, encuentra el valor de verdad de la proposición original y de su recíproca.",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Formalización, recíproca y valores de verdad con $p = F$ y $q = V$.",
+              "pasos": [
+                "Definimos $p$: «Jerry recibe una beca» y $q$: «Jerry irá a la universidad».",
+                "Original ($p \\to q$): «Si Jerry recibe una beca, entonces irá a la universidad».",
+                "Recíproca ($q \\to p$): «Si Jerry va a la universidad, entonces recibe una beca».",
+                "Con los datos del escenario, $p$ es falsa ($F$) y $q$ es verdadera ($V$).",
+                "Original: $p \\to q = F \\to V = V$ (verdadera). Recíproca: $q \\to p = V \\to F = F$ (falsa)."
+              ],
+              "resultado": "Original $p \\to q$ es **Verdadera**; recíproca $q \\to p$ es **Falsa**."
+            }
+          ]
+        },
+        {
+          "id": "u2-d13-def",
+          "tipo": "definicion",
+          "diapositiva": 13,
+          "titulo": "Proposición bicondicional ($p \\leftrightarrow q$)",
+          "contenido": "Si $p$ y $q$ son proposiciones, la proposición «$p$ si y sólo si $q$» se llama **proposición bicondicional** y se denota $p \\leftrightarrow q$. Es verdadera exactamente cuando $p$ y $q$ tienen el mismo valor de verdad (ambas verdaderas o ambas falsas).",
+          "referenciaEjercicio": "Ejercicios 6–7",
+          "tabla": {
+            "compacta": true,
+            "encabezados": ["$p$", "$q$", "$p \\leftrightarrow q$"],
+            "filas": [
+              { "celdas": ["$T$", "$T$", "$T$"] },
+              { "celdas": ["$T$", "$F$", "$F$"] },
+              { "celdas": ["$F$", "$T$", "$F$"] },
+              { "celdas": ["$F$", "$F$", "$T$"] }
+            ]
+          }
+        },
+        {
+          "id": "u2-d13-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 13,
+          "titulo": "Ejemplo de proposición bicondicional",
+          "contenido": "Sea $p$: «$x$ es divisible por $9$» y $q$: «la suma de los dígitos de $x$ es divisible por $9$». Entonces $p \\leftrightarrow q$ significa «$x$ es divisible por $9$ si y sólo si la suma de los dígitos de $x$ es divisible por $9$»."
+        },
+        {
+          "id": "u2-d14-def",
+          "tipo": "definicion",
+          "diapositiva": 14,
+          "titulo": "Proposiciones lógicamente equivalentes ($P \\equiv Q$)",
+          "contenido": "Supongamos que las proposiciones $P$ y $Q$ están formadas por las proposiciones $p_1, \\dots, p_n$. Decimos que $P$ y $Q$ son **lógicamente equivalentes** y escribimos $P \\equiv Q$, siempre que, dados cualesquiera valores de verdad de $p_1, \\dots, p_n$, $P$ y $Q$ son ambas verdaderas, o $P$ y $Q$ son ambas falsas."
+        },
+        {
+          "id": "u2-d14-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 14,
+          "titulo": "Negación de un condicional como equivalencia lógica",
+          "contenido": "Muestra que la negación de $p \\to q$ es lógicamente equivalente a $p \\land \\neg q$.",
+          "referenciaEjercicio": "Ejercicio 8",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "Comprobar mediante las 4 combinaciones posibles que $\\neg(p \\to q) \\equiv p \\land \\neg q$.",
+              "pasos": [
+                "Para $p = V, q = V$: $p \\to q = V \\implies \\neg(p \\to q) = F$; y $p \\land \\neg q = V \\land F = F$. Coinciden.",
+                "Para $p = V, q = F$: $p \\to q = F \\implies \\neg(p \\to q) = V$; y $p \\land \\neg q = V \\land V = V$. Coinciden.",
+                "Para $p = F, q = V$: $p \\to q = V \\implies \\neg(p \\to q) = F$; y $p \\land \\neg q = F \\land F = F$. Coinciden.",
+                "Para $p = F, q = F$: $p \\to q = V \\implies \\neg(p \\to q) = F$; y $p \\land \\neg q = F \\land V = F$. Coinciden."
+              ],
+              "resultado": "Como ambas columnas coinciden en las $4$ filas ($F, V, F, F$), queda probado que $\\neg(p \\to q) \\equiv p \\land \\neg q$."
+            }
+          ]
+        },
+        {
+          "id": "u2-d15-teo",
+          "tipo": "teorema",
+          "diapositiva": 15,
+          "titulo": "Leyes de De Morgan para la Lógica",
+          "contenido": "Sean $p$ y $q$ proposiciones. Entonces se cumplen las siguientes equivalencias lógicas (demostrables verificando que las tablas de verdad de ambos lados son idénticas):",
+          "lista": [
+            "$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$",
+            "$\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$"
+          ],
+          "referenciaEjercicio": "Ejercicio 9"
+        },
+        {
+          "id": "u2-d16-def",
+          "tipo": "definicion",
+          "diapositiva": 16,
+          "titulo": "Contrapositiva (o transposición)",
+          "contenido": "La **contrapositiva** (o **transposición**) de la proposición condicional $p \\to q$ es la proposición $\\neg q \\to \\neg p$."
+        },
+        {
+          "id": "u2-d16-teo",
+          "tipo": "teorema",
+          "diapositiva": 16,
+          "titulo": "Equivalencia entre condicional y contrapositiva",
+          "contenido": "La proposición condicional $p \\to q$ y su contrapositiva $\\neg q \\to \\neg p$ son **lógicamente equivalentes**. Se demuestra construyendo las tablas de verdad para ambas proposiciones y comprobando que toman los mismos valores de verdad para todas las combinaciones de $p$ y $q$.",
+          "formulaDestacada": "p \\to q \\;\\equiv\\; \\neg q \\to \\neg p"
+        }
+      ]
+    },
+    {
+      "id": "cuantificadores",
+      "titulo": "3. Cuantificadores",
+      "diapositivas": "18–22",
+      "resumen": "Predicados o funciones proposicionales, dominio de discurso, cuantificador universal, cuantificador existencial y leyes de De Morgan generalizadas.",
+      "bloques": [
+        {
+          "id": "u2-d18-def",
+          "tipo": "definicion",
+          "diapositiva": 18,
+          "titulo": "Función proposicional o predicado y dominio de discurso",
+          "contenido": "Sea $P(x)$ un enunciado que involucra la variable $x$ y sea $D$ un conjunto. Llamamos a $P$ una **función proposicional** o **predicado** (con respecto a $D$) si para cada $x \\in D$, $P(x)$ es una proposición. Llamamos a $D$ el **dominio de discurso** de $P$."
+        },
+        {
+          "id": "u2-d18-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 18,
+          "titulo": "Ejemplo de predicado sobre $\\mathbb{Z}$",
+          "contenido": "Sea $P(n)$ el enunciado «$n$ es un entero impar». Entonces:",
+          "lista": [
+            "$P$ es un predicado con dominio de discurso $\\mathbb{Z}$.",
+            "Para cada $n \\in \\mathbb{Z}$, $P(n)$ es una proposición.",
+            "Por ejemplo, $P(1)$ es una proposición verdadera, mientras que $P(2)$ es falsa."
+          ]
+        },
+        {
+          "id": "u2-d19-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 19,
+          "titulo": "Más ejemplos de funciones proposicionales",
+          "contenido": "Los siguientes enunciados son funciones proposicionales junto con su dominio de discurso:",
+          "lista": [
+            "$n^3 + 2n^2 - n + 1$ es un entero impar (dominio de discurso $= \\mathbb{Z}$).",
+            "$x^2 - x + 6 = 0$ (dominio de discurso $= \\mathbb{R}$).",
+            "El jugador de fútbol anotó $23$ goles la temporada pasada (dominio de discurso $=$ conjunto de jugadores de fútbol).",
+            "La película recaudó $1$ billón de dólares en cines (dominio de discurso $=$ conjunto de todas las películas jamás hechas)."
+          ],
+          "referenciaEjercicio": "Ejercicio 10"
+        },
+        {
+          "id": "u2-d20-def",
+          "tipo": "definicion",
+          "diapositiva": 20,
+          "titulo": "El cuantificador universal ($\\forall$)",
+          "contenido": "El símbolo $\\forall$ se llama **cuantificador universal** y significa «para todo». Sea $P$ una función proposicional con dominio de discurso $D$. El enunciado $\\forall x P(x)$ se dice que es un **enunciado cuantificado universalmente** (es verdadero si $P(x)$ es verdadera para cada $x \\in D$, y falso si existe al menos un contraejemplo en $D$).",
+          "formulaDestacada": "\\forall x P(x)"
+        },
+        {
+          "id": "u2-d20-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 20,
+          "titulo": "Ejemplos de enunciados cuantificados universalmente",
+          "contenido": "Determina si los siguientes enunciados cuantificados universalmente son verdaderos o no. Para todos ellos, el dominio de discurso es $\\mathbb{R}$:",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$\\forall x(x^2 \\ge 0)$",
+              "pasos": [
+                "El cuadrado de cualquier número real (positivo, negativo o cero) es siempre mayor o igual que $0$."
+              ],
+              "resultado": "**Verdadero**."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$\\forall x(x^2 - 1 > 0)$",
+              "pasos": [
+                "Basta encontrar un contraejemplo en $\\mathbb{R}$.",
+                "Tomando $x = 0 \\in \\mathbb{R}$, obtenemos $0^2 - 1 = -1$, y $-1 > 0$ es falso."
+              ],
+              "resultado": "**Falso** (contraejemplo: $x = 0$, o cualquier $x \\in [-1, 1]$)."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$\\forall x(x > 1 \\to x + 1 > 1)$",
+              "pasos": [
+                "Si $x > 1$, sumando $1$ a ambos lados resulta $x + 1 > 2 > 1$, por lo que el consecuente es verdadero ($V \\to V = V$).",
+                "Si $x \\le 1$, el antecedente $x > 1$ es falso y el condicional también es verdadero ($F \\to ? = V$)."
+              ],
+              "resultado": "**Verdadero**."
+            }
+          ]
+        },
+        {
+          "id": "u2-d21-def",
+          "tipo": "definicion",
+          "diapositiva": 21,
+          "titulo": "El cuantificador existencial ($\\exists$)",
+          "contenido": "El símbolo $\\exists$ se llama **cuantificador existencial** y significa «existe». Sea $P$ una función proposicional con dominio de discurso $D$. El enunciado $\\exists x P(x)$ se dice que es un **enunciado cuantificado existencialmente** (es verdadero si existe al menos un $x \\in D$ que hace verdadera $P(x)$, y falso si ningún elemento de $D$ la satisface).",
+          "formulaDestacada": "\\exists x P(x)"
+        },
+        {
+          "id": "u2-d21-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 21,
+          "titulo": "Ejemplos de enunciados cuantificados existencialmente",
+          "contenido": "Determina si los siguientes enunciados cuantificados existencialmente son verdaderos o no (dominio de discurso $\\mathbb{R}$, salvo donde se indica $\\mathbb{Z}$):",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$\\exists x\\left(\\dfrac{x}{x^2 + 1} = \\dfrac{2}{5}\\right)$",
+              "pasos": [
+                "Resolvemos la ecuación: $5x = 2x^2 + 2 \\iff 2x^2 - 5x + 2 = 0 \\iff (2x - 1)(x - 2) = 0$.",
+                "Por ejemplo, para $x = 2 \\in \\mathbb{R}$ se cumple $\\dfrac{2}{2^2 + 1} = \\dfrac{2}{5}$ (también sirve $x = \\tfrac{1}{2}$)."
+              ],
+              "resultado": "**Verdadero** (testigo: $x = 2$)."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$\\exists x\\left(\\dfrac{1}{x^2 + 1} > 1\\right)$",
+              "pasos": [
+                "Para todo $x \\in \\mathbb{R}$ se cumple $x^2 \\ge 0$, luego $x^2 + 1 \\ge 1 > 0$.",
+                "Al tomar inversos, $\\dfrac{1}{x^2 + 1} \\le 1$ para todo $x \\in \\mathbb{R}$; nunca puede ser estrictamente mayor que $1$."
+              ],
+              "resultado": "**Falso**."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$\\exists n \\in \\mathbb{Z}(n \\text{ es primo} \\to n + 1 \\text{ no es primo})$",
+              "pasos": [
+                "Tomamos $n = 3 \\in \\mathbb{Z}$: $3$ es primo ($V$) y $3 + 1 = 4$ no es primo ($V$), luego $V \\to V = V$.",
+                "(También bastaría cualquier entero no primo, como $n = 4$, que hace falso el antecedente y verdadero el condicional.)"
+              ],
+              "resultado": "**Verdadero** (testigo: $n = 3$)."
+            }
+          ]
+        },
+        {
+          "id": "u2-d22-teo",
+          "tipo": "teorema",
+          "diapositiva": 22,
+          "titulo": "Leyes de De Morgan Generalizadas para la Lógica",
+          "contenido": "Sea $P$ una función proposicional con dominio de discurso $D$. Estas equivalencias se demuestran comprobando que ambos lados tienen el mismo valor de verdad para cualquier dominio de discurso y cualquier función proposicional $P$:",
+          "lista": [
+            "$\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)$",
+            "$\\neg(\\exists x P(x)) \\equiv \\forall x \\neg P(x)$"
+          ],
+          "referenciaEjercicio": "Ejercicio 11"
+        }
+      ]
+    },
+    {
+      "id": "cuantificadores-anidados",
+      "titulo": "4. Cuantificadores anidados",
+      "diapositivas": "24",
+      "resumen": "Cuantificadores dentro del alcance de otros cuantificadores y el papel decisivo del orden entre $\\forall$ y $\\exists$.",
+      "bloques": [
+        {
+          "id": "u2-d24-def",
+          "tipo": "definicion",
+          "diapositiva": 24,
+          "titulo": "Cuantificadores anidados",
+          "contenido": "Dos cuantificadores están **anidados** si uno está dentro del alcance del otro. Cuando se combinan $\\forall$ y $\\exists$, el orden importa: en $\\forall x \\exists y P(x, y)$ la elección de $y$ puede depender de $x$, mientras que en $\\exists x \\forall y P(x, y)$ un único $x$ fijo debe servir simultáneamente para todo $y$."
+        },
+        {
+          "id": "u2-d24-ej",
+          "tipo": "ejemplo",
+          "diapositiva": 24,
+          "titulo": "Determinar el valor de verdad con cuantificadores anidados",
+          "contenido": "Determina si los siguientes enunciados son verdaderos o no (en el dominio de los números reales $\\mathbb{R}$):",
+          "referenciaEjercicio": "Ejercicios 12–14",
+          "solucionOculta": true,
+          "subEjemplos": [
+            {
+              "etiqueta": "1",
+              "enunciado": "$\\forall x \\forall y\\,((x > 0) \\land (y > 0) \\to x + y > 0)$",
+              "pasos": [
+                "Si tanto $x > 0$ como $y > 0$, su suma $x + y$ es necesariamente positiva ($V \\to V = V$).",
+                "Si al menos uno no es positivo, el antecedente es falso y la implicación es automáticamente verdadera."
+              ],
+              "resultado": "**Verdadero**."
+            },
+            {
+              "etiqueta": "2",
+              "enunciado": "$\\exists x \\exists y\\,(x + y = 7)$",
+              "pasos": [
+                "Basta exhibir una pareja de números reales cuya suma sea $7$, por ejemplo $x = 3$ e $y = 4$.",
+                "Comprobación: $3 + 4 = 7$."
+              ],
+              "resultado": "**Verdadero**."
+            },
+            {
+              "etiqueta": "3",
+              "enunciado": "$\\forall x \\exists y\\,(x + y = 5)$",
+              "pasos": [
+                "Dado cualquier número real $x \\in \\mathbb{R}$, podemos elegir $y$ en función de $x$ como $y = 5 - x \\in \\mathbb{R}$.",
+                "Entonces $x + y = x + (5 - x) = 5$ se cumple para todo $x$."
+              ],
+              "resultado": "**Verdadero**."
+            },
+            {
+              "etiqueta": "4",
+              "enunciado": "$\\exists x \\forall y\\,(x + y = 0)$",
+              "pasos": [
+                "Afirma que existe un único número real fijo $x$ que sumado a *cualquier* $y \\in \\mathbb{R}$ da $0$.",
+                "Para cualquier $x \\in \\mathbb{R}$ propuesto, basta tomar $y = 1 - x \\in \\mathbb{R}$: entonces $x + y = 1 \\neq 0$."
+              ],
+              "resultado": "**Falso**."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

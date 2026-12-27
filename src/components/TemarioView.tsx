@@ -26,16 +26,19 @@ interface TemarioViewProps {
 
 const TIPO_LABEL: Record<BloqueTeoria['tipo'], string> = {
   definicion: 'Definición',
+  teorema: 'Teorema',
   ejemplo: 'Ejemplo',
   nota: 'Nota del temario',
-  tabla: 'Tabla comparativa',
-  leyes: 'Leyes de conjuntos',
+  tabla: 'Tabla',
+  leyes: 'Leyes y propiedades',
   diagrama: 'Diagrama interactivo',
 };
 
 const TIPO_SURFACE: Record<BloqueTeoria['tipo'], string> = {
   definicion:
     'bg-white dark:bg-slate-900 border-sky-200/80 dark:border-sky-900/60',
+  teorema:
+    'bg-sky-50/40 dark:bg-sky-950/20 border-sky-300/80 dark:border-sky-800/70',
   ejemplo:
     'bg-amber-50/40 dark:bg-amber-950/15 border-amber-200/75 dark:border-amber-900/50',
   nota: 'bg-slate-100/70 dark:bg-slate-900/70 border-slate-200 dark:border-slate-800',
@@ -46,6 +49,7 @@ const TIPO_SURFACE: Record<BloqueTeoria['tipo'], string> = {
 
 const TIPO_KICKER_COLOR: Record<BloqueTeoria['tipo'], string> = {
   definicion: 'text-sky-700 dark:text-sky-400',
+  teorema: 'text-sky-800 dark:text-sky-300',
   ejemplo: 'text-amber-800 dark:text-amber-400',
   nota: 'text-slate-600 dark:text-slate-400',
   tabla: 'text-slate-700 dark:text-slate-300',
@@ -339,41 +343,83 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
                             </div>
                           )}
 
-                          {/* Tabla comparativa (Diapositiva 11) */}
+                          {/* Tablas (comparativas o tablas de verdad) */}
                           {bloque.tabla && (
-                            <div className="overflow-x-auto">
-                              <table className="w-full text-left border-collapse text-sm">
-                                <thead>
-                                  <tr className="border-b border-slate-200 dark:border-slate-800">
-                                    {bloque.tabla.encabezados.map((h, idx) => (
-                                      <th
-                                        key={idx}
-                                        className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100"
-                                      >
-                                        {h}
-                                      </th>
-                                    ))}
-                                  </tr>
-                                </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
-                                  {bloque.tabla.filas.map((fila, idx) => (
-                                    <tr key={idx}>
-                                      {fila.celdas.map((celda, cIdx) => (
-                                        <td
-                                          key={cIdx}
-                                          className={`py-3 pr-4 align-top leading-relaxed ${
-                                            cIdx === 0
-                                              ? 'w-56 text-slate-900 dark:text-slate-100'
-                                              : 'text-slate-700 dark:text-slate-300'
+                            <div className="overflow-x-auto pt-1">
+                              {bloque.tabla.compacta ? (
+                                <table className="w-auto min-w-[260px] text-center border-collapse text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                                  <thead>
+                                    <tr className="bg-slate-100/90 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+                                      {bloque.tabla.encabezados.map((h, idx) => (
+                                        <th
+                                          key={idx}
+                                          className={`py-2 px-4 font-semibold text-slate-900 dark:text-slate-100 border-r last:border-r-0 border-slate-200 dark:border-slate-700 ${
+                                            idx === bloque.tabla!.encabezados.length - 1
+                                              ? 'bg-sky-50/80 dark:bg-sky-950/40'
+                                              : ''
                                           }`}
                                         >
-                                          <MathText text={celda} />
-                                        </td>
+                                          <MathText text={h} disableGlossaryRefs />
+                                        </th>
                                       ))}
                                     </tr>
-                                  ))}
-                                </tbody>
-                              </table>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                                    {bloque.tabla.filas.map((fila, idx) => (
+                                      <tr
+                                        key={idx}
+                                        className="bg-white dark:bg-slate-900/60"
+                                      >
+                                        {fila.celdas.map((celda, cIdx) => (
+                                          <td
+                                            key={cIdx}
+                                            className={`py-2 px-4 border-r last:border-r-0 border-slate-200 dark:border-slate-800 ${
+                                              cIdx === fila.celdas.length - 1
+                                                ? 'font-semibold text-sky-900 dark:text-sky-300 bg-sky-50/40 dark:bg-sky-950/20'
+                                                : 'text-slate-700 dark:text-slate-300'
+                                            }`}
+                                          >
+                                            <MathText text={celda} disableGlossaryRefs />
+                                          </td>
+                                        ))}
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              ) : (
+                                <table className="w-full text-left border-collapse text-sm">
+                                  <thead>
+                                    <tr className="border-b border-slate-200 dark:border-slate-800">
+                                      {bloque.tabla.encabezados.map((h, idx) => (
+                                        <th
+                                          key={idx}
+                                          className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100"
+                                        >
+                                          <MathText text={h} disableGlossaryRefs />
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                                    {bloque.tabla.filas.map((fila, idx) => (
+                                      <tr key={idx}>
+                                        {fila.celdas.map((celda, cIdx) => (
+                                          <td
+                                            key={cIdx}
+                                            className={`py-3 pr-4 align-top leading-relaxed ${
+                                              cIdx === 0
+                                                ? 'w-56 text-slate-900 dark:text-slate-100'
+                                                : 'text-slate-700 dark:text-slate-300'
+                                            }`}
+                                          >
+                                            <MathText text={celda} />
+                                          </td>
+                                        ))}
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              )}
                             </div>
                           )}
 

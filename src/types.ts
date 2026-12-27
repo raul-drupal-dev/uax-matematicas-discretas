@@ -31,6 +31,7 @@ export interface TemarioData {
 
 export type TipoBloqueTeoria =
   | 'definicion'
+  | 'teorema'
   | 'ejemplo'
   | 'nota'
   | 'tabla'
@@ -68,6 +69,7 @@ export interface BloqueTeoria {
   tabla?: {
     encabezados: string[];
     filas: TablaFila[];
+    compacta?: boolean;
   };
   leyes?: LeyItem[];
   diagramaId?: 'mapeo-funciones' | 'venn-teoria-2' | 'venn-teoria-3';
@@ -106,6 +108,7 @@ export type TipoEvaluacionApartado =
   | 'conjunto_finito'
   | 'tuplas'
   | 'expresion'
+  | 'tabla_verdad'
   | 'autoevaluacion';
 
 export interface EvaluacionApartado {
@@ -126,6 +129,14 @@ export interface EvaluacionApartado {
   simbolosRapidos?: string[];
   expresionesAceptadas?: string[];
   simbolosExpresion?: string[];
+  tablaVerdad?: {
+    encabezadosEntrada: string[];
+    filasEntrada: boolean[][];
+    columnasPasos: Array<{
+      encabezado: string;
+      valoresCorrectos: boolean[];
+    }>;
+  };
   placeholder?: string;
 }
 
@@ -135,6 +146,10 @@ export interface ApartadoEjercicio {
   enunciado: string;
   pista: string;
   solucionPasos: string[];
+  tablaSolucion?: {
+    encabezados: string[];
+    filas: string[][];
+  };
   resultadoFinal: string;
   notaErrata?: string;
   examenMeta: ExamenMeta;
@@ -146,11 +161,24 @@ export interface ApartadoEjercicio {
   };
 }
 
+export interface DatoEnunciadoItem {
+  clave: string;
+  valor: string;
+  tono?: 'verdadero' | 'falso' | 'neutro';
+}
+
+export interface DatosEnunciado {
+  titulo?: string;
+  disposicion?: 'tarjetas' | 'lista';
+  items: DatoEnunciadoItem[];
+}
+
 export interface EjercicioClase {
   id: string;
   numero: number;
   titulo: string;
   enunciadoGeneral: string;
+  datosEnunciado?: DatosEnunciado;
   desglosePrevio?: string[];
   diagramaVennId?: 'ej4-estudiantes' | 'ej5-streaming';
   notaErrataGeneral?: string;

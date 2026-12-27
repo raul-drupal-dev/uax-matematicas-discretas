@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.aistudio
+.env
+.env.local
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+__MACOSX
+*.log
+progreso.json

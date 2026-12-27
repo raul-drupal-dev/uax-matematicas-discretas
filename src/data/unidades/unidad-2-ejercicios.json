@@ -1,0 +1,2658 @@
+{
+  "unidadId": "unidad-2",
+  "titulo": "Unidad 2 — Ejercicios para hacer en clase",
+  "ejercicios": [
+    {
+      "id": "u2-ej1",
+      "numero": 1,
+      "titulo": "Identificación de proposiciones y sus negaciones",
+      "enunciadoGeneral": "Determina si cada una de las siguientes oraciones es una proposición. Si la oración es una proposición, escribe su negación.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej1-a",
+          "letra": "(a)",
+          "enunciado": "$3 + 4 = 10$.",
+          "pista": "Una proposición no necesita ser verdadera: basta con que sea una afirmación declarativa claramente verdadera o falsa.",
+          "solucionPasos": [
+            "Es una afirmación matemática cerrada sin variables libres.",
+            "Tiene un valor de verdad bien definido (es falsa, porque $3 + 4 = 7 \\neq 10$).",
+            "Su negación se obtiene negando la igualdad: $3 + 4 \\neq 10$."
+          ],
+          "resultadoFinal": "**Sí es proposición** (falsa). Negación: $3 + 4 \\neq 10$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es proposición",
+            "etiquetaFalse": "No, no es proposición"
+          }
+        },
+        {
+          "id": "u2-ej1-b",
+          "letra": "(b)",
+          "enunciado": "$x + 18 = 7$.",
+          "pista": "Observa si la variable $x$ tiene un valor fijado o está cuantificada.",
+          "solucionPasos": [
+            "Contiene una variable libre $x$ sin cuantificador ni valor asignado.",
+            "Es verdadera si $x = -11$ y falsa para cualquier otro valor, por lo que no tiene un valor de verdad único.",
+            "Al no ser una proposición (sino una función proposicional), no corresponde realizar una negación proposicional."
+          ],
+          "resultadoFinal": "**No es proposición**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es proposición",
+            "etiquetaFalse": "No, no es proposición"
+          }
+        },
+        {
+          "id": "u2-ej1-c",
+          "letra": "(c)",
+          "enunciado": "$\\pi = 3{,}14$.",
+          "pista": "Recuerda que $\\pi$ es una constante matemática bien definida (un número irracional), no una variable libre.",
+          "solucionPasos": [
+            "Es una afirmación declarativa sobre dos constantes reales concretas.",
+            "Es falsa porque $\\pi$ es un número irracional ($3{,}14159\\dots \\neq 3{,}14$), pero tiene un valor de verdad bien definido.",
+            "Su negación es $\\pi \\neq 3{,}14$."
+          ],
+          "resultadoFinal": "**Sí es proposición** (falsa). Negación: $\\pi \\neq 3{,}14$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es proposición",
+            "etiquetaFalse": "No, no es proposición"
+          }
+        },
+        {
+          "id": "u2-ej1-d",
+          "letra": "(d)",
+          "enunciado": "Me gustarían diez entradas, por favor.",
+          "pista": "Las peticiones, órdenes, preguntas o deseos no tienen valor de verdad.",
+          "solucionPasos": [
+            "Es una petición o expresión de cortesía, no una afirmación declarativa.",
+            "No puede calificarse objetivamente como verdadera o falsa."
+          ],
+          "resultadoFinal": "**No es proposición**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es proposición",
+            "etiquetaFalse": "No, no es proposición"
+          }
+        },
+        {
+          "id": "u2-ej1-e",
+          "letra": "(e)",
+          "enunciado": "Para algunos enteros $x$, $x + 12 = 23$.",
+          "pista": "A diferencia del apartado (b), aquí la frase «Para algunos enteros $x$» liga la variable $x$ mediante un cuantificador existencial.",
+          "solucionPasos": [
+            "La variable $x$ está ligada por el cuantificador existencial: $\\exists x \\in \\mathbb{Z}\\;(x + 12 = 23)$.",
+            "Al no haber variables libres, posee un valor de verdad concreto: es verdadera, pues $x = 11 \\in \\mathbb{Z}$ cumple $11 + 12 = 23$.",
+            "Aplicando las leyes de De Morgan generalizadas, su negación es $\\forall x \\in \\mathbb{Z}\\;(x + 12 \\neq 23)$ («Para todo entero $x$, $x + 12 \\neq 23$»)."
+          ],
+          "resultadoFinal": "**Sí es proposición** (verdadera). Negación: $\\forall x \\in \\mathbb{Z}\\;(x + 12 \\neq 23)$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es proposición",
+            "etiquetaFalse": "No, no es proposición"
+          }
+        },
+        {
+          "id": "u2-ej1-f",
+          "letra": "(f)",
+          "enunciado": "El solsticio de verano es el 21 de junio.",
+          "pista": "Comprueba si es una oración enunciativa con valor de verdad definido.",
+          "solucionPasos": [
+            "Es una oración declarativa con un valor de verdad definido (verdadera en el hemisferio norte como fecha de referencia habitual).",
+            "Su negación se forma negando el verbo principal."
+          ],
+          "resultadoFinal": "**Sí es proposición** (verdadera). Negación: «El solsticio de verano no es el 21 de junio».",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es proposición",
+            "etiquetaFalse": "No, no es proposición"
+          }
+        },
+        {
+          "id": "u2-ej1-g",
+          "letra": "(g)",
+          "enunciado": "El cuadrado de la hipotenusa.",
+          "pista": "¿Tiene verbo o afirma algo que pueda ser verdadero o falso?",
+          "solucionPasos": [
+            "Es un sintagma nominal sin verbo ni predicación.",
+            "No expresa ninguna afirmación que pueda evaluarse como verdadera o falsa."
+          ],
+          "resultadoFinal": "**No es proposición**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es proposición",
+            "etiquetaFalse": "No, no es proposición"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2-ej2",
+      "numero": 2,
+      "titulo": "Evaluación de proposiciones compuestas ($\\neg, \\land, \\lor$)",
+      "enunciadoGeneral": "Dado que la proposición $p$ es falsa, la proposición $q$ es verdadera y la proposición $r$ es falsa, determina si cada una de las siguientes proposiciones es verdadera o falsa.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej2-a",
+          "letra": "(a)",
+          "enunciado": "$p \\lor q$.",
+          "pista": "En una disyunción basta que al menos uno de los términos sea verdadero.",
+          "solucionPasos": [
+            "Sustituimos $p \\equiv F$ y $q \\equiv V$: $p \\lor q \\equiv F \\lor V \\equiv V$."
+          ],
+          "resultadoFinal": "**Verdadera** ($V$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej2-b",
+          "letra": "(b)",
+          "enunciado": "$\\neg p \\lor \\neg q$.",
+          "pista": "Recuerda la precedencia: evalúa primero las negaciones $\\neg p$ y $\\neg q$.",
+          "solucionPasos": [
+            "Calculamos las negaciones: $\\neg p \\equiv V$ y $\\neg q \\equiv F$.",
+            "Evaluamos la disyunción: $V \\lor F \\equiv V$."
+          ],
+          "resultadoFinal": "**Verdadera** ($V$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej2-c",
+          "letra": "(c)",
+          "enunciado": "$\\neg p \\lor q$.",
+          "pista": "Comprueba el valor de $\\neg p$ y el de $q$ antes de aplicar $\\lor$.",
+          "solucionPasos": [
+            "Como $p \\equiv F$, tenemos $\\neg p \\equiv V$.",
+            "Por tanto, $\\neg p \\lor q \\equiv V \\lor V \\equiv V$."
+          ],
+          "resultadoFinal": "**Verdadera** ($V$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej2-d",
+          "letra": "(d)",
+          "enunciado": "$\\neg p \\land \\neg(q \\land r)$.",
+          "pista": "Resuelve primero el paréntesis $(q \\land r)$, luego niégalo y por último haz la conjunción con $\\neg p$.",
+          "solucionPasos": [
+            "Evaluamos el paréntesis: $q \\land r \\equiv V \\land F \\equiv F$.",
+            "Negamos el resultado: $\\neg(q \\land r) \\equiv \\neg F \\equiv V$.",
+            "Aplicamos la conjunción con $\\neg p \\equiv V$: $V \\land V \\equiv V$."
+          ],
+          "resultadoFinal": "**Verdadera** ($V$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej2-e",
+          "letra": "(e)",
+          "enunciado": "$\\neg(p \\land q) \\lor (r \\land \\neg p)$.",
+          "pista": "Evalúa cada lado de la disyunción central por separado.",
+          "solucionPasos": [
+            "Primer término: $p \\land q \\equiv F \\land V \\equiv F \\implies \\neg(p \\land q) \\equiv V$.",
+            "Segundo término: $r \\land \\neg p \\equiv F \\land V \\equiv F$.",
+            "Disyunción final: $V \\lor F \\equiv V$."
+          ],
+          "resultadoFinal": "**Verdadera** ($V$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej2-f",
+          "letra": "(f)",
+          "enunciado": "$(p \\lor \\neg r) \\land \\neg((q \\lor r) \\lor \\neg(r \\lor p))$.",
+          "pista": "Ve de dentro hacia fuera en el segundo paréntesis grande y aplica la negación exterior antes de la conjunción central.",
+          "solucionPasos": [
+            "Lado izquierdo: $p \\lor \\neg r \\equiv F \\lor V \\equiv V$.",
+            "Dentro del lado derecho: $q \\lor r \\equiv V \\lor F \\equiv V$ y $r \\lor p \\equiv F \\lor F \\equiv F \\implies \\neg(r \\lor p) \\equiv V$.",
+            "Unimos con $\\lor$: $(q \\lor r) \\lor \\neg(r \\lor p) \\equiv V \\lor V \\equiv V$.",
+            "Aplicamos la negación exterior: $\\neg((q \\lor r) \\lor \\neg(r \\lor p)) \\equiv \\neg V \\equiv F$.",
+            "Conjunción global: $V \\land F \\equiv F$."
+          ],
+          "resultadoFinal": "**Falsa** ($F$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        }
+      ],
+      "datosEnunciado": {
+        "titulo": "Valores de verdad dados",
+        "disposicion": "tarjetas",
+        "items": [
+          {
+            "clave": "$p$",
+            "valor": "Falsa ($F$)",
+            "tono": "falso"
+          },
+          {
+            "clave": "$q$",
+            "valor": "Verdadera ($V$)",
+            "tono": "verdadero"
+          },
+          {
+            "clave": "$r$",
+            "valor": "Falsa ($F$)",
+            "tono": "falso"
+          }
+        ]
+      }
+    },
+    {
+      "id": "u2-ej3",
+      "numero": 3,
+      "titulo": "Construcción de tablas de verdad",
+      "enunciadoGeneral": "Escribe la tabla de verdad de cada una de las siguientes proposiciones.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej3-a",
+          "letra": "(a)",
+          "enunciado": "$(\\neg p \\land \\neg q) \\lor p$.",
+          "pista": "Con $2$ variables hay $2^2 = 4$ filas. Construye primero las columnas $\\neg p$, $\\neg q$ y $\\neg p \\land \\neg q$.",
+          "solucionPasos": [
+            "Generamos las $4$ combinaciones posibles de $(p, q)$.",
+            "Calculamos $\\neg p$, $\\neg q$ y su conjunción $\\neg p \\land \\neg q$ (sólo es $V$ en la fila $F, F$).",
+            "Finalmente hacemos la disyunción con $p$: la columna resultado es $V, V, F, V$."
+          ],
+          "tablaSolucion": {
+            "encabezados": [
+              "$p$",
+              "$q$",
+              "$\\neg p$",
+              "$\\neg q$",
+              "$\\neg p \\land \\neg q$",
+              "$(\\neg p \\land \\neg q) \\lor p$"
+            ],
+            "filas": [
+              [
+                "V",
+                "V",
+                "F",
+                "F",
+                "F",
+                "V"
+              ],
+              [
+                "V",
+                "F",
+                "F",
+                "V",
+                "F",
+                "V"
+              ],
+              [
+                "F",
+                "V",
+                "V",
+                "F",
+                "F",
+                "F"
+              ],
+              [
+                "F",
+                "F",
+                "V",
+                "V",
+                "V",
+                "V"
+              ]
+            ]
+          },
+          "resultadoFinal": "Columna resultado: **$V, V, F, V$** (sólo falsa cuando $p = F$ y $q = V$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tabla_verdad",
+            "tablaVerdad": {
+              "encabezadosEntrada": [
+                "$p$",
+                "$q$"
+              ],
+              "filasEntrada": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "columnasPasos": [
+                {
+                  "encabezado": "$\\neg p$",
+                  "valoresCorrectos": [
+                    false,
+                    false,
+                    true,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg q$",
+                  "valoresCorrectos": [
+                    false,
+                    true,
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg p \\land \\neg q$",
+                  "valoresCorrectos": [
+                    false,
+                    false,
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$(\\neg p \\land \\neg q) \\lor p$",
+                  "valoresCorrectos": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "u2-ej3-b",
+          "letra": "(b)",
+          "enunciado": "$(p \\land q) \\lor \\neg p$.",
+          "pista": "Calcula primero $p \\land q$ y $\\neg p$, y luego únelas mediante la disyunción $\\lor$.",
+          "solucionPasos": [
+            "La conjunción $p \\land q$ sólo es $V$ en la primera fila ($V, V$).",
+            "La negación $\\neg p$ es $V$ en las dos últimas filas ($F, V$ y $F, F$).",
+            "Al unirlas con $\\lor$, resulta $V, F, V, V$ (coincide con la tabla de verdad de $p \\to q$)."
+          ],
+          "tablaSolucion": {
+            "encabezados": [
+              "$p$",
+              "$q$",
+              "$p \\land q$",
+              "$\\neg p$",
+              "$(p \\land q) \\lor \\neg p$"
+            ],
+            "filas": [
+              [
+                "V",
+                "V",
+                "V",
+                "F",
+                "V"
+              ],
+              [
+                "V",
+                "F",
+                "F",
+                "F",
+                "F"
+              ],
+              [
+                "F",
+                "V",
+                "F",
+                "V",
+                "V"
+              ],
+              [
+                "F",
+                "F",
+                "F",
+                "V",
+                "V"
+              ]
+            ]
+          },
+          "resultadoFinal": "Columna resultado: **$V, F, V, V$**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tabla_verdad",
+            "tablaVerdad": {
+              "encabezadosEntrada": [
+                "$p$",
+                "$q$"
+              ],
+              "filasEntrada": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "columnasPasos": [
+                {
+                  "encabezado": "$p \\land q$",
+                  "valoresCorrectos": [
+                    true,
+                    false,
+                    false,
+                    false
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg p$",
+                  "valoresCorrectos": [
+                    false,
+                    false,
+                    true,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$(p \\land q) \\lor \\neg p$",
+                  "valoresCorrectos": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "u2-ej3-c",
+          "letra": "(c)",
+          "enunciado": "$(p \\lor q) \\land (\\neg p \\lor q)$.",
+          "pista": "Evalúa ambos paréntesis por separado y luego aplica la conjunción central.",
+          "solucionPasos": [
+            "Calculamos $p \\lor q$ ($V, V, V, F$) y $\\neg p \\lor q$ ($V, F, V, V$).",
+            "Hacemos la conjunción fila por fila: $V \\land V = V$, $V \\land F = F$, $V \\land V = V$, $F \\land V = F$.",
+            "Observa que la columna final $V, F, V, F$ coincide exactamente con $q$."
+          ],
+          "tablaSolucion": {
+            "encabezados": [
+              "$p$",
+              "$q$",
+              "$p \\lor q$",
+              "$\\neg p$",
+              "$\\neg p \\lor q$",
+              "$(p \\lor q) \\land (\\neg p \\lor q)$"
+            ],
+            "filas": [
+              [
+                "V",
+                "V",
+                "V",
+                "F",
+                "V",
+                "V"
+              ],
+              [
+                "V",
+                "F",
+                "V",
+                "F",
+                "F",
+                "F"
+              ],
+              [
+                "F",
+                "V",
+                "V",
+                "V",
+                "V",
+                "V"
+              ],
+              [
+                "F",
+                "F",
+                "F",
+                "V",
+                "V",
+                "F"
+              ]
+            ]
+          },
+          "resultadoFinal": "Columna resultado: **$V, F, V, F$** (equivalente a $q$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tabla_verdad",
+            "tablaVerdad": {
+              "encabezadosEntrada": [
+                "$p$",
+                "$q$"
+              ],
+              "filasEntrada": [
+                [
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  false
+                ]
+              ],
+              "columnasPasos": [
+                {
+                  "encabezado": "$p \\lor q$",
+                  "valoresCorrectos": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg p$",
+                  "valoresCorrectos": [
+                    false,
+                    false,
+                    true,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg p \\lor q$",
+                  "valoresCorrectos": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$(p \\lor q) \\land (\\neg p \\lor q)$",
+                  "valoresCorrectos": [
+                    true,
+                    false,
+                    true,
+                    false
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "u2-ej3-d",
+          "letra": "(d)",
+          "enunciado": "$\\neg(p \\land q) \\lor (\\neg q \\lor r)$.",
+          "pista": "Hay $3$ proposiciones ($p, q, r$), así que la tabla tiene $2^3 = 8$ filas. Busca en qué fila ambos lados del $\\lor$ principal son falsos.",
+          "solucionPasos": [
+            "$\\neg(p \\land q)$ sólo es falsa cuando $p = V$ y $q = V$ (las dos primeras filas).",
+            "$\\neg q \\lor r$ sólo es falsa cuando $q = V$ y $r = F$.",
+            "Por tanto, la disyunción global sólo es falsa cuando coinciden ambas condiciones: $p = V, q = V, r = F$ (fila 2). En las otras $7$ filas es verdadera."
+          ],
+          "tablaSolucion": {
+            "encabezados": [
+              "$p$",
+              "$q$",
+              "$r$",
+              "$p \\land q$",
+              "$\\neg(p \\land q)$",
+              "$\\neg q$",
+              "$\\neg q \\lor r$",
+              "$\\neg(p \\land q) \\lor (\\neg q \\lor r)$"
+            ],
+            "filas": [
+              [
+                "V",
+                "V",
+                "V",
+                "V",
+                "F",
+                "F",
+                "V",
+                "V"
+              ],
+              [
+                "V",
+                "V",
+                "F",
+                "V",
+                "F",
+                "F",
+                "F",
+                "F"
+              ],
+              [
+                "V",
+                "F",
+                "V",
+                "F",
+                "V",
+                "V",
+                "V",
+                "V"
+              ],
+              [
+                "V",
+                "F",
+                "F",
+                "F",
+                "V",
+                "V",
+                "V",
+                "V"
+              ],
+              [
+                "F",
+                "V",
+                "V",
+                "F",
+                "V",
+                "F",
+                "V",
+                "V"
+              ],
+              [
+                "F",
+                "V",
+                "F",
+                "F",
+                "V",
+                "F",
+                "F",
+                "V"
+              ],
+              [
+                "F",
+                "F",
+                "V",
+                "F",
+                "V",
+                "V",
+                "V",
+                "V"
+              ],
+              [
+                "F",
+                "F",
+                "F",
+                "F",
+                "V",
+                "V",
+                "V",
+                "V"
+              ]
+            ]
+          },
+          "resultadoFinal": "Columna resultado: **$V, F, V, V, V, V, V, V$** (sólo falsa en $p = V, q = V, r = F$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "tabla_verdad",
+            "tablaVerdad": {
+              "encabezadosEntrada": [
+                "$p$",
+                "$q$",
+                "$r$"
+              ],
+              "filasEntrada": [
+                [
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  false
+                ],
+                [
+                  true,
+                  false,
+                  true
+                ],
+                [
+                  true,
+                  false,
+                  false
+                ],
+                [
+                  false,
+                  true,
+                  true
+                ],
+                [
+                  false,
+                  true,
+                  false
+                ],
+                [
+                  false,
+                  false,
+                  true
+                ],
+                [
+                  false,
+                  false,
+                  false
+                ]
+              ],
+              "columnasPasos": [
+                {
+                  "encabezado": "$p \\land q$",
+                  "valoresCorrectos": [
+                    true,
+                    true,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg(p \\land q)$",
+                  "valoresCorrectos": [
+                    false,
+                    false,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg q$",
+                  "valoresCorrectos": [
+                    false,
+                    false,
+                    true,
+                    true,
+                    false,
+                    false,
+                    true,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg q \\lor r$",
+                  "valoresCorrectos": [
+                    true,
+                    false,
+                    true,
+                    true,
+                    true,
+                    false,
+                    true,
+                    true
+                  ]
+                },
+                {
+                  "encabezado": "$\\neg(p \\land q) \\lor (\\neg q \\lor r)$",
+                  "valoresCorrectos": [
+                    true,
+                    false,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2-ej4",
+      "numero": 4,
+      "titulo": "Traducción de expresiones simbólicas a lenguaje natural",
+      "enunciadoGeneral": "Formula las siguientes expresiones simbólicas en palabras usando:",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej4-a",
+          "letra": "(a)",
+          "enunciado": "$\\neg p$.",
+          "pista": "El símbolo $\\neg$ corresponde a la negación «no».",
+          "solucionPasos": [
+            "Negamos la proposición $p$ («Hoy es lunes»)."
+          ],
+          "resultadoFinal": "«Hoy no es lunes.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej4-b",
+          "letra": "(b)",
+          "enunciado": "$p \\lor q$.",
+          "pista": "$\\lor$ es la disyunción («o» inclusivo).",
+          "solucionPasos": [
+            "Unimos $p$ y $q$ con el conector inclusivo «o»."
+          ],
+          "resultadoFinal": "«Hoy es lunes o es un día festivo (o ambas cosas).»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej4-c",
+          "letra": "(c)",
+          "enunciado": "$p \\land q$.",
+          "pista": "$\\land$ es la conjunción («y»).",
+          "solucionPasos": [
+            "Unimos $p$ y $q$ con el conector «y»."
+          ],
+          "resultadoFinal": "«Hoy es lunes y es un día festivo.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej4-d",
+          "letra": "(d)",
+          "enunciado": "$p \\lor \\neg q$.",
+          "pista": "Niega únicamente $q$ y conecta con «o».",
+          "solucionPasos": [
+            "$p$ se mantiene afirmativa, $\\neg q$ es «no es un día festivo», unidos con «o»."
+          ],
+          "resultadoFinal": "«Hoy es lunes o no es un día festivo.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej4-e",
+          "letra": "(e)",
+          "enunciado": "$p \\land \\neg q$.",
+          "pista": "Conjunción entre $p$ y la negación de $q$.",
+          "solucionPasos": [
+            "Combinamos «Hoy es lunes» y «no es un día festivo» mediante «y» (o «pero»)."
+          ],
+          "resultadoFinal": "«Hoy es lunes y no es un día festivo.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej4-f",
+          "letra": "(f)",
+          "enunciado": "$\\neg p \\lor \\neg q$.",
+          "pista": "Disyunción entre las negaciones de $p$ y de $q$.",
+          "solucionPasos": [
+            "Negamos $p$, negamos $q$ y los conectamos con «o»."
+          ],
+          "resultadoFinal": "«Hoy no es lunes o no es un día festivo.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej4-g",
+          "letra": "(g)",
+          "enunciado": "$\\neg p \\land \\neg q$.",
+          "pista": "Conjunción entre las negaciones de $p$ y de $q$.",
+          "solucionPasos": [
+            "Negamos $p$, negamos $q$ y los conectamos con «y»."
+          ],
+          "resultadoFinal": "«Hoy no es lunes y no es un día festivo.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        }
+      ],
+      "datosEnunciado": {
+        "titulo": "Proposiciones dadas",
+        "disposicion": "lista",
+        "items": [
+          {
+            "clave": "$p$",
+            "valor": "Hoy es lunes."
+          },
+          {
+            "clave": "$q$",
+            "valor": "Hoy es un día festivo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "u2-ej5",
+      "numero": 5,
+      "titulo": "Evaluación de proposiciones con condicionales",
+      "enunciadoGeneral": "Suponiendo que $p$ y $q$ son verdaderas y que $r$ y $s$ son falsas, encuentra el valor de verdad de cada una de las siguientes proposiciones.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej5-a",
+          "letra": "(a)",
+          "enunciado": "$\\neg p \\to \\neg q$.",
+          "pista": "Un condicional con antecedente falso ($F \\to F$) es siempre verdadero.",
+          "solucionPasos": [
+            "Sustituimos $p \\equiv V$ y $q \\equiv V$: $\\neg V \\to \\neg V \\equiv F \\to F \\equiv V$."
+          ],
+          "resultadoFinal": "**Verdadera** ($V$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej5-b",
+          "letra": "(b)",
+          "enunciado": "$(p \\to q) \\land (q \\to r)$.",
+          "pista": "Evalúa ambos condicionales por separado y luego haz la conjunción.",
+          "solucionPasos": [
+            "$p \\to q \\equiv V \\to V \\equiv V$.",
+            "$q \\to r \\equiv V \\to F \\equiv F$.",
+            "Conjunción final: $V \\land F \\equiv F$."
+          ],
+          "resultadoFinal": "**Falsa** ($F$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej5-c",
+          "letra": "(c)",
+          "enunciado": "$p \\to (q \\to r)$.",
+          "pista": "Evalúa primero el condicional del paréntesis $(q \\to r)$.",
+          "solucionPasos": [
+            "Paréntesis interior: $q \\to r \\equiv V \\to F \\equiv F$.",
+            "Condicional exterior: $p \\to (q \\to r) \\equiv V \\to F \\equiv F$."
+          ],
+          "resultadoFinal": "**Falsa** ($F$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej5-d",
+          "letra": "(d)",
+          "enunciado": "$((p \\land \\neg q) \\to (q \\land r)) \\to (s \\lor \\neg q)$.",
+          "pista": "Evalúa el gran antecedente $((p \\land \\neg q) \\to (q \\land r))$ y el consecuente $(s \\lor \\neg q)$ por separado.",
+          "solucionPasos": [
+            "$p \\land \\neg q \\equiv V \\land F \\equiv F$ y $q \\land r \\equiv V \\land F \\equiv F$.",
+            "Antecedente principal: $(p \\land \\neg q) \\to (q \\land r) \\equiv F \\to F \\equiv V$.",
+            "Consecuente principal: $s \\lor \\neg q \\equiv F \\lor F \\equiv F$.",
+            "Condicional global: $V \\to F \\equiv F$."
+          ],
+          "resultadoFinal": "**Falsa** ($F$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej5-e",
+          "letra": "(e)",
+          "enunciado": "$((p \\land q) \\lor (q \\land s)) \\to ((\\neg r \\lor p) \\land (q \\lor s))$.",
+          "pista": "Reduce primero cada paréntesis pequeño y después evalúa el condicional central.",
+          "solucionPasos": [
+            "Antecedente: $(p \\land q) \\lor (q \\land s) \\equiv (V \\land V) \\lor (V \\land F) \\equiv V \\lor F \\equiv V$.",
+            "Consecuente: $(\\neg r \\lor p) \\land (q \\lor s) \\equiv (V \\lor V) \\land (V \\lor F) \\equiv V \\land V \\equiv V$.",
+            "Condicional global: $V \\to V \\equiv V$."
+          ],
+          "resultadoFinal": "**Verdadera** ($V$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        }
+      ],
+      "datosEnunciado": {
+        "titulo": "Valores de verdad dados",
+        "disposicion": "tarjetas",
+        "items": [
+          {
+            "clave": "$p$",
+            "valor": "Verdadera ($V$)",
+            "tono": "verdadero"
+          },
+          {
+            "clave": "$q$",
+            "valor": "Verdadera ($V$)",
+            "tono": "verdadero"
+          },
+          {
+            "clave": "$r$",
+            "valor": "Falsa ($F$)",
+            "tono": "falso"
+          },
+          {
+            "clave": "$s$",
+            "valor": "Falsa ($F$)",
+            "tono": "falso"
+          }
+        ]
+      }
+    },
+    {
+      "id": "u2-ej6",
+      "numero": 6,
+      "titulo": "Valor de verdad de condicionales aritméticos",
+      "enunciadoGeneral": "Determina el valor de verdad de cada una de las siguientes proposiciones.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej6-a",
+          "letra": "(a)",
+          "enunciado": "Si $3 + 4 = 7$, entonces $1 + 3 = 4$.",
+          "pista": "Comprueba el valor de verdad del antecedente y del consecuente y aplica la tabla de $p \\to q$.",
+          "solucionPasos": [
+            "Antecedente: $3 + 4 = 7$ es $V$.",
+            "Consecuente: $1 + 3 = 4$ es $V$.",
+            "Como $V \\to V \\equiv V$, la proposición es verdadera."
+          ],
+          "resultadoFinal": "**Verdadera**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej6-b",
+          "letra": "(b)",
+          "enunciado": "Si $3 + 5 = 7$, entonces $1 + 3 = 4$.",
+          "pista": "Recuerda qué ocurre en un condicional cuando la hipótesis es falsa.",
+          "solucionPasos": [
+            "Antecedente: $3 + 5 = 7$ es $F$.",
+            "Consecuente: $1 + 3 = 4$ es $V$.",
+            "Como $F \\to V \\equiv V$, la proposición es verdadera."
+          ],
+          "resultadoFinal": "**Verdadera**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej6-c",
+          "letra": "(c)",
+          "enunciado": "Si $3 + 4 = 7$, entonces $1 + 3 = 5$.",
+          "pista": "Este es el único caso en el que un condicional resulta falso.",
+          "solucionPasos": [
+            "Antecedente: $3 + 4 = 7$ es $V$.",
+            "Consecuente: $1 + 3 = 5$ es $F$.",
+            "Como $V \\to F \\equiv F$, la proposición es falsa."
+          ],
+          "resultadoFinal": "**Falsa**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej6-d",
+          "letra": "(d)",
+          "enunciado": "Si $3 + 4 = 7$, entonces $1 + 3 \\neq 4$.",
+          "pista": "Evalúa $1 + 3 \\neq 4$ con cuidado: como $1 + 3$ sí vale $4$, la desigualdad es falsa.",
+          "solucionPasos": [
+            "Antecedente: $3 + 4 = 7$ es $V$.",
+            "Consecuente: $1 + 3 \\neq 4$ es $F$.",
+            "Como $V \\to F \\equiv F$, la proposición es falsa."
+          ],
+          "resultadoFinal": "**Falsa**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej6-e",
+          "letra": "(e)",
+          "enunciado": "Si $3 + 4 \\neq 7$, entonces $1 + 3 \\neq 4$.",
+          "pista": "Aquí tanto el antecedente como el consecuente son falsos.",
+          "solucionPasos": [
+            "Antecedente: $3 + 4 \\neq 7$ es $F$.",
+            "Consecuente: $1 + 3 \\neq 4$ es $F$.",
+            "Como $F \\to F \\equiv V$, la proposición es verdadera."
+          ],
+          "resultadoFinal": "**Verdadera**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej6-f",
+          "letra": "(f)",
+          "enunciado": "Si $3 + 4 \\neq 7$, entonces $1 + 3 = 4$.",
+          "pista": "Comprueba el antecedente: al ser falso, la implicación ya está garantizada como verdadera.",
+          "solucionPasos": [
+            "Antecedente: $3 + 4 \\neq 7$ es $F$.",
+            "Consecuente: $1 + 3 = 4$ es $V$.",
+            "Como $F \\to V \\equiv V$, la proposición es verdadera."
+          ],
+          "resultadoFinal": "**Verdadera**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2-ej7",
+      "numero": 7,
+      "titulo": "Formalización simbólica de proposiciones",
+      "enunciadoGeneral": "Representa simbólicamente las siguientes proposiciones haciendo:",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej7-a",
+          "letra": "(a)",
+          "enunciado": "Hace calor y sol.",
+          "pista": "El conector «y» se traduce mediante la conjunción $\\land$.",
+          "solucionPasos": [
+            "Unimos $p$ («Hace calor») y $q$ («Hace sol») con $\\land$."
+          ],
+          "resultadoFinal": "$p \\land q$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": [
+              "p∧q",
+              "(p∧q)",
+              "q∧p",
+              "(q∧p)"
+            ],
+            "simbolosExpresion": [
+              "p",
+              "q",
+              "r",
+              "¬",
+              "∧",
+              "∨",
+              "→",
+              "↔",
+              "(",
+              ")"
+            ],
+            "placeholder": "Ej.: p ∧ q"
+          }
+        },
+        {
+          "id": "u2-ej7-b",
+          "letra": "(b)",
+          "enunciado": "Hace calor pero no hace sol.",
+          "pista": "En lógica proposicional, «pero» equivale a la conjunción «y» ($\\land$).",
+          "solucionPasos": [
+            "«Hace calor» es $p$; «no hace sol» es $\\neg q$.",
+            "La palabra «pero» expresa conjunción: $p \\land \\neg q$."
+          ],
+          "resultadoFinal": "$p \\land \\neg q$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": [
+              "p∧¬q",
+              "p∧(¬q)",
+              "(p∧¬q)",
+              "¬q∧p"
+            ],
+            "simbolosExpresion": [
+              "p",
+              "q",
+              "r",
+              "¬",
+              "∧",
+              "∨",
+              "→",
+              "↔",
+              "(",
+              ")"
+            ],
+            "placeholder": "Ej.: p ∧ ¬q"
+          }
+        },
+        {
+          "id": "u2-ej7-c",
+          "letra": "(c)",
+          "enunciado": "Si hace calor, entonces hace sol.",
+          "pista": "Estructura clásica «si $p$, entonces $q$».",
+          "solucionPasos": [
+            "El antecedente es $p$ y el consecuente es $q$, conectados con $\\to$."
+          ],
+          "resultadoFinal": "$p \\to q$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": [
+              "p→q",
+              "(p→q)"
+            ],
+            "simbolosExpresion": [
+              "p",
+              "q",
+              "r",
+              "¬",
+              "∧",
+              "∨",
+              "→",
+              "↔",
+              "(",
+              ")"
+            ],
+            "placeholder": "Ej.: p → q"
+          }
+        },
+        {
+          "id": "u2-ej7-d",
+          "letra": "(d)",
+          "enunciado": "Hace calor si y sólo si hace sol y es verano.",
+          "pista": "«Si y sólo si» corresponde al bicondicional $\\leftrightarrow$, y a su derecha va la conjunción de $q$ y $r$.",
+          "solucionPasos": [
+            "Lado izquierdo: $p$ («Hace calor»).",
+            "Lado derecho: $q \\land r$ («hace sol y es verano»).",
+            "Unimos con bicondicional: $p \\leftrightarrow (q \\land r)$."
+          ],
+          "resultadoFinal": "$p \\leftrightarrow (q \\land r)$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": [
+              "p↔(q∧r)",
+              "p↔q∧r",
+              "(q∧r)↔p",
+              "p↔(r∧q)"
+            ],
+            "simbolosExpresion": [
+              "p",
+              "q",
+              "r",
+              "¬",
+              "∧",
+              "∨",
+              "→",
+              "↔",
+              "(",
+              ")"
+            ],
+            "placeholder": "Ej.: p ↔ (q ∧ r)"
+          }
+        },
+        {
+          "id": "u2-ej7-e",
+          "letra": "(e)",
+          "enunciado": "Si no hace sol, entonces no es verano.",
+          "pista": "Niega tanto el antecedente ($q$) como el consecuente ($r$).",
+          "solucionPasos": [
+            "Antecedente: «no hace sol» es $\\neg q$.",
+            "Consecuente: «no es verano» es $\\neg r$.",
+            "Condicional resultante: $\\neg q \\to \\neg r$."
+          ],
+          "resultadoFinal": "$\\neg q \\to \\neg r$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": [
+              "¬q→¬r",
+              "(¬q)→(¬r)",
+              "(¬q→¬r)"
+            ],
+            "simbolosExpresion": [
+              "p",
+              "q",
+              "r",
+              "¬",
+              "∧",
+              "∨",
+              "→",
+              "↔",
+              "(",
+              ")"
+            ],
+            "placeholder": "Ej.: ¬q → ¬r"
+          }
+        },
+        {
+          "id": "u2-ej7-f",
+          "letra": "(f)",
+          "enunciado": "Hace calor y sol, o es verano.",
+          "pista": "La coma agrupa «Hace calor y sol» antes de aplicar la disyunción con «es verano».",
+          "solucionPasos": [
+            "Primer bloque: «Hace calor y sol» es $p \\land q$.",
+            "Disyunción con «es verano» ($r$): $(p \\land q) \\lor r$."
+          ],
+          "resultadoFinal": "$(p \\land q) \\lor r$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "expresion",
+            "expresionesAceptadas": [
+              "(p∧q)∨r",
+              "p∧q∨r",
+              "(q∧p)∨r",
+              "r∨(p∧q)"
+            ],
+            "simbolosExpresion": [
+              "p",
+              "q",
+              "r",
+              "¬",
+              "∧",
+              "∨",
+              "→",
+              "↔",
+              "(",
+              ")"
+            ],
+            "placeholder": "Ej.: (p ∧ q) ∨ r"
+          }
+        }
+      ],
+      "datosEnunciado": {
+        "titulo": "Proposiciones dadas",
+        "disposicion": "lista",
+        "items": [
+          {
+            "clave": "$p$",
+            "valor": "Hace calor."
+          },
+          {
+            "clave": "$q$",
+            "valor": "Hace sol."
+          },
+          {
+            "clave": "$r$",
+            "valor": "Es verano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "u2-ej8",
+      "numero": 8,
+      "titulo": "Equivalencia lógica entre proposiciones ($P \\equiv Q$)",
+      "enunciadoGeneral": "Para cada par de proposiciones $P$ y $Q$, indica si $P \\equiv Q$ o no.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej8-a",
+          "letra": "(a)",
+          "enunciado": "$P = p,\\; Q = p \\lor p$.",
+          "pista": "Evalúa $p \\lor p$ cuando $p = V$ y cuando $p = F$ (propiedad idempotente).",
+          "solucionPasos": [
+            "Si $p = V$, entonces $p \\lor p = V \\lor V = V$. Si $p = F$, entonces $p \\lor p = F \\lor F = F$.",
+            "Luego $p \\lor p \\equiv p$, es decir, $Q \\equiv P$."
+          ],
+          "resultadoFinal": "**Sí**, $P \\equiv Q$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, P ≡ Q",
+            "etiquetaFalse": "No, P ≢ Q"
+          }
+        },
+        {
+          "id": "u2-ej8-b",
+          "letra": "(b)",
+          "enunciado": "$P = p \\land q,\\; Q = \\neg p \\lor \\neg q$.",
+          "pista": "Aplica una de las leyes de De Morgan para la lógica sobre $Q$.",
+          "solucionPasos": [
+            "Por la ley de De Morgan para la lógica, $Q = \\neg p \\lor \\neg q \\equiv \\neg(p \\land q) = \\neg P$.",
+            "$Q$ toma siempre el valor opuesto a $P$ (por ejemplo, para $p = V, q = V$: $P = V$ y $Q = F$).",
+            "Por tanto, no son equivalentes."
+          ],
+          "resultadoFinal": "**No**, $P \\not\\equiv Q$ (de hecho $Q \\equiv \\neg P$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, P ≡ Q",
+            "etiquetaFalse": "No, P ≢ Q"
+          }
+        },
+        {
+          "id": "u2-ej8-c",
+          "letra": "(c)",
+          "enunciado": "$P = p \\land (\\neg q \\lor r),\\; Q = p \\lor (q \\land \\neg r)$.",
+          "pista": "Prueba con $p = F$: en $P$ la conjunción se hace falsa automáticamente, pero en $Q$ la disyunción todavía puede ser verdadera.",
+          "solucionPasos": [
+            "Lo demostramos por contraejemplo tomando $p = F,\\; q = V,\\; r = F$.",
+            "Evaluamos $P$: $P = F \\land (F \\lor F) = F$.",
+            "Evaluamos $Q$: $Q = F \\lor (V \\land V) = F \\lor V = V$.",
+            "Como $P = F \\neq V = Q$ para esta asignación, concluimos que $P \\not\\equiv Q$."
+          ],
+          "resultadoFinal": "**No**, $P \\not\\equiv Q$ (contraejemplo: $p = F, q = V, r = F$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, P ≡ Q",
+            "etiquetaFalse": "No, P ≢ Q"
+          },
+          "pasosDemostracion": {
+            "titulo": "Refutar $p \\land (\\neg q \\lor r) \\equiv p \\lor (q \\land \\neg r)$ por contraejemplo",
+            "tipo": "contraejemplo",
+            "pasosOrdenados": [
+              "Proponemos la asignación contraejemplo $p = F,\\; q = V,\\; r = F$.",
+              "Sustituimos en $P$: $P = F \\land (\\neg V \\lor F) = F \\land (F \\lor F) = F$.",
+              "Sustituimos en $Q$: $Q = F \\lor (V \\land \\neg F) = F \\lor (V \\land V) = V$.",
+              "Como para los mismos valores de verdad resulta $P = F$ y $Q = V$, concluimos que $P \\not\\equiv Q$."
+            ]
+          }
+        },
+        {
+          "id": "u2-ej8-d",
+          "letra": "(d)",
+          "enunciado": "$P = p \\to q,\\; Q = \\neg q \\to \\neg p$.",
+          "pista": "Reconoce qué relación une a $\\neg q \\to \\neg p$ con $p \\to q$.",
+          "solucionPasos": [
+            "$Q = \\neg q \\to \\neg p$ es la contrapositiva (o transposición) de $P = p \\to q$.",
+            "Por teorema, toda proposición condicional y su contrapositiva tienen idéntica tabla de verdad ($V, F, V, V$).",
+            "Por tanto, son lógicamente equivalentes."
+          ],
+          "resultadoFinal": "**Sí**, $P \\equiv Q$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, P ≡ Q",
+            "etiquetaFalse": "No, P ≢ Q"
+          }
+        },
+        {
+          "id": "u2-ej8-e",
+          "letra": "(e)",
+          "enunciado": "$P = (p \\to q) \\land (q \\to r),\\; Q = p \\to r$.",
+          "pista": "Que $P$ implique $Q$ (transitividad) no significa que $Q$ implique $P$. Busca un caso donde $p \\to r$ sea verdadera pero $(q \\to r)$ sea falsa.",
+          "solucionPasos": [
+            "Lo refutamos por contraejemplo tomando $p = F,\\; q = V,\\; r = F$.",
+            "Evaluamos $P$: $(F \\to V) \\land (V \\to F) = V \\land F = F$.",
+            "Evaluamos $Q$: $F \\to F = V$.",
+            "Como $P = F$ y $Q = V$, no son lógicamente equivalentes: $P \\not\\equiv Q$."
+          ],
+          "resultadoFinal": "**No**, $P \\not\\equiv Q$ (contraejemplo: $p = F, q = V, r = F$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, P ≡ Q",
+            "etiquetaFalse": "No, P ≢ Q"
+          },
+          "pasosDemostracion": {
+            "titulo": "Refutar $(p \\to q) \\land (q \\to r) \\equiv (p \\to r)$ por contraejemplo",
+            "tipo": "contraejemplo",
+            "pasosOrdenados": [
+              "Elegimos la asignación $p = F,\\; q = V,\\; r = F$ para hacer falso $q \\to r$ manteniendo verdadero $p \\to r$.",
+              "Evaluamos $P$: $(F \\to V) \\land (V \\to F) = V \\land F = F$.",
+              "Evaluamos $Q$: $F \\to F = V$.",
+              "Al diferir sus valores de verdad ($P = F \\neq V = Q$), concluimos que $P \\not\\equiv Q$."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2-ej9",
+      "numero": 9,
+      "titulo": "Negación verbal usando las leyes de De Morgan para la lógica",
+      "enunciadoGeneral": "Usando las leyes de De Morgan para la lógica, escribe la negación de cada una de las siguientes proposiciones.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej9-a",
+          "letra": "(a)",
+          "enunciado": "George conducirá su coche y montará en su bicicleta.",
+          "pista": "Al negar una conjunción ($p \\land q$), la «y» se convierte en «o» y se niegan ambas partes.",
+          "solucionPasos": [
+            "Formalización: $p \\land q$, con $p$: «George conducirá su coche» y $q$: «George montará en su bicicleta».",
+            "Negación por De Morgan: $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$."
+          ],
+          "resultadoFinal": "«George no conducirá su coche o no montará en su bicicleta.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej9-b",
+          "letra": "(b)",
+          "enunciado": "Una tortilla se hace con huevos o patatas.",
+          "pista": "Al negar una disyunción ($p \\lor q$), la «o» se convierte en «y» y se niegan ambas partes.",
+          "solucionPasos": [
+            "Formalización: $p \\lor q$, con $p$: «Una tortilla se hace con huevos» y $q$: «Una tortilla se hace con patatas».",
+            "Negación por De Morgan: $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$."
+          ],
+          "resultadoFinal": "«Una tortilla no se hace con huevos y no se hace con patatas.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej9-c",
+          "letra": "(c)",
+          "enunciado": "Fabrice es alto o fuerte.",
+          "pista": "Aplica $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$.",
+          "solucionPasos": [
+            "Formalización: $p \\lor q$, con $p$: «Fabrice es alto» y $q$: «Fabrice es fuerte».",
+            "Negación por De Morgan: $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$."
+          ],
+          "resultadoFinal": "«Fabrice no es alto y no es fuerte.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej9-d",
+          "letra": "(d)",
+          "enunciado": "Eleanor leerá y dormirá.",
+          "pista": "Aplica $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$.",
+          "solucionPasos": [
+            "Formalización: $p \\land q$, con $p$: «Eleanor leerá» y $q$: «Eleanor dormirá».",
+            "Negación por De Morgan: $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$."
+          ],
+          "resultadoFinal": "«Eleanor no leerá o no dormirá.»",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2-ej10",
+      "numero": 10,
+      "titulo": "Identificación de funciones proposicionales y dominio de discurso",
+      "enunciadoGeneral": "Indica si cada una de las siguientes afirmaciones es una función proposicional. Para cada afirmación que sea una función proposicional, da un dominio de discurso.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej10-a",
+          "letra": "(a)",
+          "enunciado": "$x$ es un entero impar.",
+          "pista": "Comprueba si al sustituir $x$ por un elemento de un conjunto $D$ se obtiene una proposición.",
+          "solucionPasos": [
+            "Contiene la variable libre $x$; al asignar cualquier entero $x \\in \\mathbb{Z}$ obtenemos una proposición (verdadera o falsa).",
+            "Dominio de discurso adecuado: los números enteros $\\mathbb{Z}$."
+          ],
+          "resultadoFinal": "**Sí es una función proposicional** $P(x)$. Dominio de discurso: $\\mathbb{Z}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es función proposicional",
+            "etiquetaFalse": "No, no es función proposicional"
+          }
+        },
+        {
+          "id": "u2-ej10-b",
+          "letra": "(b)",
+          "enunciado": "Ese niño juega muy bien al baloncesto.",
+          "pista": "Piensa qué papel desempeña el demostrativo «Ese niño» sin un contexto que lo fije.",
+          "solucionPasos": [
+            "«Ese niño» actúa como una variable libre $x$ cuya identidad no está fijada sin contexto («$x$ juega muy bien al baloncesto»).",
+            "Al especificar a qué niño se refiere, la oración pasa a ser una proposición.",
+            "Dominio de discurso adecuado: el conjunto de todos los niños (o el conjunto de todos los seres humanos)."
+          ],
+          "resultadoFinal": "**Sí es una función proposicional**. Dominio de discurso: conjunto de todos los niños (o seres humanos).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es función proposicional",
+            "etiquetaFalse": "No, no es función proposicional"
+          }
+        },
+        {
+          "id": "u2-ej10-c",
+          "letra": "(c)",
+          "enunciado": "Saca una carta del mazo.",
+          "pista": "¿Es una afirmación evaluable como verdadera o falsa, o una orden?",
+          "solucionPasos": [
+            "Es una oración imperativa (una orden o instrucción), no una afirmación evaluable como verdadera o falsa.",
+            "No contiene ninguna variable cuya sustitución la convierta en proposición."
+          ],
+          "resultadoFinal": "**No es una función proposicional** (es una oración imperativa).",
+          "notaErrata": "En la hoja de soluciones oficial se indicó correctamente que no es función proposicional, pero se describió por errata como «un simple declaración»; en rigor se trata de una oración imperativa (una orden), que no puede tomar valor de verdad.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es función proposicional",
+            "etiquetaFalse": "No, no es función proposicional"
+          }
+        },
+        {
+          "id": "u2-ej10-d",
+          "letra": "(d)",
+          "enunciado": "Existe $x$ tal que $x + y = 15$ ($x, y$ números reales).",
+          "pista": "Cuidado: $x$ está ligada por el cuantificador «Existe $x$», pero ¿qué ocurre con $y$?",
+          "solucionPasos": [
+            "La variable $x$ está ligada por $\\exists x \\in \\mathbb{R}$, pero la variable $y$ permanece **libre**.",
+            "Por tanto, define un predicado $Q(y): \\exists x \\in \\mathbb{R}\\;(x + y = 15)$ que depende de $y$.",
+            "El dominio de discurso para la variable libre $y$ es $\\mathbb{R}$."
+          ],
+          "resultadoFinal": "**Sí es una función proposicional** (en la variable libre $y$). Dominio de discurso: $\\mathbb{R}$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Sí, es función proposicional",
+            "etiquetaFalse": "No, no es función proposicional"
+          }
+        },
+        {
+          "id": "u2-ej10-e",
+          "letra": "(e)",
+          "enunciado": "Sea $f(x)$ una función continua.",
+          "pista": "Fíjate en el verbo «Sea»: ¿afirma una propiedad verificable o introduce una hipótesis?",
+          "solucionPasos": [
+            "El verbo «Sea» introduce una declaración de hipótesis o definición de símbolo, no una afirmación evaluable como verdadera o falsa.",
+            "Distinto sería «$f$ es una función continua», que sí constituiría un predicado sobre funciones."
+          ],
+          "resultadoFinal": "**No es una función proposicional** (es una declaración de hipótesis).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es función proposicional",
+            "etiquetaFalse": "No, no es función proposicional"
+          }
+        },
+        {
+          "id": "u2-ej10-f",
+          "letra": "(f)",
+          "enunciado": "$2 + 2 = 5$.",
+          "pista": "¿Aparece alguna variable libre en este enunciado?",
+          "solucionPasos": [
+            "No contiene ninguna variable libre: ya tiene un valor de verdad concreto (falsa).",
+            "Por tanto, es una proposición, no una función proposicional."
+          ],
+          "resultadoFinal": "**No es una función proposicional** (es una proposición).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Sí, es función proposicional",
+            "etiquetaFalse": "No, no es función proposicional"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2-ej11",
+      "numero": 11,
+      "titulo": "Cuantificadores y negaciones sobre $P(x): x \\le x^2$ en $\\mathbb{R}$",
+      "enunciadoGeneral": "Sea $P(x)$ la función proposicional «$x \\le x^2$». Escribe cada una de las siguientes proposiciones en palabras e indica si es verdadera o falsa. El dominio de discurso es $\\mathbb{R}$.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej11-a",
+          "letra": "(a)",
+          "enunciado": "$P(1)$.",
+          "pista": "Sustituye $x = 1$ en $x \\le x^2$.",
+          "solucionPasos": [
+            "En palabras: «$1$ es menor o igual que $1^2$» ($1 \\le 1$).",
+            "Como $1 = 1$, la desigualdad se cumple."
+          ],
+          "resultadoFinal": "**Verdadera** ($1 \\le 1$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej11-b",
+          "letra": "(b)",
+          "enunciado": "$P(2)$.",
+          "pista": "Sustituye $x = 2$ en $x \\le x^2$.",
+          "solucionPasos": [
+            "En palabras: «$2$ es menor o igual que $2^2$» ($2 \\le 4$).",
+            "Se cumple."
+          ],
+          "resultadoFinal": "**Verdadera** ($2 \\le 4$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej11-c",
+          "letra": "(c)",
+          "enunciado": "$P(1/2)$.",
+          "pista": "Compara $1/2 = 0{,}5$ con $(1/2)^2 = 1/4 = 0{,}25$.",
+          "solucionPasos": [
+            "En palabras: «$1/2$ es menor o igual que $(1/2)^2$» ($0{,}5 \\le 0{,}25$).",
+            "Esto es falso porque $0{,}5 > 0{,}25$."
+          ],
+          "resultadoFinal": "**Falsa** ($0{,}5 \\not\\le 0{,}25$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej11-d",
+          "letra": "(d)",
+          "enunciado": "$\\forall x P(x)$.",
+          "pista": "Usa el resultado del apartado (c) como contraejemplo en $\\mathbb{R}$.",
+          "solucionPasos": [
+            "En palabras: «Para todo número real $x$, se cumple que $x \\le x^2$».",
+            "Es falsa: basta el contraejemplo $x = 1/2 \\in \\mathbb{R}$, donde $1/2 > (1/2)^2$."
+          ],
+          "resultadoFinal": "**Falsa** (contraejemplo: $x = 1/2 \\in \\mathbb{R}$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej11-e",
+          "letra": "(e)",
+          "enunciado": "$\\exists x P(x)$.",
+          "pista": "Basta encontrar un único número real testigo que cumpla $x \\le x^2$.",
+          "solucionPasos": [
+            "En palabras: «Existe al menos un número real $x$ tal que $x \\le x^2$».",
+            "Es verdadera: por ejemplo $x = 2 \\in \\mathbb{R}$ satisface $2 \\le 4$ (también sirve $x = 1$)."
+          ],
+          "resultadoFinal": "**Verdadera** (testigo: $x = 2$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej11-f",
+          "letra": "(f)",
+          "enunciado": "$\\neg(\\forall x P(x))$.",
+          "pista": "Es la negación directa del apartado (d).",
+          "solucionPasos": [
+            "En palabras: «No es cierto que para todo número real $x$ se cumpla $x \\le x^2$».",
+            "Como $\\forall x P(x)$ es falsa, su negación es verdadera."
+          ],
+          "resultadoFinal": "**Verdadera**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej11-g",
+          "letra": "(g)",
+          "enunciado": "$\\neg(\\exists x P(x))$.",
+          "pista": "Es la negación directa del apartado (e).",
+          "solucionPasos": [
+            "En palabras: «No existe ningún número real $x$ tal que $x \\le x^2$».",
+            "Como $\\exists x P(x)$ es verdadera, su negación es falsa."
+          ],
+          "resultadoFinal": "**Falsa**.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej11-h",
+          "letra": "(h)",
+          "enunciado": "$\\forall x \\neg P(x)$.",
+          "pista": "Por De Morgan generalizada, $\\forall x \\neg P(x) \\equiv \\neg(\\exists x P(x))$.",
+          "solucionPasos": [
+            "En palabras: «Para todo número real $x$, no se cumple que $x \\le x^2$» (es decir, $\\forall x \\in \\mathbb{R},\\; x > x^2$).",
+            "Es falsa (contraejemplo: $x = 2$, donde $2 \\le 4$)."
+          ],
+          "resultadoFinal": "**Falsa** (contraejemplo: $x = 2$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej11-i",
+          "letra": "(i)",
+          "enunciado": "$\\exists x \\neg P(x)$.",
+          "pista": "Por De Morgan generalizada, $\\exists x \\neg P(x) \\equiv \\neg(\\forall x P(x))$.",
+          "solucionPasos": [
+            "En palabras: «Existe al menos un número real $x$ tal que no se cumple $x \\le x^2$» (es decir, $\\exists x \\in \\mathbb{R},\\; x > x^2$).",
+            "Es verdadera (testigo: $x = 1/2$, ya que $0{,}5 > 0{,}25$)."
+          ],
+          "resultadoFinal": "**Verdadera** (testigo: $x = 1/2$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        }
+      ],
+      "datosEnunciado": {
+        "titulo": "Predicado y dominio",
+        "disposicion": "lista",
+        "items": [
+          {
+            "clave": "$P(x)$",
+            "valor": "«$x \\le x^2$»"
+          },
+          {
+            "clave": "Dominio",
+            "valor": "$\\mathbb{R}$ (conjunto de los números reales)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "u2-ej12",
+      "numero": 12,
+      "titulo": "Cuantificadores anidados en lenguaje natural y sus negaciones",
+      "enunciadoGeneral": "Sea $F(x, y)$ la función proposicional «$x$ es amigo de $y$». El dominio de discurso es el producto cartesiano del conjunto de todas las personas vivas consigo mismo (tanto $x$ como $y$ toman valores en el conjunto de todas las personas vivas). Escribe cada una de las siguientes proposiciones simbólicamente, y escribe la negación de cada una en palabras y simbólicamente.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej12-a",
+          "letra": "(a)",
+          "enunciado": "Alguien es amigo de todo el mundo.",
+          "pista": "«Alguien» es $\\exists x$ y «de todo el mundo» es $\\forall y$. Para negar, aplica sucesivamente las leyes de De Morgan generalizadas.",
+          "solucionPasos": [
+            "Formalización simbólica: existe al menos una persona $x$ que es amiga de toda persona $y$: $\\exists x \\forall y\\; F(x, y)$.",
+            "Negación simbólica: $\\neg(\\exists x \\forall y\\; F(x, y)) \\equiv \\forall x\\,\\neg(\\forall y\\; F(x, y)) \\equiv \\forall x \\exists y\\; \\neg F(x, y)$.",
+            "Negación en palabras: «Para toda persona, existe al menos alguien de quien no es amiga»."
+          ],
+          "resultadoFinal": "Simbólica: $\\exists x \\forall y\\; F(x, y)$ · Negación: $\\forall x \\exists y\\; \\neg F(x, y)$ («Para toda persona, existe al menos alguien de quien no es amiga»).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej12-b",
+          "letra": "(b)",
+          "enunciado": "Todo el mundo es amigo de todo el mundo.",
+          "pista": "Ambos cuantificadores son universales ($\\forall x \\forall y$).",
+          "solucionPasos": [
+            "Formalización simbólica: $\\forall x \\forall y\\; F(x, y)$.",
+            "Negación simbólica: $\\neg(\\forall x \\forall y\\; F(x, y)) \\equiv \\exists x \\exists y\\; \\neg F(x, y)$.",
+            "Negación en palabras: «Existe al menos una persona que no es amiga de alguien»."
+          ],
+          "resultadoFinal": "Simbólica: $\\forall x \\forall y\\; F(x, y)$ · Negación: $\\exists x \\exists y\\; \\neg F(x, y)$ («Existe al menos una persona que no es amiga de alguien»).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej12-c",
+          "letra": "(c)",
+          "enunciado": "Alguien es amigo de alguien.",
+          "pista": "Ambos cuantificadores son existenciales ($\\exists x \\exists y$).",
+          "solucionPasos": [
+            "Formalización simbólica: $\\exists x \\exists y\\; F(x, y)$.",
+            "Negación simbólica: $\\neg(\\exists x \\exists y\\; F(x, y)) \\equiv \\forall x \\forall y\\; \\neg F(x, y)$.",
+            "Negación en palabras: «Nadie es amigo de nadie» (para toda persona $x$ y toda persona $y$, $x$ no es amigo de $y$)."
+          ],
+          "resultadoFinal": "Simbólica: $\\exists x \\exists y\\; F(x, y)$ · Negación: $\\forall x \\forall y\\; \\neg F(x, y)$ («Nadie es amigo de nadie»).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        },
+        {
+          "id": "u2-ej12-d",
+          "letra": "(d)",
+          "enunciado": "Todo el mundo es amigo de alguien.",
+          "pista": "Para cada persona $x$ existe al menos una persona $y$ (que puede depender de $x$): $\\forall x \\exists y\\; F(x, y)$.",
+          "solucionPasos": [
+            "Formalización simbólica: $\\forall x \\exists y\\; F(x, y)$.",
+            "Negación simbólica: $\\neg(\\forall x \\exists y\\; F(x, y)) \\equiv \\exists x \\forall y\\; \\neg F(x, y)$.",
+            "Negación en palabras: «Existe al menos una persona que no tiene ningún amigo»."
+          ],
+          "resultadoFinal": "Simbólica: $\\forall x \\exists y\\; F(x, y)$ · Negación: $\\exists x \\forall y\\; \\neg F(x, y)$ («Existe al menos una persona que no tiene ningún amigo»).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
+        }
+      ],
+      "datosEnunciado": {
+        "titulo": "Predicado y dominio",
+        "disposicion": "lista",
+        "items": [
+          {
+            "clave": "$F(x, y)$",
+            "valor": "«$x$ es amigo de $y$»"
+          },
+          {
+            "clave": "Dominio",
+            "valor": "Producto cartesiano de todas las personas vivas consigo mismo ($x$ e $y$ son personas vivas)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "u2-ej13",
+      "numero": 13,
+      "titulo": "Cuantificadores anidados sobre $x + y = 12$ en $\\mathbb{Z}^+ \\times \\mathbb{Z}^+$",
+      "enunciadoGeneral": "Sea $P(x, y)$ la función proposicional $x + y = 12$. El dominio de discurso es $\\mathbb{Z}^+ \\times \\mathbb{Z}^+$ (donde $\\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$). Indica si cada una de las siguientes proposiciones es verdadera o falsa y escribe la negación de cada una.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej13-a",
+          "letra": "(a)",
+          "enunciado": "$\\forall x \\forall y\\; P(x, y)$ — indica valor de verdad y escribe su negación.",
+          "pista": "Comprueba si toda pareja de enteros positivos suma $12$, y niega invirtiendo ambos cuantificadores.",
+          "solucionPasos": [
+            "Valor de verdad: **Falsa**. Basta el contraejemplo $x = 1 \\in \\mathbb{Z}^+,\\; y = 1 \\in \\mathbb{Z}^+$: $1 + 1 = 2 \\neq 12$.",
+            "Negación: $\\neg(\\forall x \\forall y\\; P(x, y)) \\equiv \\exists x \\exists y\\; \\neg P(x, y)$, es decir, $\\exists x \\exists y\\;(x + y \\neq 12)$."
+          ],
+          "resultadoFinal": "**Falsa** · Negación: $\\exists x \\exists y\\;(x + y \\neq 12)$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej13-b",
+          "letra": "(b)",
+          "enunciado": "$\\forall x \\exists y\\; P(x, y)$ — indica valor de verdad y escribe su negación.",
+          "pista": "Atención al dominio $\\mathbb{Z}^+$: ¿qué pasa si eliges $x = 12$ o $x = 15$?",
+          "solucionPasos": [
+            "Despejando $y$ se obtiene $y = 12 - x$.",
+            "Si elegimos $x = 15 \\in \\mathbb{Z}^+$, el único valor real es $y = 12 - 15 = -3 \\notin \\mathbb{Z}^+$ (incluso para $x = 12$, $y = 0 \\notin \\mathbb{Z}^+$).",
+            "Por tanto es **Falsa**.",
+            "Negación: $\\neg(\\forall x \\exists y\\; P(x, y)) \\equiv \\exists x \\forall y\\; \\neg P(x, y)$, es decir, $\\exists x \\forall y\\;(x + y \\neq 12)$."
+          ],
+          "resultadoFinal": "**Falsa** · Negación: $\\exists x \\forall y\\;(x + y \\neq 12)$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej13-c",
+          "letra": "(c)",
+          "enunciado": "$\\exists x \\forall y\\; P(x, y)$ — indica valor de verdad y escribe su negación.",
+          "pista": "¿Puede existir un entero positivo fijo $x$ que sume $12$ con *todos* los enteros positivos $y$?",
+          "solucionPasos": [
+            "Valor de verdad: **Falsa**. Para cualquier $x \\in \\mathbb{Z}^+$ elegido, basta tomar $y = 12 \\in \\mathbb{Z}^+$: entonces $x + 12 > 12$ (pues $x \\ge 1$), de modo que no puede valer para todo $y$.",
+            "Negación: $\\neg(\\exists x \\forall y\\; P(x, y)) \\equiv \\forall x \\exists y\\; \\neg P(x, y)$, es decir, $\\forall x \\exists y\\;(x + y \\neq 12)$."
+          ],
+          "resultadoFinal": "**Falsa** · Negación: $\\forall x \\exists y\\;(x + y \\neq 12)$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej13-d",
+          "letra": "(d)",
+          "enunciado": "$\\exists x \\exists y\\; P(x, y)$ — indica valor de verdad y escribe su negación.",
+          "pista": "Basta hallar una sola pareja en $\\mathbb{Z}^+ \\times \\mathbb{Z}^+$ cuya suma sea $12$.",
+          "solucionPasos": [
+            "Valor de verdad: **Verdadera**. Por ejemplo $x = 5 \\in \\mathbb{Z}^+$ e $y = 7 \\in \\mathbb{Z}^+$ satisfacen $5 + 7 = 12$.",
+            "Negación: $\\neg(\\exists x \\exists y\\; P(x, y)) \\equiv \\forall x \\forall y\\; \\neg P(x, y)$, es decir, $\\forall x \\forall y\\;(x + y \\neq 12)$."
+          ],
+          "resultadoFinal": "**Verdadera** (testigo: $x = 5, y = 7$) · Negación: $\\forall x \\forall y\\;(x + y \\neq 12)$.",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        }
+      ],
+      "datosEnunciado": {
+        "titulo": "Predicado y dominio",
+        "disposicion": "lista",
+        "items": [
+          {
+            "clave": "$P(x, y)$",
+            "valor": "$x + y = 12$"
+          },
+          {
+            "clave": "Dominio",
+            "valor": "$\\mathbb{Z}^+ \\times \\mathbb{Z}^+$, con $\\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$ (enteros positivos)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "u2-ej14",
+      "numero": 14,
+      "titulo": "Valor de verdad y justificación de cuantificadores anidados en $\\mathbb{R} \\times \\mathbb{R}$",
+      "enunciadoGeneral": "Determina el valor de verdad de cada una de las siguientes afirmaciones. El dominio de discurso es $\\mathbb{R} \\times \\mathbb{R}$. Justifica tus respuestas.",
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
+      "apartados": [
+        {
+          "id": "u2-ej14-a",
+          "letra": "(a)",
+          "enunciado": "$\\forall x \\exists y\\;(x^2 < y + 1)$.",
+          "pista": "Despeja $y$ en función de $x$ y elige un $y \\in \\mathbb{R}$ explícito que siempre satisfaga la desigualdad.",
+          "solucionPasos": [
+            "Sea $x \\in \\mathbb{R}$ un número real arbitrario.",
+            "Despejando $y$ de $x^2 < y + 1$, necesitamos $y > x^2 - 1$.",
+            "Basta elegir explícitamente $y = x^2 \\in \\mathbb{R}$ (que siempre existe y depende de $x$).",
+            "Con esta elección, $y + 1 = x^2 + 1 > x^2$, por lo que la desigualdad se satisface para todo $x \\in \\mathbb{R}$."
+          ],
+          "resultadoFinal": "**Verdadera** (eligiendo $y = x^2$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          },
+          "pasosDemostracion": {
+            "titulo": "Demostrar $\\forall x \\exists y\\;(x^2 < y + 1)$ en $\\mathbb{R} \\times \\mathbb{R}$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Sea $x \\in \\mathbb{R}$ un número real arbitrario.",
+              "Observamos que $x^2 < y + 1$ equivale a exigir $y > x^2 - 1$.",
+              "Elegimos explícitamente $y = x^2 \\in \\mathbb{R}$ (que depende de $x$).",
+              "Comprobamos que $y + 1 = x^2 + 1 > x^2$, luego $\\forall x \\exists y\\;(x^2 < y + 1)$ es verdadera."
+            ]
+          }
+        },
+        {
+          "id": "u2-ej14-b",
+          "letra": "(b)",
+          "enunciado": "$\\exists x \\exists y\\;(x^2 < y + 1)$.",
+          "pista": "Basta dar un par concreto $(x, y) \\in \\mathbb{R} \\times \\mathbb{R}$.",
+          "solucionPasos": [
+            "Tomando $x = 0$ e $y = 0$, se obtiene $0^2 < 0 + 1 \\iff 0 < 1$, que es cierto."
+          ],
+          "resultadoFinal": "**Verdadera** (testigo: $x = 0, y = 0$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej14-c",
+          "letra": "(c)",
+          "enunciado": "$\\forall y \\exists x\\;(x^2 < y + 1)$.",
+          "pista": "Recuerda que $x^2 \\ge 0$ para todo real $x$. ¿Qué ocurre si eliges un $y$ muy negativo?",
+          "solucionPasos": [
+            "Como $x^2 \\ge 0$ para cualquier $x \\in \\mathbb{R}$, exigir $x^2 < y + 1$ implica necesariamente $y + 1 > 0$.",
+            "Si elegimos el contraejemplo $y = -2 \\in \\mathbb{R}$, la desigualdad exige $x^2 < -1$, lo cual es imposible para todo $x \\in \\mathbb{R}$."
+          ],
+          "resultadoFinal": "**Falsa** (contraejemplo: $y = -2$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej14-d",
+          "letra": "(d)",
+          "enunciado": "$\\forall x \\exists y\\;(x^2 + y^2 = 9)$.",
+          "pista": "Geométricamente $x^2 + y^2 = 9$ es una circunferencia de radio $3$: ¿existe $y \\in \\mathbb{R}$ si $|x| > 3$?",
+          "solucionPasos": [
+            "La ecuación $x^2 + y^2 = 9$ describe la circunferencia de radio $3$, cuya proyección sobre el eje $X$ es $[-3, 3]$.",
+            "Si elegimos el contraejemplo $x = 4 \\in \\mathbb{R}$, resulta $16 + y^2 = 9 \\iff y^2 = -7$.",
+            "Como $y^2 \\ge 0$ para todo $y \\in \\mathbb{R}$, no existe solución real $y$ para $x = 4$."
+          ],
+          "resultadoFinal": "**Falsa** (contraejemplo: $x = 4$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": false,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          },
+          "pasosDemostracion": {
+            "titulo": "Refutar $\\forall x \\exists y\\;(x^2 + y^2 = 9)$ en $\\mathbb{R} \\times \\mathbb{R}$",
+            "tipo": "contraejemplo",
+            "pasosOrdenados": [
+              "Para refutar $\\forall x \\exists y\\;(x^2 + y^2 = 9)$, basta exhibir un $x \\in \\mathbb{R}$ para el que no exista $y \\in \\mathbb{R}$.",
+              "Elegimos $x = 4 \\in \\mathbb{R}$ y sustituimos: $4^2 + y^2 = 9 \\iff 16 + y^2 = 9$.",
+              "Despejamos $y^2 = -7$, que no tiene solución en $\\mathbb{R}$ pues $y^2 \\ge 0$ para todo real $y$.",
+              "Por tanto, la proposición $\\forall x \\exists y\\;(x^2 + y^2 = 9)$ es falsa."
+            ]
+          }
+        },
+        {
+          "id": "u2-ej14-e",
+          "letra": "(e)",
+          "enunciado": "$\\exists x \\exists y\\;(x^2 + y^2 = 9)$.",
+          "pista": "Basta dar cualquier punto de la circunferencia de radio $3$.",
+          "solucionPasos": [
+            "Tomando $x = 3$ e $y = 0$, se verifica $3^2 + 0^2 = 9$."
+          ],
+          "resultadoFinal": "**Verdadera** (testigo: $x = 3, y = 0$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej14-f",
+          "letra": "(f)",
+          "enunciado": "$\\forall x \\exists y\\;(x^2 + y^2 \\ge 0)$.",
+          "pista": "Tanto $x^2$ como $y^2$ son siempre mayores o iguales que $0$ en $\\mathbb{R}$.",
+          "solucionPasos": [
+            "Para cualesquiera $x, y \\in \\mathbb{R}$ se cumple $x^2 \\ge 0$ e $y^2 \\ge 0$, luego $x^2 + y^2 \\ge 0$.",
+            "En particular, para todo $x \\in \\mathbb{R}$, tomando $y = 0$ se tiene $x^2 + 0^2 = x^2 \\ge 0$."
+          ],
+          "resultadoFinal": "**Verdadera** (por ejemplo con $y = 0$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej14-g",
+          "letra": "(g)",
+          "enunciado": "$\\exists x \\exists y\\;(x^2 + y^2 \\ge 0)$.",
+          "pista": "Prueba con $x = 0, y = 0$.",
+          "solucionPasos": [
+            "Para $x = 0, y = 0$ se tiene $0^2 + 0^2 = 0 \\ge 0$."
+          ],
+          "resultadoFinal": "**Verdadera** (testigo: $x = 0, y = 0$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        },
+        {
+          "id": "u2-ej14-h",
+          "letra": "(h)",
+          "enunciado": "$\\forall x \\exists y\\;((x < y) \\to (x^2 < y^2))$.",
+          "pista": "Para un $x \\in \\mathbb{R}$ arbitrario (incluso negativo), elige $y$ suficientemente grande (por ejemplo $y = |x| + 1$) para garantizar que tanto $x < y$ como $x^2 < y^2$ se cumplan.",
+          "solucionPasos": [
+            "Sea $x \\in \\mathbb{R}$ cualquiera. Elegimos constructivamente $y = |x| + 1 \\in \\mathbb{R}$.",
+            "Como $|x| \\ge x$, se cumple $y = |x| + 1 > x$, así que el antecedente $x < y$ es verdadero.",
+            "Como $y > |x| \\ge 0$, al elevar al cuadrado se preserva la desigualdad estricta: $y^2 > |x|^2 = x^2$, luego el consecuente $x^2 < y^2$ también es verdadero.",
+            "En consecuencia, la implicación $(x < y) \\to (x^2 < y^2)$ es verdadera para todo $x \\in \\mathbb{R}$ (también sería válida eligiendo $y = x$, que hace falso el antecedente)."
+          ],
+          "resultadoFinal": "**Verdadera** (demostración constructiva con $y = |x| + 1$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          },
+          "pasosDemostracion": {
+            "titulo": "Demostrar $\\forall x \\exists y\\;((x < y) \\to (x^2 < y^2))$ en $\\mathbb{R} \\times \\mathbb{R}$",
+            "tipo": "demostracion",
+            "pasosOrdenados": [
+              "Sea $x \\in \\mathbb{R}$ un número real arbitrario; elegimos explícitamente $y = |x| + 1 \\in \\mathbb{R}$.",
+              "Como $|x| \\ge x$, tenemos $y = |x| + 1 > x$, de modo que el antecedente $x < y$ es verdadero.",
+              "Como $y > |x| \\ge 0$, al elevar al cuadrado se mantiene la desigualdad estricta: $y^2 > |x|^2 = x^2$.",
+              "Al ser verdaderos antecedente y consecuente, $(x < y) \\to (x^2 < y^2)$ se cumple para todo $x \\in \\mathbb{R}$."
+            ]
+          }
+        },
+        {
+          "id": "u2-ej14-i",
+          "letra": "(i)",
+          "enunciado": "$\\exists x \\exists y\\;((x < y) \\to (x^2 < y^2))$.",
+          "pista": "Se deduce directamente del apartado (h), o tomando cualquier par sencillo como $x = 1, y = 2$.",
+          "solucionPasos": [
+            "Tomando $x = 1$ e $y = 2$: se cumple $1 < 2$ ($V$) y $1^2 < 2^2$, es decir $1 < 4$ ($V$).",
+            "Por tanto $V \\to V \\equiv V$, la afirmación es verdadera."
+          ],
+          "resultadoFinal": "**Verdadera** (testigo: $x = 1, y = 2$).",
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "booleano",
+            "respuestaBooleana": true,
+            "etiquetaTrue": "Verdadera",
+            "etiquetaFalse": "Falsa"
+          }
+        }
+      ],
+      "datosEnunciado": {
+        "titulo": "Dominio de discurso",
+        "disposicion": "lista",
+        "items": [
+          {
+            "clave": "Dominio",
+            "valor": "$\\mathbb{R} \\times \\mathbb{R}$ ($x \\in \\mathbb{R},\\; y \\in \\mathbb{R}$)"
+          }
+        ]
+      }
+    }
+  ]
+}
