@@ -13,13 +13,13 @@ const SUBINDICES = ['₁', '₂', '₃', '₄', '₅', '₆'];
 
 const FORMULA_META: Record<
   CombinatoricsLeafId,
-  { tituloCorto: string; plantillaTexto: string }
+  { tituloCorto: string; plantillaTexto: string; operadorInline?: string }
 > = {
   P: { tituloCorto: 'P(n)', plantillaTexto: 'n!' },
   PR: { tituloCorto: 'PR', plantillaTexto: 'm! ÷ (n₁! · n₂! …)' },
-  V: { tituloCorto: 'V(n, k)', plantillaTexto: 'n V k' },
-  VR: { tituloCorto: 'VR(n, k)', plantillaTexto: 'n^k' },
-  C: { tituloCorto: 'C(n, k)', plantillaTexto: 'n C k' },
+  V: { tituloCorto: 'V(n, k)', plantillaTexto: 'n! ÷ (n − k)!', operadorInline: 'V' },
+  VR: { tituloCorto: 'VR(n, k)', plantillaTexto: 'n^k', operadorInline: '^' },
+  C: { tituloCorto: 'C(n, k)', plantillaTexto: 'n! ÷ (k!(n − k)!)', operadorInline: 'C' },
   CR: { tituloCorto: 'CR(n, k)', plantillaTexto: '(n + k − 1) C k' },
 };
 
@@ -34,7 +34,7 @@ interface TerminoPlantilla {
   avisoInvalido?: string;
 }
 
-function construirTerminoPlantilla(
+export function construirTerminoPlantilla(
   id: CombinatoricsLeafId,
   valN: string,
   valK: string,
@@ -132,7 +132,7 @@ function calcularVariaciones(n: number, k: number): number | null {
   return Number.isFinite(asNum) ? asNum : null;
 }
 
-function evaluarExpresionSegura(expr: string): number | null {
+export function evaluarExpresionSegura(expr: string): number | null {
   const limpia = expr
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
@@ -258,6 +258,13 @@ function formatearNumero(n: number): string {
   if (Number.isInteger(n) && Math.abs(n) <= Number.MAX_SAFE_INTEGER) {
     return String(n);
   }
+  const cercanoEntero = Math.round(n);
+  if (
+    Math.abs(cercanoEntero) <= Number.MAX_SAFE_INTEGER &&
+    Math.abs(n - cercanoEntero) <= Math.max(1e-9, Math.abs(n) * 1e-12)
+  ) {
+    return String(cercanoEntero);
+  }
   const redondeado = Math.round(n * 1e8) / 1e8;
   return String(redondeado);
 }
@@ -272,7 +279,8 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
   const [ultimaExpresion, setUltimaExpresion] = useState('');
   const [error, setError] = useState(false);
 
-  const [formulaIdMontada, setFormulaIdMontada] = useState<CombinatoricsLeafId | null>(
+  // Instantánea usada únicamente cuando el ejercicio se bloquea tras comprobar
+  const [formulaCongelada, setFormulaCongelada] = useState<CombinatoricsLeafId | null>(
     () => formulaCombinatoria?.id ?? null
   );
   const [modoPlantilla, setModoPlantilla] = useState<boolean>(() =>
@@ -290,7 +298,12 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
   const prevMountSeqRef = useRef<number>(formulaMountSeq);
   const slotInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
-  // Sincroniza automáticamente la fórmula de "Guía según tu selección" con la calculadora
+  // Fuente única de verdad: mientras no esté bloqueado, siempre sigue a la fórmula de "Guía según tu selección"
+  const formulaIdActiva: CombinatoricsLeafId | null = disabled
+    ? formulaCongelada
+    : (formulaCombinatoria?.id ?? null);
+
+  // Sincroniza estado interno cuando cambia la clasificación o se pulsa la fórmula en la guía
   useEffect(() => {
     const nextId = formulaCombinatoria?.id ?? null;
     const seqCambio = formulaMountSeq !== prevMountSeqRef.current;
@@ -304,7 +317,7 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
 
     if (seqCambio && nextId) {
       prevFormulaIdRef.current = nextId;
-      setFormulaIdMontada(nextId);
+      setFormulaCongelada(nextId);
       setModoPlantilla(true);
       setPrefijoPlantilla('');
       setExpresion('');
@@ -323,12 +336,12 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
     prevFormulaIdRef.current = nextId;
 
     if (!nextId) {
-      setFormulaIdMontada(null);
+      setFormulaCongelada(null);
       setModoPlantilla(false);
       return;
     }
 
-    setFormulaIdMontada(nextId);
+    setFormulaCongelada(nextId);
     setModoPlantilla(true);
     setPrefijoPlantilla('');
     setExpresion('');
@@ -349,10 +362,10 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
     });
   }, [formulaCombinatoria?.id, formulaMountSeq, disabled]);
 
-  const plantillaActiva = modoPlantilla && formulaIdMontada !== null;
+  const plantillaActiva = modoPlantilla && formulaIdActiva !== null;
   const terminoPlantilla =
-    plantillaActiva && formulaIdMontada
-      ? construirTerminoPlantilla(formulaIdMontada, valN, valK, valDenoms)
+    plantillaActiva && formulaIdActiva
+      ? construirTerminoPlantilla(formulaIdActiva, valN, valK, valDenoms)
       : null;
 
   const expresionParaEvaluar = plantillaActiva
@@ -378,9 +391,7 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
   };
 
   const montarFormulaManual = () => {
-    const targetId = formulaCombinatoria?.id ?? formulaIdMontada;
-    if (!targetId) return;
-    setFormulaIdMontada(targetId);
+    if (!formulaIdActiva) return;
     setModoPlantilla(true);
     setPrefijoPlantilla('');
     setExpresion('');
@@ -393,9 +404,17 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
   };
 
   const pasarAModoLibre = (sufijoExtra = '') => {
-    const base = plantillaActiva
-      ? `${prefijoPlantilla}${terminoPlantilla?.exprEvaluable ?? ''}`
-      : expresion;
+    let base = expresion;
+    if (plantillaActiva) {
+      if (terminoPlantilla?.exprEvaluable) {
+        base = `${prefijoPlantilla}${terminoPlantilla.exprEvaluable}`;
+      } else if (valN !== '') {
+        // Conserva el valor ya tecleado en n/m para no perderlo al cambiar a modo libre
+        base = `${prefijoPlantilla}${valN}`;
+      } else {
+        base = prefijoPlantilla;
+      }
+    }
     setModoPlantilla(false);
     setPrefijoPlantilla('');
     setExpresion(`${base}${sufijoExtra}`);
@@ -426,9 +445,9 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
   };
 
   const listaSlotsActuales = (): string[] => {
-    if (!formulaIdMontada) return [];
-    if (formulaIdMontada === 'P') return ['n'];
-    if (formulaIdMontada === 'PR') {
+    if (!formulaIdActiva) return [];
+    if (formulaIdActiva === 'P') return ['n'];
+    if (formulaIdActiva === 'PR') {
       return ['n', ...valDenoms.map((_, idx) => `d${idx}`)];
     }
     return ['n', 'k'];
@@ -444,7 +463,7 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
   const agregar = (token: string) => {
     setError(false);
 
-    if (!plantillaActiva) {
+    if (!plantillaActiva || !formulaIdActiva) {
       setExpresion((prev) => prev + token);
       return;
     }
@@ -456,8 +475,36 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
       return;
     }
 
+    // Si pulsan el botón de la propia fórmula montada (ej. xʸ en VR, nVk en V, nCk en C/CR, n! en P),
+    // avanzamos cómodamente al siguiente parámetro en lugar de romper la plantilla
+    if (
+      (formulaIdActiva === 'VR' && token === '^') ||
+      (formulaIdActiva === 'V' && token === 'V') ||
+      ((formulaIdActiva === 'C' || formulaIdActiva === 'CR') && token === 'C')
+    ) {
+      if (slotActivo === 'n') {
+        enfocarSlot('k');
+      }
+      return;
+    }
+    if (formulaIdActiva === 'P' && token === '!') {
+      return;
+    }
+    if (formulaIdActiva === 'PR' && token === '!') {
+      const slots = listaSlotsActuales();
+      const idx = slots.indexOf(slotActivo);
+      if (idx >= 0 && idx < slots.length - 1) {
+        enfocarSlot(slots[idx + 1]);
+      }
+      return;
+    }
+
     // Operadores aritméticos encadenan otro término de la fórmula (ej. 10^4 × 20^3 o 6V3 + 6V2)
     if (token === '+' || token === '−' || token === '×' || token === '÷') {
+      if (formulaIdActiva === 'PR' && token === '÷' && slotActivo === 'n' && valN !== '' && valDenoms.every((d) => d === '')) {
+        enfocarSlot('d0');
+        return;
+      }
       if (terminoPlantilla?.exprEvaluable) {
         setPrefijoPlantilla((prev) => `${prev}${terminoPlantilla.exprEvaluable}${token}`);
         limpiarSlots();
@@ -472,7 +519,7 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
       return;
     }
 
-    // Cualquier operador libre (^, !, C, V, paréntesis, decimal) pasa a modo libre sin perder nada
+    // Cualquier otro operador libre pasa a modo libre conservando lo ya introducido
     pasarAModoLibre(token);
   };
 
@@ -571,8 +618,8 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
     title?: string;
     icono?: React.ReactNode;
   }> = [
-    { label: 'xʸ', accion: () => agregar('^'), variante: 'op', ariaLabel: 'Potencia', title: 'Potencia (ej. 8^5)' },
-    { label: 'n!', accion: () => agregar('!'), variante: 'op', ariaLabel: 'Factorial', title: 'Factorial (ej. 8!)' },
+    { label: 'xʸ', accion: () => agregar('^'), variante: 'op', ariaLabel: 'Potencia', title: 'Potencia / Variaciones con repetición (ej. 8^5)' },
+    { label: 'n!', accion: () => agregar('!'), variante: 'op', ariaLabel: 'Factorial', title: 'Factorial / Permutaciones (ej. 8!)' },
     { label: 'nCk', accion: () => agregar('C'), variante: 'op', ariaLabel: 'Combinaciones nCk', title: 'Combinaciones sin repetición (ej. 39C6)' },
     { label: 'nVk', accion: () => agregar('V'), variante: 'op', ariaLabel: 'Variaciones nVk', title: 'Variaciones sin repetición (ej. 8V5)' },
 
@@ -608,8 +655,7 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
     { label: '+', accion: () => agregar('+'), variante: 'op' },
   ];
 
-  const metaActiva = formulaIdMontada ? FORMULA_META[formulaIdMontada] : null;
-  const formulaDisponibleParaMontar = formulaCombinatoria?.id ?? formulaIdMontada;
+  const metaActiva = formulaIdActiva ? FORMULA_META[formulaIdActiva] : null;
 
   const lineaSuperiorPantalla = error
     ? 'Expresión no válida'
@@ -630,15 +676,15 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
           Calculadora
         </span>
         <div className="flex items-center gap-1.5">
-          {!plantillaActiva && formulaDisponibleParaMontar && (
+          {!plantillaActiva && formulaIdActiva && (
             <button
               type="button"
               onClick={montarFormulaManual}
-              title={`Montar plantilla ${FORMULA_META[formulaDisponibleParaMontar].tituloCorto}`}
+              title={`Montar plantilla ${FORMULA_META[formulaIdActiva].tituloCorto}`}
               className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-md border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-950/80 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>{FORMULA_META[formulaDisponibleParaMontar].tituloCorto}</span>
+              <span>{FORMULA_META[formulaIdActiva].tituloCorto}</span>
             </button>
           )}
           {onUsarResultado && valorParaUsar !== null && !disabled && (
@@ -655,16 +701,16 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
       </div>
 
       {/* Fórmula montada automáticamente desde "Guía según tu selección" */}
-      {plantillaActiva && formulaIdMontada && metaActiva && (
+      {plantillaActiva && formulaIdActiva && metaActiva && (
         <div className="rounded-lg border border-sky-200 dark:border-sky-800/80 bg-sky-50/80 dark:bg-sky-950/35 p-2.5 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
               <Wand2 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
-              <span className="text-[11px] font-semibold text-sky-800 dark:text-sky-300 truncate">
+              <span className="text-[11px] font-semibold text-sky-800 dark:text-sky-300 shrink-0">
                 {metaActiva.tituloCorto}
               </span>
               <span className="text-[10px] font-mono text-sky-700/80 dark:text-sky-400/80 truncate">
-                · {metaActiva.plantillaTexto}
+                = {metaActiva.plantillaTexto}
               </span>
             </div>
             <button
@@ -676,11 +722,11 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
             </button>
           </div>
 
-          {formulaIdMontada === 'P' && (
-            <div className="flex items-center gap-2">
+          {formulaIdActiva === 'P' && (
+            <div className="flex items-center gap-1.5">
               <label className="flex items-center gap-1.5 flex-1">
                 <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
-                  n =
+                  n
                 </span>
                 <input
                   ref={(el) => {
@@ -701,13 +747,16 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
                   }`}
                 />
               </label>
+              <span className="text-sm font-mono font-bold text-sky-700 dark:text-sky-300 shrink-0">
+                !
+              </span>
             </div>
           )}
 
-          {esFormulaDosParams(formulaIdMontada) && (
-            <div className="grid grid-cols-2 gap-2">
-              <label className="flex items-center gap-1.5">
-                <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+          {esFormulaDosParams(formulaIdActiva) && (
+            <div className="flex items-center gap-1.5">
+              <label className="flex items-center gap-1 flex-1 min-w-0">
+                <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 shrink-0">
                   n
                 </span>
                 <input
@@ -729,8 +778,15 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
                   }`}
                 />
               </label>
-              <label className="flex items-center gap-1.5">
-                <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300">
+
+              {metaActiva.operadorInline && (
+                <span className="text-sm font-mono font-bold text-sky-700 dark:text-sky-300 px-0.5 shrink-0">
+                  {metaActiva.operadorInline}
+                </span>
+              )}
+
+              <label className="flex items-center gap-1 flex-1 min-w-0">
+                <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 shrink-0">
                   k
                 </span>
                 <input
@@ -755,7 +811,7 @@ export const InlineCalculator: React.FC<InlineCalculatorProps> = ({
             </div>
           )}
 
-          {formulaIdMontada === 'PR' && (
+          {formulaIdActiva === 'PR' && (
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <label className="flex items-center gap-1.5 flex-1">
