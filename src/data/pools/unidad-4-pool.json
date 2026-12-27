@@ -15,7 +15,12 @@
         "Como un producto cartesiano $\\mathbb{Z} \\times \\mathbb{R}$"
       ],
       "respuestaCorrecta": "Como una función $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$, denotada $s_n$",
-      "explicacion": "Una secuencia $s$ es una función $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$, denotada $s_n$; es finita si su dominio $D$ es finito, e infinita en caso contrario."
+      "explicacion": "Una secuencia $s$ es una función $s : D \\subseteq \\mathbb{Z} \\to \\mathbb{R}$, denotada $s_n$; es finita si su dominio $D$ es finito, e infinita en caso contrario.",
+      "explicacionesOpciones": {
+        "Como cualquier subconjunto desordenado de $\\mathbb{R}$": "En una secuencia el orden y las posiciones (índices) sí importan y los valores pueden repetirse, a diferencia de un conjunto.",
+        "Como una relación binaria reflexiva sobre $\\mathbb{Z}$": "Una relación reflexiva empareja enteros consigo mismos, no asigna un valor real a cada índice.",
+        "Como un producto cartesiano $\\mathbb{Z} \\times \\mathbb{R}$": "El producto cartesiano contiene todos los pares posibles, mientras que una secuencia asigna exactamente un valor $s_n \\in \\mathbb{R}$ a cada índice $n \\in D$."
+      }
     },
     {
       "id": "u4-q02",
@@ -41,7 +46,12 @@
         "$-1, 1, 3, 7, 15$"
       ],
       "respuestaCorrecta": "$-1, 0, 3, 8, 15$",
-      "explicacion": "Evaluando para $n = 0, 1, 2, 3, 4$: $0^2 - 1 = -1$, $1^2 - 1 = 0$, $2^2 - 1 = 3$, $3^2 - 1 = 8$ y $4^2 - 1 = 15$."
+      "explicacion": "Evaluando para $n = 0, 1, 2, 3, 4$: $0^2 - 1 = -1$, $1^2 - 1 = 0$, $2^2 - 1 = 3$, $3^2 - 1 = 8$ y $4^2 - 1 = 15$.",
+      "explicacionesOpciones": {
+        "$0, 3, 8, 15, 24$": "Empieza evaluando en $n = 1$ en lugar de $n = 0$, omitiendo el término inicial $u_0 = -1$.",
+        "$1, 0, 3, 8, 15$": "Para $n = 0$ se obtiene $0^2 - 1 = -1$, no $+1$.",
+        "$-1, 1, 3, 7, 15$": "Falla en $n = 1$ ($1^2 - 1 = 0$, no $1$) y en $n = 3$ ($3^2 - 1 = 8$, no $7$)."
+      }
     },
     {
       "id": "u4-q04",
@@ -77,7 +87,12 @@
         "$\\forall i, j \\in D\\; ((i < j) \\to (s_i > s_j))$"
       ],
       "respuestaCorrecta": "$\\forall i, j \\in D\\; ((i < j) \\to (s_i \\le s_j))$",
-      "explicacion": "No decreciente permite términos iguales o mayores al avanzar el índice: $(i < j) \\to (s_i \\le s_j)$."
+      "explicacion": "No decreciente permite términos iguales o mayores al avanzar el índice: $(i < j) \\to (s_i \\le s_j)$.",
+      "explicacionesOpciones": {
+        "$\\forall i, j \\in D\\; ((i < j) \\to (s_i < s_j))$": "Con desigualdad estricta ($<$) define una secuencia *creciente*, que no permite términos consecutivos iguales.",
+        "$\\forall i, j \\in D\\; ((i < j) \\to (s_i \\ge s_j))$": "Esa es la definición de secuencia *no creciente* (baja o se mantiene constante).",
+        "$\\forall i, j \\in D\\; ((i < j) \\to (s_i > s_j))$": "Esa es la definición de secuencia *decreciente* (estrictamente decreciente)."
+      }
     },
     {
       "id": "u4-q07",
@@ -103,7 +118,12 @@
         "Ni creciente, ni decreciente, ni no creciente, ni no decreciente"
       ],
       "respuestaCorrecta": "No creciente (pero no decreciente)",
-      "explicacion": "Cumple $t_i \\ge t_j$ para todo $i < j$ (no creciente), pero no cumple la desigualdad estricta $t_i > t_j$ por los términos repetidos $90 = 90$ y $74 = 74$."
+      "explicacion": "Cumple $t_i \\ge t_j$ para todo $i < j$ (no creciente), pero no cumple la desigualdad estricta $t_i > t_j$ por los términos repetidos $90 = 90$ y $74 = 74$.",
+      "explicacionesOpciones": {
+        "Decreciente y no creciente": "No es estrictamente decreciente porque repite valores ($90 = 90$ y $74 = 74$), violando $t_i > t_j$.",
+        "No decreciente": "Al contrario: los términos disminuyen ($100 > 90 > 74 > 30$), violando $t_i \\le t_j$.",
+        "Ni creciente, ni decreciente, ni no creciente, ni no decreciente": "Sí cumple una de las cuatro propiedades: es no creciente ($t_i \\ge t_j$ para todo $i < j$)."
+      }
     },
     {
       "id": "u4-q09",
@@ -133,7 +153,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "Si $a_n = 2n$, calcula el valor de $\\prod_{i=1}^{3} a_i$.",
       "respuestaCorrecta": "48",
-      "respuestasAceptadas": ["48"],
+      "respuestasAceptadas": [
+        "48"
+      ],
       "explicacion": "Los términos son $a_1 = 2$, $a_2 = 4$ y $a_3 = 6$, por lo que $\\prod_{i=1}^{3} a_i = 2 \\cdot 4 \\cdot 6 = 48$."
     },
     {
@@ -144,7 +166,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "Para la sucesión $t_n = 2n - 1$ ($n \\ge 1$), ¿cuál es el valor de $\\sum_{i=1}^{7} t_i$?",
       "respuestaCorrecta": "49",
-      "respuestasAceptadas": ["49"],
+      "respuestasAceptadas": [
+        "49"
+      ],
       "explicacion": "La suma de los $7$ primeros números impares es $1 + 3 + 5 + 7 + 9 + 11 + 13 = 7^2 = 49$."
     },
     {
@@ -161,7 +185,12 @@
         "$\\sum_{j=1}^{n} (j - 1) r^{j-2}$"
       ],
       "respuestaCorrecta": "$\\sum_{j=1}^{n+1} (j - 1) r^{j-2}$",
-      "explicacion": "Si $j = i + 1$, entonces $i = j - 1$; cuando $i = 0$ es $j = 1$, cuando $i = n$ es $j = n + 1$, y $i r^{i-1} = (j - 1) r^{(j-1)-1} = (j - 1) r^{j-2}$."
+      "explicacion": "Si $j = i + 1$, entonces $i = j - 1$; cuando $i = 0$ es $j = 1$, cuando $i = n$ es $j = n + 1$, y $i r^{i-1} = (j - 1) r^{(j-1)-1} = (j - 1) r^{j-2}$.",
+      "explicacionesOpciones": {
+        "$\\sum_{j=1}^{n+1} (j + 1) r^{j}$": "Sustituye erróneamente $i = j + 1$ en lugar de despejar $i = j - 1$.",
+        "$\\sum_{j=0}^{n+1} (j - 1) r^{j-1}$": "No actualiza el límite inferior (para $i = 0$ es $j = 1$) ni el exponente ($i - 1 = j - 2$).",
+        "$\\sum_{j=1}^{n} (j - 1) r^{j-2}$": "No actualiza el límite superior: cuando $i = n$, el nuevo índice vale $j = n + 1$, no $n$."
+      }
     },
     {
       "id": "u4-q14",
@@ -177,7 +206,12 @@
         "$s_k = 2k,\\; k \\ge 0$"
       ],
       "respuestaCorrecta": "$s_k = 2k + 1,\\; k \\ge 0$",
-      "explicacion": "Con el cambio $n = k + 1$ resulta $s_k = 2(k + 1) - 1 = 2k + 1$, que genera $1, 3, 5, \\dots$ a partir de $k = 0$."
+      "explicacion": "Con el cambio $n = k + 1$ resulta $s_k = 2(k + 1) - 1 = 2k + 1$, que genera $1, 3, 5, \\dots$ a partir de $k = 0$.",
+      "explicacionesOpciones": {
+        "$s_k = 2k - 1,\\; k \\ge 0$": "En $k = 0$ produce $s_0 = -1$, cuando la sucesión original empieza en $t_1 = 1$.",
+        "$s_k = 2k - 3,\\; k \\ge 0$": "En $k = 0$ produce $-3$, desplazando la sucesión dos posiciones en sentido contrario.",
+        "$s_k = 2k,\\; k \\ge 0$": "Genera los números pares ($0, 2, 4, \\dots$) en lugar de los impares ($1, 3, 5, \\dots$)."
+      }
     },
     {
       "id": "u4-q15",
@@ -187,7 +221,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "Para $b_n = n(-1)^n$ ($n \\ge 1$), ¿cuánto vale $\\sum_{i=1}^{10} b_i$?",
       "respuestaCorrecta": "5",
-      "respuestasAceptadas": ["5", "+5"],
+      "respuestasAceptadas": [
+        "5",
+        "+5"
+      ],
       "explicacion": "Agrupando en $5$ parejas $(-1 + 2) + (-3 + 4) + (-5 + 6) + (-7 + 8) + (-9 + 10) = 5 \\cdot 1 = 5$."
     },
     {
@@ -204,7 +241,12 @@
         "$n!\\,(-1)^{n^2}$"
       ],
       "respuestaCorrecta": "$n!\\,(-1)^{\\frac{n(n+1)}{2}}$",
-      "explicacion": "Separando factores: $\\left(\\prod_{i=1}^n i\\right)\\left(\\prod_{i=1}^n (-1)^i\\right) = n!\\,(-1)^{1+2+\\cdots+n} = n!\\,(-1)^{\\frac{n(n+1)}{2}}$."
+      "explicacion": "Separando factores: $\\left(\\prod_{i=1}^n i\\right)\\left(\\prod_{i=1}^n (-1)^i\\right) = n!\\,(-1)^{1+2+\\cdots+n} = n!\\,(-1)^{\\frac{n(n+1)}{2}}$.",
+      "explicacionesOpciones": {
+        "$n!\\,(-1)^n$": "Multiplica solo el signo del último término $(-1)^n$ en lugar de acumular los signos de todos los factores $(-1)^1 (-1)^2 \\cdots (-1)^n$.",
+        "$(n + 1)!\\,(-1)^{n}$": "El producto de $1 \\cdot 2 \\cdots n$ es $n!$, no $(n + 1)!$, y el exponente del signo también es incorrecto.",
+        "$n!\\,(-1)^{n^2}$": "Para $n = 2$, $b_1 b_2 = (-1)(2) = -2$, mientras que $2!(-1)^4 = +2$."
+      }
     },
     {
       "id": "u4-q17",
@@ -220,7 +262,12 @@
         "Un subconjunto de $\\mathcal{P}(X) \\cap \\mathcal{P}(Y)$"
       ],
       "respuestaCorrecta": "Un subconjunto del producto cartesiano $X \\times Y$",
-      "explicacion": "Por definición, una relación binaria $R$ de $X$ a $Y$ es cualquier subconjunto $R \\subseteq X \\times Y$, y cuando $(x, y) \\in R$ se escribe $xRy$."
+      "explicacion": "Por definición, una relación binaria $R$ de $X$ a $Y$ es cualquier subconjunto $R \\subseteq X \\times Y$, y cuando $(x, y) \\in R$ se escribe $xRy$.",
+      "explicacionesOpciones": {
+        "Una función biyectiva de $X$ en $Y$": "Una relación binaria no exige que cada $x$ tenga una única imagen ni que sea biyectiva; las funciones son solo un caso particular.",
+        "La unión $X \\cup Y$": "La unión reúne elementos sueltos, no pares ordenados $(x, y)$ que relacionen un elemento de $X$ con uno de $Y$.",
+        "Un subconjunto de $\\mathcal{P}(X) \\cap \\mathcal{P}(Y)$": "Eso sería una colección de subconjuntos comunes a $X$ e $Y$, no pares ordenados entre ellos."
+      }
     },
     {
       "id": "u4-q18",
@@ -236,7 +283,12 @@
         "$\\{(2, 3), (2, 5), (2, 7), (3, 4), (3, 5), (3, 7)\\}$"
       ],
       "respuestaCorrecta": "$\\{(4, 2), (6, 2), (3, 3), (6, 3), (4, 4)\\}$",
-      "explicacion": "Como $R = \\{(2, 4), (2, 6), (3, 3), (3, 6), (4, 4)\\}$, la inversa $R^{-1} = \\{(y, x) : (x, y) \\in R\\}$ invierte cada par ordenado."
+      "explicacion": "Como $R = \\{(2, 4), (2, 6), (3, 3), (3, 6), (4, 4)\\}$, la inversa $R^{-1} = \\{(y, x) : (x, y) \\in R\\}$ invierte cada par ordenado.",
+      "explicacionesOpciones": {
+        "$\\{(2, 4), (2, 6), (3, 3), (3, 6), (4, 4)\\}$": "Esa es la relación original $R$ sin invertir el orden de los pares.",
+        "$\\{(4, 2), (6, 2), (6, 3)\\}$": "Omite los pares diagonales $(3, 3)$ y $(4, 4)$, que al invertirse siguen perteneciendo a $R^{-1}$.",
+        "$\\{(2, 3), (2, 5), (2, 7), (3, 4), (3, 5), (3, 7)\\}$": "Estos son pares que *no* pertenecen a $R$ (parte del complemento), no la relación inversa."
+      }
     },
     {
       "id": "u4-q19",
@@ -262,7 +314,12 @@
         "$\\forall x \\in X,\\; (x, x) \\notin R$"
       ],
       "respuestaCorrecta": "$\\forall x, y \\in X,\\; (xRy \\land yRx) \\implies x = y$",
-      "explicacion": "Antisimetría permite pares diagonales $(x, x) \\in R$; lo que prohíbe es que existan $x \\neq y$ con $(x, y) \\in R$ y $(y, x) \\in R$ simultáneamente."
+      "explicacion": "Antisimetría permite pares diagonales $(x, x) \\in R$; lo que prohíbe es que existan $x \\neq y$ con $(x, y) \\in R$ y $(y, x) \\in R$ simultáneamente.",
+      "explicacionesOpciones": {
+        "$\\forall x, y \\in X,\\; xRy \\implies \\neg(yRx)$": "Esa es la definición de *asimetría*, más estricta porque prohíbe incluso los pares $(x, x) \\in R$.",
+        "$\\forall x, y \\in X,\\; xRy \\implies yRx$": "Esa es la definición de relación *simétrica*, no antisimétrica.",
+        "$\\forall x \\in X,\\; (x, x) \\notin R$": "Esa es la propiedad *irreflexiva*, que no controla pares $(x, y)$ con $x \\neq y$."
+      }
     },
     {
       "id": "u4-q21",
@@ -298,7 +355,12 @@
         "Es reflexiva, simétrica y transitiva"
       ],
       "respuestaCorrecta": "Solo es simétrica",
-      "explicacion": "Faltan $(b, b)$ y $(c, c)$ (no reflexiva); $(b, c), (c, b) \\in R$ con $b \\neq c$ (no antisimétrica); y $(b, c), (c, b) \\in R$ pero $(b, b) \\notin R$ (no transitiva). Solo es simétrica."
+      "explicacion": "Faltan $(b, b)$ y $(c, c)$ (no reflexiva); $(b, c), (c, b) \\in R$ con $b \\neq c$ (no antisimétrica); y $(b, c), (c, b) \\in R$ pero $(b, b) \\notin R$ (no transitiva). Solo es simétrica.",
+      "explicacionesOpciones": {
+        "Es simétrica y transitiva": "No es transitiva: $(b, c) \\in R$ y $(c, b) \\in R$, pero $(b, b) \\notin R$.",
+        "Es reflexiva y simétrica": "No es reflexiva sobre $X = \\{a, b, c, d\\}$ porque faltan $(b, b)$ y $(c, c)$.",
+        "Es reflexiva, simétrica y transitiva": "Falla tanto en reflexividad (faltan $(b,b)$ y $(c,c)$) como en transitividad."
+      }
     },
     {
       "id": "u4-q24",
@@ -354,7 +416,12 @@
         "Porque es simétrica y ninguna relación simétrica es transitiva"
       ],
       "respuestaCorrecta": "Porque $(1, 3) \\in R$ y $(3, 5) \\in R$, pero $|1 - 5| = 4 \\neq 2$, luego $(1, 5) \\notin R$",
-      "explicacion": "Un contraejemplo directo de la transitividad requiere $(x, y), (y, z) \\in R$ con $(x, z) \\notin R$: $x = 1, y = 3, z = 5$ lo muestra inmediatamente."
+      "explicacion": "Un contraejemplo directo de la transitividad requiere $(x, y), (y, z) \\in R$ con $(x, z) \\notin R$: $x = 1, y = 3, z = 5$ lo muestra inmediatamente.",
+      "explicacionesOpciones": {
+        "Porque $|1 - 1| = 0 \\neq 2$": "Eso demuestra que la relación no es *reflexiva*, no que falle la transitividad.",
+        "Porque $(1, 3) \\in R$ y $(3, 1) \\in R$ con $1 \\neq 3$": "Eso demuestra que la relación no es *antisimétrica*, no que falle la transitividad.",
+        "Porque es simétrica y ninguna relación simétrica es transitiva": "Falso: existen muchas relaciones simétricas y transitivas (todas las relaciones de equivalencia lo son)."
+      }
     },
     {
       "id": "u4-q29",
@@ -370,7 +437,12 @@
         "Reflexiva, simétrica y antisimétrica"
       ],
       "respuestaCorrecta": "Reflexiva, antisimétrica y transitiva",
-      "explicacion": "Un orden parcial exige reflexividad, antisimetría y transitividad (a diferencia de la equivalencia, que cambia antisimetría por simetría)."
+      "explicacion": "Un orden parcial exige reflexividad, antisimetría y transitividad (a diferencia de la equivalencia, que cambia antisimetría por simetría).",
+      "explicacionesOpciones": {
+        "Reflexiva, simétrica y transitiva": "Esas tres propiedades definen una *relación de equivalencia*, no un orden parcial.",
+        "Simétrica, antisimétrica y transitiva": "Falta la reflexividad, y exigir simetría y antisimetría juntas limita la relación a pares diagonales.",
+        "Reflexiva, simétrica y antisimétrica": "Falta la transitividad y sobra la simetría (un orden parcial no exige simetría)."
+      }
     },
     {
       "id": "u4-q30",
@@ -386,7 +458,12 @@
         "Cuando no pertenecen a la misma clase de equivalencia"
       ],
       "respuestaCorrecta": "Cuando $x \\not\\preceq y$ y $y \\not\\preceq x$",
-      "explicacion": "Dos elementos son comparables si $x \\preceq y$ o $y \\preceq x$, e incomparables si no se cumple ninguna de las dos relaciones."
+      "explicacion": "Dos elementos son comparables si $x \\preceq y$ o $y \\preceq x$, e incomparables si no se cumple ninguna de las dos relaciones.",
+      "explicacionesOpciones": {
+        "Cuando $x \\preceq y$ y $y \\preceq x$": "En un orden parcial, por antisimetría eso implica $x = y$, y además significa que sí son comparables.",
+        "Cuando $x \\neq y$": "Dos elementos distintos pueden ser perfectamente comparables (por ejemplo, $2 \\le 5$).",
+        "Cuando no pertenecen a la misma clase de equivalencia": "Las clases de equivalencia corresponden a relaciones de equivalencia, no a la comparabilidad en órdenes parciales."
+      }
     },
     {
       "id": "u4-q31",
@@ -402,7 +479,12 @@
         "Porque no es antisimétrica"
       ],
       "respuestaCorrecta": "Porque existen pares incomparables, como $2$ y $3$ ($2 \\nmid 3$ y $3 \\nmid 2$)",
-      "explicacion": "La divisibilidad en $\\mathbb{Z}^+$ es reflexiva, antisimétrica y transitiva (orden parcial), pero falla la comparabilidad total porque $2$ y $3$ no se dividen mutuamente."
+      "explicacion": "La divisibilidad en $\\mathbb{Z}^+$ es reflexiva, antisimétrica y transitiva (orden parcial), pero falla la comparabilidad total porque $2$ y $3$ no se dividen mutuamente.",
+      "explicacionesOpciones": {
+        "Porque no es reflexiva": "Sí es reflexiva: todo entero positivo $x$ se divide a sí mismo ($x \\mid x$).",
+        "Porque no es transitiva": "Sí es transitiva: si $x \\mid y$ e $y \\mid z$, entonces $x \\mid z$.",
+        "Porque no es antisimétrica": "En $\\mathbb{Z}^+$ sí es antisimétrica: si $x \\mid y$ e $y \\mid x$ con positivos, necesariamente $x = y$."
+      }
     },
     {
       "id": "u4-q32",
@@ -438,7 +520,12 @@
         "Reflexiva, simétrica y total"
       ],
       "respuestaCorrecta": "Reflexiva, simétrica y transitiva",
-      "explicacion": "Una relación de equivalencia es reflexiva, simétrica y transitiva, y sus clases de equivalencia $[a] = \\{x \\in X \\mid xRa\\}$ particionan $X$ en subconjuntos disjuntos."
+      "explicacion": "Una relación de equivalencia es reflexiva, simétrica y transitiva, y sus clases de equivalencia $[a] = \\{x \\in X \\mid xRa\\}$ particionan $X$ en subconjuntos disjuntos.",
+      "explicacionesOpciones": {
+        "Reflexiva, antisimétrica y transitiva": "Esas tres propiedades definen un *orden parcial*, no una relación de equivalencia.",
+        "Simétrica y transitiva solamente": "Falta la reflexividad; sin ella un elemento podría no estar relacionado consigo mismo.",
+        "Reflexiva, simétrica y total": "Falta la transitividad, y la comparabilidad total no es requisito de las relaciones de equivalencia."
+      }
     },
     {
       "id": "u4-q35",
@@ -474,7 +561,12 @@
         "Porque solo tiene una clase de equivalencia"
       ],
       "respuestaCorrecta": "Porque no es reflexiva: por ejemplo $1 + 1 = 2$ no es divisible por $3$, luego $(1, 1) \\notin R$",
-      "explicacion": "Mientras que $3 \\mid (x - y)$ sí es reflexiva ($x - x = 0$), en $3 \\mid (x + y)$ falla para $x = 1$ ($2$ no es múltiplo de $3$)."
+      "explicacion": "Mientras que $3 \\mid (x - y)$ sí es reflexiva ($x - x = 0$), en $3 \\mid (x + y)$ falla para $x = 1$ ($2$ no es múltiplo de $3$).",
+      "explicacionesOpciones": {
+        "Porque no es simétrica: $x + y$ y $y + x$ son distintos": "Al contrario, $x + y = y + x$, por lo que la relación sí es simétrica.",
+        "Porque es antisimétrica": "No es antisimétrica (por ejemplo $(1, 2) \\in R$ y $(2, 1) \\in R$), y además la antisimetría no es condición de equivalencia.",
+        "Porque solo tiene una clase de equivalencia": "Ni siquiera define clases de equivalencia al no ser de equivalencia (y tener una sola clase tampoco impediría serlo)."
+      }
     },
     {
       "id": "u4-q38",
@@ -490,7 +582,12 @@
         "$1$ única clase: $\\{1, 2, 3, 4, 5\\}$"
       ],
       "respuestaCorrecta": "$4$ clases: $\\{1, 3\\}, \\{2\\}, \\{4\\}, \\{5\\}$",
-      "explicacion": "$1$ y $3$ están relacionados entre sí ($[1] = [3] = \\{1, 3\\}$), mientras que $2$, $4$ y $5$ solo se relacionan consigo mismos."
+      "explicacion": "$1$ y $3$ están relacionados entre sí ($[1] = [3] = \\{1, 3\\}$), mientras que $2$, $4$ y $5$ solo se relacionan consigo mismos.",
+      "explicacionesOpciones": {
+        "$5$ clases: $\\{1\\}, \\{2\\}, \\{3\\}, \\{4\\}, \\{5\\}$": "Ignora que $(1, 3)$ y $(3, 1)$ pertenecen a $R$, por lo que $1$ y $3$ comparten la misma clase $\\{1, 3\\}$.",
+        "$2$ clases: $\\{1, 3\\}, \\{2, 4, 5\\}$": "Agrupa $2, 4, 5$ en una sola clase aunque no existe ningún par en $R$ que relacione a $2, 4$ y $5$ entre sí.",
+        "$1$ única clase: $\\{1, 2, 3, 4, 5\\}$": "Sólo habría una única clase si todos los elementos estuvieran relacionados con todos ($R = A \\times A$)."
+      }
     },
     {
       "id": "u4-q39",
@@ -506,7 +603,12 @@
         "No es relación de equivalencia"
       ],
       "respuestaCorrecta": "$\\{1, 3, 5\\}$ y $\\{2, 4\\}$",
-      "explicacion": "La relación agrupa los elementos con la misma paridad, particionando $A$ en impares ($[1] = [3] = [5] = \\{1, 3, 5\\}$) y pares ($[2] = [4] = \\{2, 4\\}$)."
+      "explicacion": "La relación agrupa los elementos con la misma paridad, particionando $A$ en impares ($[1] = [3] = [5] = \\{1, 3, 5\\}$) y pares ($[2] = [4] = \\{2, 4\\}$).",
+      "explicacionesOpciones": {
+        "$\\{1, 2, 3, 4, 5\\}$": "Agruparía pares con impares, pero un número par y uno impar no están relacionados.",
+        "$\\{1, 4\\}$, $\\{2, 5\\}$ y $\\{3\\}$": "Esa partición corresponde a congruencia módulo $3$, no a la misma paridad (módulo $2$).",
+        "No es relación de equivalencia": "Sí es reflexiva, simétrica y transitiva, por lo que sí es una relación de equivalencia."
+      }
     },
     {
       "id": "u4-q40",

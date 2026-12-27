@@ -15,7 +15,12 @@
         "El cuadrado de la hipotenusa."
       ],
       "respuestaCorrecta": "Taylor Swift nació en 1990.",
-      "explicacion": "Una proposición es una oración declarativa que es verdadera o falsa, pero no ambas. «Taylor Swift nació en 1990» es falsa (nació en 1989), por lo que sí tiene valor de verdad definido. Las demás son una imperativa, una ecuación con variable libre y un sintagma sin verbo."
+      "explicacion": "Una proposición es una oración declarativa que es verdadera o falsa, pero no ambas. «Taylor Swift nació en 1990» es falsa (nació en 1989), por lo que sí tiene valor de verdad definido. Las demás son una imperativa, una ecuación con variable libre y un sintagma sin verbo.",
+      "explicacionesOpciones": {
+        "Dime tu película favorita.": "Es una oración imperativa (una orden o petición), por lo que no es verdadera ni falsa.",
+        "$x + 4 = 10$.": "Contiene una variable libre $x$; sin fijar su valor no es verdadera ni falsa (es un predicado, no una proposición).",
+        "El cuadrado de la hipotenusa.": "Es un sintagma nominal incompleto sin verbo; no formula ninguna afirmación evaluable."
+      }
     },
     {
       "id": "p-u2-02",
@@ -55,7 +60,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuántas filas tiene la tabla de verdad de una proposición compuesta formada por $n = 4$ proposiciones individuales $p_1, p_2, p_3, p_4$?",
       "respuestaCorrecta": "16",
-      "respuestasAceptadas": ["16", "2^4"],
+      "respuestasAceptadas": [
+        "16",
+        "2^4"
+      ],
       "explicacion": "Una tabla de verdad con $n$ proposiciones individuales enumera todas las $2^n$ combinaciones posibles; para $n = 4$ son $2^4 = 16$ filas."
     },
     {
@@ -66,7 +74,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuántas filas tiene la tabla de verdad de una proposición formada por $3$ variables ($p, q, r$)?",
       "respuestaCorrecta": "8",
-      "respuestasAceptadas": ["8", "2^3"],
+      "respuestasAceptadas": [
+        "8",
+        "2^3"
+      ],
       "explicacion": "Para $n = 3$ proposiciones individuales hay $2^3 = 8$ combinaciones posibles de valores de verdad."
     },
     {
@@ -83,7 +94,12 @@
         "Sólo cuando ambas tienen el mismo valor de verdad."
       ],
       "respuestaCorrecta": "Cuando al menos una de las dos (o ambas) es verdadera.",
-      "explicacion": "La disyunción $p \\lor q$ corresponde al o inclusivo: es verdadera si $p$ es $V$, si $q$ es $V$, o si ambas son $V$. Sólo es falsa cuando $p = F$ y $q = F$."
+      "explicacion": "La disyunción $p \\lor q$ corresponde al o inclusivo: es verdadera si $p$ es $V$, si $q$ es $V$, o si ambas son $V$. Sólo es falsa cuando $p = F$ y $q = F$.",
+      "explicacionesOpciones": {
+        "Sólo cuando exactamente una de las dos es verdadera.": "Esa definición corresponde al «o exclusivo» (XOR), no a la disyunción inclusiva $p \\lor q$.",
+        "Sólo cuando ambas son verdaderas.": "Esa es la definición de la conjunción ($p \\land q$), no de la disyunción.",
+        "Sólo cuando ambas tienen el mismo valor de verdad.": "Esa es la definición del bicondicional ($p \\leftrightarrow q$)."
+      }
     },
     {
       "id": "p-u2-08",
@@ -109,7 +125,12 @@
         "$\\lor, \\land, \\neg$"
       ],
       "respuestaCorrecta": "$\\neg, \\land, \\lor$",
-      "explicacion": "La precedencia de operadores en lógica es primero la negación ($\\neg$), luego la conjunción ($\\land$) y por último la disyunción ($\\lor$)."
+      "explicacion": "La precedencia de operadores en lógica es primero la negación ($\\neg$), luego la conjunción ($\\land$) y por último la disyunción ($\\lor$).",
+      "explicacionesOpciones": {
+        "$\\land, \\lor, \\neg$": "La negación $\\neg$ siempre tiene mayor prioridad que $\\land$ y $\\lor$, no la menor.",
+        "$\\neg, \\lor, \\land$": "Invierte la prioridad entre conjunción y disyunción: $\\land$ precede siempre a $\\lor$.",
+        "$\\lor, \\land, \\neg$": "Está exactamente en orden inverso al correcto."
+      }
     },
     {
       "id": "p-u2-10",
@@ -135,7 +156,12 @@
         "$((p \\lor q) \\land \\neg) r$"
       ],
       "respuestaCorrecta": "$p \\lor (q \\land (\\neg r))$",
-      "explicacion": "Como la precedencia es $\\neg > \\land > \\lor$, primero actúa $\\neg$ sobre $r$, luego $\\land$ une $q$ con $\\neg r$, y por último $\\lor$ une $p$ con el resultado."
+      "explicacion": "Como la precedencia es $\\neg > \\land > \\lor$, primero actúa $\\neg$ sobre $r$, luego $\\land$ une $q$ con $\\neg r$, y por último $\\lor$ une $p$ con el resultado.",
+      "explicacionesOpciones": {
+        "$(p \\lor q) \\land (\\neg r)$": "Evalúa $\\lor$ antes que $\\land$, violando la precedencia $\\land > \\lor$.",
+        "$(p \\lor (q \\land r))$ negado al final": "Aplica $\\neg$ a toda la expresión cuando en realidad $\\neg$ solo afecta inmediatamente a $r$.",
+        "$((p \\lor q) \\land \\neg) r$": "No es siquiera una fórmula lógica bien formada: $\\neg$ es un operador unario sobre $r$."
+      }
     },
     {
       "id": "p-u2-12",
@@ -171,7 +197,12 @@
         "$p$ es el bicondicional y $q$ la recíproca."
       ],
       "respuestaCorrecta": "$p$ es la hipótesis (antecedente) y $q$ la conclusión (consecuente).",
-      "explicacion": "En $p \\to q$ («si $p$ entonces $q$»), $p$ es la hipótesis (o antecedente) y $q$ es la conclusión (o consecuente)."
+      "explicacion": "En $p \\to q$ («si $p$ entonces $q$»), $p$ es la hipótesis (o antecedente) y $q$ es la conclusión (o consecuente).",
+      "explicacionesOpciones": {
+        "$p$ es la conclusión (consecuente) y $q$ la hipótesis (antecedente).": "Están invertidos: la flecha apunta desde la hipótesis ($p$) hacia la conclusión ($q$).",
+        "Ambas se llaman disyuntos.": "Los disyuntos son las componentes de una disyunción ($p \\lor q$), no de un condicional.",
+        "$p$ es el bicondicional y $q$ la recíproca.": "Bicondicional y recíproca son tipos de proposiciones compuestas, no los nombres de las partes de $p \\to q$."
+      }
     },
     {
       "id": "p-u2-15",
@@ -187,7 +218,12 @@
         "$p = V,\\; q = V$"
       ],
       "respuestaCorrecta": "$p = V,\\; q = F$",
-      "explicacion": "La implicación $p \\to q$ sólo es falsa cuando la hipótesis $p$ es verdadera y la conclusión $q$ es falsa ($V \\to F \\equiv F$)."
+      "explicacion": "La implicación $p \\to q$ sólo es falsa cuando la hipótesis $p$ es verdadera y la conclusión $q$ es falsa ($V \\to F \\equiv F$).",
+      "explicacionesOpciones": {
+        "$p = F,\\; q = F$": "Cuando la hipótesis es falsa, la implicación $F \\to F$ es verdadera por vacuidad.",
+        "$p = F,\\; q = V$": "Con hipótesis falsa y conclusión verdadera, $F \\to V$ es verdadera.",
+        "$p = V,\\; q = V$": "Si se cumple la hipótesis y también la conclusión, $V \\to V$ es verdadera."
+      }
     },
     {
       "id": "p-u2-16",
@@ -223,7 +259,12 @@
         "$p \\land q$"
       ],
       "respuestaCorrecta": "$p \\to q$",
-      "explicacion": "«$q$ es condición necesaria para $p$» significa que si ocurre $p$, entonces necesariamente debe cumplirse $q$, es decir $p \\to q$."
+      "explicacion": "«$q$ es condición necesaria para $p$» significa que si ocurre $p$, entonces necesariamente debe cumplirse $q$, es decir $p \\to q$.",
+      "explicacionesOpciones": {
+        "$q \\to p$": "Eso expresaría que firmar el lanzador es condición *suficiente* para ganar, no *necesaria*.",
+        "$\\neg p \\to q$": "Afirmaría que si no ganan deben firmar al lanzador, lo cual altera el sentido lógico.",
+        "$p \\land q$": "Afirma que ocurren ambos hechos a la vez, no una relación condicional."
+      }
     },
     {
       "id": "p-u2-19",
@@ -239,7 +280,12 @@
         "$p \\leftrightarrow q$"
       ],
       "respuestaCorrecta": "$p \\to q$",
-      "explicacion": "«$p$ es condición suficiente para $q$» significa que basta que suceda $p$ para garantizar $q$, es decir $p \\to q$."
+      "explicacion": "«$p$ es condición suficiente para $q$» significa que basta que suceda $p$ para garantizar $q$, es decir $p \\to q$.",
+      "explicacionesOpciones": {
+        "$q \\to p$": "Eso diría que visitar Francia basta para ir a la Torre Eiffel (condición necesaria para $p$, no suficiente para $q$).",
+        "$\\neg q \\to p$": "Afirma que si no visita Francia entonces va a la Torre Eiffel, lo cual es contradictorio con la frase.",
+        "$p \\leftrightarrow q$": "Exige equivalencia en ambos sentidos (necesaria y suficiente), pero la frase sólo indica condición suficiente."
+      }
     },
     {
       "id": "p-u2-20",
@@ -255,7 +301,12 @@
         "$\\neg p \\to \\neg q$"
       ],
       "respuestaCorrecta": "$p \\to q$",
-      "explicacion": "«$p$ sólo si $q$» se formaliza como $p \\to q$ (en contraste con «$p$ si $q$», que es $q \\to p$)."
+      "explicacion": "«$p$ sólo si $q$» se formaliza como $p \\to q$ (en contraste con «$p$ si $q$», que es $q \\to p$).",
+      "explicacionesOpciones": {
+        "$q \\to p$": "Eso corresponde a «John toma cálculo *si* tiene ese estatus» (suficiente), no a «sólo si» (necesaria).",
+        "$p \\leftrightarrow q$": "Correspondería a «si y sólo si», pero el enunciado sólo dice «sólo si».",
+        "$\\neg p \\to \\neg q$": "Es la inversa de $p \\to q$ (equivalente a $q \\to p$), que tampoco equivale a «$p$ sólo si $q$»."
+      }
     },
     {
       "id": "p-u2-21",
@@ -271,7 +322,12 @@
         "$p \\to (q \\to r)$"
       ],
       "respuestaCorrecta": "$p \\lor q \\to \\neg r$",
-      "explicacion": "En $p \\lor q \\to \\neg r$, el antecedente es $V \\lor F = V$ y el consecuente es $\\neg V = F$, por lo que $V \\to F = F$. Las otras tres son verdaderas."
+      "explicacion": "En $p \\lor q \\to \\neg r$, el antecedente es $V \\lor F = V$ y el consecuente es $\\neg V = F$, por lo que $V \\to F = F$. Las otras tres son verdaderas.",
+      "explicacionesOpciones": {
+        "$p \\land q \\to r$": "El antecedente es $V \\land F = F$ y el consecuente es $V$, así que $F \\to V = V$ (verdadera).",
+        "$p \\lor (q \\to r)$": "Como $p = V$, la disyunción $V \\lor (F \\to V)$ es automáticamente verdadera.",
+        "$p \\to (q \\to r)$": "Como $q = F$, el paréntesis $(q \\to r)$ vale $V$, así que $V \\to V = V$ (verdadera)."
+      }
     },
     {
       "id": "p-u2-22",
@@ -297,7 +353,12 @@
         "$p \\land \\neg q$"
       ],
       "respuestaCorrecta": "$q \\to p$",
-      "explicacion": "La recíproca de $p \\to q$ intercambia antecedente y consecuente: $q \\to p$. En cambio, $\\neg q \\to \\neg p$ es la contrapositiva."
+      "explicacion": "La recíproca de $p \\to q$ intercambia antecedente y consecuente: $q \\to p$. En cambio, $\\neg q \\to \\neg p$ es la contrapositiva.",
+      "explicacionesOpciones": {
+        "$\\neg q \\to \\neg p$": "Esa es la contrapositiva (equivalente a $p \\to q$), no la recíproca.",
+        "$\\neg p \\to \\neg q$": "Esa es la inversa de $p \\to q$ (recíproca de la contrapositiva), no la recíproca directa.",
+        "$p \\land \\neg q$": "Esa es la negación $\\neg(p \\to q)$, no su recíproca."
+      }
     },
     {
       "id": "p-u2-24",
@@ -323,7 +384,12 @@
         "$\\neg p \\lor q$"
       ],
       "respuestaCorrecta": "$\\neg q \\to \\neg p$",
-      "explicacion": "La contrapositiva de $p \\to q$ es $\\neg q \\to \\neg p$, y por teorema es lógicamente equivalente a $p \\to q$."
+      "explicacion": "La contrapositiva de $p \\to q$ es $\\neg q \\to \\neg p$, y por teorema es lógicamente equivalente a $p \\to q$.",
+      "explicacionesOpciones": {
+        "$q \\to p$": "Esa es la recíproca: intercambia $p$ y $q$ sin negarlos.",
+        "$\\neg p \\to \\neg q$": "Esa es la inversa: niega $p$ y $q$ sin intercambiar su orden.",
+        "$\\neg p \\lor q$": "Aunque es lógicamente equivalente a $p \\to q$, es su forma disyuntiva, no la proposición contrapositiva."
+      }
     },
     {
       "id": "p-u2-26",
@@ -349,7 +415,12 @@
         "Siempre que $p$ sea falsa."
       ],
       "respuestaCorrecta": "Cuando $p$ y $q$ tienen el mismo valor de verdad (ambas $V$ o ambas $F$).",
-      "explicacion": "La tabla de verdad de $p \\leftrightarrow q$ da $V$ en $(V, V)$ y $(F, F)$, y $F$ en $(V, F)$ y $(F, V)$."
+      "explicacion": "La tabla de verdad de $p \\leftrightarrow q$ da $V$ en $(V, V)$ y $(F, F)$, y $F$ en $(V, F)$ y $(F, V)$.",
+      "explicacionesOpciones": {
+        "Sólo cuando $p$ y $q$ son ambas verdaderas.": "Esa es la conjunción $p \\land q$; el bicondicional también es verdadero cuando ambas son falsas ($F \\leftrightarrow F \\equiv V$).",
+        "Cuando $p$ y $q$ tienen valores de verdad distintos.": "Eso corresponde al «o exclusivo» (negación del bicondicional); ahí $p \\leftrightarrow q$ es falsa.",
+        "Siempre que $p$ sea falsa.": "Si $p = F$ y $q = V$, entonces $p \\leftrightarrow q$ es falsa."
+      }
     },
     {
       "id": "p-u2-28",
@@ -375,7 +446,12 @@
         "$\\neg p \\lor q$"
       ],
       "respuestaCorrecta": "$p \\land \\neg q$",
-      "explicacion": "$p \\to q$ sólo es falsa cuando $p = V$ y $q = F$; por tanto, su negación $\\neg(p \\to q)$ sólo es verdadera cuando $p = V$ y $q = F$, es decir, $p \\land \\neg q$."
+      "explicacion": "$p \\to q$ sólo es falsa cuando $p = V$ y $q = F$; por tanto, su negación $\\neg(p \\to q)$ sólo es verdadera cuando $p = V$ y $q = F$, es decir, $p \\land \\neg q$.",
+      "explicacionesOpciones": {
+        "$\\neg p \\to \\neg q$": "Es falsa en $(F, V)$ y verdadera en $(V, F)$, por lo que no coincide con $\\neg(p \\to q)$.",
+        "$p \\to \\neg q$": "Es verdadera cuando $p = F$, mientras que $\\neg(p \\to q)$ es falsa cuando $p = F$.",
+        "$\\neg p \\lor q$": "Es equivalente a $p \\to q$ sin negar, justo lo contrario de $\\neg(p \\to q)$."
+      }
     },
     {
       "id": "p-u2-30",
@@ -421,7 +497,12 @@
         "$\\neg p \\to \\neg q$"
       ],
       "respuestaCorrecta": "$\\neg p \\lor \\neg q$",
-      "explicacion": "La primera ley de De Morgan para la lógica establece que $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$."
+      "explicacion": "La primera ley de De Morgan para la lógica establece que $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$.",
+      "explicacionesOpciones": {
+        "$\\neg p \\land \\neg q$": "Olvida cambiar $\\land$ por $\\lor$; $\\neg p \\land \\neg q$ es en realidad la negación de $p \\lor q$.",
+        "$p \\lor \\neg q$": "No niega $p$, lo cual falla por ejemplo cuando $p = V$ y $q = V$.",
+        "$\\neg p \\to \\neg q$": "Equivale a $p \\lor \\neg q$, no a $\\neg p \\lor \\neg q$."
+      }
     },
     {
       "id": "p-u2-34",
@@ -437,7 +518,12 @@
         "Fabrice es alto y no es fuerte."
       ],
       "respuestaCorrecta": "Fabrice no es alto y no es fuerte.",
-      "explicacion": "La frase original es $p \\lor q$; aplicando $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$ obtenemos «Fabrice no es alto y no es fuerte»."
+      "explicacion": "La frase original es $p \\lor q$; aplicando $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$ obtenemos «Fabrice no es alto y no es fuerte».",
+      "explicacionesOpciones": {
+        "Fabrice no es alto o no es fuerte.": "Corresponde a $\\neg p \\lor \\neg q$: falta convertir el «o» en «y» al aplicar De Morgan.",
+        "Si Fabrice no es alto, no es fuerte.": "Es un condicional ($\\neg p \\to \\neg q$), no la negación de una disyunción.",
+        "Fabrice es alto y no es fuerte.": "Deja sin negar «Fabrice es alto» ($p \\land \\neg q$)."
+      }
     },
     {
       "id": "p-u2-35",
@@ -453,7 +539,12 @@
         "Eleanor no leerá si duerme."
       ],
       "respuestaCorrecta": "Eleanor no leerá o no dormirá.",
-      "explicacion": "La frase es $p \\land q$; su negación por De Morgan es $\\neg p \\lor \\neg q$: «Eleanor no leerá o no dormirá»."
+      "explicacion": "La frase es $p \\land q$; su negación por De Morgan es $\\neg p \\lor \\neg q$: «Eleanor no leerá o no dormirá».",
+      "explicacionesOpciones": {
+        "Eleanor no leerá y no dormirá.": "Corresponde a $\\neg p \\land \\neg q$, que es la negación de un «o», no de un «y».",
+        "Eleanor leerá o no dormirá.": "Olvida negar la primera proposición («leerá»).",
+        "Eleanor no leerá si duerme.": "Representa $q \\to \\neg p$; aunque es equivalente a $\\neg p \\lor \\neg q$, no es la forma directa de De Morgan."
+      }
     },
     {
       "id": "p-u2-36",
@@ -469,7 +560,12 @@
         "Existe $x$ tal que $x + y = 15$ ($x, y \\in \\mathbb{R}$)."
       ],
       "respuestaCorrecta": "Existe $x$ tal que $x + y = 15$ ($x, y \\in \\mathbb{R}$).",
-      "explicacion": "En «Existe $x$ tal que $x + y = 15$», la variable $x$ está ligada por $\\exists x$, pero la variable $y$ permanece libre, por lo que define un predicado $Q(y)$ sobre $\\mathbb{R}$. Las otras son una proposición, una orden imperativa y una declaración de hipótesis."
+      "explicacion": "En «Existe $x$ tal que $x + y = 15$», la variable $x$ está ligada por $\\exists x$, pero la variable $y$ permanece libre, por lo que define un predicado $Q(y)$ sobre $\\mathbb{R}$. Las otras son una proposición, una orden imperativa y una declaración de hipótesis.",
+      "explicacionesOpciones": {
+        "$2 + 2 = 5$.": "No tiene variables libres: es una proposición con valor de verdad fijo (falsa).",
+        "Saca una carta del mazo.": "Es una oración imperativa, no una afirmación que devuelva verdadero o falso al sustituir variables.",
+        "Sea $f(x)$ una función continua.": "Es una declaración de hipótesis («Sea...»), no un predicado evaluable."
+      }
     },
     {
       "id": "p-u2-37",
@@ -529,7 +625,13 @@
       "tipo": "respuesta_corta",
       "enunciado": "Da un valor entero positivo $x \\in \\mathbb{R}$ que demuestre que $\\exists x\\left(\\dfrac{x}{x^2 + 1} = \\dfrac{2}{5}\\right)$ es verdadero.",
       "respuestaCorrecta": "2",
-      "respuestasAceptadas": ["2", "x=2", "0.5", "0,5", "1/2"],
+      "respuestasAceptadas": [
+        "2",
+        "x=2",
+        "0.5",
+        "0,5",
+        "1/2"
+      ],
       "explicacion": "Para $x = 2$ se obtiene $\\dfrac{2}{2^2 + 1} = \\dfrac{2}{5}$ (la otra solución real es $x = 1/2$)."
     },
     {
@@ -546,7 +648,12 @@
         "$\\exists x P(x)$"
       ],
       "respuestaCorrecta": "$\\exists x \\neg P(x)$",
-      "explicacion": "Negar que $P(x)$ se cumpla para todo $x$ equivale a afirmar que existe al menos un $x$ que no cumple $P(x)$: $\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)$."
+      "explicacion": "Negar que $P(x)$ se cumpla para todo $x$ equivale a afirmar que existe al menos un $x$ que no cumple $P(x)$: $\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)$.",
+      "explicacionesOpciones": {
+        "$\\forall x \\neg P(x)$": "Afirma que *ningún* $x$ cumple $P(x)$ (demasiado fuerte); para refutar $\\forall x P(x)$ basta que falle en uno.",
+        "$\\neg(\\exists x P(x))$": "Equivale a $\\forall x \\neg P(x)$, que niega que exista alguno en vez de negar que lo cumplan todos.",
+        "$\\exists x P(x)$": "No niega el predicado $P(x)$; sólo dice que existe alguien que sí lo cumple."
+      }
     },
     {
       "id": "p-u2-44",
@@ -562,7 +669,12 @@
         "$\\neg(\\forall x \\neg P(x))$"
       ],
       "respuestaCorrecta": "$\\forall x \\neg P(x)$",
-      "explicacion": "Que no exista ningún $x$ con la propiedad $P(x)$ equivale a que para todo $x$ se cumpla $\\neg P(x)$."
+      "explicacion": "Que no exista ningún $x$ con la propiedad $P(x)$ equivale a que para todo $x$ se cumpla $\\neg P(x)$.",
+      "explicacionesOpciones": {
+        "$\\exists x \\neg P(x)$": "Esa es la negación de $\\forall x P(x)$, no de $\\exists x P(x)$.",
+        "$\\forall x P(x)$": "Afirma que *todos* cumplen $P(x)$, justo lo opuesto de que no exista ninguno.",
+        "$\\neg(\\forall x \\neg P(x))$": "Por doble negación equivale a $\\exists x P(x)$ (sin negar)."
+      }
     },
     {
       "id": "p-u2-45",
@@ -578,7 +690,12 @@
         "$\\exists y \\forall x\\; \\neg F(x, y)$"
       ],
       "respuestaCorrecta": "$\\forall x \\exists y\\; \\neg F(x, y)$",
-      "explicacion": "Aplicando De Morgan generalizada paso a paso: $\\neg(\\exists x \\forall y\\; F(x, y)) \\equiv \\forall x \\neg(\\forall y\\; F(x, y)) \\equiv \\forall x \\exists y\\; \\neg F(x, y)$ («Para toda persona existe al menos alguien de quien no es amiga»)."
+      "explicacion": "Aplicando De Morgan generalizada paso a paso: $\\neg(\\exists x \\forall y\\; F(x, y)) \\equiv \\forall x \\neg(\\forall y\\; F(x, y)) \\equiv \\forall x \\exists y\\; \\neg F(x, y)$ («Para toda persona existe al menos alguien de quien no es amiga»).",
+      "explicacionesOpciones": {
+        "$\\forall x \\forall y\\; \\neg F(x, y)$": "No invierte el segundo cuantificador: afirmaría que nadie es amigo de nadie.",
+        "$\\exists x \\exists y\\; \\neg F(x, y)$": "No invierte el primer cuantificador: sólo diría que hay un par de personas que no son amigas.",
+        "$\\exists y \\forall x\\; \\neg F(x, y)$": "Cambia el orden de los cuantificadores y niega $F$; dice que existe alguien sin ningún amigo, distinto de la negación pedida."
+      }
     },
     {
       "id": "p-u2-46",

@@ -249,6 +249,8 @@ export interface PreguntaPool {
   respuestaCorrecta: string | boolean;
   respuestasAceptadas?: string[];
   explicacion: string;
+  explicacionesOpciones?: Record<string, string>;
+  generada?: boolean;
 }
 
 export interface UnidadPoolData {
@@ -264,6 +266,25 @@ export interface ProgresoPregunta {
   totalFallos: number;
   dominada: boolean;
   ultimoResultado: 'acierto' | 'fallo' | null;
+  ultimaVezRespondida?: string;
+}
+
+export interface DesgloseUnidadTest {
+  unidadId: string;
+  unidadNumero: number;
+  unidadTitulo: string;
+  aciertos: number;
+  total: number;
+}
+
+export interface HistorialTest {
+  id: string;
+  fecha: string;
+  tipo: 'personalizado' | 'simulacro';
+  aciertos: number;
+  total: number;
+  nota: number;
+  desgloseUnidades: DesgloseUnidadTest[];
 }
 
 export interface HistorialApartadoExamen {
@@ -299,6 +320,8 @@ export interface ProgresoUsuario {
   ejerciciosExamenHistorial: Record<string, HistorialApartadoExamen>;
   historialExamenesEjercicios: SesionExamenEjercicios[];
   preguntasEstado: Record<string, ProgresoPregunta>;
+  historialTests: HistorialTest[];
+  preguntasGeneradas: PreguntaPool[];
   mejorRachaVF: number;
   rachaActualVF: number;
   flashcardsRevisadas: string[];

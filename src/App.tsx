@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ModuloActivo, EstadoApartado, ProgresoUsuario } from './types';
+import { ModuloActivo, EstadoApartado, ProgresoUsuario, HistorialTest, PreguntaPool } from './types';
 import {
   cargarProgreso,
   guardarProgreso,
@@ -8,6 +8,10 @@ import {
   registrarResultadoPregunta,
   registrarIntentoExamenApartado,
   guardarSesionExamenEjercicios,
+  guardarHistorialTest,
+  agregarPreguntasGeneradas,
+  reiniciarEjerciciosProgreso,
+  reiniciarTestsProgreso,
 } from './utils/storage';
 import { GlossaryProvider } from './context/GlossaryContext';
 import { TemarioView } from './components/TemarioView';
@@ -109,6 +113,22 @@ export default function App() {
 
   const handleRegistrarRespuestaPool = (preguntaId: string, correcta: boolean) => {
     setProgreso((prev) => registrarResultadoPregunta(prev, preguntaId, correcta));
+  };
+
+  const handleGuardarHistorialTest = (entrada: Omit<HistorialTest, 'id' | 'fecha'>) => {
+    setProgreso((prev) => guardarHistorialTest(prev, entrada));
+  };
+
+  const handleAgregarPreguntasGeneradas = (nuevas: PreguntaPool[]) => {
+    setProgreso((prev) => agregarPreguntasGeneradas(prev, nuevas));
+  };
+
+  const handleReiniciarEjercicios = (apartadoIds?: string[]) => {
+    setProgreso((prev) => reiniciarEjerciciosProgreso(prev, apartadoIds));
+  };
+
+  const handleReiniciarTests = (incluirGeneradas: boolean) => {
+    setProgreso((prev) => reiniciarTestsProgreso(prev, incluirGeneradas));
   };
 
   const handleGuardarSimulacro = (
@@ -226,6 +246,7 @@ export default function App() {
               onCambiarEstadoApartado={handleCambiarEstadoApartado}
               onRegistrarIntentoExamenApartado={handleRegistrarIntentoExamenApartado}
               onGuardarSesionExamenEjercicios={handleGuardarSesionExamenEjercicios}
+              onReiniciarEjercicios={handleReiniciarEjercicios}
             />
           )}
 
@@ -241,6 +262,9 @@ export default function App() {
             <TestsView
               progreso={progreso}
               onRegistrarRespuestaPool={handleRegistrarRespuestaPool}
+              onGuardarHistorialTest={handleGuardarHistorialTest}
+              onAgregarPreguntasGeneradas={handleAgregarPreguntasGeneradas}
+              onReiniciarTests={handleReiniciarTests}
               onGuardarSimulacro={handleGuardarSimulacro}
             />
           )}
@@ -298,6 +322,8 @@ export default function App() {
           progreso={progreso}
           onToggleTema={handleToggleTema}
           onImportarProgreso={(nuevo) => setProgreso(nuevo)}
+          onReiniciarEjercicios={() => handleReiniciarEjercicios()}
+          onReiniciarTests={handleReiniciarTests}
           onReiniciarProgreso={() => setProgreso(crearProgresoInicial())}
         />
       </div>

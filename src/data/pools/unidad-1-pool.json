@@ -25,7 +25,12 @@
         "$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ siempre"
       ],
       "respuestaCorrecta": "$\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$",
-      "explicacion": "Se distingue $\\mathbb{N}^0 = \\mathbb{N}_0$ (naturales con cero) frente a $\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$ (naturales sin cero)."
+      "explicacion": "Se distingue $\\mathbb{N}^0 = \\mathbb{N}_0$ (naturales con cero) frente a $\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$ (naturales sin cero).",
+      "explicacionesOpciones": {
+        "$\\mathbb{N}^0 = \\mathbb{N}_0 = \\{0, 1, 2, 3, \\dots\\}$": "Esta notación incluye explícitamente el $0$ (naturales con cero).",
+        "$\\mathbb{Z}^{\\text{nonneg}} = \\{0, 1, 2, 3, \\dots\\}$": "Representa los enteros no negativos, que también incluyen el $0$.",
+        "$\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ siempre": "La notación $\\mathbb{N}$ sin subíndice es ambigua según el autor y aquí incluye el $0$, no lo excluye."
+      }
     },
     {
       "id": "u1-p03",
@@ -41,7 +46,12 @@
         "$\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{R},\\; b \\neq 0\\}$"
       ],
       "respuestaCorrecta": "$\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{Z},\\; b \\neq 0\\}$",
-      "explicacion": "Los números racionales se definen como $\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{Z},\\; b \\neq 0\\}$."
+      "explicacion": "Los números racionales se definen como $\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{Z},\\; b \\neq 0\\}$.",
+      "explicacionesOpciones": {
+        "$\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{N}\\}$": "Al restringir $a, b$ a $\\mathbb{N}$, faltan los racionales negativos y no se excluye $b = 0$.",
+        "$\\mathbb{Q} = \\{a + bi \\mid a, b \\in \\mathbb{R}\\}$": "Esta es la definición de los números complejos $\\mathbb{C}$, no de los racionales $\\mathbb{Q}$.",
+        "$\\mathbb{Q} = \\{\\frac{a}{b} : a, b \\in \\mathbb{R},\\; b \\neq 0\\}$": "Los cocientes de números reales generan todo $\\mathbb{R}$ (incluidos los irracionales), no sólo $\\mathbb{Q}$."
+      }
     },
     {
       "id": "u1-p04",
@@ -57,7 +67,12 @@
         "El conjunto $A - \\{0\\}$"
       ],
       "respuestaCorrecta": "El conjunto $A^+$ añadiendo el $0$",
-      "explicacion": "Para añadir $0$ al conjunto de elementos positivos $A^+$, se utiliza la notación $A^{\\text{nonneg}}$ (por ejemplo, $\\mathbb{Z}^{\\text{nonneg}} = \\{0, 1, 2, 3, \\dots\\}$)."
+      "explicacion": "Para añadir $0$ al conjunto de elementos positivos $A^+$, se utiliza la notación $A^{\\text{nonneg}}$ (por ejemplo, $\\mathbb{Z}^{\\text{nonneg}} = \\{0, 1, 2, 3, \\dots\\}$).",
+      "explicacionesOpciones": {
+        "El conjunto de elementos estrictamente positivos $A^+$": "Ese conjunto es $A^+$, que excluye el $0$; el superíndice «nonneg» (no negativos) añade precisamente el $0$.",
+        "El conjunto de elementos negativos $A^-$ añadiendo el $0$": "Eso serían los no positivos, no los no negativos ($A^{\\text{nonneg}}$).",
+        "El conjunto $A - \\{0\\}$": "Quitar el $0$ deja tanto positivos como negativos; $A^{\\text{nonneg}}$ excluye los negativos e incluye el $0$."
+      }
     },
     {
       "id": "u1-p05",
@@ -83,7 +98,12 @@
         "$\\mathbb{N}^+$"
       ],
       "respuestaCorrecta": "$\\mathbb{Z}^{\\text{nonneg}}$",
-      "explicacion": "En el universo $\\mathbb{Z}$, al quitar los negativos $\\mathbb{Z}^-$ quedan el $0$ y los positivos, es decir, $\\overline{\\mathbb{Z}^-} = \\mathbb{Z}^{\\text{nonneg}}$."
+      "explicacion": "En el universo $\\mathbb{Z}$, al quitar los negativos $\\mathbb{Z}^-$ quedan el $0$ y los positivos, es decir, $\\overline{\\mathbb{Z}^-} = \\mathbb{Z}^{\\text{nonneg}}$.",
+      "explicacionesOpciones": {
+        "$\\mathbb{Z}^+$": "Falta el $0$: como $0 \\notin \\mathbb{Z}^-$, el $0$ debe pertenecer al complemento $\\overline{\\mathbb{Z}^-}$.",
+        "$\\mathbb{Z} - \\{0\\}$": "Incluye todavía los enteros negativos $\\mathbb{Z}^-$ y además quita erróneamente el $0$.",
+        "$\\mathbb{N}^+$": "$\\mathbb{N}^+ = \\{1, 2, 3, \\dots\\}$ también omite el $0$, que forma parte de $\\overline{\\mathbb{Z}^-}$."
+      }
     },
     {
       "id": "u1-p07",
@@ -93,7 +113,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuál es la cardinalidad de $\\{\\emptyset\\}$, es decir, $|\\{\\emptyset\\}|$? (Escribe sólo el número)",
       "respuestaCorrecta": "1",
-      "respuestasAceptadas": ["1", "uno"],
+      "respuestasAceptadas": [
+        "1",
+        "uno"
+      ],
       "explicacion": "$|\\emptyset| = 0$, pero $\\{\\emptyset\\}$ es un conjunto con un único elemento (el propio conjunto vacío), por lo que $|\\{\\emptyset\\}| = 1$."
     },
     {
@@ -104,7 +127,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuál es la cardinalidad de $A = \\{1, 2, 2, 2, 3, 4, 4, 4, 4\\}$? (Escribe sólo el número)",
       "respuestaCorrecta": "4",
-      "respuestasAceptadas": ["4", "cuatro"],
+      "respuestasAceptadas": [
+        "4",
+        "cuatro"
+      ],
       "explicacion": "El cardinal cuenta el número de elementos diferentes. Los elementos distintos son $1, 2, 3, 4$, luego $|A| = 4$."
     },
     {
@@ -115,7 +141,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuál es el valor de $|\\{\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\\}|$? (Escribe sólo el número)",
       "respuestaCorrecta": "3",
-      "respuestasAceptadas": ["3", "tres"],
+      "respuestasAceptadas": [
+        "3",
+        "tres"
+      ],
       "explicacion": "Aunque $\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}$ son conjuntos infinitos, el conjunto $\\{\\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}\\}$ tiene sólo $3$ elementos."
     },
     {
@@ -126,7 +155,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuál es el cardinal de $\\{\\{1, 2, 3\\}, \\{\\pi, e\\}\\}$? (Escribe sólo el número)",
       "respuestaCorrecta": "2",
-      "respuestasAceptadas": ["2", "dos"],
+      "respuestasAceptadas": [
+        "2",
+        "dos"
+      ],
       "explicacion": "Los elementos del conjunto exterior son los dos conjuntos $\\{1, 2, 3\\}$ y $\\{\\pi, e\\}$, por tanto su cardinal es $2$."
     },
     {
@@ -143,7 +175,12 @@
         "$\\#\\emptyset$"
       ],
       "respuestaCorrecta": "$\\aleph_0$",
-      "explicacion": "Se denota $|\\mathbb{Z}| = \\aleph_0$ (aunque la teoría general de cardinales infinitos queda fuera del alcance del curso)."
+      "explicacion": "Se denota $|\\mathbb{Z}| = \\aleph_0$ (aunque la teoría general de cardinales infinitos queda fuera del alcance del curso).",
+      "explicacionesOpciones": {
+        "$\\infty_1$": "No es la notación estándar para la cardinalidad infinita numerable de $\\mathbb{Z}$.",
+        "$2^n$": "Corresponde al cardinal del conjunto potencia de un conjunto finito de $n$ elementos, no a $|\\mathbb{Z}|$.",
+        "$\\#\\emptyset$": "Indica la cardinalidad del conjunto vacío, que vale $0$."
+      }
     },
     {
       "id": "u1-p12",
@@ -169,7 +206,12 @@
         "$A = B$, $|A| = 13$ y $|B| = 3$"
       ],
       "respuestaCorrecta": "$A \\neq B$, $|A| = 13$ y $|B| = 3$",
-      "explicacion": "En un multiconjunto las repeticiones sí se tienen en cuenta, por lo que $A$ y $B$ no son iguales, $|A| = 13$ y $|B| = 3$ (concepto fuera del alcance del curso)."
+      "explicacion": "En un multiconjunto las repeticiones sí se tienen en cuenta, por lo que $A$ y $B$ no son iguales, $|A| = 13$ y $|B| = 3$ (concepto fuera del alcance del curso).",
+      "explicacionesOpciones": {
+        "$A = B$, $|A| = 3$ y $|B| = 3$": "Eso ocurre si se tratan como conjuntos ordinarios, donde las repeticiones no cuentan, pero no como multiconjuntos.",
+        "$A \\neq B$, pero $|A| = |B| = 3$": "En un multiconjunto el cardinal suma todas las multiplicidades, por lo que $|A| = 4 + 2 + 7 = 13$, no $3$.",
+        "$A = B$, $|A| = 13$ y $|B| = 3$": "Dos multiconjuntos con distinto cardinal y distintas multiplicidades nunca pueden ser iguales."
+      }
     },
     {
       "id": "u1-p14",
@@ -205,7 +247,12 @@
         "Una función inversa $f^{-1} : Y \\to X$"
       ],
       "respuestaCorrecta": "Una función inyectiva",
-      "explicacion": "Si $|X| \\le |Y|$, existe al menos una función inyectiva de $X$ a $Y$ (cada elemento de $X$ mapea a un elemento diferente de $Y$)."
+      "explicacion": "Si $|X| \\le |Y|$, existe al menos una función inyectiva de $X$ a $Y$ (cada elemento de $X$ mapea a un elemento diferente de $Y$).",
+      "explicacionesOpciones": {
+        "Una función sobreyectiva": "Si $|X| < |Y|$, no hay suficientes elementos en $X$ para cubrir todos los elementos de $Y$.",
+        "Una función biyectiva": "Una biyección exige exactamente $|X| = |Y|$; con $|X| \\le |Y|$ puede sobrar espacio en $Y$.",
+        "Una función inversa $f^{-1} : Y \\to X$": "Sólo las funciones biyectivas admiten inversa definida en todo $Y$, lo cual requiere $|X| = |Y|$."
+      }
     },
     {
       "id": "u1-p17",
@@ -221,7 +268,12 @@
         "Ninguna función"
       ],
       "respuestaCorrecta": "Una función sobreyectiva",
-      "explicacion": "Si $|X| \\ge |Y|$, existe al menos una función sobreyectiva de $X$ a $Y$ tal que cada elemento en $Y$ es imagen de al menos un elemento en $X$."
+      "explicacion": "Si $|X| \\ge |Y|$, existe al menos una función sobreyectiva de $X$ a $Y$ tal que cada elemento en $Y$ es imagen de al menos un elemento en $X$.",
+      "explicacionesOpciones": {
+        "Una función inyectiva": "Si $|X| > |Y|$, por falta de elementos distintos en $Y$ es imposible asignar imágenes únicas a todo $X$.",
+        "Una función biyectiva": "La biyección exige igualdad de cardinales ($|X| = |Y|$), no sólo $|X| \\ge |Y|$.",
+        "Ninguna función": "Siempre se puede construir al menos una aplicación sobreyectiva cuando el dominio tiene al menos tantos elementos como el codominio."
+      }
     },
     {
       "id": "u1-p18",
@@ -237,7 +289,12 @@
         "Ni inyectiva ni sobreyectiva"
       ],
       "respuestaCorrecta": "Inyectiva, pero NO sobreyectiva",
-      "explicacion": "Para $x \\in (-1, 1)$ se tiene $f(X) = (\\frac{1}{2}, +\\infty)$, así que $0 \\in Y$ pero $0 \\notin f(X)$. Es inyectiva, pero NO sobreyectiva porque $0$ no tiene preimagen en $(-1, 1)$."
+      "explicacion": "Para $x \\in (-1, 1)$ se tiene $f(X) = (\\frac{1}{2}, +\\infty)$, así que $0 \\in Y$ pero $0 \\notin f(X)$. Es inyectiva, pero NO sobreyectiva porque $0$ no tiene preimagen en $(-1, 1)$.",
+      "explicacionesOpciones": {
+        "Biyectiva, con inversa $f^{-1}(y) = 1 - \\frac{1}{y}$ en todo $Y$": "En $y = 0 \\in Y$ la expresión $1 - \\frac{1}{0}$ ni siquiera está definida porque $0$ no tiene preimagen.",
+        "Sobreyectiva, pero NO inyectiva": "Al contrario: $f(x) = \\frac{1}{1-x}$ es estrictamente creciente (inyectiva) y deja sin cubrir a $0 \\in Y$ (no sobreyectiva).",
+        "Ni inyectiva ni sobreyectiva": "Sí es inyectiva: si $\\frac{1}{1-x_1} = \\frac{1}{1-x_2}$, entonces $x_1 = x_2$."
+      }
     },
     {
       "id": "u1-p19",
@@ -253,7 +310,12 @@
         "Ni inyectiva ni sobreyectiva"
       ],
       "respuestaCorrecta": "Sobreyectiva solamente (no inyectiva)",
-      "explicacion": "$f(X) = [0, 1)$, y como $0 \\in [0, 1)$, $Y = [0, 1) = f(X)$, por lo que es sobreyectiva; pero no es inyectiva porque $f(1/2) = f(-1/2) = 1/4$."
+      "explicacion": "$f(X) = [0, 1)$, y como $0 \\in [0, 1)$, $Y = [0, 1) = f(X)$, por lo que es sobreyectiva; pero no es inyectiva porque $f(1/2) = f(-1/2) = 1/4$.",
+      "explicacionesOpciones": {
+        "Inyectiva solamente (no sobreyectiva)": "No es inyectiva porque valores opuestos comparten imagen (ej. $f(1/2) = f(-1/2) = 1/4$), y sí es sobreyectiva porque $f(X) = [0, 1) = Y$.",
+        "Biyectiva": "Para ser biyectiva debería ser también inyectiva, pero $x$ y $-x$ tienen el mismo cuadrado.",
+        "Ni inyectiva ni sobreyectiva": "Sí es sobreyectiva porque $0 = f(0)$ pertenece a $f(X)$, de modo que $Y = \\{0\\} \\cup f(X) = f(X)$."
+      }
     },
     {
       "id": "u1-p20",
@@ -269,7 +331,12 @@
         "$f^{-1}(y) = \\frac{1}{y^3}$"
       ],
       "respuestaCorrecta": "$f^{-1}(y) = \\sqrt[3]{y}$",
-      "explicacion": "$f(x) = x^3$ en $(-1, 1)$ tiene imagen $(-1, 1) = Y$, es inyectiva y sobreyectiva (biyectiva) y su inversa es $f^{-1}(y) = \\sqrt[3]{y}$."
+      "explicacion": "$f(x) = x^3$ en $(-1, 1)$ tiene imagen $(-1, 1) = Y$, es inyectiva y sobreyectiva (biyectiva) y su inversa es $f^{-1}(y) = \\sqrt[3]{y}$.",
+      "explicacionesOpciones": {
+        "No tiene inversa porque $0 \\notin f(X)$": "Sí que está el $0$ en la imagen: $f(0) = 0^3 = 0 \\in f(X)$, por lo que $f$ es biyectiva.",
+        "$f^{-1}(y) = y^3$": "Componer $f$ consigo misma da $(x^3)^3 = x^9 \\neq x$, no la identidad.",
+        "$f^{-1}(y) = \\frac{1}{y^3}$": "Eso es el inverso multiplicativo, no la función inversa; además ni siquiera existe en $y = 0$."
+      }
     },
     {
       "id": "u1-p21",
@@ -285,7 +352,12 @@
         "Ni inyectiva ni sobreyectiva"
       ],
       "respuestaCorrecta": "Inyectiva solamente (uno a uno)",
-      "explicacion": "Cada persona tiene una taquilla diferente (inyectiva), pero quedan taquillas libres sin asignar (no sobreyectiva)."
+      "explicacion": "Cada persona tiene una taquilla diferente (inyectiva), pero quedan taquillas libres sin asignar (no sobreyectiva).",
+      "explicacionesOpciones": {
+        "Sobreyectiva solamente (sobre)": "Sería sobreyectiva si todas las taquillas estuvieran ocupadas, pero aquí algunas permanecen sin usar.",
+        "Biyectiva (uno a uno y sobre)": "Una biyección exigiría que no quedase ninguna taquilla libre.",
+        "Ni inyectiva ni sobreyectiva": "Sí cumple la inyectividad porque cada persona recibe una taquilla única sin compartir."
+      }
     },
     {
       "id": "u1-p22",
@@ -301,7 +373,12 @@
         "Ni inyectiva ni sobreyectiva"
       ],
       "respuestaCorrecta": "Sobreyectiva solamente (sobre)",
-      "explicacion": "Toda puerta se abre (cubre todo $Y$, sobreyectiva), pero varias llaves abren la misma puerta (no es uno a uno)."
+      "explicacion": "Toda puerta se abre (cubre todo $Y$, sobreyectiva), pero varias llaves abren la misma puerta (no es uno a uno).",
+      "explicacionesOpciones": {
+        "Inyectiva solamente (uno a uno)": "No es inyectiva porque hay llaves duplicadas que abren la misma puerta.",
+        "Biyectiva": "Al haber varias llaves para una misma puerta, falla el requisito de ser uno a uno.",
+        "Ni inyectiva ni sobreyectiva": "Sí es sobreyectiva porque todas las puertas tienen al menos una llave que las abre."
+      }
     },
     {
       "id": "u1-p23",
@@ -317,7 +394,12 @@
         "Múltiples llaves abren la misma puerta"
       ],
       "respuestaCorrecta": "Asignar personas en mesas de un restaurante: algunas mesas están vacías y otras tienen varias personas",
-      "explicacion": "Las mesas vacías rompen la sobreyectividad y las mesas con varias personas rompen la inyectividad."
+      "explicacion": "Las mesas vacías rompen la sobreyectividad y las mesas con varias personas rompen la inyectividad.",
+      "explicacionesOpciones": {
+        "Asignar asientos en un teatro exitoso: cada persona obtiene un asiento y todos están ocupados": "Esa analogía ilustra una función biyectiva (uno a uno y sobre).",
+        "Asignar taquillas en un gimnasio: algunas taquillas permanecen sin usar": "Esa analogía ilustra una función inyectiva pero no sobreyectiva.",
+        "Múltiples llaves abren la misma puerta": "Esa analogía ilustra una función sobreyectiva pero no inyectiva."
+      }
     },
     {
       "id": "u1-p24",
@@ -343,7 +425,12 @@
         "$|A| = |B|$"
       ],
       "respuestaCorrecta": "$A \\subseteq B \\text{ y } A \\neq B$",
-      "explicacion": "Por definición, $A \\subset B \\iff A \\subseteq B \\text{ y } A \\neq B$ (también escrito $A \\subsetneq B$)."
+      "explicacion": "Por definición, $A \\subset B \\iff A \\subseteq B \\text{ y } A \\neq B$ (también escrito $A \\subsetneq B$).",
+      "explicacionesOpciones": {
+        "$A \\subseteq B \\text{ o } A \\neq B$": "Con «o», dos conjuntos completamente disjuntos (como $\\{1\\}$ y $\\{2\\}$) cumplirían $A \\neq B$ sin que $A$ esté contenido en $B$.",
+        "$A \\in B \\text{ y } A \\neq B$": "Confunde inclusión ($\\subseteq$) con pertenencia ($\\in$): un subconjunto propio no tiene por qué ser un elemento de $B$.",
+        "$|A| = |B|$": "Si $|A| = |B|$ en conjuntos finitos con $A \\subseteq B$, entonces $A = B$, justo lo contrario de ser subconjunto propio."
+      }
     },
     {
       "id": "u1-p26",
@@ -403,7 +490,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "Si $A = \\{a, b, c\\}$, ¿cuántos elementos tiene su conjunto potencia $\\mathcal{P}(A)$? (Escribe sólo el número)",
       "respuestaCorrecta": "8",
-      "respuestasAceptadas": ["8", "ocho"],
+      "respuestasAceptadas": [
+        "8",
+        "ocho"
+      ],
       "explicacion": "Si $|A| = n$, entonces $|\\mathcal{P}(A)| = 2^n$. Aquí $|A| = 3$, luego $|\\mathcal{P}(A)| = 2^3 = 8$."
     },
     {
@@ -414,7 +504,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuál es la cardinalidad de $\\mathcal{P}(\\emptyset)$? (Escribe sólo el número)",
       "respuestaCorrecta": "1",
-      "respuestasAceptadas": ["1", "uno"],
+      "respuestasAceptadas": [
+        "1",
+        "uno"
+      ],
       "explicacion": "Como $|\\emptyset| = 0$, $|\\mathcal{P}(\\emptyset)| = 2^0 = 1$, pues $\\mathcal{P}(\\emptyset) = \\{\\emptyset\\}$."
     },
     {
@@ -431,7 +524,12 @@
         "$A - B = \\emptyset$"
       ],
       "respuestaCorrecta": "$A \\cup B = A$",
-      "explicacion": "Cuando $A \\subseteq B$, se cumple $A \\cup B = B$, $A \\cap B = A$ y $A - B = \\emptyset$."
+      "explicacion": "Cuando $A \\subseteq B$, se cumple $A \\cup B = B$, $A \\cap B = A$ y $A - B = \\emptyset$.",
+      "explicacionesOpciones": {
+        "$A \\cup B = B$": "Esta igualdad es verdadera: al estar $A$ contenido en $B$, unirlo con $B$ no añade elementos nuevos.",
+        "$A \\cap B = A$": "Esta igualdad es verdadera: todos los elementos de $A$ están también en $B$, así que los elementos comunes son todo $A$.",
+        "$A - B = \\emptyset$": "Esta igualdad es verdadera: no existe ningún elemento en $A$ que no esté ya en $B$."
+      }
     },
     {
       "id": "u1-p34",
@@ -447,7 +545,12 @@
         "$\\mathbb{Q}$"
       ],
       "respuestaCorrecta": "$\\{\\text{irracionales}\\}$",
-      "explicacion": "Al quitar todos los números racionales $\\mathbb{Q}$ del conjunto de los reales $\\mathbb{R}$, quedan exactamente los irracionales: $\\mathbb{R} - \\mathbb{Q} = \\{\\text{irracionales}\\}$."
+      "explicacion": "Al quitar todos los números racionales $\\mathbb{Q}$ del conjunto de los reales $\\mathbb{R}$, quedan exactamente los irracionales: $\\mathbb{R} - \\mathbb{Q} = \\{\\text{irracionales}\\}$.",
+      "explicacionesOpciones": {
+        "$\\emptyset$": "Sólo daría $\\emptyset$ si $\\mathbb{R} \\subseteq \\mathbb{Q}$, pero existen números reales no racionales como $\\sqrt{2}$ o $\\pi$.",
+        "$\\mathbb{Z}$": "Los enteros son racionales ($\\mathbb{Z} \\subset \\mathbb{Q}$), así que al restar $\\mathbb{Q}$ también se eliminan.",
+        "$\\mathbb{Q}$": "Justamente $\\mathbb{Q}$ es el conjunto que se está restando, por lo que ningún racional queda en el resultado."
+      }
     },
     {
       "id": "u1-p35",
@@ -463,7 +566,12 @@
         "Cuando todos los conjuntos tienen la misma cardinalidad"
       ],
       "respuestaCorrecta": "Cuando $A_i \\cap A_j = \\emptyset \\; \\forall i \\neq j$",
-      "explicacion": "Una colección es disjunta por pares si cualquier par de conjuntos distintos tiene intersección vacía ($A_i \\cap A_j = \\emptyset \\; \\forall i \\neq j$)."
+      "explicacion": "Una colección es disjunta por pares si cualquier par de conjuntos distintos tiene intersección vacía ($A_i \\cap A_j = \\emptyset \\; \\forall i \\neq j$).",
+      "explicacionesOpciones": {
+        "Cuando $A_1 \\cap A_2 \\cap \\dots = \\emptyset$": "Eso sólo pide que no haya ningún elemento común a *todos* a la vez, pero podrían solaparse dos a dos (ej. $\\{1,2\\}, \\{2,3\\}, \\{1,3\\}$).",
+        "Cuando $A_i \\cup A_j = U \\; \\forall i \\neq j$": "Que la unión cubra el universo $U$ no impide que los conjuntos tengan elementos en común.",
+        "Cuando todos los conjuntos tienen la misma cardinalidad": "Tener igual tamaño no dice nada sobre si comparten o no elementos."
+      }
     },
     {
       "id": "u1-p36",
@@ -479,7 +587,12 @@
         "$\\emptyset$"
       ],
       "respuestaCorrecta": "$\\{6, 8, 10\\}$",
-      "explicacion": "$\\overline{B} = \\{2,4,6,8,9,10\\}$ y $C - A = \\{6,8,10\\}$, por lo que su intersección es $\\{6, 8, 10\\}$."
+      "explicacion": "$\\overline{B} = \\{2,4,6,8,9,10\\}$ y $C - A = \\{6,8,10\\}$, por lo que su intersección es $\\{6, 8, 10\\}$.",
+      "explicacionesOpciones": {
+        "$\\{2, 4, 6, 8, 10\\}$": "Eso es todo $C$: olvida restar los elementos de $A$ ($2$ y $4$) al calcular $C - A$.",
+        "$\\{2, 4\\}$": "Eso es $C \\cap A$ (los elementos que precisamente se eliminan en $C - A$).",
+        "$\\emptyset$": "Los elementos $6, 8, 10$ están tanto en $C - A$ como en $\\overline{B}$, así que la intersección no es vacía."
+      }
     },
     {
       "id": "u1-p37",
@@ -495,7 +608,12 @@
         "$\\{7\\}$"
       ],
       "respuestaCorrecta": "$B = \\{1, 3, 5, 7\\}$",
-      "explicacion": "$A \\cup B = \\{1,2,3,4,5,7\\}$ y $C - B = \\{2,4,6,8,10\\}$; al restar se eliminan $2$ y $4$, quedando $\\{1,3,5,7\\} = B$."
+      "explicacion": "$A \\cup B = \\{1,2,3,4,5,7\\}$ y $C - B = \\{2,4,6,8,10\\}$; al restar se eliminan $2$ y $4$, quedando $\\{1,3,5,7\\} = B$.",
+      "explicacionesOpciones": {
+        "$A = \\{1, 2, 3, 4, 5\\}$": "Incluye erróneamente $2$ y $4$ (que están en $C - B$ y deben restarse) y omite el $7$ (que está en $A \\cup B$ y no en $C - B$).",
+        "$\\{2, 4\\}$": "Son precisamente los elementos que se eliminan de $A \\cup B$ al restar $C - B$, no los que quedan.",
+        "$\\{7\\}$": "Olvida los elementos $1, 3, 5$, que están en $A \\cup B$ y no pertenecen a $C - B$."
+      }
     },
     {
       "id": "u1-p38",
@@ -511,7 +629,12 @@
         "Leyes del complemento"
       ],
       "respuestaCorrecta": "Leyes de acotación",
-      "explicacion": "Las Leyes de acotación son $A \\cup U = U$ y $A \\cap \\emptyset = \\emptyset$. No deben confundirse con las leyes de identidad ($A \\cup \\emptyset = A$ y $A \\cap U = A$)."
+      "explicacion": "Las Leyes de acotación son $A \\cup U = U$ y $A \\cap \\emptyset = \\emptyset$. No deben confundirse con las leyes de identidad ($A \\cup \\emptyset = A$ y $A \\cap U = A$).",
+      "explicacionesOpciones": {
+        "Leyes de identidad": "Las leyes de identidad son $A \\cup \\emptyset = A$ y $A \\cap U = A$ (dejan a $A$ igual).",
+        "Leyes idempotentes": "Las leyes idempotentes son $A \\cup A = A$ y $A \\cap A = A$.",
+        "Leyes del complemento": "Las leyes del complemento son $A \\cup \\overline{A} = U$ y $A \\cap \\overline{A} = \\emptyset$."
+      }
     },
     {
       "id": "u1-p39",
@@ -527,7 +650,12 @@
         "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$"
       ],
       "respuestaCorrecta": "$\\overline{(A \\cup B)} = \\overline{A} \\cap \\overline{B}$ y $\\overline{(A \\cap B)} = \\overline{A} \\cup \\overline{B}$",
-      "explicacion": "El complemento de una unión es la intersección de los complementos y el complemento de una intersección es la unión de los complementos."
+      "explicacion": "El complemento de una unión es la intersección de los complementos y el complemento de una intersección es la unión de los complementos.",
+      "explicacionesOpciones": {
+        "$\\overline{(A \\cup B)} = \\overline{A} \\cup \\overline{B}$ y $\\overline{(A \\cap B)} = \\overline{A} \\cap \\overline{B}$": "Al distribuir el complemento hay que invertir el operador ($\\cup$ pasa a $\\cap$ y viceversa).",
+        "$A \\cup \\overline{A} = U$ y $A \\cap \\overline{A} = \\emptyset$": "Estas son las leyes del complemento, no las leyes de De Morgan.",
+        "$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$": "Esta es una ley distributiva, no una ley de De Morgan."
+      }
     },
     {
       "id": "u1-p40",
@@ -553,7 +681,12 @@
         "$A \\cap \\overline{A} = \\emptyset$"
       ],
       "respuestaCorrecta": "$A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$",
-      "explicacion": "Tanto la intersección sobre la unión como la unión sobre la intersección son distributivas."
+      "explicacion": "Tanto la intersección sobre la unión como la unión sobre la intersección son distributivas.",
+      "explicacionesOpciones": {
+        "$(A \\cup B) \\cup C = A \\cup (B \\cup C)$": "Es la ley asociativa de la unión, no la ley distributiva.",
+        "$A \\cup (B \\cap C) = (A \\cup B) \\cup (A \\cup C)$": "Es incorrecta: el operador central del lado derecho debe ser $\\cap$, no $\\cup$.",
+        "$A \\cap \\overline{A} = \\emptyset$": "Es una ley del complemento, no una ley distributiva."
+      }
     },
     {
       "id": "u1-p42",
@@ -563,7 +696,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "En un diagrama de Venn de tres asignaturas (Calculus I, Stats, Discrete Math), las regiones son: sólo Calculus I ($15$), sólo Stats ($5$), sólo Discrete Math ($7$), sólo Calculus I y Stats ($5$), sólo Calculus I y Discrete Math ($10$), sólo Stats y Discrete Math ($4$) y las tres ($1$). ¿Cuántos estudiantes en total cursan **Calculus I**? (Escribe sólo el número)",
       "respuestaCorrecta": "31",
-      "respuestasAceptadas": ["31"],
+      "respuestasAceptadas": [
+        "31"
+      ],
       "explicacion": "Sumamos las cuatro regiones dentro del círculo Calculus I: $15 + 5 + 10 + 1 = 31$ estudiantes."
     },
     {
@@ -574,7 +709,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "En un grupo de $|U|=191$ estudiantes con $|F|=65$, $|N|=76$, $|M|=63$, $|F\\cap N|=36$, $|F\\cap M|=20$, $|N\\cap M|=18$ y $|F\\cap N\\cap M|=10$, ¿cuántos estudiantes toman **música o francés (o ambos) pero no negocios**? (Escribe sólo el número)",
       "respuestaCorrecta": "64",
-      "respuestasAceptadas": ["64"],
+      "respuestasAceptadas": [
+        "64"
+      ],
       "explicacion": "Sumamos las tres regiones disjuntas de $M \\cup F$ fuera de $N$: sólo francés ($19$) + sólo música ($35$) + sólo francés y música ($10$) $= 64$."
     },
     {
@@ -591,7 +728,12 @@
         "Se multiplica por $2$"
       ],
       "respuestaCorrecta": "Signo positivo ($+|A \\cap B \\cap C|$)",
-      "explicacion": "La fórmula para tres conjuntos es $|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |A \\cap C| - |B \\cap C| + |A \\cap B \\cap C|$."
+      "explicacion": "La fórmula para tres conjuntos es $|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |A \\cap C| - |B \\cap C| + |A \\cap B \\cap C|$.",
+      "explicacionesOpciones": {
+        "Signo negativo ($-|A \\cap B \\cap C|$)": "La intersección triple se suma $3$ veces al inicio y se resta $3$ veces en las intersecciones dobles ($3 - 3 = 0$), por lo que debe volver a sumarse.",
+        "No aparece en la fórmula": "Si se omite, los elementos de $A \\cap B \\cap C$ quedarían contados $0$ veces en lugar de $1$.",
+        "Se multiplica por $2$": "Al haber quedado contada $0$ veces tras las restas dobles, sólo hay que sumarla una vez ($+1$), no dos."
+      }
     },
     {
       "id": "u1-p45",
@@ -601,7 +743,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "En una encuesta a $150$ personas, $26$ no vieron ninguna de tres series y se sabe que $|S|=68$, $|A|=61$, $|C|=52$, $|S\\cap A|=16$, $|S\\cap C|=25$ y $|A\\cap C|=19$. ¿Cuántas personas vieron las tres series? (Escribe sólo el número)",
       "respuestaCorrecta": "3",
-      "respuestasAceptadas": ["3", "tres"],
+      "respuestasAceptadas": [
+        "3",
+        "tres"
+      ],
       "explicacion": "$|S \\cup A \\cup C| = 150 - 26 = 124$. Por Inclusión-Exclusión: $124 = 68 + 61 + 52 - 16 - 25 - 19 + x = 121 + x \\implies x = 3$."
     },
     {
@@ -618,7 +763,12 @@
         "$A = U$"
       ],
       "respuestaCorrecta": "$A \\subseteq B$",
-      "explicacion": "Si $A \\cap B = A$, entonces todo $x \\in A$ cumple $x \\in A \\cap B$, luego $x \\in B$; es decir, $A \\subseteq B$."
+      "explicacion": "Si $A \\cap B = A$, entonces todo $x \\in A$ cumple $x \\in A \\cap B$, luego $x \\in B$; es decir, $A \\subseteq B$.",
+      "explicacionesOpciones": {
+        "$B \\subseteq A$": "Si $B \\subseteq A$, entonces la intersección sería $A \\cap B = B$, no necesariamente $A$.",
+        "$A \\cap B = \\emptyset$": "Eso daría $A = \\emptyset$, un caso particular demasiado restrictivo.",
+        "$A = U$": "Si $A = U$, entonces $A \\cap B = B$, que sólo sería igual a $A$ cuando $B = U$."
+      }
     },
     {
       "id": "u1-p47",
@@ -634,7 +784,12 @@
         "Siempre, para cualquier conjunto $A$"
       ],
       "respuestaCorrecta": "Cuando $\\overline{A} = \\emptyset$, es decir, $A = U$",
-      "explicacion": "Por la ley de identidad de la intersección, $\\overline{A} \\cap U = \\overline{A}$. Luego $\\overline{A} = \\emptyset$, lo que equivale a $A = U$."
+      "explicacion": "Por la ley de identidad de la intersección, $\\overline{A} \\cap U = \\overline{A}$. Luego $\\overline{A} = \\emptyset$, lo que equivale a $A = U$.",
+      "explicacionesOpciones": {
+        "Cuando $A = \\emptyset$": "Si $A = \\emptyset$, entonces $\\overline{A} = U$ y $\\overline{A} \\cap U = U$, no $\\emptyset$.",
+        "Cuando $A \\subseteq B$": "El conjunto $B$ ni siquiera interviene en la igualdad $\\overline{A} \\cap U = \\emptyset$.",
+        "Siempre, para cualquier conjunto $A$": "Falla en cuanto existe algún elemento fuera de $A$ (por ejemplo, si $A = \\emptyset$ con $U \\neq \\emptyset$)."
+      }
     },
     {
       "id": "u1-p48",
@@ -644,7 +799,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "En un menú diario con $3$ entrantes ($E$), $2$ platos principales ($P$) y $4$ postres ($D$), ¿cuántas elecciones posibles tiene el producto cartesiano $E \\times P \\times D$? (Escribe sólo el número)",
       "respuestaCorrecta": "24",
-      "respuestasAceptadas": ["24"],
+      "respuestasAceptadas": [
+        "24"
+      ],
       "explicacion": "La cardinalidad del producto cartesiano es $|E \\times P \\times D| = 3 \\times 2 \\times 4 = 24$ combinaciones posibles."
     },
     {
@@ -711,7 +868,12 @@
         "$A - (B \\times C) = (A - B) \\times (A - C)$"
       ],
       "respuestaCorrecta": "$(A \\cap B) \\cup (A - B) = A$ y $A \\times (B \\cup C) = (A \\times B) \\cup (A \\times C)$",
-      "explicacion": "Ambas igualdades se demuestran por doble equivalencia lógica, mientras que las otras tres opciones son falsas y admiten contraejemplo."
+      "explicacion": "Ambas igualdades se demuestran por doble equivalencia lógica, mientras que las otras tres opciones son falsas y admiten contraejemplo.",
+      "explicacionesOpciones": {
+        "Para todos $A$ y $B$, o $A \\subseteq B$ o $B \\subseteq A$": "Falso: dos conjuntos pueden ser incomparables, por ejemplo $A = \\{1\\}$ y $B = \\{2\\}$.",
+        "$\\overline{A - B} = \\overline{B - A}$": "Falso: con $U = \\{1, 2\\}, A = \\{1\\}, B = \\{2\\}$, el lado izquierdo es $\\{2\\}$ y el derecho es $\\{1\\}$.",
+        "$A - (B \\times C) = (A - B) \\times (A - C)$": "Falso: el lado izquierdo contiene elementos de $A$, mientras que el derecho contiene pares ordenados."
+      }
     }
   ]
 }

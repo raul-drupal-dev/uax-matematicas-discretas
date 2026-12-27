@@ -15,7 +15,12 @@
         "Un digrafo siempre es bipartito y un grafo siempre es completo."
       ],
       "respuestaCorrecta": "En un grafo las aristas conectan pares no ordenados de vértices; en un digrafo conectan pares ordenados.",
-      "explicacion": "Por definición, en un grafo no dirigido cada arista conecta un par no ordenado de vértices, mientras que en un digrafo cada arista dirigida conecta un par ordenado."
+      "explicacion": "Por definición, en un grafo no dirigido cada arista conecta un par no ordenado de vértices, mientras que en un digrafo cada arista dirigida conecta un par ordenado.",
+      "explicacionesOpciones": {
+        "Un digrafo nunca puede tener bucles, mientras que un grafo sí.": "Falso: tanto un grafo como un digrafo pueden tener bucles $(v, v)$.",
+        "Un grafo solo puede tener vértices de grado par y un digrafo no.": "Falso: un grafo no dirigido puede tener vértices de grado impar (en cantidad par).",
+        "Un digrafo siempre es bipartito y un grafo siempre es completo.": "Falso: bipartito y completo son clasificaciones independientes de que las aristas sean dirigidas o no."
+      }
     },
     {
       "id": "p-u6-2",
@@ -34,7 +39,12 @@
       "dificultad": "basico",
       "tipo": "multiple",
       "enunciado": "¿Cuántas aristas tiene el grafo completo $K_5$?",
-      "opciones": ["$5$", "$10$", "$15$", "$20$"],
+      "opciones": [
+        "$5$",
+        "$10$",
+        "$15$",
+        "$20$"
+      ],
       "respuestaCorrecta": "$10$",
       "explicacion": "En $K_n$ cada par de vértices distintos está unido por una arista, luego $|E| = \\binom{5}{2} = \\frac{5 \\cdot 4}{2} = 10$."
     },
@@ -46,7 +56,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuántas aristas tiene el grafo bipartito completo $K_{3,4}$?",
       "respuestaCorrecta": "12",
-      "respuestasAceptadas": ["12", "12 aristas"],
+      "respuestasAceptadas": [
+        "12",
+        "12 aristas"
+      ],
       "explicacion": "En $K_{m,n}$ cada uno de los $m$ vértices de $V_1$ se conecta con todos los $n$ vértices de $V_2$, por lo que tiene $m \\cdot n = 3 \\cdot 4 = 12$ aristas."
     },
     {
@@ -66,9 +79,19 @@
       "dificultad": "medio",
       "tipo": "multiple",
       "enunciado": "¿Cuál es el grado de cada vértice en el grafo completo $K_n$ ($n \\ge 1$)?",
-      "opciones": ["$n$", "$n - 1$", "$2n$", "$\\frac{n(n-1)}{2}$"],
+      "opciones": [
+        "$n$",
+        "$n - 1$",
+        "$2n$",
+        "$\\frac{n(n-1)}{2}$"
+      ],
       "respuestaCorrecta": "$n - 1$",
-      "explicacion": "Como $K_n$ es simple y cada vértice está conectado a todos los demás vértices distintos de sí mismo, su grado es exactamente $n - 1$."
+      "explicacion": "Como $K_n$ es simple y cada vértice está conectado a todos los demás vértices distintos de sí mismo, su grado es exactamente $n - 1$.",
+      "explicacionesOpciones": {
+        "$n$": "En un grafo simple no hay bucles, así que un vértice no se conecta consigo mismo; su grado no puede ser $n$.",
+        "$2n$": "Sobrestima el grado: el máximo en un grafo simple de $n$ vértices es $n - 1$.",
+        "$\\frac{n(n-1)}{2}$": "Esa fórmula da el número total de *aristas* de $K_n$, no el grado de cada vértice."
+      }
     },
     {
       "id": "p-u6-7",
@@ -84,7 +107,12 @@
         "Todos los vértices tienen grado $28$."
       ],
       "respuestaCorrecta": "Los de $V_1$ tienen grado $7$ y los de $V_2$ tienen grado $4$.",
-      "explicacion": "Cada vértice de $V_1$ conecta con los $7$ vértices de $V_2$ (grado $7$), y cada vértice de $V_2$ conecta con los $4$ vértices de $V_1$ (grado $4$)."
+      "explicacion": "Cada vértice de $V_1$ conecta con los $7$ vértices de $V_2$ (grado $7$), y cada vértice de $V_2$ conecta con los $4$ vértices de $V_1$ (grado $4$).",
+      "explicacionesOpciones": {
+        "Los de $V_1$ tienen grado $4$ y los de $V_2$ tienen grado $7$.": "Están invertidos: cada vértice conecta únicamente con los vértices de la *otra* partición, no con los de la suya.",
+        "Todos los vértices tienen grado $11$.": "$4 + 7 = 11$ es el total de vértices del grafo, no el grado de cada uno.",
+        "Todos los vértices tienen grado $28$.": "$4 \\cdot 7 = 28$ es el número total de aristas de $K_{4,7}$, no el grado individual."
+      }
     },
     {
       "id": "p-u6-8",
@@ -110,7 +138,12 @@
         "Cualquier sucesión de aristas paralelas entre dos vértices distintos."
       ],
       "respuestaCorrecta": "Un camino cerrado ($v_0 = v_k$, longitud $k \\ge 1$) en el que no se repite ninguna arista.",
-      "explicacion": "Un ciclo comienza y termina en el mismo vértice y no repite ninguna arista."
+      "explicacion": "Un ciclo comienza y termina en el mismo vértice y no repite ninguna arista.",
+      "explicacionesOpciones": {
+        "Cualquier camino que visite todos los vértices al menos una vez.": "Un camino así puede no ser cerrado y puede repetir aristas, por lo que no define un ciclo.",
+        "Un camino abierto que no repite ningún vértice.": "Eso describe un camino simple abierto, no un ciclo (que debe cerrarse en $v_0 = v_k$).",
+        "Cualquier sucesión de aristas paralelas entre dos vértices distintos.": "Un ciclo puede involucrar cualquier número de vértices (y ni siquiera requiere aristas paralelas)."
+      }
     },
     {
       "id": "p-u6-10",
@@ -140,7 +173,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "En el cálculo del grado $\\delta(v)$ de un vértice, ¿cuánto aporta cada bucle incidente en $v$?",
       "respuestaCorrecta": "2",
-      "respuestasAceptadas": ["2", "dos"],
+      "respuestasAceptadas": [
+        "2",
+        "dos"
+      ],
       "explicacion": "Por definición, cada bucle cuenta como $2$ en el grado del vértice porque ambos extremos de la arista inciden en él."
     },
     {
@@ -151,7 +187,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "Un vértice $C$ está unido por una única arista simple al vértice $B$ y además tiene un bucle en $C$. ¿Cuál es su grado $\\delta(C)$?",
       "respuestaCorrecta": "3",
-      "respuestasAceptadas": ["3"],
+      "respuestasAceptadas": [
+        "3"
+      ],
       "explicacion": "La arista simple aporta $1$ y el bucle aporta $2$, luego $\\delta(C) = 1 + 2 = 3$ (vértice impar)."
     },
     {
@@ -168,7 +206,12 @@
         "$\\sum_{v \\in V} \\delta(v) = |V| - m$"
       ],
       "respuestaCorrecta": "$\\sum_{v \\in V} \\delta(v) = 2m$",
-      "explicacion": "Cada arista contribuye exactamente $2$ a la suma total de los grados (uno por cada extremo, o $2$ si es un bucle)."
+      "explicacion": "Cada arista contribuye exactamente $2$ a la suma total de los grados (uno por cada extremo, o $2$ si es un bucle).",
+      "explicacionesOpciones": {
+        "$\\sum_{v \\in V} \\delta(v) = m$": "Olvida el factor $2$: cada arista incide en dos extremos y se cuenta una vez en cada vértice extremo.",
+        "$\\sum_{v \\in V} \\delta(v) = m^2$": "La relación entre la suma de grados y las aristas es lineal ($2m$), no cuadrática.",
+        "$\\sum_{v \\in V} \\delta(v) = |V| - m$": "No tiene relación con el teorema del apretón de manos (incluso podría dar negativo)."
+      }
     },
     {
       "id": "p-u6-15",
@@ -198,7 +241,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "Un grafo tiene $9$ vértices con grados $2, 2, 2, 3, 3, 3, 4, 4, 5$. ¿Cuántas aristas tiene?",
       "respuestaCorrecta": "14",
-      "respuestasAceptadas": ["14", "14 aristas"],
+      "respuestasAceptadas": [
+        "14",
+        "14 aristas"
+      ],
       "explicacion": "Por el Teorema del Apretón de Manos, $2e = 2+2+2+3+3+3+4+4+5 = 28 \\implies e = 14$ aristas."
     },
     {
@@ -225,7 +271,12 @@
         "Solo existe si es bipartito."
       ],
       "respuestaCorrecta": "Sí existe como grafo general (con bucle o aristas paralelas), pero no como grafo simple.",
-      "explicacion": "La suma es $1+2+3+4=10$ (par), luego sí existe permitiendo bucles o aristas paralelas; pero en un grafo simple de $4$ vértices el grado máximo posible es $n - 1 = 3 < 4$."
+      "explicacion": "La suma es $1+2+3+4=10$ (par), luego sí existe permitiendo bucles o aristas paralelas; pero en un grafo simple de $4$ vértices el grado máximo posible es $n - 1 = 3 < 4$.",
+      "explicacionesOpciones": {
+        "Sí existe como grafo simple.": "En un grafo simple de $4$ vértices ningún vértice puede conectarse a más de $n - 1 = 3$ vértices distintos, así que el grado $4$ es imposible.",
+        "No existe ningún grafo, porque la suma de grados es impar.": "La suma es $1 + 2 + 3 + 4 = 10$, que sí es par, por lo que no contradice el teorema del apretón de manos.",
+        "Solo existe si es bipartito.": "Un grafo bipartito simple de $4$ vértices tiene grado máximo $3$ (en $K_{1,3}$), y permitiendo bucles ni siquiera sería bipartito."
+      }
     },
     {
       "id": "p-u6-20",
@@ -241,7 +292,12 @@
         "Ambos términos significan exactamente lo mismo."
       ],
       "respuestaCorrecta": "El euleriano recorre cada **arista** exactamente una vez; el hamiltoniano visita cada **vértice** exactamente una vez.",
-      "explicacion": "Regla mnemotécnica clave: **Euleriano = Aristas** (cada arista una vez); **Hamiltoniano = Vértices** (cada vértice una vez)."
+      "explicacion": "Regla mnemotécnica clave: **Euleriano = Aristas** (cada arista una vez); **Hamiltoniano = Vértices** (cada vértice una vez).",
+      "explicacionesOpciones": {
+        "El euleriano visita cada vértice exactamente una vez; el hamiltoniano recorre cada arista exactamente una vez.": "Están invertidos: euleriano se refiere a las aristas y hamiltoniano a los vértices.",
+        "El euleriano solo existe en digrafos y el hamiltoniano solo en grafos planos.": "Ambos conceptos se definen para grafos generales sin restringirse a digrafos ni a grafos planos.",
+        "Ambos términos significan exactamente lo mismo.": "Son propiedades distintas: un grafo puede ser euleriano sin ser hamiltoniano y viceversa."
+      }
     },
     {
       "id": "p-u6-21",
@@ -257,7 +313,12 @@
         "El número total de vértices es par."
       ],
       "respuestaCorrecta": "Todos sus vértices tienen grado par.",
-      "explicacion": "Un grafo conexo posee ciclo euleriano si y solo si todos sus vértices tienen grado par ($0$ vértices de grado impar)."
+      "explicacion": "Un grafo conexo posee ciclo euleriano si y solo si todos sus vértices tienen grado par ($0$ vértices de grado impar).",
+      "explicacionesOpciones": {
+        "Exactamente dos vértices tienen grado impar.": "Esa es la condición para un *camino* euleriano abierto (no un ciclo cerrado).",
+        "Todos sus vértices tienen grado impar.": "Si todos tienen grado impar (con al menos $2$ vértices), nunca existe ciclo euleriano.",
+        "El número total de vértices es par.": "La paridad del número de vértices no garantiza que el *grado* de cada vértice sea par (ej. $K_4$ tiene $4$ vértices pero todos de grado $3$)."
+      }
     },
     {
       "id": "p-u6-22",
@@ -273,7 +334,12 @@
         "Ningún vértice tiene grado mayor que $2$."
       ],
       "respuestaCorrecta": "Exactamente dos vértices tienen grado impar (que serán los vértices inicial y final).",
-      "explicacion": "Un camino euleriano abierto exige conectividad y exactamente $2$ vértices de grado impar, los cuales actúan obligatoriamente como origen y destino."
+      "explicacion": "Un camino euleriano abierto exige conectividad y exactamente $2$ vértices de grado impar, los cuales actúan obligatoriamente como origen y destino.",
+      "explicacionesOpciones": {
+        "Todos los vértices tienen grado par.": "Esa es la condición para un *ciclo* euleriano (cerrado), no para un camino euleriano abierto.",
+        "Al menos dos vértices tienen grado impar.": "Si hay $4, 6$ o más vértices de grado impar, no existe ningún camino euleriano.",
+        "Ningún vértice tiene grado mayor que $2$.": "Un grafo puede tener vértices de grado $4, 6, \\dots$ y poseer perfectamente un camino euleriano."
+      }
     },
     {
       "id": "p-u6-23",
@@ -299,7 +365,12 @@
         "Siempre, para cualesquiera $m, n \\ge 1$."
       ],
       "respuestaCorrecta": "Si y solo si $m$ y $n$ son ambos pares positivos.",
-      "explicacion": "En $K_{m,n}$ los grados son $n$ (en $V_1$) y $m$ (en $V_2$). Para que todos sean pares, tanto $m$ como $n$ deben ser pares positivos."
+      "explicacion": "En $K_{m,n}$ los grados son $n$ (en $V_1$) y $m$ (en $V_2$). Para que todos sean pares, tanto $m$ como $n$ deben ser pares positivos.",
+      "explicacionesOpciones": {
+        "Si y solo si $m + n$ es par.": "Si $m$ y $n$ son ambos impares (ej. $K_{3,3}$), $m + n = 6$ es par, pero todos los vértices tienen grado $3$ (impar) y no hay ciclo euleriano.",
+        "Si y solo si $m = n$.": "Falla para $K_{3,3}$ (todos los grados son $3$, impar), mientras que $K_{2,4}$ sí tiene ciclo euleriano pese a que $2 \\neq 4$.",
+        "Siempre, para cualesquiera $m, n \\ge 1$.": "Falla en cuanto $m$ o $n$ sea impar (por ejemplo $K_{1,3}$ o $K_{3,3}$)."
+      }
     },
     {
       "id": "p-u6-25",
@@ -335,7 +406,12 @@
         "Existe un camino euleriano entre cualesquiera dos vértices de grado par."
       ],
       "respuestaCorrecta": "Existe un camino euleriano desde $D$ hasta $E$, y no existe ciclo euleriano ni camino euleriano entre otro par de vértices.",
-      "explicacion": "Por el Teorema de Euler, al haber exactamente dos vértices impares ($D$ y $E$) en un grafo conexo, existe un camino euleriano que debe empezar en uno de ellos y terminar en el otro."
+      "explicacion": "Por el Teorema de Euler, al haber exactamente dos vértices impares ($D$ y $E$) en un grafo conexo, existe un camino euleriano que debe empezar en uno de ellos y terminar en el otro.",
+      "explicacionesOpciones": {
+        "Existe un ciclo euleriano comenzando en cualquier vértice.": "Un ciclo euleriano exige $0$ vértices de grado impar, y aquí hay dos ($D$ y $E$).",
+        "No existe ni camino ni ciclo euleriano porque $5$ es mayor que $2$.": "El Teorema de Euler cuenta *cuántos* vértices tienen grado impar ($2$), no el tamaño numérico de su grado.",
+        "Existe un camino euleriano entre cualesquiera dos vértices de grado par.": "El camino euleriano debe comenzar y terminar obligatoriamente en los dos vértices de grado impar ($D$ y $E$)."
+      }
     },
     {
       "id": "p-u6-28",
@@ -351,7 +427,12 @@
         "La sucesión de Fibonacci."
       ],
       "respuestaCorrecta": "El Problema de los Puentes de Königsberg.",
-      "explicacion": "En $1736$, Euler resolvió el Problema de los Puentes de Königsberg demostrando que no era posible recorrer los $7$ puentes una sola vez porque más de dos zonas tenían grado impar."
+      "explicacion": "En $1736$, Euler resolvió el Problema de los Puentes de Königsberg demostrando que no era posible recorrer los $7$ puentes una sola vez porque más de dos zonas tenían grado impar.",
+      "explicacionesOpciones": {
+        "La paradoja del cumpleaños.": "Es un problema clásico de combinatoria y probabilidad, no el origen de la Teoría de Grafos.",
+        "El problema de los cuatro colores.": "Es un problema posterior del siglo XIX sobre coloración de mapas planos.",
+        "La sucesión de Fibonacci.": "Pertenece al estudio de secuencias recursivas (siglo XIII), no a Euler ni a la Teoría de Grafos."
+      }
     },
     {
       "id": "p-u6-29",
@@ -367,7 +448,12 @@
         "Siempre vale $1$ si el grafo es conexo."
       ],
       "respuestaCorrecta": "El doble del número de bucles incidentes en el vértice $i$.",
-      "explicacion": "Con la convención del curso, cada bucle en $v_i$ aporta $2$ a la entrada diagonal $a_{ii}$, garantizando así que la suma de la fila $i$ sea exactamente $\\delta(v_i)$."
+      "explicacion": "Con la convención del curso, cada bucle en $v_i$ aporta $2$ a la entrada diagonal $a_{ii}$, garantizando así que la suma de la fila $i$ sea exactamente $\\delta(v_i)$.",
+      "explicacionesOpciones": {
+        "El grado total del vértice $i$.": "El grado total es la suma de toda la fila $i$, no sólo la entrada diagonal $a_{ii}$.",
+        "El número de aristas paralelas que salen del vértice $i$.": "Las aristas paralelas entre $i$ y otro vértice $j \\neq i$ aparecen fuera de la diagonal ($a_{ij}$).",
+        "Siempre vale $1$ si el grafo es conexo.": "En un grafo simple (conexo o no), $a_{ii} = 0$ porque no hay bucles."
+      }
     },
     {
       "id": "p-u6-30",
@@ -383,7 +469,12 @@
         "El número de caras del grafo plano."
       ],
       "respuestaCorrecta": "El número de caminos de longitud $n$ del vértice $i$ al vértice $j$.",
-      "explicacion": "Por el Teorema de Adyacencia, la entrada $(i, j)$ de la potencia $A^n$ cuenta exactamente los caminos de longitud $n$ entre el vértice $i$ y el vértice $j$."
+      "explicacion": "Por el Teorema de Adyacencia, la entrada $(i, j)$ de la potencia $A^n$ cuenta exactamente los caminos de longitud $n$ entre el vértice $i$ y el vértice $j$.",
+      "explicacionesOpciones": {
+        "El número mínimo de aristas entre el vértice $i$ y el vértice $j$.": "Eso es la distancia entre $i$ y $j$, no el valor de la entrada $(A^n)_{i,j}$.",
+        "El grado del vértice $i$ elevado a la potencia $n$.": "Al multiplicar matrices se combinan rutas paso a paso entre vértices, no se elevan los grados por separado.",
+        "El número de caras del grafo plano.": "El número de caras se obtiene mediante la Fórmula de Euler ($f = e - v + 2$), no con $A^n$."
+      }
     },
     {
       "id": "p-u6-31",
@@ -393,7 +484,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "La tercera fila de la matriz de adyacencia de un grafo no dirigido es $(0, 1, 2, 1, 1)$. ¿Cuál es el grado del vértice $v_3$?",
       "respuestaCorrecta": "5",
-      "respuestasAceptadas": ["5"],
+      "respuestasAceptadas": [
+        "5"
+      ],
       "explicacion": "Con la convención de que cada bucle cuenta como $2$ en la diagonal, el grado de $v_3$ es la suma de su fila: $0 + 1 + 2 + 1 + 1 = 5$ (tiene $3$ aristas a otros vértices y $1$ bucle)."
     },
     {
@@ -420,7 +513,12 @@
         "Hay $2$ aristas paralelas entre $v_1$ y $v_2$, y $2$ bucles en $v_3$."
       ],
       "respuestaCorrecta": "Hay $2$ aristas paralelas entre $v_1$ y $v_2$, y hay $1$ bucle en $v_3$.",
-      "explicacion": "Fuera de la diagonal ($i \\neq j$), $a_{ij}$ cuenta directamente el número de aristas entre $i$ y $j$ ($2$ aristas paralelas). En la diagonal ($i = j$), $a_{ii}$ es el doble del número de bucles, luego $a_{33} = 2$ corresponde a $1$ único bucle en $v_3$."
+      "explicacion": "Fuera de la diagonal ($i \\neq j$), $a_{ij}$ cuenta directamente el número de aristas entre $i$ y $j$ ($2$ aristas paralelas). En la diagonal ($i = j$), $a_{ii}$ es el doble del número de bucles, luego $a_{33} = 2$ corresponde a $1$ único bucle en $v_3$.",
+      "explicacionesOpciones": {
+        "Hay $2$ bucles en $v_1$ y $2$ bucles en $v_3$.": "La entrada $a_{12}$ está fuera de la diagonal (conecta $v_1$ con $v_2$, no es un bucle), y $a_{33} = 2$ equivale a $1$ bucle, no $2$.",
+        "Hay $1$ arista entre $v_1$ y $v_2$, y $2$ bucles en $v_3$.": "Invierte la convención: fuera de la diagonal no se duplica ($a_{12} = 2$ son $2$ aristas) y en la diagonal sí ($a_{33} = 2$ es $1$ bucle).",
+        "Hay $2$ aristas paralelas entre $v_1$ y $v_2$, y $2$ bucles en $v_3$.": "En la diagonal cada bucle aporta $2$, así que $2$ bucles darían $a_{33} = 4$, no $2$."
+      }
     },
     {
       "id": "p-u6-34",
@@ -436,7 +534,12 @@
         "Cuando no contiene ningún ciclo."
       ],
       "respuestaCorrecta": "Cuando puede dibujarse en el plano sin cruces de aristas.",
-      "explicacion": "Un grafo es plano si existe al menos una representación suya en el plano sin que dos aristas se crucen fuera de sus vértices."
+      "explicacion": "Un grafo es plano si existe al menos una representación suya en el plano sin que dos aristas se crucen fuera de sus vértices.",
+      "explicacionesOpciones": {
+        "Cuando todos sus vértices tienen el mismo grado.": "Eso define un grafo *regular*, que puede ser no plano (como $K_5$ o $K_{3,3}$).",
+        "Cuando tiene un ciclo euleriano.": "Ser euleriano no implica ser plano (por ejemplo $K_5$ es euleriano y no es plano).",
+        "Cuando no contiene ningún ciclo.": "Un grafo plano sí puede tener muchos ciclos (por ejemplo un triángulo $K_3$ o $K_4$)."
+      }
     },
     {
       "id": "p-u6-35",
@@ -452,7 +555,12 @@
         "$f = 2e - v$"
       ],
       "respuestaCorrecta": "$f = e - v + 2$",
-      "explicacion": "La Fórmula de Euler para grafos planos conexos es $f = e - v + 2$ (equivalentemente, $v - e + f = 2$)."
+      "explicacion": "La Fórmula de Euler para grafos planos conexos es $f = e - v + 2$ (equivalentemente, $v - e + f = 2$).",
+      "explicacionesOpciones": {
+        "$f = v - e + 2$": "Tiene los signos de $v$ y $e$ invertidos respecto a $v - e + f = 2 \\implies f = e - v + 2$.",
+        "$f = e + v - 2$": "Suma $v$ en lugar de restarlo (para un triángulo con $v=3, e=3$ daría $4$ caras en vez de $2$).",
+        "$f = 2e - v$": "No satisface la relación de Euler (para un triángulo daría $6 - 3 = 3$ caras en lugar de $2$)."
+      }
     },
     {
       "id": "p-u6-36",
@@ -462,7 +570,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "Un grafo plano conexo tiene $v = 9$ vértices y $e = 14$ aristas. ¿Cuántas caras $f$ tiene según la Fórmula de Euler?",
       "respuestaCorrecta": "7",
-      "respuestasAceptadas": ["7", "7 caras"],
+      "respuestasAceptadas": [
+        "7",
+        "7 caras"
+      ],
       "explicacion": "Sustituyendo en la Fórmula de Euler: $f = e - v + 2 = 14 - 9 + 2 = 7$ caras."
     },
     {
@@ -473,7 +584,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "Un grafo plano conexo tiene $v = 6$ vértices y $f = 5$ caras. ¿Cuántas aristas $e$ posee?",
       "respuestaCorrecta": "9",
-      "respuestasAceptadas": ["9", "9 aristas"],
+      "respuestasAceptadas": [
+        "9",
+        "9 aristas"
+      ],
       "explicacion": "De $f = e - v + 2$ despejamos $e = v + f - 2 = 6 + 5 - 2 = 9$ aristas."
     },
     {
@@ -490,7 +604,12 @@
         "$K_6$ y $K_{4,4}$"
       ],
       "respuestaCorrecta": "$K_5$ y $K_{3,3}$",
-      "explicacion": "Un grafo $G$ es plano si y solo si no contiene un subgrafo homeomorfo a $K_5$ o a $K_{3,3}$."
+      "explicacion": "Un grafo $G$ es plano si y solo si no contiene un subgrafo homeomorfo a $K_5$ o a $K_{3,3}$.",
+      "explicacionesOpciones": {
+        "$K_4$ y $K_{2,2}$": "Ambos son grafos **planos** ($K_4$ y $C_4$ se pueden dibujar sin cruces).",
+        "$K_3$ y $K_{2,3}$": "Tanto $K_3$ (un triángulo) como $K_{2,3}$ son grafos **planos**.",
+        "$K_6$ y $K_{4,4}$": "Aunque son no planos, contienen a $K_5$ y $K_{3,3}$ respectivamente; no son los dos grafos minimales de Kuratowski."
+      }
     },
     {
       "id": "p-u6-39",
@@ -509,7 +628,12 @@
       "dificultad": "medio",
       "tipo": "multiple",
       "enunciado": "Un grafo plano conexo tiene $v = 8$ vértices y sus grados suman $24$. ¿Cuántas caras $f$ determina en el plano?",
-      "opciones": ["$6$", "$8$", "$12$", "$18$"],
+      "opciones": [
+        "$6$",
+        "$8$",
+        "$12$",
+        "$18$"
+      ],
       "respuestaCorrecta": "$6$",
       "explicacion": "Por el Apretón de Manos, $2e = 24 \\implies e = 12$ aristas. Luego, por la Fórmula de Euler, $f = e - v + 2 = 12 - 8 + 2 = 6$ caras."
     }

@@ -64,9 +64,15 @@ export function obtenerUnidadesDisponibles(): string[] {
   return TEMARIO.unidades.filter((u) => u.disponible).map((u) => u.id);
 }
 
-export function obtenerTodasLasPreguntas(unidadIds?: string[]): PreguntaPool[] {
+export function obtenerTodasLasPreguntas(
+  unidadIds?: string[],
+  preguntasGeneradas: PreguntaPool[] = []
+): PreguntaPool[] {
   const ids = unidadIds && unidadIds.length > 0 ? unidadIds : obtenerUnidadesDisponibles();
-  return ids.flatMap((id) => POOL_POR_UNIDAD[id]?.preguntas ?? []);
+  const setIds = new Set(ids);
+  const base = ids.flatMap((id) => POOL_POR_UNIDAD[id]?.preguntas ?? []);
+  const extras = preguntasGeneradas.filter((p) => setIds.has(p.unidadId));
+  return [...base, ...extras];
 }
 
 export function obtenerTodosLosEjercicios(unidadIds?: string[]): EjercicioClase[] {

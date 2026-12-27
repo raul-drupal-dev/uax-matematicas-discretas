@@ -11,6 +11,7 @@ import {
   BookOpen,
   ClipboardCheck,
   Ban,
+  RotateCcw,
 } from 'lucide-react';
 import { TEMARIO, EJERCICIOS_POR_UNIDAD } from '../data';
 import { EstadoApartado, ProgresoUsuario } from '../types';
@@ -38,6 +39,7 @@ interface EjerciciosViewProps {
     total: number,
     unidadLabel: string
   ) => void;
+  onReiniciarEjercicios: (apartadoIds?: string[]) => void;
 }
 
 export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
@@ -46,6 +48,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
   onCambiarEstadoApartado,
   onRegistrarIntentoExamenApartado,
   onGuardarSesionExamenEjercicios,
+  onReiniciarEjercicios,
 }) => {
   const [modoEjercicios, setModoEjercicios] = useState<ModoEjercicios>('estudio');
   const [unidadFiltro, setUnidadFiltro] = useState<string>(unidadInicial || 'todas');
@@ -53,6 +56,8 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
   const [pistasAbiertas, setPistasAbiertas] = useState<Record<string, boolean>>({});
   const [solucionesAbiertas, setSolucionesAbiertas] = useState<Record<string, boolean>>({});
   const [desglosesAbiertos, setDesglosesAbiertos] = useState<Record<string, boolean>>({});
+  const [confirmandoReset, setConfirmandoReset] = useState(false);
+  const [avisoReset, setAvisoReset] = useState<string | null>(null);
 
   const ejerciciosPorFiltroUnidad = useMemo<EjercicioConUnidad[]>(() => {
     const unidadesObjetivo =
@@ -122,8 +127,46 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
     ? `Unidad ${unidadActivaInfo.numero}`
     : 'Todas las unidades';
 
+  const apartadosEvaluablesIds = useMemo(() => {
+    return ejerciciosPorFiltroUnidad
+      .filter((e) => !e.noHacer)
+      .flatMap((e) => e.apartados.filter((a) => !a.noHacer).map((a) => a.id));
+  }, [ejerciciosPorFiltroUnidad]);
+
+  const tieneProgresoVisible = useMemo(() => {
+    const algunEstado = apartadosEvaluablesIds.some((id) => {
+      const st = progreso.ejerciciosEstado[id];
+      return (st && st !== 'pendiente') || Boolean(progreso.ejerciciosExamenHistorial[id]);
+    });
+    if (algunEstado) return true;
+    return unidadFiltro === 'todas' && progreso.historialExamenesEjercicios.length > 0;
+  }, [
+    apartadosEvaluablesIds,
+    progreso.ejerciciosEstado,
+    progreso.ejerciciosExamenHistorial,
+    progreso.historialExamenesEjercicios.length,
+    unidadFiltro,
+  ]);
+
   const porcentajeDominado =
     conteos.todos > 0 ? Math.round((conteos.dominado / conteos.todos) * 100) : 0;
+
+  const todosDominados = conteos.todos > 0 && conteos.dominado === conteos.todos;
+
+  const confirmarReinicioVisible = () => {
+    if (unidadFiltro === 'todas') {
+      onReiniciarEjercicios();
+      setAvisoReset('Progreso de todos los ejercicios de clase reiniciado.');
+    } else {
+      onReiniciarEjercicios(apartadosEvaluablesIds);
+      setAvisoReset(`Progreso de los ejercicios de ${unidadLabel} reiniciado.`);
+    }
+    setPistasAbiertas({});
+    setSolucionesAbiertas({});
+    setDesglosesAbiertos({});
+    setFiltro('todos');
+    setConfirmandoReset(false);
+  };
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
@@ -192,7 +235,10 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
           </span>
           <button
             type="button"
-            onClick={() => setUnidadFiltro('todas')}
+            onClick={() => {
+              setUnidadFiltro('todas');
+              setConfirmandoReset(false);
+            }}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
               unidadFiltro === 'todas'
                 ? 'border-slate-900 bg-slate-900 text-white dark:border-sky-600 dark:bg-sky-600'
@@ -208,7 +254,12 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                 key={u.id}
                 type="button"
                 disabled={!u.disponible}
-                onClick={() => u.disponible && setUnidadFiltro(u.id)}
+                onClick={() => {
+                  if (u.disponible) {
+                    setUnidadFiltro(u.id);
+                    setConfirmandoReset(false);
+                  }
+                }}
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors inline-flex items-center gap-1.5 whitespace-nowrap ${
                   !u.disponible
                     ? 'border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
@@ -224,29 +275,120 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
           })}
         </div>
 
-        {/* Barra de filtros por estado (solo en Modo Estudio) */}
-        {modoEjercicios === 'estudio' && (
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg w-fit">
-            {[
-              { id: 'todos' as const, label: 'Todos', count: conteos.todos },
-              { id: 'me_cuesta' as const, label: 'Me cuesta', count: conteos.me_cuesta },
-              { id: 'dominado' as const, label: 'Dominados', count: conteos.dominado },
-              { id: 'errata' as const, label: 'Con errata corregida', count: conteos.errata },
-            ].map((tab) => (
+        {/* Barra de filtros por estado (solo en Modo Estudio) + botón volver a empezar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {modoEjercicios === 'estudio' ? (
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg w-fit">
+              {[
+                { id: 'todos' as const, label: 'Todos', count: conteos.todos },
+                { id: 'me_cuesta' as const, label: 'Me cuesta', count: conteos.me_cuesta },
+                { id: 'dominado' as const, label: 'Dominados', count: conteos.dominado },
+                { id: 'errata' as const, label: 'Con errata corregida', count: conteos.errata },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFiltro(tab.id)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                    filtro === tab.id
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className="font-mono text-[11px] opacity-75 tabular-nums">({tab.count})</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div />
+          )}
+
+          {tieneProgresoVisible && !confirmandoReset && (
+            <button
+              type="button"
+              onClick={() => {
+                setAvisoReset(null);
+                setConfirmandoReset(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-rose-400 hover:text-rose-700 dark:hover:text-rose-400 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>
+                {unidadFiltro === 'todas'
+                  ? 'Volver a empezar todos los ejercicios'
+                  : `Volver a empezar (${unidadLabel})`}
+              </span>
+            </button>
+          )}
+        </div>
+
+        {confirmandoReset && (
+          <div className="p-3.5 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-rose-900 dark:text-rose-200">
+              {unidadFiltro === 'todas'
+                ? 'Se restablecerán a «Pendiente» todos los apartados de clase y su historial de Modo Examen. Tus tests no se verán afectados.'
+                : `Se restablecerán a «Pendiente» los ${apartadosEvaluablesIds.length} apartados de ${unidadLabel} y sus intentos en Modo Examen.`}
+            </p>
+            <div className="flex items-center gap-2 shrink-0">
               <button
-                key={tab.id}
                 type="button"
-                onClick={() => setFiltro(tab.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                  filtro === tab.id
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
+                onClick={confirmarReinicioVisible}
+                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition-colors cursor-pointer"
               >
-                <span>{tab.label}</span>
-                <span className="font-mono text-[11px] opacity-75 tabular-nums">({tab.count})</span>
+                Confirmar reinicio
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={() => setConfirmandoReset(false)}
+                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 cursor-pointer"
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+        )}
+
+        {avisoReset && !confirmandoReset && (
+          <div className="p-3 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/25 flex items-center justify-between gap-3 text-xs text-emerald-800 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+              <span>{avisoReset}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setAvisoReset(null)}
+              className="text-[11px] font-medium underline cursor-pointer"
+            >
+              Ocultar
+            </button>
+          </div>
+        )}
+
+        {todosDominados && !confirmandoReset && (
+          <div className="p-4 rounded-xl border border-emerald-300/80 dark:border-emerald-800/70 bg-emerald-50/80 dark:bg-emerald-950/30 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-0.5">
+              <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>
+                  Has dominado todos los ejercicios de {unidadLabel.toLowerCase()} ({conteos.dominado}/{conteos.todos})
+                </span>
+              </p>
+              <p className="text-xs text-emerald-800/90 dark:text-emerald-300/90">
+                Puedes volver a empezar desde cero para repasar sin marcas previas.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setAvisoReset(null);
+                setConfirmandoReset(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-emerald-700 dark:bg-emerald-600 text-white hover:bg-emerald-800 dark:hover:bg-emerald-500 transition-colors cursor-pointer shrink-0"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Volver a empezar</span>
+            </button>
           </div>
         )}
       </div>

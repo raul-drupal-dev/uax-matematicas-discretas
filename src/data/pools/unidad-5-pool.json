@@ -15,7 +15,12 @@
         "$P(n) = (n - 1)!$"
       ],
       "respuestaCorrecta": "$P(n) = n!$",
-      "explicacion": "El número de formas de organizar todos los $n$ elementos distintos en un orden concreto es $P(n) = n! = n \\cdot (n - 1) \\cdots 1$."
+      "explicacion": "El número de formas de organizar todos los $n$ elementos distintos en un orden concreto es $P(n) = n! = n \\cdot (n - 1) \\cdots 1$.",
+      "explicacionesOpciones": {
+        "$P(n) = n^n$": "Eso cuenta variaciones *con repetición* de $n$ elementos en $n$ posiciones ($VR(n, n)$), no permutaciones sin repetir.",
+        "$P(n) = \\binom{n}{2}$": "Eso sólo cuenta parejas no ordenadas de $2$ elementos entre $n$, no ordenaciones de los $n$ elementos.",
+        "$P(n) = (n - 1)!$": "Ese valor omite las $n$ elecciones posibles del primer elemento ($n!$ es $n$ veces mayor)."
+      }
     },
     {
       "id": "u5-q02",
@@ -35,7 +40,10 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿De cuántas formas posibles se pueden colocar $4$ amigos en fila?",
       "respuestaCorrecta": "24",
-      "respuestasAceptadas": ["24", "4!"],
+      "respuestasAceptadas": [
+        "24",
+        "4!"
+      ],
       "explicacion": "Se organizan todos los $4$ elementos distintos importando el orden: $P(4) = 4! = 4 \\cdot 3 \\cdot 2 \\cdot 1 = 24$."
     },
     {
@@ -46,7 +54,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuál es el valor de $5!$?",
       "respuestaCorrecta": "120",
-      "respuestasAceptadas": ["120"],
+      "respuestasAceptadas": [
+        "120"
+      ],
       "explicacion": "$5! = 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120$."
     },
     {
@@ -63,7 +73,12 @@
         "$V(n, k) = \\binom{n + k - 1}{k}$"
       ],
       "respuestaCorrecta": "$V(n, k) = \\dfrac{n!}{(n - k)!}$",
-      "explicacion": "Las variaciones sin repetición cuentan selecciones ordenadas de $k$ elementos de entre $n$: $V(n, k) = \\frac{n!}{(n - k)!} = n(n - 1)\\cdots(n - k + 1)$."
+      "explicacion": "Las variaciones sin repetición cuentan selecciones ordenadas de $k$ elementos de entre $n$: $V(n, k) = \\frac{n!}{(n - k)!} = n(n - 1)\\cdots(n - k + 1)$.",
+      "explicacionesOpciones": {
+        "$V(n, k) = \\dfrac{n!}{k!(n - k)!}$": "Al dividir entre $k!$ se elimina el orden: esa es la fórmula de las *combinaciones* $C(n, k)$, no de las variaciones.",
+        "$V(n, k) = n^k$": "Esa es la fórmula de las variaciones *con repetición* $VR(n, k)$.",
+        "$V(n, k) = \\binom{n + k - 1}{k}$": "Esa es la fórmula de las combinaciones *con repetición* $CR(n, k)$."
+      }
     },
     {
       "id": "u5-q06",
@@ -105,7 +120,12 @@
         "$C(n, k) = n^k$"
       ],
       "respuestaCorrecta": "$C(n, k) = \\binom{n}{k} = \\dfrac{n!}{k!(n - k)!}$",
-      "explicacion": "Las combinaciones sin repetición cuentan selecciones **no ordenadas** de $k$ elementos distintos de entre $n$, dadas por $C(n, k) = \\binom{n}{k} = \\frac{n!}{k!(n - k)!}$."
+      "explicacion": "Las combinaciones sin repetición cuentan selecciones **no ordenadas** de $k$ elementos distintos de entre $n$, dadas por $C(n, k) = \\binom{n}{k} = \\frac{n!}{k!(n - k)!}$.",
+      "explicacionesOpciones": {
+        "$C(n, k) = \\dfrac{n!}{(n - k)!}$": "Esa fórmula cuenta el orden: son las variaciones sin repetición $V(n, k)$.",
+        "$C(n, k) = \\binom{n + k - 1}{k}$": "Esa fórmula permite repeticiones: corresponde a $CR(n, k)$.",
+        "$C(n, k) = n^k$": "Eso importa el orden y permite repetición: corresponde a $VR(n, k)$."
+      }
     },
     {
       "id": "u5-q09",
@@ -121,7 +141,12 @@
         "$\\binom{24}{5} = 42\\,504$"
       ],
       "respuestaCorrecta": "$\\binom{20}{5} = 15\\,504$",
-      "explicacion": "No importa el orden en que se eligen los $5$ jugadores y nadie puede elegirse dos veces: $C(20, 5) = \\binom{20}{5} = \\frac{20!}{5!\\,15!} = 15\\,504$."
+      "explicacion": "No importa el orden en que se eligen los $5$ jugadores y nadie puede elegirse dos veces: $C(20, 5) = \\binom{20}{5} = \\frac{20!}{5!\\,15!} = 15\\,504$.",
+      "explicacionesOpciones": {
+        "$V(20, 5) = 1\\,860\\,480$": "Cuenta como distintas dos alineaciones con los mismos $5$ jugadores en distinto orden.",
+        "$20^5 = 3\\,200\\,000$": "Además de contar el orden, permitiría elegir al mismo jugador varias veces en la misma alineación.",
+        "$\\binom{24}{5} = 42\\,504$": "Aplica combinaciones *con repetición* $CR(20, 5)$, pero un mismo jugador no puede ocupar dos puestos a la vez."
+      }
     },
     {
       "id": "u5-q10",
@@ -141,7 +166,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "¿Cuántos subconjuntos de $4$ elementos tiene un conjunto de $10$ elementos?",
       "respuestaCorrecta": "210",
-      "respuestasAceptadas": ["210"],
+      "respuestasAceptadas": [
+        "210"
+      ],
       "explicacion": "$C(10, 4) = \\binom{10}{4} = \\frac{10 \\cdot 9 \\cdot 8 \\cdot 7}{4 \\cdot 3 \\cdot 2 \\cdot 1} = 210$."
     },
     {
@@ -168,7 +195,12 @@
         "$PR(n_1, \\dots, n_k) = \\binom{m + k - 1}{k}$"
       ],
       "respuestaCorrecta": "$PR(n_1, \\dots, n_k) = \\dfrac{m!}{n_1! \\cdots n_k!}$",
-      "explicacion": "Al reordenar todos los $m$ elementos donde el elemento $i$ se repite $n_i$ veces, dividimos $m!$ entre el producto de los factoriales de las repeticiones: $\\frac{m!}{n_1! \\cdots n_k!}$."
+      "explicacion": "Al reordenar todos los $m$ elementos donde el elemento $i$ se repite $n_i$ veces, dividimos $m!$ entre el producto de los factoriales de las repeticiones: $\\frac{m!}{n_1! \\cdots n_k!}$.",
+      "explicacionesOpciones": {
+        "$PR(n_1, \\dots, n_k) = m^k$": "Eso cuenta secuencias de longitud $k$ con $m$ opciones libres, no reordenaciones con multiplicidades fijas.",
+        "$PR(n_1, \\dots, n_k) = \\dfrac{m!}{(m - k)!}$": "Son variaciones sin repetición de $m$ elementos tomados de $k$ en $k$, no permutaciones con repetición.",
+        "$PR(n_1, \\dots, n_k) = \\binom{m + k - 1}{k}$": "Corresponde a combinaciones con repetición $CR(m, k)$, donde no importa el orden."
+      }
     },
     {
       "id": "u5-q14",
@@ -184,7 +216,12 @@
         "$\\binom{9}{3} = 84$"
       ],
       "respuestaCorrecta": "$\\dfrac{9!}{4!\\,3!\\,2!} = 1\\,260$",
-      "explicacion": "Se utilizan todos los $m = 9$ dígitos importando el orden, con multiplicidades $4$ (unos), $3$ (doses) y $2$ (treses): $PR(4, 3, 2) = \\frac{9!}{4!\\,3!\\,2!} = 1\\,260$."
+      "explicacion": "Se utilizan todos los $m = 9$ dígitos importando el orden, con multiplicidades $4$ (unos), $3$ (doses) y $2$ (treses): $PR(4, 3, 2) = \\frac{9!}{4!\\,3!\\,2!} = 1\\,260$.",
+      "explicacionesOpciones": {
+        "$9! = 362\\,880$": "Trata los $9$ dígitos como si todos fueran distintos, contando repetidamente intercambios de dígitos idénticos.",
+        "$3^9 = 19\\,683$": "Permite cualquier cantidad de unos, doses y treses (por ejemplo, nueve unos), sin respetar las multiplicidades exactas $4, 3, 2$.",
+        "$\\binom{9}{3} = 84$": "Sólo elegiría $3$ posiciones de $9$ sin distinguir ni colocar correctamente los tres tipos de dígitos."
+      }
     },
     {
       "id": "u5-q15",
@@ -200,7 +237,12 @@
         "$\\binom{11}{4} = 330$"
       ],
       "respuestaCorrecta": "$PR(1, 4, 4, 2) = \\dfrac{11!}{1!\\,4!\\,4!\\,2!} = 34\\,650$",
-      "explicacion": "«MISSISSIPPI» tiene $11$ letras en total ($1$ M, $4$ I, $4$ S, $2$ P). Al reordenarlas todas, aplicamos permutaciones con repetición: $\\frac{11!}{1!\\,4!\\,4!\\,2!} = 34\\,650$."
+      "explicacion": "«MISSISSIPPI» tiene $11$ letras en total ($1$ M, $4$ I, $4$ S, $2$ P). Al reordenarlas todas, aplicamos permutaciones con repetición: $\\frac{11!}{1!\\,4!\\,4!\\,2!} = 34\\,650$.",
+      "explicacionesOpciones": {
+        "$11! = 39\\,916\\,800$": "Ignora que las letras I ($4$), S ($4$) y P ($2$) están repetidas y son indistinguibles entre sí.",
+        "$4^{11} = 4\\,194\\,304$": "Cuenta todas las palabras posibles de longitud $11$ con el alfabeto $\\{M, I, S, P\\}$, sin restringirse a las letras exactas de «MISSISSIPPI».",
+        "$\\binom{11}{4} = 330$": "Solo cuenta de cuántas formas se pueden ubicar las $4$ letras I (o las $4$ S), sin ordenar el resto de letras."
+      }
     },
     {
       "id": "u5-q16",
@@ -216,7 +258,12 @@
         "$CR(10, 4) = 715$"
       ],
       "respuestaCorrecta": "$VR(10, 4) = 10^4 = 10\\,000$",
-      "explicacion": "Importa el orden de los dígitos y se pueden repetir ($n = 10$ opciones para $k = 4$ posiciones): $VR(10, 4) = 10^4 = 10\\,000$."
+      "explicacion": "Importa el orden de los dígitos y se pueden repetir ($n = 10$ opciones para $k = 4$ posiciones): $VR(10, 4) = 10^4 = 10\\,000$.",
+      "explicacionesOpciones": {
+        "$V(10, 4) = 5\\,040$": "Excluye erróneamente los números con dígitos repetidos (como $1122$ o $0000$).",
+        "$C(10, 4) = 210$": "Ignora el orden de los dígitos (trataría $1234$ y $4321$ como iguales) y prohíbe repeticiones.",
+        "$CR(10, 4) = 715$": "Permite repeticiones pero ignora el orden de los dígitos en el número."
+      }
     },
     {
       "id": "u5-q17",
@@ -242,7 +289,12 @@
         "$\\binom{26}{3} \\cdot \\binom{10}{3} = 312\\,000$"
       ],
       "respuestaCorrecta": "$26^3 \\cdot 10^3 = 17\\,576\\,000$",
-      "explicacion": "Ambos bloques admiten repetición y son ordenados: $VR(26, 3) \\cdot VR(10, 3) = 26^3 \\cdot 10^3 = 17\\,576 \\cdot 1\\,000 = 17\\,576\\,000$."
+      "explicacion": "Ambos bloques admiten repetición y son ordenados: $VR(26, 3) \\cdot VR(10, 3) = 26^3 \\cdot 10^3 = 17\\,576 \\cdot 1\\,000 = 17\\,576\\,000$.",
+      "explicacionesOpciones": {
+        "$V(26, 3) \\cdot V(10, 3) = 11\\,232\\,000$": "Prohíbe repetir letras y dígitos, contradiciendo el enunciado que permite repeticiones.",
+        "$26^3 + 10^3 = 18\\,576$": "Suma en lugar de multiplicar: cada combinación de letras puede ir acompañada de *cualquier* combinación de dígitos (regla del producto).",
+        "$\\binom{26}{3} \\cdot \\binom{10}{3} = 312\\,000$": "Ignora el orden y prohíbe repeticiones tanto en letras como en dígitos."
+      }
     },
     {
       "id": "u5-q19",
@@ -258,7 +310,12 @@
         "$CR(n, k) = \\binom{n + k}{k}$"
       ],
       "respuestaCorrecta": "$CR(n, k) = \\binom{n + k - 1}{k}$",
-      "explicacion": "Cuando no importa el orden y se permiten repeticiones, la fórmula oficial es $CR(n, k) = \\binom{n + k - 1}{k}$."
+      "explicacion": "Cuando no importa el orden y se permiten repeticiones, la fórmula oficial es $CR(n, k) = \\binom{n + k - 1}{k}$.",
+      "explicacionesOpciones": {
+        "$CR(n, k) = \\binom{n}{k}$": "Es la fórmula *sin* repetición ($C(n, k)$).",
+        "$CR(n, k) = n^k$": "Corresponde a variaciones con repetición ($VR(n, k)$), donde el orden sí importa.",
+        "$CR(n, k) = \\binom{n + k}{k}$": "Le sobra una unidad en el índice superior: el teorema usa $n + k - 1$ separadores y objetos, no $n + k$."
+      }
     },
     {
       "id": "u5-q20",
@@ -274,7 +331,12 @@
         "$V(8, 5) = 6\\,720$"
       ],
       "respuestaCorrecta": "$CR(8, 5) = \\binom{12}{5} = 792$",
-      "explicacion": "Son combinaciones con repetición con $n = 8$ sabores y $k = 5$ selecciones: $CR(8, 5) = \\binom{8 + 5 - 1}{5} = \\binom{12}{5} = 792$."
+      "explicacion": "Son combinaciones con repetición con $n = 8$ sabores y $k = 5$ selecciones: $CR(8, 5) = \\binom{8 + 5 - 1}{5} = \\binom{12}{5} = 792$.",
+      "explicacionesOpciones": {
+        "$C(8, 5) = \\binom{8}{5} = 56$": "Obliga a que los $5$ amigos elijan sabores todos distintos, prohibiendo repeticiones.",
+        "$VR(8, 5) = 8^5 = 32\\,768$": "Tiene en cuenta qué amigo recibe cada sabor (importa el orden), pero el enunciado indica sin importar el orden.",
+        "$V(8, 5) = 6\\,720$": "Tiene en cuenta el orden y además prohíbe repetir sabores."
+      }
     },
     {
       "id": "u5-q21",
@@ -300,7 +362,12 @@
         "¿Finito? ¿Infinito? ¿Numerable?"
       ],
       "respuestaCorrecta": "¿Orden? ¿Repetición? ¿Todos los elementos?",
-      "explicacion": "La regla práctica del tema consiste en preguntar siempre: ¿Importa el orden? ¿Se permiten repeticiones? ¿Se usan todos los elementos?"
+      "explicacion": "La regla práctica del tema consiste en preguntar siempre: ¿Importa el orden? ¿Se permiten repeticiones? ¿Se usan todos los elementos?",
+      "explicacionesOpciones": {
+        "¿Reflexiva? ¿Simétrica? ¿Transitiva?": "Esas tres preguntas sirven para clasificar relaciones binarias (equivalencia u orden parcial), no problemas de combinatoria.",
+        "¿Directa? ¿Contradicción? ¿Inducción?": "Esos son métodos de demostración matemática, no criterios de conteo combinatorio.",
+        "¿Finito? ¿Infinito? ¿Numerable?": "Son propiedades de cardinalidad de conjuntos, no la regla de decisión combinatoria."
+      }
     },
     {
       "id": "u5-q23",
@@ -316,7 +383,12 @@
         "$CR(n, k) = \\binom{n + k - 1}{k}$"
       ],
       "respuestaCorrecta": "$C(n, k) = \\binom{n}{k}$",
-      "explicacion": "Orden = No y Repetición = No corresponde a combinaciones sin repetición: $C(n, k) = \\binom{n}{k}$."
+      "explicacion": "Orden = No y Repetición = No corresponde a combinaciones sin repetición: $C(n, k) = \\binom{n}{k}$.",
+      "explicacionesOpciones": {
+        "$V(n, k) = \\dfrac{n!}{(n - k)!}$": "Se usa cuando **sí** importa el orden (sin repetición).",
+        "$VR(n, k) = n^k$": "Se usa cuando **sí** importa el orden y **sí** hay repetición.",
+        "$CR(n, k) = \\binom{n + k - 1}{k}$": "Se usa cuando no importa el orden pero **sí** se permiten repeticiones."
+      }
     },
     {
       "id": "u5-q24",
@@ -332,7 +404,12 @@
         "$CR(n, k) = \\binom{n + k - 1}{k}$"
       ],
       "respuestaCorrecta": "$VR(n, k) = n^k$",
-      "explicacion": "Orden = Sí y Repetición = Sí corresponde a variaciones con repetición: $VR(n, k) = n^k$."
+      "explicacion": "Orden = Sí y Repetición = Sí corresponde a variaciones con repetición: $VR(n, k) = n^k$.",
+      "explicacionesOpciones": {
+        "$V(n, k) = \\dfrac{n!}{(n - k)!}$": "Se usa cuando importa el orden pero **no** se permiten repeticiones.",
+        "$C(n, k) = \\binom{n}{k}$": "Se usa cuando **no** importa el orden y **no** hay repetición.",
+        "$CR(n, k) = \\binom{n + k - 1}{k}$": "Se usa cuando **no** importa el orden y hay repetición."
+      }
     },
     {
       "id": "u5-q25",
@@ -348,7 +425,12 @@
         "$52!$"
       ],
       "respuestaCorrecta": "$\\binom{52}{5} = 2\\,598\\,960$",
-      "explicacion": "En una mano de cartas no importa el orden de reparto y no hay cartas repetidas: $C(52, 5) = \\binom{52}{5} = 2\\,598\\,960$."
+      "explicacion": "En una mano de cartas no importa el orden de reparto y no hay cartas repetidas: $C(52, 5) = \\binom{52}{5} = 2\\,598\\,960$.",
+      "explicacionesOpciones": {
+        "$V(52, 5) = 311\\,875\\,200$": "Cuenta como manos diferentes recibir las mismas $5$ cartas en distinto orden.",
+        "$52^5 = 380\\,204\\,032$": "Cuenta el orden y además permitiría repartir la misma carta repetida en una misma mano.",
+        "$52!$": "Es el número de formas de barajar *todas* las $52$ cartas del mazo, no de repartir $5$."
+      }
     },
     {
       "id": "u5-q26",
@@ -364,7 +446,12 @@
         "$\\binom{6}{1} \\cdot \\binom{4}{3} = 24$"
       ],
       "respuestaCorrecta": "$\\binom{10}{4} - \\binom{4}{4} = 209$",
-      "explicacion": "Por complemento, restamos al total de comités posibles ($\\binom{10}{4} = 210$) los comités sin ninguna mujer (solo hombres, $\\binom{4}{4} = 1$): $210 - 1 = 209$."
+      "explicacion": "Por complemento, restamos al total de comités posibles ($\\binom{10}{4} = 210$) los comités sin ninguna mujer (solo hombres, $\\binom{4}{4} = 1$): $210 - 1 = 209$.",
+      "explicacionesOpciones": {
+        "$\\binom{6}{4} = 15$": "Cuenta únicamente los comités formados *sólo* por mujeres, omitiendo los que tienen $1, 2$ o $3$ mujeres.",
+        "$\\binom{10}{4} = 210$": "Es el total de comités sin restricción: incluye erróneamente el comité formado exclusivamente por $4$ hombres.",
+        "$\\binom{6}{1} \\cdot \\binom{4}{3} = 24$": "Cuenta únicamente los comités con *exactamente* una mujer, no con «al menos una»."
+      }
     },
     {
       "id": "u5-q27",
@@ -380,7 +467,12 @@
         "$\\dfrac{k}{365}$"
       ],
       "respuestaCorrecta": "$1 - \\dfrac{V(365, k)}{VR(365, k)} = 1 - \\dfrac{365!}{(365 - k)! \\cdot 365^k}$",
-      "explicacion": "Hay $365^k$ asignaciones totales y $V(365, k) = \\frac{365!}{(365 - k)!}$ sin coincidencias; por complemento, la probabilidad de al menos una coincidencia es $1 - \\frac{V(365, k)}{VR(365, k)}$."
+      "explicacion": "Hay $365^k$ asignaciones totales y $V(365, k) = \\frac{365!}{(365 - k)!}$ sin coincidencias; por complemento, la probabilidad de al menos una coincidencia es $1 - \\frac{V(365, k)}{VR(365, k)}$.",
+      "explicacionesOpciones": {
+        "$\\dfrac{V(365, k)}{VR(365, k)}$": "Esa es la probabilidad complementaria: que *todas* las $k$ personas cumplan en días distintos (cero coincidencias).",
+        "$1 - \\dfrac{C(365, k)}{365^k}$": "El numerador usa combinaciones (sin orden) mientras el denominador $365^k$ sí cuenta el orden, lo cual es inconsistente.",
+        "$\\dfrac{k}{365}$": "Ignora el crecimiento cuadrático de pares de personas que pueden coincidir (para $k = 23$ daría solo $\\approx 6{,}3\\%$ en vez de $>50\\%$)."
+      }
     },
     {
       "id": "u5-q28",
@@ -406,7 +498,12 @@
         "$n!$"
       ],
       "respuestaCorrecta": "$\\binom{n}{2} = \\dfrac{n(n - 1)}{2}$",
-      "explicacion": "Cada partido único corresponde a elegir un par no ordenado de $2$ equipos entre $n$: $C(n, 2) = \\binom{n}{2} = \\frac{n(n - 1)}{2}$."
+      "explicacion": "Cada partido único corresponde a elegir un par no ordenado de $2$ equipos entre $n$: $C(n, 2) = \\binom{n}{2} = \\frac{n(n - 1)}{2}$.",
+      "explicacionesOpciones": {
+        "$V(n, 2) = n(n - 1)$": "Cuenta cada partido dos veces ($A$ vs $B$ y $B$ vs $A$), lo que correspondería a ida y vuelta.",
+        "$n^2$": "Cuenta partidos de ida y vuelta y además incluye que cada equipo juegue contra sí mismo.",
+        "$n!$": "Es el número de clasificaciones posibles de los $n$ equipos, no el número de partidos."
+      }
     },
     {
       "id": "u5-q30",
@@ -416,7 +513,9 @@
       "tipo": "respuesta_corta",
       "enunciado": "En un torneo round-robin de $8$ equipos (todos contra todos una vez), ¿cuántos partidos se juegan en total?",
       "respuestaCorrecta": "28",
-      "respuestasAceptadas": ["28"],
+      "respuestasAceptadas": [
+        "28"
+      ],
       "explicacion": "$\\binom{8}{2} = \\frac{8 \\cdot 7}{2} = 28$ partidos."
     },
     {
@@ -433,7 +532,12 @@
         "$CR(5, 3) = 35$"
       ],
       "respuestaCorrecta": "$V(5, 3) = 60$",
-      "explicacion": "Bolas diferentes implica que importa el orden; máximo una por caja implica sin repetición: $V(5, 3) = 5 \\cdot 4 \\cdot 3 = 60$."
+      "explicacion": "Bolas diferentes implica que importa el orden; máximo una por caja implica sin repetición: $V(5, 3) = 5 \\cdot 4 \\cdot 3 = 60$.",
+      "explicacionesOpciones": {
+        "$C(5, 3) = 10$": "Trata las $3$ bolas como si fueran idénticas (ignora qué bola va en cada caja).",
+        "$VR(5, 3) = 125$": "Permite colocar varias bolas en la misma caja, incumpliendo «máximo una bola por caja».",
+        "$CR(5, 3) = 35$": "Trata las bolas como iguales y además permite varias bolas por caja."
+      }
     },
     {
       "id": "u5-q32",
@@ -449,7 +553,12 @@
         "$VR(5, 3) = 125$"
       ],
       "respuestaCorrecta": "$C(5, 3) = 10$",
-      "explicacion": "Bolas iguales implica que no importa el orden; máximo una por caja implica sin repetición: $C(5, 3) = \\binom{5}{3} = 10$."
+      "explicacion": "Bolas iguales implica que no importa el orden; máximo una por caja implica sin repetición: $C(5, 3) = \\binom{5}{3} = 10$.",
+      "explicacionesOpciones": {
+        "$V(5, 3) = 60$": "Distingue las bolas entre sí (cuenta el orden), pero aquí las $3$ bolas son iguales.",
+        "$CR(5, 3) = 35$": "Permite colocar más de una bola en una misma caja, violando la restricción de capacidad.",
+        "$VR(5, 3) = 125$": "Asume bolas diferentes y sin límite por caja, ambas condiciones contrarias al enunciado."
+      }
     },
     {
       "id": "u5-q33",
@@ -465,7 +574,12 @@
         "$CR(5, 3) = 35$"
       ],
       "respuestaCorrecta": "$VR(5, 3) = 5^3 = 125$",
-      "explicacion": "Cada una de las $3$ bolas distinguibles tiene $5$ cajas posibles independientemente: $VR(5, 3) = 5^3 = 125$."
+      "explicacion": "Cada una de las $3$ bolas distinguibles tiene $5$ cajas posibles independientemente: $VR(5, 3) = 5^3 = 125$.",
+      "explicacionesOpciones": {
+        "$3^5 = 243$": "Invierte la base y el exponente: asignaría una de $3$ bolas a cada una de las $5$ cajas (obligando a llenar las $5$ cajas).",
+        "$V(5, 3) = 60$": "Impone erróneamente un máximo de una bola por caja.",
+        "$CR(5, 3) = 35$": "Ignora que las $3$ bolas son distinguibles entre sí."
+      }
     },
     {
       "id": "u5-q34",
@@ -481,7 +595,12 @@
         "$VR(5, 3) = 125$"
       ],
       "respuestaCorrecta": "$CR(5, 3) = \\binom{7}{3} = 35$",
-      "explicacion": "No importa el orden (bolas iguales) y se pueden repetir cajas: elegimos $k = 3$ cajas con repetición entre $n = 5$ disponibles, $CR(5, 3) = \\binom{5 + 3 - 1}{3} = \\binom{7}{3} = 35$."
+      "explicacion": "No importa el orden (bolas iguales) y se pueden repetir cajas: elegimos $k = 3$ cajas con repetición entre $n = 5$ disponibles, $CR(5, 3) = \\binom{5 + 3 - 1}{3} = \\binom{7}{3} = 35$.",
+      "explicacionesOpciones": {
+        "$CR(3, 5) = \\binom{7}{5} = 21$": "Intercambia $n$ (las $5$ cajas) y $k$ (las $3$ bolas); el resultado correcto es $\\binom{5+3-1}{3} = \\binom{7}{3} = 35$.",
+        "$C(5, 3) = 10$": "Prohíbe repetir cajas (impone máximo una bola por caja).",
+        "$VR(5, 3) = 125$": "Cuenta las bolas como si fueran distinguibles (importa el orden)."
+      }
     },
     {
       "id": "u5-q35",
@@ -497,7 +616,12 @@
         "$V(26, 5)$"
       ],
       "respuestaCorrecta": "$26^5 = 11\\,881\\,376$",
-      "explicacion": "Un palíndromo de $9$ letras tiene la forma $L_1 L_2 L_3 L_4 L_5 L_4 L_3 L_2 L_1$: solo son libres las $5$ primeras posiciones (con repetición permitida), lo que da $26 \\cdot VR(26, 4) = 26^5$."
+      "explicacion": "Un palíndromo de $9$ letras tiene la forma $L_1 L_2 L_3 L_4 L_5 L_4 L_3 L_2 L_1$: solo son libres las $5$ primeras posiciones (con repetición permitida), lo que da $26 \\cdot VR(26, 4) = 26^5$.",
+      "explicacionesOpciones": {
+        "$26^9$": "Cuenta todas las palabras de $9$ letras sin exigir simetría palindrómica.",
+        "$26^4 = 456\\,976$": "Olvida elegir la $5.ª$ letra (la posición central del palíndromo de longitud impar $9$).",
+        "$V(26, 5)$": "Prohíbe repetir letras entre las $5$ primeras posiciones, pero un palíndromo sí puede repetir letras (como «AAAAAAAAA»)."
+      }
     },
     {
       "id": "u5-q36",
@@ -513,7 +637,12 @@
         "$C(6, 3) = 20$"
       ],
       "respuestaCorrecta": "$V(6, 3) + V(6, 2) = 120 + 30 = 150$",
-      "explicacion": "Se suman dos casos disjuntos: los tres colores distintos ($V(6, 3) = 120$) y los extremos del mismo color distinto del centro ($V(6, 2) = 30$), dando $150$ banderas (equivalente a $6 \\cdot 5 \\cdot 5 = 150$)."
+      "explicacion": "Se suman dos casos disjuntos: los tres colores distintos ($V(6, 3) = 120$) y los extremos del mismo color distinto del centro ($V(6, 2) = 30$), dando $150$ banderas (equivalente a $6 \\cdot 5 \\cdot 5 = 150$).",
+      "explicacionesOpciones": {
+        "$V(6, 3) = 120$": "Omite las banderas donde la franja superior y la inferior comparten color (como rojo-blanco-rojo).",
+        "$6^3 = 216$": "Incluye banderas no válidas donde la franja central tiene el mismo color que alguna de las otras dos.",
+        "$C(6, 3) = 20$": "Ignora el orden de las franjas y además excluye repetir color en los extremos."
+      }
     },
     {
       "id": "u5-q37",
@@ -539,7 +668,12 @@
         "$\\binom{52}{6} - \\binom{26}{6}$"
       ],
       "respuestaCorrecta": "$\\binom{52}{6} - 2\\binom{39}{6} + \\binom{26}{6}$",
-      "explicacion": "Restamos las manos sin corazones ($\\binom{39}{6}$) y sin diamantes ($\\binom{39}{6}$), y sumamos la intersección restada dos veces (sin corazones ni diamantes, $\\binom{26}{6}$): $\\binom{52}{6} - 2\\binom{39}{6} + \\binom{26}{6} = 14\\,063\\,504$."
+      "explicacion": "Restamos las manos sin corazones ($\\binom{39}{6}$) y sin diamantes ($\\binom{39}{6}$), y sumamos la intersección restada dos veces (sin corazones ni diamantes, $\\binom{26}{6}$): $\\binom{52}{6} - 2\\binom{39}{6} + \\binom{26}{6} = 14\\,063\\,504$.",
+      "explicacionesOpciones": {
+        "$\\binom{52}{6} - 2\\binom{39}{6}$": "Resta dos veces las manos sin corazones ni diamantes ($\\binom{26}{6}$), por lo que falta volver a sumarlas por inclusión-exclusión.",
+        "$\\binom{13}{1}\\binom{13}{1}\\binom{50}{4}$": "Cuenta múltiples veces las manos que tienen más de un corazón o más de un diamante.",
+        "$\\binom{52}{6} - \\binom{26}{6}$": "Eso cuenta las manos con al menos un corazón **o** al menos un diamante (unión), no ambos a la vez (intersección)."
+      }
     }
   ]
 }

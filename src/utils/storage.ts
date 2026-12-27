@@ -4,6 +4,8 @@ import {
   ProgresoPregunta,
   HistorialApartadoExamen,
   SesionExamenEjercicios,
+  HistorialTest,
+  PreguntaPool,
 } from '../types';
 
 export const STORAGE_KEY = 'matematicas_discretas_uax_progreso_v1';
@@ -16,6 +18,8 @@ export function crearProgresoInicial(): ProgresoUsuario {
     ejerciciosExamenHistorial: {},
     historialExamenesEjercicios: [],
     preguntasEstado: {},
+    historialTests: [],
+    preguntasGeneradas: [],
     mejorRachaVF: 0,
     rachaActualVF: 0,
     flashcardsRevisadas: [],
@@ -40,6 +44,10 @@ export function cargarProgreso(): ProgresoUsuario {
         ? parsed.historialExamenesEjercicios
         : [],
       preguntasEstado: parsed.preguntasEstado ?? {},
+      historialTests: Array.isArray(parsed.historialTests) ? parsed.historialTests : [],
+      preguntasGeneradas: Array.isArray(parsed.preguntasGeneradas)
+        ? parsed.preguntasGeneradas
+        : [],
       flashcardsRevisadas: Array.isArray(parsed.flashcardsRevisadas) ? parsed.flashcardsRevisadas : [],
       demostracionesCompletadas: Array.isArray(parsed.demostracionesCompletadas) ? parsed.demostracionesCompletadas : [],
       emparejarCompletados: Array.isArray(parsed.emparejarCompletados) ? parsed.emparejarCompletados : [],
@@ -67,6 +75,7 @@ export function registrarResultadoPregunta(
   preguntaId: string,
   correcta: boolean
 ): ProgresoUsuario {
+  const ahora = new Date().toISOString();
   const actual: ProgresoPregunta = prev.preguntasEstado[preguntaId] ?? {
     aciertosSeguidos: 0,
     totalAciertos: 0,
@@ -84,6 +93,7 @@ export function registrarResultadoPregunta(
     totalFallos: actual.totalFallos + (correcta ? 0 : 1),
     dominada,
     ultimoResultado: correcta ? 'acierto' : 'fallo',
+    ultimaVezRespondida: ahora,
   };
 
   return {
@@ -92,6 +102,82 @@ export function registrarResultadoPregunta(
       ...prev.preguntasEstado,
       [preguntaId]: siguiente,
     },
+    actualizadoEn: ahora,
+  };
+}
+
+export function guardarHistorialTest(
+  prev: ProgresoUsuario,
+  entrada: Omit<HistorialTest, 'id' | 'fecha'>
+): ProgresoUsuario {
+  const ahora = new Date().toISOString();
+  const nueva: HistorialTest = {
+    ...entrada,
+    id: `test-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    fecha: ahora,
+  };
+  return {
+    ...prev,
+    historialTests: [nueva, ...prev.historialTests].slice(0, 100),
+    actualizadoEn: ahora,
+  };
+}
+
+export function agregarPreguntasGeneradas(
+  prev: ProgresoUsuario,
+  nuevas: PreguntaPool[]
+): ProgresoUsuario {
+  if (nuevas.length === 0) return prev;
+  const idsExistentes = new Set(prev.preguntasGeneradas.map((p) => p.id));
+  const filtradas = nuevas.filter((p) => !idsExistentes.has(p.id));
+  return {
+    ...prev,
+    preguntasGeneradas: [...prev.preguntasGeneradas, ...filtradas],
+    actualizadoEn: new Date().toISOString(),
+  };
+}
+
+export function reiniciarEjerciciosProgreso(
+  prev: ProgresoUsuario,
+  apartadoIds?: string[]
+): ProgresoUsuario {
+  const ahora = new Date().toISOString();
+  if (!apartadoIds || apartadoIds.length === 0) {
+    return {
+      ...prev,
+      ejerciciosEstado: {},
+      ejerciciosExamenHistorial: {},
+      historialExamenesEjercicios: [],
+      actualizadoEn: ahora,
+    };
+  }
+  const setIds = new Set(apartadoIds);
+  const nuevoEstado: Record<string, EstadoApartado> = {};
+  for (const [k, v] of Object.entries(prev.ejerciciosEstado)) {
+    if (!setIds.has(k)) nuevoEstado[k] = v;
+  }
+  const nuevoHist: Record<string, HistorialApartadoExamen> = {};
+  for (const [k, v] of Object.entries(prev.ejerciciosExamenHistorial)) {
+    if (!setIds.has(k)) nuevoHist[k] = v;
+  }
+  return {
+    ...prev,
+    ejerciciosEstado: nuevoEstado,
+    ejerciciosExamenHistorial: nuevoHist,
+    actualizadoEn: ahora,
+  };
+}
+
+export function reiniciarTestsProgreso(
+  prev: ProgresoUsuario,
+  incluirGeneradas = false
+): ProgresoUsuario {
+  return {
+    ...prev,
+    preguntasEstado: {},
+    historialTests: [],
+    historialSimulacros: [],
+    preguntasGeneradas: incluirGeneradas ? [] : prev.preguntasGeneradas,
     actualizadoEn: new Date().toISOString(),
   };
 }
@@ -200,6 +286,8 @@ export function validarProgresoImportado(data: unknown): ProgresoUsuario | null 
       obj.preguntasEstado && typeof obj.preguntasEstado === 'object'
         ? obj.preguntasEstado
         : {},
+    historialTests: Array.isArray(obj.historialTests) ? obj.historialTests : [],
+    preguntasGeneradas: Array.isArray(obj.preguntasGeneradas) ? obj.preguntasGeneradas : [],
     flashcardsRevisadas: Array.isArray(obj.flashcardsRevisadas) ? obj.flashcardsRevisadas : [],
     demostracionesCompletadas: Array.isArray(obj.demostracionesCompletadas)
       ? obj.demostracionesCompletadas
