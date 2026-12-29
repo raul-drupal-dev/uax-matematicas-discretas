@@ -12,6 +12,7 @@ import {
   ClipboardCheck,
   Ban,
   RotateCcw,
+  Star,
 } from 'lucide-react';
 import { TEMARIO, EJERCICIOS_POR_UNIDAD } from '../data';
 import { EstadoApartado, ProgresoUsuario } from '../types';
@@ -19,9 +20,10 @@ import { MathText } from './MathText';
 import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
 import { VennThreeSetsDiagram } from './SvgDiagrams';
 import { ExerciseGraphDiagram } from './GraphDiagrams';
+import { ImportanteBadge } from './ImportanteBadge';
 import { EjerciciosExamenView, EjercicioConUnidad } from './EjerciciosExamenView';
 
-type FiltroEjercicio = 'todos' | 'me_cuesta' | 'dominado' | 'errata';
+type FiltroEjercicio = 'todos' | 'importante' | 'me_cuesta' | 'dominado' | 'errata';
 type ModoEjercicios = 'estudio' | 'examen';
 
 interface EjerciciosViewProps {
@@ -90,12 +92,21 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
   const conteos = useMemo(() => {
     const evaluables = ejerciciosPorFiltroUnidad
       .filter((e) => !e.noHacer)
-      .flatMap((e) => e.apartados.filter((a) => !a.noHacer));
+      .flatMap((e) =>
+        e.apartados
+          .filter((a) => !a.noHacer)
+          .map((a) => ({ apartado: a, importante: Boolean(e.importante) }))
+      );
     return {
       todos: evaluables.length,
-      me_cuesta: evaluables.filter((a) => progreso.ejerciciosEstado[a.id] === 'me_cuesta').length,
-      dominado: evaluables.filter((a) => progreso.ejerciciosEstado[a.id] === 'dominado').length,
-      errata: evaluables.filter((a) => Boolean(a.notaErrata)).length,
+      importante: evaluables.filter((x) => x.importante).length,
+      me_cuesta: evaluables.filter(
+        (x) => progreso.ejerciciosEstado[x.apartado.id] === 'me_cuesta'
+      ).length,
+      dominado: evaluables.filter(
+        (x) => progreso.ejerciciosEstado[x.apartado.id] === 'dominado'
+      ).length,
+      errata: evaluables.filter((x) => Boolean(x.apartado.notaErrata)).length,
     };
   }, [ejerciciosPorFiltroUnidad, progreso.ejerciciosEstado]);
 
@@ -108,6 +119,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
         const apartados = ej.apartados.filter((ap) => {
           if (ap.noHacer) return filtro === 'todos';
           const st = progreso.ejerciciosEstado[ap.id] ?? 'pendiente';
+          if (filtro === 'importante') return Boolean(ej.importante);
           if (filtro === 'me_cuesta') return st === 'me_cuesta';
           if (filtro === 'dominado') return st === 'dominado';
           if (filtro === 'errata') return Boolean(ap.notaErrata);
@@ -281,6 +293,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
             <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg w-fit">
               {[
                 { id: 'todos' as const, label: 'Todos', count: conteos.todos },
+                { id: 'importante' as const, label: 'Importantes', count: conteos.importante },
                 { id: 'me_cuesta' as const, label: 'Me cuesta', count: conteos.me_cuesta },
                 { id: 'dominado' as const, label: 'Dominados', count: conteos.dominado },
                 { id: 'errata' as const, label: 'Con errata corregida', count: conteos.errata },
@@ -291,10 +304,23 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                   onClick={() => setFiltro(tab.id)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                     filtro === tab.id
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                      ? tab.id === 'importante'
+                        ? 'bg-amber-500 text-white shadow-xs'
+                        : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                      : tab.id === 'importante'
+                        ? 'text-amber-800 dark:text-amber-300 hover:bg-amber-100/70 dark:hover:bg-amber-950/40'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
+                  {tab.id === 'importante' && (
+                    <Star
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        filtro === 'importante'
+                          ? 'fill-white text-white'
+                          : 'fill-amber-500 text-amber-600 dark:fill-amber-400 dark:text-amber-400'
+                      }`}
+                    />
+                  )}
                   <span>{tab.label}</span>
                   <span className="font-mono text-[11px] opacity-75 tabular-nums">({tab.count})</span>
                 </button>
@@ -421,13 +447,16 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
           {ejerciciosFiltrados.map((ej) => {
             const desgloseAbierto = Boolean(desglosesAbiertos[ej.id]);
             const esEjercicioNoHacer = Boolean(ej.noHacer);
+            const esImportante = Boolean(ej.importante);
             return (
               <section
                 key={ej.id}
                 className={`rounded-xl border overflow-hidden ${
                   esEjercicioNoHacer
                     ? 'border-slate-200/90 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50 opacity-85'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                    : esImportante
+                      ? 'border-amber-400/90 dark:border-amber-600/80 bg-white dark:bg-slate-900 shadow-xs'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
                 }`}
               >
                 {/* Enunciado general del ejercicio */}
@@ -435,7 +464,9 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                   className={`p-5 md:p-6 space-y-4 border-b border-slate-200 dark:border-slate-800 ${
                     esEjercicioNoHacer
                       ? 'bg-slate-100/70 dark:bg-slate-900/70'
-                      : 'bg-slate-50/70 dark:bg-slate-900/90'
+                      : esImportante
+                        ? 'bg-amber-50/50 dark:bg-amber-950/20'
+                        : 'bg-slate-50/70 dark:bg-slate-900/90'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -453,6 +484,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                       >
                         Ejercicio {ej.numero}
                       </span>
+                      {esImportante && !esEjercicioNoHacer && <ImportanteBadge />}
                       {esEjercicioNoHacer && (
                         <>
                           <span aria-hidden="true">·</span>
@@ -486,6 +518,18 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
                   </div>
 
                   {ej.datosEnunciado && <DatosEnunciadoPanel datos={ej.datosEnunciado} />}
+
+                  {ej.importante && ej.notaImportante && !esEjercicioNoHacer && (
+                    <div className="p-3.5 rounded-lg border border-amber-400/80 dark:border-amber-700/80 bg-amber-50/90 dark:bg-amber-950/35 text-xs md:text-sm text-amber-950 dark:text-amber-100 space-y-1">
+                      <div className="font-bold flex items-center gap-1.5 text-amber-900 dark:text-amber-300 uppercase tracking-wide text-[11px]">
+                        <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-600 dark:fill-amber-400 dark:text-amber-400 shrink-0" />
+                        <span>Nota importante del profesor</span>
+                      </div>
+                      <p className="leading-relaxed">
+                        <MathText text={ej.notaImportante} />
+                      </p>
+                    </div>
+                  )}
 
                   {esEjercicioNoHacer && (
                     <div className="p-3.5 rounded-lg border border-slate-300/80 dark:border-slate-700 bg-white/80 dark:bg-slate-950/50 text-xs md:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">

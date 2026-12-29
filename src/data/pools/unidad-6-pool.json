@@ -143,7 +143,9 @@
         "Cualquier camino que visite todos los vértices al menos una vez.": "Un camino así puede no ser cerrado y puede repetir aristas, por lo que no define un ciclo.",
         "Un camino abierto que no repite ningún vértice.": "Eso describe un camino simple abierto, no un ciclo (que debe cerrarse en $v_0 = v_k$).",
         "Cualquier sucesión de aristas paralelas entre dos vértices distintos.": "Un ciclo puede involucrar cualquier número de vértices (y ni siquiera requiere aristas paralelas)."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 2"
     },
     {
       "id": "p-u6-10",
@@ -153,7 +155,9 @@
       "tipo": "verdadero_falso",
       "enunciado": "Si un vértice $B$ tiene un bucle, el recorrido $(B, B)$ es un ciclo simple.",
       "respuestaCorrecta": true,
-      "explicacion": "Verdadero. Comienza y termina en $B$, tiene longitud $1 \\ge 1$ sin repetir aristas (es ciclo), y no repite vértices intermedios (es ciclo simple), aunque no es un camino simple porque repite $B$."
+      "explicacion": "Verdadero. Comienza y termina en $B$, tiene longitud $1 \\ge 1$ sin repetir aristas (es ciclo), y no repite vértices intermedios (es ciclo simple), aunque no es un camino simple porque repite $B$.",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 2"
     },
     {
       "id": "p-u6-11",
@@ -163,7 +167,9 @@
       "tipo": "verdadero_falso",
       "enunciado": "Si un vértice $B$ tiene un bucle, el recorrido $(B, B)$ es un camino simple.",
       "respuestaCorrecta": false,
-      "explicacion": "Falso. Un camino simple no puede repetir ningún vértice, y en $(B, B)$ el vértice $B$ aparece dos veces."
+      "explicacion": "Falso. Un camino simple no puede repetir ningún vértice, y en $(B, B)$ el vértice $B$ aparece dos veces.",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 2"
     },
     {
       "id": "p-u6-12",
@@ -211,7 +217,9 @@
         "$\\sum_{v \\in V} \\delta(v) = m$": "Olvida el factor $2$: cada arista incide en dos extremos y se cuenta una vez en cada vértice extremo.",
         "$\\sum_{v \\in V} \\delta(v) = m^2$": "La relación entre la suma de grados y las aristas es lineal ($2m$), no cuadrática.",
         "$\\sum_{v \\in V} \\delta(v) = |V| - m$": "No tiene relación con el teorema del apretón de manos (incluso podría dar negativo)."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 3"
     },
     {
       "id": "p-u6-15",
@@ -221,7 +229,9 @@
       "tipo": "verdadero_falso",
       "enunciado": "En cualquier grafo, el número de vértices con grado impar es siempre par.",
       "respuestaCorrecta": true,
-      "explicacion": "Verdadero. Es el corolario directo del Teorema del Apretón de Manos: como la suma total de grados es $2m$ (par), no puede haber una cantidad impar de sumandos impares."
+      "explicacion": "Verdadero. Es el corolario directo del Teorema del Apretón de Manos: como la suma total de grados es $2m$ (par), no puede haber una cantidad impar de sumandos impares.",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 3"
     },
     {
       "id": "p-u6-16",
@@ -231,7 +241,9 @@
       "tipo": "verdadero_falso",
       "enunciado": "Existe un grafo con $5$ vértices en el que todos los vértices tienen grado $3$.",
       "respuestaCorrecta": false,
-      "explicacion": "Falso. La suma de grados sería $5 \\times 3 = 15$, que es impar, contradiciendo $\\sum \\delta(v) = 2m$."
+      "explicacion": "Falso. La suma de grados sería $5 \\times 3 = 15$, que es impar, contradiciendo $\\sum \\delta(v) = 2m$.",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 3"
     },
     {
       "id": "p-u6-17",
@@ -255,7 +267,9 @@
       "tipo": "verdadero_falso",
       "enunciado": "Existe un grafo simple de $6$ vértices con secuencia de grados $1, 2, 3, 4, 5, 5$.",
       "respuestaCorrecta": false,
-      "explicacion": "Falso. Aunque la suma es $20$ (par), en un grafo simple de $6$ vértices cada vértice de grado $5$ debe conectarse a todos los demás. Al haber dos vértices de grado $5$, todos los demás vértices tendrían grado al menos $2$, contradiciendo el grado $1$."
+      "explicacion": "Falso. Aunque la suma es $20$ (par), en un grafo simple de $6$ vértices cada vértice de grado $5$ debe conectarse a todos los demás. Al haber dos vértices de grado $5$, todos los demás vértices tendrían grado al menos $2$, contradiciendo el grado $1$.",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 3"
     },
     {
       "id": "p-u6-19",
@@ -276,7 +290,9 @@
         "Sí existe como grafo simple.": "En un grafo simple de $4$ vértices ningún vértice puede conectarse a más de $n - 1 = 3$ vértices distintos, así que el grado $4$ es imposible.",
         "No existe ningún grafo, porque la suma de grados es impar.": "La suma es $1 + 2 + 3 + 4 = 10$, que sí es par, por lo que no contradice el teorema del apretón de manos.",
         "Solo existe si es bipartito.": "Un grafo bipartito simple de $4$ vértices tiene grado máximo $3$ (en $K_{1,3}$), y permitiendo bucles ni siquiera sería bipartito."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 3"
     },
     {
       "id": "p-u6-20",
@@ -318,7 +334,9 @@
         "Exactamente dos vértices tienen grado impar.": "Esa es la condición para un *camino* euleriano abierto (no un ciclo cerrado).",
         "Todos sus vértices tienen grado impar.": "Si todos tienen grado impar (con al menos $2$ vértices), nunca existe ciclo euleriano.",
         "El número total de vértices es par.": "La paridad del número de vértices no garantiza que el *grado* de cada vértice sea par (ej. $K_4$ tiene $4$ vértices pero todos de grado $3$)."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 1"
     },
     {
       "id": "p-u6-22",
@@ -339,7 +357,9 @@
         "Todos los vértices tienen grado par.": "Esa es la condición para un *ciclo* euleriano (cerrado), no para un camino euleriano abierto.",
         "Al menos dos vértices tienen grado impar.": "Si hay $4, 6$ o más vértices de grado impar, no existe ningún camino euleriano.",
         "Ningún vértice tiene grado mayor que $2$.": "Un grafo puede tener vértices de grado $4, 6, \\dots$ y poseer perfectamente un camino euleriano."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 7"
     },
     {
       "id": "p-u6-23",
@@ -349,7 +369,9 @@
       "tipo": "verdadero_falso",
       "enunciado": "Si todos los vértices de un grafo $G$ tienen grado par, entonces $G$ siempre tiene un ciclo euleriano, aunque no sea conexo.",
       "respuestaCorrecta": false,
-      "explicacion": "Falso. El Teorema de Euler exige que el grafo sea **conexo** (por ejemplo, dos triángulos disjuntos tienen todos sus vértices de grado $2$, pero no hay un único ciclo que recorra todas las aristas)."
+      "explicacion": "Falso. El Teorema de Euler exige que el grafo sea **conexo** (por ejemplo, dos triángulos disjuntos tienen todos sus vértices de grado $2$, pero no hay un único ciclo que recorra todas las aristas).",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 1"
     },
     {
       "id": "p-u6-24",
@@ -411,7 +433,9 @@
         "Existe un ciclo euleriano comenzando en cualquier vértice.": "Un ciclo euleriano exige $0$ vértices de grado impar, y aquí hay dos ($D$ y $E$).",
         "No existe ni camino ni ciclo euleriano porque $5$ es mayor que $2$.": "El Teorema de Euler cuenta *cuántos* vértices tienen grado impar ($2$), no el tamaño numérico de su grado.",
         "Existe un camino euleriano entre cualesquiera dos vértices de grado par.": "El camino euleriano debe comenzar y terminar obligatoriamente en los dos vértices de grado impar ($D$ y $E$)."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 7"
     },
     {
       "id": "p-u6-28",
@@ -487,7 +511,9 @@
       "respuestasAceptadas": [
         "5"
       ],
-      "explicacion": "Con la convención de que cada bucle cuenta como $2$ en la diagonal, el grado de $v_3$ es la suma de su fila: $0 + 1 + 2 + 1 + 1 = 5$ (tiene $3$ aristas a otros vértices y $1$ bucle)."
+      "explicacion": "Con la convención de que cada bucle cuenta como $2$ en la diagonal, el grado de $v_3$ es la suma de su fila: $0 + 1 + 2 + 1 + 1 = 5$ (tiene $3$ aristas a otros vértices y $1$ bucle).",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 10"
     },
     {
       "id": "p-u6-32",
@@ -518,7 +544,9 @@
         "Hay $2$ bucles en $v_1$ y $2$ bucles en $v_3$.": "La entrada $a_{12}$ está fuera de la diagonal (conecta $v_1$ con $v_2$, no es un bucle), y $a_{33} = 2$ equivale a $1$ bucle, no $2$.",
         "Hay $1$ arista entre $v_1$ y $v_2$, y $2$ bucles en $v_3$.": "Invierte la convención: fuera de la diagonal no se duplica ($a_{12} = 2$ son $2$ aristas) y en la diagonal sí ($a_{33} = 2$ es $1$ bucle).",
         "Hay $2$ aristas paralelas entre $v_1$ y $v_2$, y $2$ bucles en $v_3$.": "En la diagonal cada bucle aporta $2$, así que $2$ bucles darían $a_{33} = 4$, no $2$."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 10"
     },
     {
       "id": "p-u6-34",

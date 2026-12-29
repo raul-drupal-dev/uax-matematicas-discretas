@@ -525,7 +525,9 @@
         "Reflexiva, antisimétrica y transitiva": "Esas tres propiedades definen un *orden parcial*, no una relación de equivalencia.",
         "Simétrica y transitiva solamente": "Falta la reflexividad; sin ella un elemento podría no estar relacionado consigo mismo.",
         "Reflexiva, simétrica y total": "Falta la transitividad, y la comparabilidad total no es requisito de las relaciones de equivalencia."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 6"
     },
     {
       "id": "u4-q35",
@@ -545,7 +547,9 @@
       "tipo": "verdadero_falso",
       "enunciado": "La relación $R = \\{(1, 1), (2, 2), (3, 3), (4, 4)\\}$ es una relación de equivalencia sobre el conjunto $A = \\{1, 2, 3, 4, 5\\}$.",
       "respuestaCorrecta": false,
-      "explicacion": "Falla la reflexividad sobre $A$ porque $5 \\in A$ y $(5, 5) \\notin R$."
+      "explicacion": "Falla la reflexividad sobre $A$ porque $5 \\in A$ y $(5, 5) \\notin R$.",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 6"
     },
     {
       "id": "u4-q37",
@@ -566,7 +570,9 @@
         "Porque no es simétrica: $x + y$ y $y + x$ son distintos": "Al contrario, $x + y = y + x$, por lo que la relación sí es simétrica.",
         "Porque es antisimétrica": "No es antisimétrica (por ejemplo $(1, 2) \\in R$ y $(2, 1) \\in R$), y además la antisimetría no es condición de equivalencia.",
         "Porque solo tiene una clase de equivalencia": "Ni siquiera define clases de equivalencia al no ser de equivalencia (y tener una sola clase tampoco impediría serlo)."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 6"
     },
     {
       "id": "u4-q38",
@@ -587,7 +593,9 @@
         "$5$ clases: $\\{1\\}, \\{2\\}, \\{3\\}, \\{4\\}, \\{5\\}$": "Ignora que $(1, 3)$ y $(3, 1)$ pertenecen a $R$, por lo que $1$ y $3$ comparten la misma clase $\\{1, 3\\}$.",
         "$2$ clases: $\\{1, 3\\}, \\{2, 4, 5\\}$": "Agrupa $2, 4, 5$ en una sola clase aunque no existe ningún par en $R$ que relacione a $2, 4$ y $5$ entre sí.",
         "$1$ única clase: $\\{1, 2, 3, 4, 5\\}$": "Sólo habría una única clase si todos los elementos estuvieran relacionados con todos ($R = A \\times A$)."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 6"
     },
     {
       "id": "u4-q39",
@@ -608,7 +616,9 @@
         "$\\{1, 2, 3, 4, 5\\}$": "Agruparía pares con impares, pero un número par y uno impar no están relacionados.",
         "$\\{1, 4\\}$, $\\{2, 5\\}$ y $\\{3\\}$": "Esa partición corresponde a congruencia módulo $3$, no a la misma paridad (módulo $2$).",
         "No es relación de equivalencia": "Sí es reflexiva, simétrica y transitiva, por lo que sí es una relación de equivalencia."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 6"
     },
     {
       "id": "u4-q40",

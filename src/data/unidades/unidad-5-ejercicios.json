@@ -11,11 +11,20 @@
         "titulo": "Datos del enunciado",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Letras disponibles", "valor": "A, B, C, D, E, F, G, H ($n = 8$)" },
-          { "clave": "Longitud de la palabra", "valor": "$k = 5$ letras" }
+          {
+            "clave": "Letras disponibles",
+            "valor": "A, B, C, D, E, F, G, H ($n = 8$)"
+          },
+          {
+            "clave": "Longitud de la palabra",
+            "valor": "$k = 5$ letras"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u5-ej1-a",
@@ -28,7 +37,10 @@
             "$VR(8, 5) = 8^5 = 8 \\times 8 \\times 8 \\times 8 \\times 8 = 32\\,768$."
           ],
           "resultadoFinal": "$32\\,768$ palabras.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 32768,
@@ -53,7 +65,10 @@
             "$V(8, 5) = \\dfrac{8!}{(8 - 5)!} = \\dfrac{8!}{3!} = 8 \\times 7 \\times 6 \\times 5 \\times 4 = 6\\,720$."
           ],
           "resultadoFinal": "$6\\,720$ palabras.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 6720,
@@ -78,11 +93,20 @@
         "titulo": "Estructura de la matrícula",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Bloque numérico", "valor": "$4$ dígitos de $0$–$9$ ($n_1 = 10,\\; k_1 = 4$)" },
-          { "clave": "Bloque alfabético", "valor": "$3$ letras de B–Z sin vocales, Ñ ni Q ($n_2 = 20,\\; k_2 = 3$)" }
+          {
+            "clave": "Bloque numérico",
+            "valor": "$4$ dígitos de $0$–$9$ ($n_1 = 10,\\; k_1 = 4$)"
+          },
+          {
+            "clave": "Bloque alfabético",
+            "valor": "$3$ letras de B–Z sin vocales, Ñ ni Q ($n_2 = 20,\\; k_2 = 3$)"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u5-ej2-u",
@@ -96,7 +120,10 @@
             "Como el bloque numérico y el alfabético se eligen de forma independiente, multiplicamos ambos conteos: $\\text{Total} = 10^4 \\times 20^3 = 10\\,000 \\times 8\\,000 = 80\\,000\\,000$."
           ],
           "resultadoFinal": "$80\\,000\\,000$ placas de matrícula.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 80000000,
@@ -121,12 +148,24 @@
         "titulo": "Condiciones del diseño",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Colores disponibles", "valor": "Rojo, verde, azul, amarillo, negro, blanco ($n = 6$)" },
-          { "clave": "Franjas", "valor": "$3$ franjas horizontales (superior, media, inferior)" },
-          { "clave": "Restricción", "valor": "Franja media distinta de la superior y de la inferior" }
+          {
+            "clave": "Colores disponibles",
+            "valor": "Rojo, verde, azul, amarillo, negro, blanco ($n = 6$)"
+          },
+          {
+            "clave": "Franjas",
+            "valor": "$3$ franjas horizontales (superior, media, inferior)"
+          },
+          {
+            "clave": "Restricción",
+            "valor": "Franja media distinta de la superior y de la inferior"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u5-ej3-u",
@@ -140,7 +179,10 @@
             "Sumamos ambos casos: $\\text{Total} = V(6, 3) + V(6, 2) = 120 + 30 = 150$ posibilidades."
           ],
           "resultadoFinal": "$150$ banderas posibles.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 150,
@@ -166,12 +208,24 @@
         "titulo": "Datos del problema",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Alfabeto", "valor": "Letras A–Z ($n = 26$)" },
-          { "clave": "Estructura simétrica", "valor": "$L_1\\,L_2\\,L_3\\,L_4\\,L_5\\,L_4\\,L_3\\,L_2\\,L_1$" },
-          { "clave": "Posiciones libres", "valor": "$4$ primeras letras + $1$ letra central ($5$ en total)" }
+          {
+            "clave": "Alfabeto",
+            "valor": "Letras A–Z ($n = 26$)"
+          },
+          {
+            "clave": "Estructura simétrica",
+            "valor": "$L_1\\,L_2\\,L_3\\,L_4\\,L_5\\,L_4\\,L_3\\,L_2\\,L_1$"
+          },
+          {
+            "clave": "Posiciones libres",
+            "valor": "$4$ primeras letras + $1$ letra central ($5$ en total)"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u5-ej4-u",
@@ -185,7 +239,10 @@
             "Multiplicando: $\\text{Total} = 26 \\cdot VR(26, 4) = 26 \\cdot 26^4 = 26^5 = 11\\,881\\,376$."
           ],
           "resultadoFinal": "$26^5 = 11\\,881\\,376$ palíndromos.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 11881376,
@@ -210,11 +267,20 @@
         "titulo": "Datos del conjunto",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Tamaño del conjunto", "valor": "$n = 10$ elementos" },
-          { "clave": "Subconjuntos a comparar", "valor": "$k_1 = 4$ frente a $k_2 = 6$" }
+          {
+            "clave": "Tamaño del conjunto",
+            "valor": "$n = 10$ elementos"
+          },
+          {
+            "clave": "Subconjuntos a comparar",
+            "valor": "$k_1 = 4$ frente a $k_2 = 6$"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u5-ej5-u",
@@ -228,17 +294,20 @@
             "**Conclusión:** Hay **exactamente la misma cantidad** ($210$ en ambos casos), debido a la propiedad de simetría $\\binom{n}{k} = \\binom{n}{n - k}$: elegir $4$ elementos para incluir en un subconjunto equivale a elegir los $6$ que quedan fuera."
           ],
           "resultadoFinal": "Hay exactamente la misma cantidad: $\\binom{10}{4} = \\binom{10}{6} = 210$ subconjuntos.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numeros_multiples",
             "camposNumericos": [
               {
-                "etiqueta": "Subconjuntos de $4$ elementos — $\\binom{10}{4}$",
+                "etiqueta": "Subconjuntos de $4$ elementos",
                 "valorCorrecto": 210,
                 "placeholder": "Ej: 210"
               },
               {
-                "etiqueta": "Subconjuntos de $6$ elementos — $\\binom{10}{6}$",
+                "etiqueta": "Subconjuntos de $6$ elementos",
                 "valorCorrecto": 210,
                 "placeholder": "Ej: 210"
               }
@@ -262,12 +331,24 @@
         "titulo": "Datos de la baraja",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Total de cartas", "valor": "$52$ cartas ($4$ palos $\\times 13$ rangos)" },
-          { "clave": "Palos", "valor": "Tréboles ($\\clubsuit$), diamantes ($\\diamondsuit$), corazones ($\\heartsuit$), picas ($\\spadesuit$)" },
-          { "clave": "Mano extraída", "valor": "$k = 6$ cartas extraídas de la baraja" }
+          {
+            "clave": "Total de cartas",
+            "valor": "$52$ cartas ($4$ palos $\\times 13$ rangos)"
+          },
+          {
+            "clave": "Palos",
+            "valor": "Tréboles ($\\clubsuit$), diamantes ($\\diamondsuit$), corazones ($\\heartsuit$), picas ($\\spadesuit$)"
+          },
+          {
+            "clave": "Mano extraída",
+            "valor": "$k = 6$ cartas extraídas de la baraja"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u5-ej6-a",
@@ -280,7 +361,10 @@
             "Elegimos $6$ cartas de entre esas $39$: $\\binom{39}{6} = \\dfrac{39!}{6!\\cdot 33!} = \\dfrac{39 \\times 38 \\times 37 \\times 36 \\times 35 \\times 34}{720} = 3\\,262\\,623$."
           ],
           "resultadoFinal": "$3\\,262\\,623$ posibilidades.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 3262623,
@@ -309,7 +393,10 @@
             "$\\binom{52}{6} - 2\\binom{39}{6} + \\binom{26}{6} = 20\\,358\\,520 - 2(3\\,262\\,623) + 230\\,230 = 14\\,063\\,504$."
           ],
           "resultadoFinal": "$14\\,063\\,504$ posibilidades.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 14063504,
@@ -337,7 +424,10 @@
             "Sumamos ambos casos disjuntos: $\\text{Total} = N_1 + N_2 = 2\\,513\\,368 + 6\\,169\\,176 = 8\\,682\\,544$."
           ],
           "resultadoFinal": "$8\\,682\\,544$ posibilidades.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 8682544,
@@ -361,7 +451,10 @@
             "$\\binom{13}{1} \\times \\binom{13}{2} \\times \\binom{13}{3} \\times \\binom{13}{0} = 13 \\times 78 \\times 286 \\times 1 = 290\\,004$."
           ],
           "resultadoFinal": "$290\\,004$ posibilidades.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 290004,
@@ -375,7 +468,9 @@
             }
           }
         }
-      ]
+      ],
+      "importante": true,
+      "notaImportante": "Una mano de cartas es un subconjunto de cartas donde no importa el orden en que fueron repartidas y no hay cartas repetidas. Usaremos **combinaciones sin repetición**."
     },
     {
       "id": "u5-ej7",
@@ -386,11 +481,20 @@
         "titulo": "Parámetros de distribución",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Cajas (distinguibles)", "valor": "$n = 5$ cajas diferentes" },
-          { "clave": "Bolas a colocar", "valor": "$k = 3$ bolas" }
+          {
+            "clave": "Cajas (distinguibles)",
+            "valor": "$n = 5$ cajas diferentes"
+          },
+          {
+            "clave": "Bolas a colocar",
+            "valor": "$k = 3$ bolas"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u5-ej7-a",
@@ -404,7 +508,10 @@
             "$V(5, 3) = \\dfrac{5!}{(5 - 3)!} = 5 \\times 4 \\times 3 = 60$."
           ],
           "resultadoFinal": "$60$ posibilidades.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 60,
@@ -430,7 +537,10 @@
             "$C(5, 3) = \\binom{5}{3} = \\dfrac{5!}{3!\\cdot 2!} = \\dfrac{5 \\times 4}{2 \\times 1} = 10$."
           ],
           "resultadoFinal": "$10$ posibilidades.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 10,
@@ -456,7 +566,10 @@
             "$VR(5, 3) = 5^3 = 5 \\times 5 \\times 5 = 125$."
           ],
           "resultadoFinal": "$125$ posibilidades.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 125,
@@ -482,7 +595,10 @@
             "$CR(5, 3) = \\binom{5 + 3 - 1}{3} = \\binom{7}{3} = \\dfrac{7!}{3!\\cdot 4!} = \\dfrac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$."
           ],
           "resultadoFinal": "$35$ posibilidades.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 35,

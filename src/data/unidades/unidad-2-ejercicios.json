@@ -2297,7 +2297,9 @@
             "valor": "Producto cartesiano de todas las personas vivas consigo mismo ($x$ e $y$ son personas vivas)"
           }
         ]
-      }
+      },
+      "importante": true,
+      "notaImportante": "Para negar expresiones con cuantificadores anidados aplicamos sucesivamente las reglas de De Morgan generalizadas: $\\neg(\\forall x\\, Q(x)) \\equiv \\exists x\\, \\neg Q(x)$ y $\\neg(\\exists x\\, Q(x)) \\equiv \\forall x\\, \\neg Q(x)$."
     },
     {
       "id": "u2-ej13",

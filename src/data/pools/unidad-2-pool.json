@@ -653,7 +653,9 @@
         "$\\forall x \\neg P(x)$": "Afirma que *ningún* $x$ cumple $P(x)$ (demasiado fuerte); para refutar $\\forall x P(x)$ basta que falle en uno.",
         "$\\neg(\\exists x P(x))$": "Equivale a $\\forall x \\neg P(x)$, que niega que exista alguno en vez de negar que lo cumplan todos.",
         "$\\exists x P(x)$": "No niega el predicado $P(x)$; sólo dice que existe alguien que sí lo cumple."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 12"
     },
     {
       "id": "p-u2-44",
@@ -674,7 +676,9 @@
         "$\\exists x \\neg P(x)$": "Esa es la negación de $\\forall x P(x)$, no de $\\exists x P(x)$.",
         "$\\forall x P(x)$": "Afirma que *todos* cumplen $P(x)$, justo lo opuesto de que no exista ninguno.",
         "$\\neg(\\forall x \\neg P(x))$": "Por doble negación equivale a $\\exists x P(x)$ (sin negar)."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 12"
     },
     {
       "id": "p-u2-45",
@@ -695,7 +699,9 @@
         "$\\forall x \\forall y\\; \\neg F(x, y)$": "No invierte el segundo cuantificador: afirmaría que nadie es amigo de nadie.",
         "$\\exists x \\exists y\\; \\neg F(x, y)$": "No invierte el primer cuantificador: sólo diría que hay un par de personas que no son amigas.",
         "$\\exists y \\forall x\\; \\neg F(x, y)$": "Cambia el orden de los cuantificadores y niega $F$; dice que existe alguien sin ningún amigo, distinto de la negación pedida."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 12"
     },
     {
       "id": "p-u2-46",

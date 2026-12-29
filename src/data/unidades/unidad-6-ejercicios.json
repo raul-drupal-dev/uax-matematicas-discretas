@@ -7,7 +7,10 @@
       "numero": 1,
       "titulo": "Existencia de ciclo de Euler desde A hasta A",
       "enunciadoGeneral": "Determina si cada uno de los siguientes grafos tiene un camino desde $A$ hasta $A$ que pase por cada arista exactamente una vez.",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej1-a",
@@ -27,7 +30,10 @@
             "etiquetaTrue": "Sí tiene ciclo de Euler",
             "etiquetaFalse": "No tiene ciclo de Euler"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej1-b",
@@ -46,7 +52,10 @@
             "etiquetaTrue": "Sí tiene ciclo de Euler",
             "etiquetaFalse": "No tiene ciclo de Euler"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej1-c",
@@ -66,9 +75,14 @@
             "etiquetaTrue": "Sí tiene ciclo de Euler",
             "etiquetaFalse": "No tiene ciclo de Euler"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
-      ]
+      ],
+      "importante": true,
+      "notaImportante": "Un camino de $A$ a $A$ es un ciclo. Por el **Teorema de Euler**, un grafo conexo posee un ciclo de Euler si y solo si todos sus vértices tienen grado par."
     },
     {
       "id": "u6-ej2",
@@ -76,7 +90,10 @@
       "titulo": "Clasificación de caminos y ciclos en un grafo con bucle",
       "enunciadoGeneral": "Indica si los siguientes caminos en el grafo son un **camino simple**, un **ciclo** y/o un **ciclo simple**.",
       "diagramaGrafoId": "u6-ej2",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej2-a",
@@ -92,12 +109,24 @@
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Camino simple", "valorCorrecto": false },
-              { "etiqueta": "Ciclo", "valorCorrecto": true },
-              { "etiqueta": "Ciclo simple", "valorCorrecto": true }
+              {
+                "etiqueta": "Camino simple",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Ciclo",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Ciclo simple",
+                "valorCorrecto": true
+              }
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej2-b",
@@ -113,12 +142,24 @@
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Camino simple", "valorCorrecto": true },
-              { "etiqueta": "Ciclo", "valorCorrecto": false },
-              { "etiqueta": "Ciclo simple", "valorCorrecto": false }
+              {
+                "etiqueta": "Camino simple",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Ciclo",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Ciclo simple",
+                "valorCorrecto": false
+              }
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej2-c",
@@ -135,12 +176,24 @@
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Camino simple", "valorCorrecto": false },
-              { "etiqueta": "Ciclo", "valorCorrecto": true },
-              { "etiqueta": "Ciclo simple", "valorCorrecto": false }
+              {
+                "etiqueta": "Camino simple",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Ciclo",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Ciclo simple",
+                "valorCorrecto": false
+              }
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej2-d",
@@ -156,21 +209,38 @@
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Camino simple", "valorCorrecto": true },
-              { "etiqueta": "Ciclo", "valorCorrecto": false },
-              { "etiqueta": "Ciclo simple", "valorCorrecto": false }
+              {
+                "etiqueta": "Camino simple",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Ciclo",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Ciclo simple",
+                "valorCorrecto": false
+              }
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
-      ]
+      ],
+      "importante": true,
+      "notaImportante": "**Camino simple:** sucesión de vértices adyacentes $(v_0, v_1, \\dots, v_k)$ en la que *no se repite ningún vértice*. **Ciclo:** camino cerrado $(v_0 = v_k)$ de longitud $k \\ge 1$ en el que *no se repite ninguna arista*. **Ciclo simple:** ciclo $(v_0, v_1, \\dots, v_k)$ en el que *no se repite ningún vértice*, salvo el inicial y el final $(v_0 = v_k)$."
     },
     {
       "id": "u6-ej3",
       "numero": 3,
       "titulo": "Existencia y construcción de grafos a partir de grados",
       "enunciadoGeneral": "Para cada una de las siguientes partes, dibuja un grafo que cumpla las propiedades requeridas o explica por qué no existe tal grafo.",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej3-a",
@@ -188,7 +258,10 @@
             "etiquetaTrue": "Sí existe",
             "etiquetaFalse": "No existe"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej3-b",
@@ -217,7 +290,10 @@
               "Obtenemos $2|E| = 15$, lo cual es imposible porque $|E|$ debe ser un entero. Por tanto, no existe tal grafo."
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej3-c",
@@ -236,7 +312,10 @@
             "etiquetaTrue": "Sí existe",
             "etiquetaFalse": "No existe"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej3-d",
@@ -266,7 +345,10 @@
               "Esto contradice que exista un vértice de grado $1$. Por tanto, no existe ningún grafo simple con esa secuencia de grados."
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej3-e",
@@ -285,9 +367,14 @@
             "etiquetaTrue": "Sí existe",
             "etiquetaFalse": "No existe"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
-      ]
+      ],
+      "importante": true,
+      "notaImportante": "**Teorema del Apretón de Manos:** en todo grafo $G = (V, E)$, $\\sum_{v \\in V} \\delta(v) = 2|E|$; en consecuencia, el número de vértices de grado impar es siempre par. **Cota de grado en grafos simples:** en un grafo simple (sin bucles ni aristas paralelas) de $n$ vértices, todo vértice verifica $0 \\le \\delta(v) \\le n - 1$."
     },
     {
       "id": "u6-ej4",
@@ -295,7 +382,10 @@
       "titulo": "Cálculo del grado de cada vértice",
       "enunciadoGeneral": "Encuentra el grado de cada vértice para el siguiente grafo.",
       "diagramaGrafoId": "u6-ej4",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej4-u",
@@ -312,14 +402,32 @@
           "evaluacion": {
             "tipo": "numeros_multiples",
             "camposNumericos": [
-              { "etiqueta": "δ(v₁)", "valorCorrecto": 4 },
-              { "etiqueta": "δ(v₂)", "valorCorrecto": 4 },
-              { "etiqueta": "δ(v₃)", "valorCorrecto": 4 },
-              { "etiqueta": "δ(v₄)", "valorCorrecto": 4 },
-              { "etiqueta": "δ(v₅)", "valorCorrecto": 4 }
+              {
+                "etiqueta": "δ(v₁)",
+                "valorCorrecto": 4
+              },
+              {
+                "etiqueta": "δ(v₂)",
+                "valorCorrecto": 4
+              },
+              {
+                "etiqueta": "δ(v₃)",
+                "valorCorrecto": 4
+              },
+              {
+                "etiqueta": "δ(v₄)",
+                "valorCorrecto": 4
+              },
+              {
+                "etiqueta": "δ(v₅)",
+                "valorCorrecto": 4
+              }
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
       ]
     },
@@ -329,7 +437,10 @@
       "titulo": "Existencia y exhibición de ciclo de Euler",
       "enunciadoGeneral": "Decide si este grafo tiene un ciclo de Euler. Si el grafo tiene un ciclo de Euler, exhibe uno.",
       "diagramaGrafoId": "u6-ej4",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej5-u",
@@ -348,7 +459,10 @@
             "etiquetaTrue": "Sí tiene ciclo de Euler",
             "etiquetaFalse": "No tiene ciclo de Euler"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
       ]
     },
@@ -357,7 +471,10 @@
       "numero": 6,
       "titulo": "Ciclo de Euler en grafos bipartitos completos $K_{m,n}$",
       "enunciadoGeneral": "¿Cuándo el grafo bipartito completo $K_{m,n}$ contiene un ciclo de Euler?",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej6-u",
@@ -384,7 +501,10 @@
               "Por tanto, $K_{m,n}$ tiene un ciclo de Euler si y solo si $m$ y $n$ son ambos enteros pares positivos."
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
       ]
     },
@@ -394,7 +514,10 @@
       "titulo": "Demostración de camino euleriano entre $D$ y $E$",
       "enunciadoGeneral": "Para el siguiente grafo, demuestra que existe un camino sin aristas repetidas desde $D$ hasta $E$ que contenga todas las aristas.",
       "diagramaGrafoId": "u6-ej7",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej7-u",
@@ -421,9 +544,14 @@
               "Concluimos que existe un camino sin aristas repetidas desde $D$ hasta $E$ que contiene todas las aristas."
             ]
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
-      ]
+      ],
+      "importante": true,
+      "notaImportante": "Por el **Teorema de Euler para caminos abiertos**, un grafo conexo admite un recorrido sin aristas repetidas que atraviese todas las aristas desde un vértice $u$ hasta un vértice distinto $v$ ($u \\neq v$) si y solo si $u$ y $v$ son los únicos dos vértices de grado impar del grafo."
     },
     {
       "id": "u6-ej8",
@@ -431,7 +559,10 @@
       "titulo": "Ciclo hamiltoniano",
       "enunciadoGeneral": "Determina si cada grafo contiene un ciclo hamiltoniano. Si hay un ciclo hamiltoniano, exhíbelo.",
       "noHacer": true,
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej8-u",
@@ -441,7 +572,10 @@
           "solucionPasos": [],
           "resultadoFinal": "",
           "noHacer": true,
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
       ]
     },
@@ -450,7 +584,10 @@
       "numero": 9,
       "titulo": "Matrices de adyacencia de grafos",
       "enunciadoGeneral": "Escribe las matrices de adyacencia para cada uno de los siguientes grafos (adoptando la convención oficial del curso: cada bucle en $v_i$ aporta $2$ a la entrada diagonal $a_{ii}$, para que la suma de cada fila sea igual a $\\delta(v_i)$).",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej9-a",
@@ -467,7 +604,10 @@
           "evaluacion": {
             "tipo": "autoevaluacion"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         },
         {
           "id": "u6-ej9-b",
@@ -485,7 +625,10 @@
           "evaluacion": {
             "tipo": "autoevaluacion"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
       ]
     },
@@ -494,7 +637,10 @@
       "numero": 10,
       "titulo": "Reconstrucción de un grafo desde su matriz de adyacencia",
       "enunciadoGeneral": "Dibuja el grafo representado por la siguiente matriz de adyacencia: $$A = \\begin{pmatrix} 2 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 1 & 0 & 1 \\\\ 0 & 1 & 2 & 1 & 1 \\\\ 1 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 0 & 0 \\end{pmatrix}$$",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej10-u",
@@ -512,9 +658,14 @@
           "evaluacion": {
             "tipo": "autoevaluacion"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
-      ]
+      ],
+      "importante": true,
+      "notaImportante": "Es parecido al ejercicio anterior pero a la inversa: reconstruir el grafo a partir de su matriz de adyacencia (corresponde al Ejercicio 13 en el PDF de soluciones)."
     },
     {
       "id": "u6-ej11",
@@ -522,7 +673,10 @@
       "titulo": "Isomorfismo de grafos (fuera del examen)",
       "enunciadoGeneral": "Determina si los grafos $G_1$ y $G_2$ son isomorfos. Demuestra tu respuesta. *(Contenido de isomorfismos excluido del examen.)*",
       "noHacer": true,
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej11-u",
@@ -532,7 +686,10 @@
           "solucionPasos": [],
           "resultadoFinal": "",
           "noHacer": true,
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
       ]
     },
@@ -541,7 +698,10 @@
       "numero": 12,
       "titulo": "Apretón de manos y Fórmula de Euler en un grafo plano",
       "enunciadoGeneral": "Un grafo conexo y plano tiene nueve vértices con grados $2, 2, 2, 3, 3, 3, 4, 4$ y $5$. ¿Cuántas aristas hay?",
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u6-ej12-u",
@@ -559,7 +719,10 @@
             "respuestaNumero": 14,
             "unidadTexto": "aristas"
           },
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          }
         }
       ]
     }

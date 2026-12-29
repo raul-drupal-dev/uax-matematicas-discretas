@@ -12,6 +12,7 @@ import {
   Sparkles,
   Trash2,
   Send,
+  Star,
 } from 'lucide-react';
 import {
   TEMARIO,
@@ -39,6 +40,7 @@ import { GenerarPreguntasModal } from './GenerarPreguntasModal';
 import { MathText } from './MathText';
 import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
 import { ExerciseGraphDiagram } from './GraphDiagrams';
+import { ImportanteBadge } from './ImportanteBadge';
 
 type ModoTests = 'personalizado' | 'simulacro' | 'historico';
 type FlujoCorreccionTest = 'instante' | 'al_final';
@@ -448,7 +450,9 @@ export const TestsView: React.FC<TestsViewProps> = ({
             ? esCorrecta
               ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/25 dark:bg-emerald-950/15'
               : 'border-rose-300 dark:border-rose-800 bg-rose-50/25 dark:bg-rose-950/15'
-            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+            : p.importante
+              ? 'border-amber-400/90 dark:border-amber-600/80 bg-white dark:bg-slate-900'
+              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -456,6 +460,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
             <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               Pregunta {idx + 1}
             </span>
+            {p.importante && <ImportanteBadge referencia={p.ejercicioImportanteRef} />}
             {unidadInfo && (
               <>
                 <span aria-hidden="true">·</span>
@@ -1293,12 +1298,19 @@ export const TestsView: React.FC<TestsViewProps> = ({
                     return (
                       <div
                         key={ej.id}
-                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 md:p-6 space-y-4"
+                        className={`rounded-xl border bg-white dark:bg-slate-900 p-5 md:p-6 space-y-4 ${
+                          ej.importante
+                            ? 'border-amber-400/90 dark:border-amber-600/80'
+                            : 'border-slate-200 dark:border-slate-800'
+                        }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                          <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">
-                            Ejercicio práctico {idx + 1} (Unidad {ej.unidadNumero} · Ej. {ej.numero})
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">
+                              Ejercicio práctico {idx + 1} (Unidad {ej.unidadNumero} · Ej. {ej.numero})
+                            </span>
+                            {ej.importante && <ImportanteBadge />}
+                          </div>
                           <span className="tabular-nums">
                             {ej.apartados.length}{' '}
                             {ej.apartados.length === 1 ? 'apartado' : 'apartados'}
@@ -1416,6 +1428,17 @@ export const TestsView: React.FC<TestsViewProps> = ({
 
                         {abierta && (
                           <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3 text-sm">
+                            {ej.importante && ej.notaImportante && (
+                              <div className="p-3 rounded-lg bg-amber-50/90 dark:bg-amber-950/35 border border-amber-400/80 dark:border-amber-700/80 text-xs text-amber-950 dark:text-amber-100 space-y-1">
+                                <div className="font-bold flex items-center gap-1.5 text-amber-900 dark:text-amber-300 uppercase tracking-wide text-[11px]">
+                                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-600 dark:fill-amber-400 dark:text-amber-400 shrink-0" />
+                                  <span>Nota importante del profesor</span>
+                                </div>
+                                <p className="leading-relaxed">
+                                  <MathText text={ej.notaImportante} />
+                                </p>
+                              </div>
+                            )}
                             {ej.apartados.map((ap) => (
                               <div
                                 key={ap.id}

@@ -19,6 +19,7 @@ import {
 } from '../data';
 import { ApartadoEjercicio, ProgresoUsuario } from '../types';
 import { MathText, MathFormula } from './MathText';
+import { ImportanteBadge } from './ImportanteBadge';
 
 type SubJuego = 'flashcards' | 'racha_vf' | 'emparejar' | 'demostraciones';
 
@@ -807,6 +808,7 @@ const TABLEROS_EMPAREJAR: Array<{
 interface DemoConMeta {
   unidadNumero: number;
   ejercicioNumero: number;
+  importante: boolean;
   apartado: ApartadoEjercicio;
 }
 
@@ -902,6 +904,7 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
               .map((apartado) => ({
                 unidadNumero: u.numero,
                 ejercicioNumero: ej.numero,
+                importante: Boolean(ej.importante),
                 apartado,
               }))
           );
@@ -1227,8 +1230,17 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 md:p-8 space-y-6">
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div
+            className={`rounded-xl border bg-white dark:bg-slate-900 p-6 md:p-8 space-y-6 ${
+              preguntaVFActual.importante
+                ? 'border-amber-400/90 dark:border-amber-600/80'
+                : 'border-slate-200 dark:border-slate-800'
+            }`}
+          >
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              {preguntaVFActual.importante && (
+                <ImportanteBadge referencia={preguntaVFActual.ejercicioImportanteRef} />
+              )}
               <span>{preguntaVFActual.subtema}</span>
               <span aria-hidden="true">·</span>
               <span className="capitalize">Nivel {preguntaVFActual.dificultad}</span>
@@ -1454,20 +1466,30 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
                     U{d.unidadNumero} · Ej. {d.ejercicioNumero}
                     {d.apartado.letra}
                   </span>
+                  {d.importante && <ImportanteBadge size="xs" />}
                   {completada && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
                 </button>
               );
             })}
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 md:p-6 space-y-5">
+          <div
+            className={`rounded-xl border bg-white dark:bg-slate-900 p-5 md:p-6 space-y-5 ${
+              demoActual.importante
+                ? 'border-amber-400/90 dark:border-amber-600/80'
+                : 'border-slate-200 dark:border-slate-800'
+            }`}
+          >
             <div className="space-y-1">
-              <div className="text-xs text-slate-500 dark:text-slate-400">
-                {demoActual.apartado.pasosDemostracion.tipo === 'demostracion'
-                  ? 'Demostración formal'
-                  : 'Refutación por contraejemplo'}{' '}
-                · Unidad {demoActual.unidadNumero} · Ejercicio {demoActual.ejercicioNumero}
-                {demoActual.apartado.letra}
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span>
+                  {demoActual.apartado.pasosDemostracion.tipo === 'demostracion'
+                    ? 'Demostración formal'
+                    : 'Refutación por contraejemplo'}{' '}
+                  · Unidad {demoActual.unidadNumero} · Ejercicio {demoActual.ejercicioNumero}
+                  {demoActual.apartado.letra}
+                </span>
+                {demoActual.importante && <ImportanteBadge />}
               </div>
               <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
                 <MathText text={demoActual.apartado.pasosDemostracion.titulo} />

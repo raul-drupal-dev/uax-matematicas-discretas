@@ -19,6 +19,7 @@ import {
   BookOpen,
   GitBranch,
   Calculator,
+  Star,
 } from 'lucide-react';
 import { ApartadoEjercicio, EjercicioClase, ProgresoUsuario } from '../types';
 import { MathText, MathFormula } from './MathText';
@@ -26,6 +27,7 @@ import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
 import { VennThreeSetsDiagram, VennExamDiagram } from './SvgDiagrams';
 import { ExerciseGraphDiagram } from './GraphDiagrams';
 import { InlineCalculator } from './InlineCalculator';
+import { ImportanteBadge } from './ImportanteBadge';
 import {
   CombinatoricsFormulasPanel,
   CombinatoricsTreeModal,
@@ -67,7 +69,7 @@ interface EjerciciosExamenViewProps {
   onGuardarSesion: (aciertos: number, fallos: number, total: number, unidadLabel: string) => void;
 }
 
-type AlcanceExamen = 'todos' | 'pendientes_fallados' | 'seleccion';
+type AlcanceExamen = 'todos' | 'importantes' | 'pendientes_fallados' | 'seleccion';
 type FlujoCorreccion = 'instante' | 'al_final';
 type FaseExamen = 'config' | 'en_curso' | 'resumen';
 
@@ -130,7 +132,14 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
       );
   }, [ejerciciosDisponibles]);
 
+  const itemsImportantesDisponibles = useMemo<ItemExamen[]>(() => {
+    return todosLosItemsDisponibles.filter(({ ejercicio }) => Boolean(ejercicio.importante));
+  }, [todosLosItemsDisponibles]);
+
   const itemsCandidatos = useMemo<ItemExamen[]>(() => {
+    if (alcance === 'importantes') {
+      return itemsImportantesDisponibles;
+    }
     if (alcance === 'pendientes_fallados') {
       return todosLosItemsDisponibles.filter(({ apartado }) => {
         const estado = progreso.ejerciciosEstado[apartado.id] ?? 'pendiente';
@@ -146,6 +155,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
   }, [
     alcance,
     todosLosItemsDisponibles,
+    itemsImportantesDisponibles,
     ejerciciosElegidosValidos,
     progreso.ejerciciosEstado,
     progreso.ejerciciosExamenHistorial,
@@ -514,6 +524,10 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                   label: `Todos los apartados (${todosLosItemsDisponibles.length})`,
                 },
                 {
+                  id: 'importantes' as const,
+                  label: `Solo importantes (${itemsImportantesDisponibles.length})`,
+                },
+                {
                   id: 'pendientes_fallados' as const,
                   label: `Pendientes o fallados (${
                     todosLosItemsDisponibles.filter(({ apartado }) => {
@@ -532,13 +546,26 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                   key={op.id}
                   type="button"
                   onClick={() => setAlcance(op.id)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                     alcance === op.id
-                      ? 'border-slate-900 bg-slate-900 text-white dark:border-sky-600 dark:bg-sky-600'
-                      : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? op.id === 'importantes'
+                        ? 'border-amber-600 bg-amber-500 text-white dark:border-amber-500 dark:bg-amber-600'
+                        : 'border-slate-900 bg-slate-900 text-white dark:border-sky-600 dark:bg-sky-600'
+                      : op.id === 'importantes'
+                        ? 'border-amber-400/90 dark:border-amber-700 bg-amber-50/70 dark:bg-amber-950/25 text-amber-900 dark:text-amber-200 hover:bg-amber-100/70 dark:hover:bg-amber-950/40'
+                        : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                   }`}
                 >
-                  {op.label}
+                  {op.id === 'importantes' && (
+                    <Star
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        alcance === 'importantes'
+                          ? 'fill-white text-white'
+                          : 'fill-amber-500 text-amber-600 dark:fill-amber-400 dark:text-amber-400'
+                      }`}
+                    />
+                  )}
+                  <span>{op.label}</span>
                 </button>
               ))}
             </div>
@@ -576,8 +603,11 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                         }`}
                       >
                         <div className="text-xs space-y-0.5">
-                          <div className="font-mono font-semibold text-sky-700 dark:text-sky-400">
-                            U{ej.unidadNumero} · Ej. {ej.numero}
+                          <div className="flex flex-wrap items-center gap-1.5 font-mono font-semibold text-sky-700 dark:text-sky-400">
+                            <span>
+                              U{ej.unidadNumero} · Ej. {ej.numero}
+                            </span>
+                            {ej.importante && <ImportanteBadge size="xs" />}
                           </div>
                           <div className="line-clamp-1 font-medium">
                             <MathText text={ej.titulo} disableGlossaryRefs />
@@ -669,7 +699,9 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
           <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {itemsCandidatos.length === 0
-                ? 'No hay apartados disponibles con el filtro actual (¡todos dominados!).'
+                ? alcance === 'importantes'
+                  ? `No hay ejercicios marcados como importantes en ${unidadLabel}. Selecciona «Todas las unidades» o una unidad con ejercicios importantes (U2, U4, U5 o U6).`
+                  : 'No hay apartados disponibles con el filtro actual (¡todos dominados!).'
                 : `Se incluirán ${itemsCandidatos.length} apartados sin pistas ni cronómetro obligatorio.`}
             </p>
             <button
@@ -827,6 +859,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                       <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">
                         Ej. {item.ejercicio.numero} {item.apartado.letra}
                       </span>
+                      {item.ejercicio.importante && <ImportanteBadge size="xs" />}
                       <span aria-hidden="true">·</span>
                       {pendiente ? (
                         <span className="font-medium text-amber-700 dark:text-amber-400">
@@ -1210,9 +1243,21 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
       </div>
 
       {/* Tarjeta principal del apartado */}
-      <article className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+      <article
+        className={`rounded-xl border overflow-hidden bg-white dark:bg-slate-900 ${
+          ejercicio.importante
+            ? 'border-amber-400/90 dark:border-amber-600/80'
+            : 'border-slate-200 dark:border-slate-800'
+        }`}
+      >
         {/* Enunciado general del ejercicio (SIN desglose ni diagrama Venn resuelto para no hacer spoiler) */}
-        <div className="p-5 md:p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 space-y-3">
+        <div
+          className={`p-5 md:p-6 border-b border-slate-200 dark:border-slate-800 space-y-3 ${
+            ejercicio.importante
+              ? 'bg-amber-50/50 dark:bg-amber-950/20'
+              : 'bg-slate-50/70 dark:bg-slate-900/90'
+          }`}
+        >
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="font-semibold text-slate-700 dark:text-slate-300">
               Unidad {ejercicio.unidadNumero}
@@ -1225,6 +1270,7 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
             <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
               Apartado {apartado.letra}
             </span>
+            {ejercicio.importante && <ImportanteBadge />}
           </div>
 
           <h2 className="font-serif text-lg md:text-xl font-semibold text-slate-900 dark:text-slate-50">
@@ -2374,6 +2420,19 @@ export const EjerciciosExamenView: React.FC<EjerciciosExamenViewProps> = ({
                       </div>
                       <p className="leading-relaxed">
                         <MathText text={apartado.notaErrata} />
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Nota importante del profesor (solo DESPUÉS de responder, para no dar pistas) */}
+                  {ejercicio.importante && ejercicio.notaImportante && (
+                    <div className="p-3 rounded-lg bg-amber-50/90 dark:bg-amber-950/35 border border-amber-400/80 dark:border-amber-700/80 text-xs text-amber-950 dark:text-amber-100 space-y-1">
+                      <div className="font-bold flex items-center gap-1.5 text-amber-900 dark:text-amber-300 uppercase tracking-wide text-[11px]">
+                        <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-600 dark:fill-amber-400 dark:text-amber-400 shrink-0" />
+                        <span>Nota importante del profesor</span>
+                      </div>
+                      <p className="leading-relaxed">
+                        <MathText text={ejercicio.notaImportante} />
                       </p>
                     </div>
                   )}

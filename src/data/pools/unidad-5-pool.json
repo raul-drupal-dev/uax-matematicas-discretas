@@ -652,7 +652,9 @@
       "tipo": "verdadero_falso",
       "enunciado": "Al extraer $6$ cartas de una baraja de $52$, el número de manos **sin ninguna pica** es $\\binom{39}{6}$.",
       "respuestaCorrecta": true,
-      "explicacion": "Verdadero: al retirar las $13$ picas quedan $52 - 13 = 39$ cartas válidas, y debemos elegir $6$ sin orden ni repetición: $\\binom{39}{6} = 3\\,262\\,623$."
+      "explicacion": "Verdadero: al retirar las $13$ picas quedan $52 - 13 = 39$ cartas válidas, y debemos elegir $6$ sin orden ni repetición: $\\binom{39}{6} = 3\\,262\\,623$.",
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 6"
     },
     {
       "id": "u5-q38",
@@ -673,7 +675,9 @@
         "$\\binom{52}{6} - 2\\binom{39}{6}$": "Resta dos veces las manos sin corazones ni diamantes ($\\binom{26}{6}$), por lo que falta volver a sumarlas por inclusión-exclusión.",
         "$\\binom{13}{1}\\binom{13}{1}\\binom{50}{4}$": "Cuenta múltiples veces las manos que tienen más de un corazón o más de un diamante.",
         "$\\binom{52}{6} - \\binom{26}{6}$": "Eso cuenta las manos con al menos un corazón **o** al menos un diamante (unión), no ambos a la vez (intersección)."
-      }
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Ej. 6"
     }
   ]
 }

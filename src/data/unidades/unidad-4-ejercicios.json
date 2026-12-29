@@ -11,12 +11,24 @@
         "titulo": "Datos de la sucesión",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Fórmula general", "valor": "$t_n = 2n - 1$" },
-          { "clave": "Dominio", "valor": "$n \\ge 1$ ($n \\in \\mathbb{Z}^+$)" },
-          { "clave": "Primeros términos", "valor": "$1, 3, 5, 7, 9, 11, 13, \\dots$" }
+          {
+            "clave": "Fórmula general",
+            "valor": "$t_n = 2n - 1$"
+          },
+          {
+            "clave": "Dominio",
+            "valor": "$n \\ge 1$ ($n \\in \\mathbb{Z}^+$)"
+          },
+          {
+            "clave": "Primeros términos",
+            "valor": "$1, 3, 5, 7, 9, 11, 13, \\dots$"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u4-ej1-a",
@@ -28,7 +40,10 @@
             "$t_3 = 2(3) - 1 = 6 - 1 = 5$."
           ],
           "resultadoFinal": "$t_3 = 5$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 5,
@@ -45,7 +60,10 @@
             "$t_7 = 2(7) - 1 = 14 - 1 = 13$."
           ],
           "resultadoFinal": "$t_7 = 13$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 13,
@@ -62,7 +80,10 @@
             "$t_{100} = 2(100) - 1 = 200 - 1 = 199$."
           ],
           "resultadoFinal": "$t_{100} = 199$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 199,
@@ -79,7 +100,10 @@
             "$t_{2077} = 2(2077) - 1 = 4154 - 1 = 4153$."
           ],
           "resultadoFinal": "$t_{2077} = 4153$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 4153,
@@ -96,7 +120,10 @@
             "Sumamos: $\\sum_{i=1}^{3} t_i = t_1 + t_2 + t_3 = 1 + 3 + 5 = 9$."
           ],
           "resultadoFinal": "$\\sum_{i=1}^{3} t_i = 9$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 9,
@@ -113,7 +140,10 @@
             "Sumamos: $\\sum_{i=1}^{7} t_i = 1 + 3 + 5 + 7 + 9 + 11 + 13 = 7^2 = 49$."
           ],
           "resultadoFinal": "$\\sum_{i=1}^{7} t_i = 49$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 49,
@@ -130,7 +160,10 @@
             "Multiplicamos: $\\prod_{i=1}^{3} t_i = t_1 \\cdot t_2 \\cdot t_3 = 1 \\cdot 3 \\cdot 5 = 15$."
           ],
           "resultadoFinal": "$\\prod_{i=1}^{3} t_i = 15$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 15,
@@ -148,7 +181,10 @@
             "Finalmente: $315 \\cdot 143 = 45045$."
           ],
           "resultadoFinal": "$\\prod_{i=3}^{7} t_i = 45045$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 45045,
@@ -167,11 +203,28 @@
             "Comprobación: $s_0 = 1$, $s_1 = 3$, $s_2 = 5$."
           ],
           "resultadoFinal": "$s_k = 2k + 1,\\; k \\ge 0$ (o $2n + 1,\\; n \\ge 0$).",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "expresion",
-            "expresionesAceptadas": ["2k+1", "2n+1", "1+2k", "1+2n", "s_k=2k+1", "t_n=2n+1"],
-            "simbolosExpresion": ["2", "k", "n", "+", "-", "1"]
+            "expresionesAceptadas": [
+              "2k+1",
+              "2n+1",
+              "1+2k",
+              "1+2n",
+              "s_k=2k+1",
+              "t_n=2n+1"
+            ],
+            "simbolosExpresion": [
+              "2",
+              "k",
+              "n",
+              "+",
+              "-",
+              "1"
+            ]
           }
         },
         {
@@ -185,7 +238,10 @@
             "Por tanto $t_n < t_{n+1}$ para todo $n \\ge 1$, lo que implica $t_i < t_j$ siempre que $i < j$."
           ],
           "resultadoFinal": "Sí, es creciente.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "booleano",
             "respuestaBooleana": true,
@@ -202,7 +258,10 @@
             "Como $t_1 = 1 < 3 = t_2$, no se cumple $t_n > t_{n+1}$."
           ],
           "resultadoFinal": "No, no es decreciente.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "booleano",
             "respuestaBooleana": false,
@@ -219,7 +278,10 @@
             "No se cumple $t_n \\ge t_{n+1}$, por ejemplo $t_1 = 1 < 3 = t_2$."
           ],
           "resultadoFinal": "No, no es no creciente.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "booleano",
             "respuestaBooleana": false,
@@ -236,7 +298,10 @@
             "Como toda sucesión estrictamente creciente ($t_i < t_j$) satisface automáticamente la desigualdad amplia ($t_i \\le t_j$), la condición se cumple para todo $i < j$."
           ],
           "resultadoFinal": "Sí, es no decreciente.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "booleano",
             "respuestaBooleana": true,
@@ -255,12 +320,24 @@
         "titulo": "Datos de la sucesión",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Fórmula general", "valor": "$b_n = n(-1)^n$" },
-          { "clave": "Dominio", "valor": "$n \\ge 1$ ($n \\in \\mathbb{Z}^+$)" },
-          { "clave": "Primeros términos", "valor": "$-1, 2, -3, 4, -5, 6, \\dots$" }
+          {
+            "clave": "Fórmula general",
+            "valor": "$b_n = n(-1)^n$"
+          },
+          {
+            "clave": "Dominio",
+            "valor": "$n \\ge 1$ ($n \\in \\mathbb{Z}^+$)"
+          },
+          {
+            "clave": "Primeros términos",
+            "valor": "$-1, 2, -3, 4, -5, 6, \\dots$"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u4-ej2-a",
@@ -272,7 +349,10 @@
             "Agrupamos por parejas: $\\sum_{i=1}^{4} b_i = (-1 + 2) + (-3 + 4) = 1 + 1 = 2$."
           ],
           "resultadoFinal": "$\\sum_{i=1}^{4} b_i = 2$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 2,
@@ -289,7 +369,10 @@
             "$\\sum_{i=1}^{10} b_i = (-1 + 2) + (-3 + 4) + (-5 + 6) + (-7 + 8) + (-9 + 10) = 5 \\times 1 = 5$."
           ],
           "resultadoFinal": "$\\sum_{i=1}^{10} b_i = 5$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "numero",
             "respuestaNumero": 5,
@@ -308,8 +391,13 @@
             "En forma por partes: $c_n = \\begin{cases} \\frac{n}{2} & \\text{si } n \\text{ es par} \\\\ -\\frac{n+1}{2} & \\text{si } n \\text{ es impar} \\end{cases}$."
           ],
           "resultadoFinal": "$c_n = \\frac{n}{2}$ si $n$ es par, y $c_n = -\\frac{n+1}{2}$ si $n$ es impar.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
-          "evaluacion": { "tipo": "autoevaluacion" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
         },
         {
           "id": "u4-ej2-d",
@@ -323,8 +411,13 @@
             "$d_n = n!\\,(-1)^{\\frac{n(n+1)}{2}}$."
           ],
           "resultadoFinal": "$d_n = n!\\,(-1)^{\\frac{n(n+1)}{2}}$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
-          "evaluacion": { "tipo": "autoevaluacion" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
         },
         {
           "id": "u4-ej2-e",
@@ -336,7 +429,10 @@
             "La sucesión alterna de signo y oscila, así que no es creciente."
           ],
           "resultadoFinal": "No, no es creciente.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "booleano",
             "respuestaBooleana": false,
@@ -355,7 +451,10 @@
           ],
           "resultadoFinal": "No, no es decreciente.",
           "notaErrata": "En el PDF de soluciones figura «No cumple $b_n < b_{n+1}$» por errata tipográfica; la definición de sucesión decreciente exige $b_n > b_{n+1}$, condición que incumplen $b_1 = -1$ y $b_2 = 2$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "booleano",
             "respuestaBooleana": false,
@@ -372,7 +471,10 @@
             "No cumple $b_n \\ge b_{n+1}$: por ejemplo, $b_1 = -1 < 2 = b_2$."
           ],
           "resultadoFinal": "No, no es no creciente.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "booleano",
             "respuestaBooleana": false,
@@ -390,7 +492,10 @@
             "En general, $b_n$ oscila entre positivos y negativos crecientes en valor absoluto, por lo que no cumple ninguno de los cuatro tipos de monotonía."
           ],
           "resultadoFinal": "No, no es no decreciente.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "booleano",
             "respuestaBooleana": false,
@@ -409,11 +514,20 @@
         "titulo": "Datos de la relación",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Conjunto", "valor": "$A = \\{1, 2, 3, 4, 5\\}$" },
-          { "clave": "Regla", "valor": "$(x, y) \\in R \\iff 3 \\text{ divide a } (x - y)$" }
+          {
+            "clave": "Conjunto",
+            "valor": "$A = \\{1, 2, 3, 4, 5\\}$"
+          },
+          {
+            "clave": "Regla",
+            "valor": "$(x, y) \\in R \\iff 3 \\text{ divide a } (x - y)$"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u4-ej3-a",
@@ -431,8 +545,13 @@
           ],
           "resultadoFinal": "$R = R^{-1} = \\{(1,1),(2,2),(3,3),(4,4),(5,5),(1,4),(4,1),(2,5),(5,2)\\}$. Reflexiva: Sí · Simétrica: Sí · Antisimétrica: No · Transitiva: Sí · Orden parcial: No.",
           "notaErrata": "En el PDF de soluciones se menciona para antisimetría «existen relaciones $(x, y)$ donde $x \\neq y$» (lo que realmente refuta la antisimetría es que estén ambos pares $(1, 4) \\in R$ y $(4, 1) \\in R$ con $1 \\neq 4$) y se comenta que en $A$ «no se observa la transitividad» (en realidad sí se comprueba directamente en $A$ con $(1, 4), (4, 1) \\in R \\implies (1, 1) \\in R$ y $(2, 5), (5, 2) \\in R \\implies (2, 2) \\in R$, además de la prueba general).",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
-          "evaluacion": { "tipo": "autoevaluacion" }
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
+          "evaluacion": {
+            "tipo": "autoevaluacion"
+          }
         }
       ]
     },
@@ -445,10 +564,16 @@
         "titulo": "Contexto",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Relaciones", "valor": "$R, S \\subseteq A \\times A$ definidas sobre un mismo conjunto $A$" }
+          {
+            "clave": "Relaciones",
+            "valor": "$R, S \\subseteq A \\times A$ definidas sobre un mismo conjunto $A$"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u4-ej4-a",
@@ -463,7 +588,10 @@
             "Nuevamente por definición de inversa, $(z, x) \\in R \\implies (x, z) \\in R^{-1}$. Por tanto, $R^{-1}$ es transitiva."
           ],
           "resultadoFinal": "Verdadera (demostrada directamente usando la definición de $R^{-1}$).",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": true,
@@ -494,7 +622,10 @@
             "Al ser $x \\in A$ arbitrario, concluimos que $R \\cap S$ es reflexiva."
           ],
           "resultadoFinal": "Verdadera (demostrada directamente).",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": true,
@@ -526,7 +657,10 @@
             "En ambos casos $(y, x) \\in R \\cup S$, por lo que $R \\cup S$ es simétrica."
           ],
           "resultadoFinal": "Verdadera (demostrada por casos).",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": true,
@@ -557,7 +691,10 @@
             "Por tanto, $R \\cap S$ es antisimétrica."
           ],
           "resultadoFinal": "Verdadera (demostrada directamente).",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": true,
@@ -586,12 +723,24 @@
         "titulo": "Conjunto base y propiedades a evaluar",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Conjunto", "valor": "$\\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$" },
-          { "clave": "Propiedades", "valor": "Reflexiva, Simétrica, Antisimétrica, Transitiva" },
-          { "clave": "Clasificaciones", "valor": "Orden parcial, Orden total, Relación de equivalencia" }
+          {
+            "clave": "Conjunto",
+            "valor": "$\\mathbb{Z}^+ = \\{1, 2, 3, \\dots\\}$"
+          },
+          {
+            "clave": "Propiedades",
+            "valor": "Reflexiva, Simétrica, Antisimétrica, Transitiva"
+          },
+          {
+            "clave": "Clasificaciones",
+            "valor": "Orden parcial, Orden total, Relación de equivalencia"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u4-ej5-a",
@@ -607,17 +756,41 @@
             "**Orden parcial / Orden total / Equivalencia — No:** al no ser reflexiva, no puede ser ninguna de las tres."
           ],
           "resultadoFinal": "Simétrica, antisimétrica y transitiva. No reflexiva, no orden parcial, no orden total, no equivalencia.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Reflexiva", "valorCorrecto": false },
-              { "etiqueta": "Simétrica", "valorCorrecto": true },
-              { "etiqueta": "Antisimétrica", "valorCorrecto": true },
-              { "etiqueta": "Transitiva", "valorCorrecto": true },
-              { "etiqueta": "Orden parcial", "valorCorrecto": false },
-              { "etiqueta": "Orden total", "valorCorrecto": false },
-              { "etiqueta": "Relación de equivalencia", "valorCorrecto": false }
+              {
+                "etiqueta": "Reflexiva",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Simétrica",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Antisimétrica",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Transitiva",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Orden parcial",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Orden total",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Relación de equivalencia",
+                "valorCorrecto": false
+              }
             ]
           }
         },
@@ -637,17 +810,41 @@
           ],
           "resultadoFinal": "Reflexiva, simétrica, transitiva y relación de equivalencia. No antisimétrica, no orden parcial, no orden total.",
           "notaErrata": "En el PDF de soluciones figura «Como no es transitiva no es Orden Parcial ni Orden Total»; se trata de una errata tipográfica del propio texto, ya que justo arriba demuestra que sí es transitiva y la propiedad que falla es la **antisimetría**.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Reflexiva", "valorCorrecto": true },
-              { "etiqueta": "Simétrica", "valorCorrecto": true },
-              { "etiqueta": "Antisimétrica", "valorCorrecto": false },
-              { "etiqueta": "Transitiva", "valorCorrecto": true },
-              { "etiqueta": "Orden parcial", "valorCorrecto": false },
-              { "etiqueta": "Orden total", "valorCorrecto": false },
-              { "etiqueta": "Relación de equivalencia", "valorCorrecto": true }
+              {
+                "etiqueta": "Reflexiva",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Simétrica",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Antisimétrica",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Transitiva",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Orden parcial",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Orden total",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Relación de equivalencia",
+                "valorCorrecto": true
+              }
             ]
           }
         },
@@ -664,17 +861,41 @@
             "**Orden parcial / Orden total / Equivalencia — No:** al no ser reflexiva, no es ninguna de las tres."
           ],
           "resultadoFinal": "Antisimétrica y transitiva. No reflexiva, no simétrica, no orden parcial, no orden total, no equivalencia.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Reflexiva", "valorCorrecto": false },
-              { "etiqueta": "Simétrica", "valorCorrecto": false },
-              { "etiqueta": "Antisimétrica", "valorCorrecto": true },
-              { "etiqueta": "Transitiva", "valorCorrecto": true },
-              { "etiqueta": "Orden parcial", "valorCorrecto": false },
-              { "etiqueta": "Orden total", "valorCorrecto": false },
-              { "etiqueta": "Relación de equivalencia", "valorCorrecto": false }
+              {
+                "etiqueta": "Reflexiva",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Simétrica",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Antisimétrica",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Transitiva",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Orden parcial",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Orden total",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Relación de equivalencia",
+                "valorCorrecto": false
+              }
             ]
           }
         },
@@ -693,17 +914,41 @@
             "**Relación de equivalencia — Sí:** es reflexiva, simétrica y transitiva."
           ],
           "resultadoFinal": "Reflexiva, simétrica, antisimétrica, transitiva, orden parcial y relación de equivalencia. No es orden total.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Reflexiva", "valorCorrecto": true },
-              { "etiqueta": "Simétrica", "valorCorrecto": true },
-              { "etiqueta": "Antisimétrica", "valorCorrecto": true },
-              { "etiqueta": "Transitiva", "valorCorrecto": true },
-              { "etiqueta": "Orden parcial", "valorCorrecto": true },
-              { "etiqueta": "Orden total", "valorCorrecto": false },
-              { "etiqueta": "Relación de equivalencia", "valorCorrecto": true }
+              {
+                "etiqueta": "Reflexiva",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Simétrica",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Antisimétrica",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Transitiva",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Orden parcial",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Orden total",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Relación de equivalencia",
+                "valorCorrecto": true
+              }
             ]
           }
         },
@@ -723,17 +968,41 @@
           ],
           "resultadoFinal": "Reflexiva, simétrica, transitiva y relación de equivalencia. No antisimétrica, no orden parcial, no orden total.",
           "notaErrata": "En el PDF de soluciones figura «$x + 2x = 3k$, divisible por 3 para todo $k \\in \\mathbb{Z}^+$» en la reflexividad; la expresión correcta es $x + 2x = 3x$, divisible por $3$ para todo $x \\in \\mathbb{Z}^+$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Reflexiva", "valorCorrecto": true },
-              { "etiqueta": "Simétrica", "valorCorrecto": true },
-              { "etiqueta": "Antisimétrica", "valorCorrecto": false },
-              { "etiqueta": "Transitiva", "valorCorrecto": true },
-              { "etiqueta": "Orden parcial", "valorCorrecto": false },
-              { "etiqueta": "Orden total", "valorCorrecto": false },
-              { "etiqueta": "Relación de equivalencia", "valorCorrecto": true }
+              {
+                "etiqueta": "Reflexiva",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Simétrica",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Antisimétrica",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Transitiva",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Orden parcial",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Orden total",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Relación de equivalencia",
+                "valorCorrecto": true
+              }
             ]
           }
         },
@@ -750,17 +1019,41 @@
             "**Orden parcial / Orden total / Equivalencia — No:** no cumple ninguna de las tres."
           ],
           "resultadoFinal": "Solo es simétrica. No reflexiva, no antisimétrica, no transitiva, no orden parcial, no orden total, no equivalencia.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "propiedades_multiples",
             "propiedades": [
-              { "etiqueta": "Reflexiva", "valorCorrecto": false },
-              { "etiqueta": "Simétrica", "valorCorrecto": true },
-              { "etiqueta": "Antisimétrica", "valorCorrecto": false },
-              { "etiqueta": "Transitiva", "valorCorrecto": false },
-              { "etiqueta": "Orden parcial", "valorCorrecto": false },
-              { "etiqueta": "Orden total", "valorCorrecto": false },
-              { "etiqueta": "Relación de equivalencia", "valorCorrecto": false }
+              {
+                "etiqueta": "Reflexiva",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Simétrica",
+                "valorCorrecto": true
+              },
+              {
+                "etiqueta": "Antisimétrica",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Transitiva",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Orden parcial",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Orden total",
+                "valorCorrecto": false
+              },
+              {
+                "etiqueta": "Relación de equivalencia",
+                "valorCorrecto": false
+              }
             ]
           }
         }
@@ -775,12 +1068,24 @@
         "titulo": "Datos del ejercicio",
         "disposicion": "tarjetas",
         "items": [
-          { "clave": "Conjunto", "valor": "$A = \\{1, 2, 3, 4, 5\\}$" },
-          { "clave": "Criterio", "valor": "Equivalencia $\\iff$ Reflexiva + Simétrica + Transitiva" },
-          { "clave": "Clase de equivalencia", "valor": "$[a] = \\{x \\in A \\mid (x, a) \\in R\\}$" }
+          {
+            "clave": "Conjunto",
+            "valor": "$A = \\{1, 2, 3, 4, 5\\}$"
+          },
+          {
+            "clave": "Criterio",
+            "valor": "Equivalencia $\\iff$ Reflexiva + Simétrica + Transitiva"
+          },
+          {
+            "clave": "Clase de equivalencia",
+            "valor": "$[a] = \\{x \\in A \\mid (x, a) \\in R\\}$"
+          }
         ]
       },
-      "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+      "examenMeta": {
+        "probabilidadEstimada": null,
+        "tipoExamen": "practico"
+      },
       "apartados": [
         {
           "id": "u4-ej6-a",
@@ -795,7 +1100,10 @@
             "**Clases de equivalencia:** $[1] = [3] = \\{1, 3\\}$, $[2] = \\{2\\}$, $[4] = \\{4\\}$, $[5] = \\{5\\}$."
           ],
           "resultadoFinal": "Sí es relación de equivalencia. Clases: $[1] = [3] = \\{1, 3\\}$, $[2] = \\{2\\}$, $[4] = \\{4\\}$, $[5] = \\{5\\}$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": true,
@@ -813,7 +1121,10 @@
             "Al fallar la reflexividad, **no es relación de equivalencia**."
           ],
           "resultadoFinal": "No es relación de equivalencia (falta $(5, 5)$ para ser reflexiva).",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": false,
@@ -833,7 +1144,10 @@
             "**Clases de equivalencia:** todos los elementos están relacionados entre sí, formando una única clase: $[1] = [2] = [3] = [4] = [5] = \\{1, 2, 3, 4, 5\\}$."
           ],
           "resultadoFinal": "Sí es relación de equivalencia. Única clase: $[1] = [2] = [3] = [4] = [5] = \\{1, 2, 3, 4, 5\\}$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": true,
@@ -851,7 +1165,10 @@
             "Al no ser reflexiva, **no es relación de equivalencia**."
           ],
           "resultadoFinal": "No es relación de equivalencia (falla la reflexividad: $(1, 1) \\notin R_d$).",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": false,
@@ -873,7 +1190,10 @@
             "**Clases de equivalencia:** divide a $A$ en impares y pares: $[1] = [3] = [5] = \\{1, 3, 5\\}$ y $[2] = [4] = \\{2, 4\\}$."
           ],
           "resultadoFinal": "Sí es relación de equivalencia. Clases: $[1] = [3] = [5] = \\{1, 3, 5\\}$ y $[2] = [4] = \\{2, 4\\}$.",
-          "examenMeta": { "probabilidadEstimada": null, "tipoExamen": "practico" },
+          "examenMeta": {
+            "probabilidadEstimada": null,
+            "tipoExamen": "practico"
+          },
           "evaluacion": {
             "tipo": "autoevaluacion",
             "respuestaBooleana": true,
@@ -881,7 +1201,9 @@
             "etiquetaFalse": "No es relación de equivalencia"
           }
         }
-      ]
+      ],
+      "importante": true,
+      "notaImportante": "Una relación $R$ es de equivalencia si y solo si es reflexiva, simétrica y transitiva."
     }
   ]
 }

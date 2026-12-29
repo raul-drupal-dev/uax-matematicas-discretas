@@ -224,6 +224,8 @@ export interface EjercicioClase {
   diagramaVennId?: 'ej4-estudiantes' | 'ej5-streaming';
   diagramaGrafoId?: ExerciseGraphDiagramId;
   notaErrataGeneral?: string;
+  importante?: boolean;
+  notaImportante?: string;
   noHacer?: boolean;
   examenMeta: ExamenMeta;
   apartados: ApartadoEjercicio[];
@@ -250,6 +252,8 @@ export interface PreguntaPool {
   respuestasAceptadas?: string[];
   explicacion: string;
   explicacionesOpciones?: Record<string, string>;
+  importante?: boolean;
+  ejercicioImportanteRef?: string;
   generada?: boolean;
 }
 
