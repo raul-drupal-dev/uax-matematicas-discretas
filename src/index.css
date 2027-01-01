@@ -33,6 +33,86 @@
   color: inherit;
 }
 
+/* 3D Flashcard flip-flop effect */
+.flashcard-scene {
+  perspective: 1400px;
+}
+
+.flashcard-flipper {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.32, 1.15, 0.62, 1);
+  will-change: transform;
+}
+
+.flashcard-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.flashcard-face-front {
+  transform: rotateY(0deg);
+}
+
+.flashcard-face-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes flashcard-deal-next {
+  0% {
+    opacity: 0;
+    transform: translateX(26px) rotate(1.2deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes flashcard-deal-prev {
+  0% {
+    opacity: 0;
+    transform: translateX(-26px) rotate(-1.2deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes flashcard-shuffle {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-6px) rotate(-1.5deg) scale(0.98);
+  }
+  70% {
+    transform: translateY(2px) rotate(1deg) scale(1.01);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-card-next {
+  animation: flashcard-deal-next 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-prev {
+  animation: flashcard-deal-prev 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-shuffle {
+  animation: flashcard-shuffle 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

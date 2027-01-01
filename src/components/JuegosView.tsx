@@ -1,14 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   RotateCcw,
-  Shuffle,
   CheckCircle2,
   XCircle,
   ArrowUp,
   ArrowDown,
   Lock,
-  ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 import {
   TEMARIO,
@@ -20,6 +17,7 @@ import {
 import { ApartadoEjercicio, ProgresoUsuario } from '../types';
 import { MathText, MathFormula } from './MathText';
 import { ImportanteBadge } from './ImportanteBadge';
+import { FlashcardDeck, FlashcardItem } from './FlashcardDeck';
 
 type SubJuego = 'flashcards' | 'racha_vf' | 'emparejar' | 'demostraciones';
 
@@ -27,14 +25,6 @@ interface JuegosViewProps {
   progreso: ProgresoUsuario;
   onActualizarProgreso: (fn: (prev: ProgresoUsuario) => ProgresoUsuario) => void;
   onRegistrarRespuestaPool: (preguntaId: string, correcta: boolean) => void;
-}
-
-interface FlashcardItem {
-  id: string;
-  unidadId: string;
-  categoria: string;
-  frente: string;
-  reverso: string;
 }
 
 function barajarArray<T>(arr: T[]): T[] {
@@ -1047,6 +1037,33 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
 
   const cardActual = cards[cardIdx];
 
+  const handleFlipCard = useCallback(() => {
+    if (!cardActual) return;
+    setVolteada((v) => !v);
+    onActualizarProgreso((prev) => ({
+      ...prev,
+      flashcardsRevisadas: Array.from(
+        new Set([...prev.flashcardsRevisadas, cardActual.id])
+      ),
+    }));
+  }, [cardActual, onActualizarProgreso]);
+
+  const handlePrevCard = useCallback(() => {
+    setCardIdx((i) => (i - 1 + cards.length) % cards.length);
+    setVolteada(false);
+  }, [cards.length]);
+
+  const handleNextCard = useCallback(() => {
+    setCardIdx((i) => (i + 1) % cards.length);
+    setVolteada(false);
+  }, [cards.length]);
+
+  const handleShuffleCards = useCallback(() => {
+    setCards(barajarArray(flashcardsBase));
+    setCardIdx(0);
+    setVolteada(false);
+  }, [flashcardsBase]);
+
   // Referencia de teoría usada para confirmar disponibilidad
   const tieneTeoria = unidadesActivas.some((u) => Boolean(TEORIA_POR_UNIDAD[u]));
 
@@ -1124,92 +1141,16 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
 
       {/* ================= 1. FLASHCARDS ================= */}
       {juegoActivo === 'flashcards' && tieneTeoria && cardActual && (
-        <div className="space-y-5 max-w-2xl mx-auto">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-mono tabular-nums">
-              Tarjeta {cardIdx + 1} de {cards.length} · {cardActual.categoria}
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setCards(barajarArray(flashcardsBase));
-                setCardIdx(0);
-                setVolteada(false);
-              }}
-              className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-            >
-              <Shuffle className="w-3.5 h-3.5" />
-              Barajar mazo
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              setVolteada((v) => !v);
-              onActualizarProgreso((prev) => ({
-                ...prev,
-                flashcardsRevisadas: Array.from(
-                  new Set([...prev.flashcardsRevisadas, cardActual.id])
-                ),
-              }));
-            }}
-            className="w-full text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 md:p-10 min-h-64 flex flex-col justify-between hover:border-sky-400 dark:hover:border-sky-600 transition-colors cursor-pointer"
-          >
-            <div className="text-xs font-medium text-sky-700 dark:text-sky-400">
-              {volteada ? 'Respuesta (pulsa para volver al frente)' : 'Pregunta (pulsa para voltear)'}
-            </div>
-
-            <div className="my-6 text-lg md:text-xl leading-relaxed text-slate-900 dark:text-slate-100">
-              <MathText
-                text={volteada ? cardActual.reverso : cardActual.frente}
-                block
-                disableGlossaryRefs
-              />
-            </div>
-
-            <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500">
-              <span>{cardActual.categoria}</span>
-              <span>
-                {progreso.flashcardsRevisadas.includes(cardActual.id) ? 'Revisada' : 'Sin revisar'}
-              </span>
-            </div>
-          </button>
-
-          <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setCardIdx((i) => (i - 1 + cards.length) % cards.length);
-                setVolteada(false);
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              Anterior
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setVolteada((v) => !v)}
-              className="px-5 py-2 text-xs font-medium rounded-lg bg-slate-900 dark:bg-sky-600 text-white hover:bg-slate-800 dark:hover:bg-sky-500 cursor-pointer"
-            >
-              {volteada ? 'Ver frente' : 'Voltear tarjeta'}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setCardIdx((i) => (i + 1) % cards.length);
-                setVolteada(false);
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              Siguiente
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        <FlashcardDeck
+          cards={cards}
+          cardIdx={cardIdx}
+          volteada={volteada}
+          revisadas={progreso.flashcardsRevisadas}
+          onFlip={handleFlipCard}
+          onPrev={handlePrevCard}
+          onNext={handleNextCard}
+          onShuffle={handleShuffleCards}
+        />
       )}
 
       {/* ================= 2. RACHA VERDADERO / FALSO ================= */}
