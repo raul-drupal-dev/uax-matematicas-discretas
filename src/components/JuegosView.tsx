@@ -49,7 +49,8 @@ const FLASHCARDS_U1: FlashcardItem[] = [
     unidadId: 'unidad-1',
     categoria: 'Notación numérica',
     frente: 'Diferencia entre $\\mathbb{N}_0$ y $\\mathbb{N}^+$ (o $\\mathbb{N}^*, \\mathbb{N}_1$)',
-    reverso: '$\\mathbb{N}^0 = \\mathbb{N}_0 = \\{0, 1, 2, 3, \\dots\\}$ (naturales con cero) frente a $\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$ (naturales sin cero).',
+    reverso:
+      '- **Con cero:** $\\mathbb{N}^0 = \\mathbb{N}_0 = \\{0, 1, 2, 3, \\dots\\}$\n- **Sin cero:** $\\mathbb{N}^+ = \\mathbb{N}^* = \\mathbb{N}_1 = \\{1, 2, 3, \\dots\\}$',
   },
   {
     id: 'fc-u1-3',
@@ -63,14 +64,16 @@ const FLASHCARDS_U1: FlashcardItem[] = [
     unidadId: 'unidad-1',
     categoria: 'Cardinalidad',
     frente: '¿Cuál es el cardinal de $\\emptyset$ y cuál el de $\\{\\emptyset\\}$?',
-    reverso: '$|\\emptyset| = 0$ (no tiene elementos) y $|\\{\\emptyset\\}| = 1$ (su único elemento es el conjunto vacío).',
+    reverso:
+      '- $|\\emptyset| = 0$ (no tiene elementos).\n- $|\\{\\emptyset\\}| = 1$ (su único elemento es el conjunto vacío).',
   },
   {
     id: 'fc-u1-5',
     unidadId: 'unidad-1',
     categoria: 'Igualdad',
     frente: 'Definición formal de igualdad de conjuntos ($A = B$)',
-    reverso: '$A = B$ si y sólo si: (1) para todo $x$, si $x \\in A$ entonces $x \\in B$; y (2) para todo $x$, si $x \\in B$ entonces $x \\in A$.',
+    reverso:
+      '$A = B$ si y sólo si:\n1) Para todo $x$, si $x \\in A$ entonces $x \\in B$ ($A \\subseteq B$).\n2) Para todo $x$, si $x \\in B$ entonces $x \\in A$ ($B \\subseteq A$).',
   },
   {
     id: 'fc-u1-6',
@@ -78,6 +81,7 @@ const FLASHCARDS_U1: FlashcardItem[] = [
     categoria: 'Funciones',
     frente: 'Definición de **función inyectiva** ($f : X \\to Y$)',
     reverso: 'Si $|X| \\le |Y|$, existe al menos una función inyectiva que asigna cada elemento de $X$ a un elemento diferente de $Y$ (no hay dos elementos en $X$ con la misma imagen).',
+    visual: 'fn-inyectiva',
   },
   {
     id: 'fc-u1-7',
@@ -85,6 +89,7 @@ const FLASHCARDS_U1: FlashcardItem[] = [
     categoria: 'Funciones',
     frente: 'Definición de **función sobreyectiva** ($f : X \\to Y$)',
     reverso: 'Si $|X| \\ge |Y|$, existe al menos una función sobreyectiva tal que cada elemento en $Y$ es imagen de al menos un elemento en $X$.',
+    visual: 'fn-sobreyectiva',
   },
   {
     id: 'fc-u1-8',
@@ -92,13 +97,24 @@ const FLASHCARDS_U1: FlashcardItem[] = [
     categoria: 'Funciones',
     frente: 'Definición de **función biyectiva** y existencia de inversa',
     reverso: 'Si $|X| = |Y|$, existe una biyección (inyectiva y sobreyectiva a la vez) que asigna uno a uno y cubre todo $Y$; en ese caso existe la función inversa $f^{-1} : Y \\to X$.',
+    visual: 'fn-biyectiva',
+  },
+  {
+    id: 'fc-u1-8b',
+    unidadId: 'unidad-1',
+    categoria: 'Funciones',
+    frente: '¿Cuándo una función $f : X \\to Y$ **no es ni inyectiva ni sobreyectiva**?',
+    reverso: 'Cuando al menos dos elementos distintos de $X$ comparten la misma imagen (falla inyectividad) **y** además existe al menos un elemento en $Y$ sin preimagen (falla sobreyectividad).',
+    visual: 'fn-ninguna',
   },
   {
     id: 'fc-u1-9',
     unidadId: 'unidad-1',
     categoria: 'Subconjuntos',
     frente: 'Diferencia entre $A \\subseteq B$ y $A \\subset B$ (subconjunto propio)',
-    reverso: '$A \\subseteq B$ significa que todo $x \\in A$ cumple $x \\in B$. $A \\subset B$ (o $A \\subsetneq B$) exige además que $A \\neq B$.',
+    reverso:
+      '- $A \\subseteq B$: todo $x \\in A$ cumple $x \\in B$ (pueden ser iguales).\n- $A \\subset B$ (o $A \\subsetneq B$): exige además que $A \\neq B$.',
+    visual: 'venn-subconjunto',
   },
   {
     id: 'fc-u1-10',
@@ -112,7 +128,9 @@ const FLASHCARDS_U1: FlashcardItem[] = [
     unidadId: 'unidad-1',
     categoria: 'Operaciones',
     frente: 'Definición de conjuntos **disjuntos** y colección **disjunta por pares**',
-    reverso: '$A$ y $B$ son disjuntos si $A \\cap B = \\emptyset$. Una colección $\\{A_1, A_2, \\dots\\}$ es disjunta por pares si $A_i \\cap A_j = \\emptyset \\; \\forall i \\neq j$.',
+    reverso:
+      '- **Disjuntos:** $A$ y $B$ lo son si $A \\cap B = \\emptyset$.\n- **Disjunta por pares:** una colección $\\{A_1, A_2, \\dots\\}$ tal que $A_i \\cap A_j = \\emptyset \\; \\forall i \\neq j$.',
+    visual: 'venn-disjuntos',
   },
   {
     id: 'fc-u1-12',
@@ -120,27 +138,32 @@ const FLASHCARDS_U1: FlashcardItem[] = [
     categoria: 'Complemento',
     frente: 'Definición de complemento $\\overline{X}$ y valor de $\\overline{\\mathbb{Z}^-}$ en $U = \\mathbb{Z}$',
     reverso: 'Para $X \\subseteq U$, $\\overline{X} = U - X$. Si el universo es $\\mathbb{Z}$, entonces $\\overline{\\mathbb{Z}^-} = \\mathbb{Z}^{\\text{nonneg}}$.',
+    visual: 'venn-complemento',
   },
   {
     id: 'fc-u1-13',
     unidadId: 'unidad-1',
     categoria: 'Leyes de conjuntos',
     frente: 'Leyes de identidad vs. Leyes de acotación',
-    reverso: '**Identidad:** $A \\cup \\emptyset = A$ y $A \\cap U = A$. **Acotación:** $A \\cup U = U$ y $A \\cap \\emptyset = \\emptyset$.',
+    reverso:
+      '- **Identidad:** $A \\cup \\emptyset = A$ y $A \\cap U = A$.\n- **Acotación:** $A \\cup U = U$ y $A \\cap \\emptyset = \\emptyset$.',
   },
   {
     id: 'fc-u1-14',
     unidadId: 'unidad-1',
     categoria: 'Leyes de conjuntos',
     frente: 'Leyes de De Morgan',
-    reverso: '$\\overline{(A \\cup B)} = \\overline{A} \\cap \\overline{B}$ y $\\overline{(A \\cap B)} = \\overline{A} \\cup \\overline{B}$.',
+    reverso:
+      '- $\\overline{(A \\cup B)} = \\overline{A} \\cap \\overline{B}$\n- $\\overline{(A \\cap B)} = \\overline{A} \\cup \\overline{B}$',
+    visual: 'venn-demorgan',
   },
   {
     id: 'fc-u1-15',
     unidadId: 'unidad-1',
     categoria: 'Leyes de conjuntos',
     frente: 'Leyes distributivas',
-    reverso: '$A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$ y $A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$.',
+    reverso:
+      '- $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$\n- $A \\cup (B \\cap C) = (A \\cup B) \\cap (A \\cup C)$',
   },
   {
     id: 'fc-u1-16',
@@ -171,7 +194,8 @@ const FLASHCARDS_U2: FlashcardItem[] = [
     unidadId: 'unidad-2',
     categoria: 'Conectivas básicas',
     frente: 'Diferencia entre conjunción ($p \\land q$) y disyunción ($p \\lor q$, o inclusivo)',
-    reverso: '$p \\land q$ sólo es $V$ cuando ambas son $V$. $p \\lor q$ es $V$ cuando al menos una (o ambas) es $V$, y sólo es $F$ cuando ambas son $F$.',
+    reverso:
+      '- **Conjunción ($p \\land q$):** sólo es $V$ cuando ambas son $V$.\n- **Disyunción ($p \\lor q$):** es $V$ si al menos una (o ambas) es $V$; sólo es $F$ cuando ambas son $F$.',
   },
   {
     id: 'fc-u2-4',
@@ -186,6 +210,7 @@ const FLASHCARDS_U2: FlashcardItem[] = [
     categoria: 'Condicional',
     frente: '¿Cuándo es **falsa** la proposición condicional $p \\to q$?',
     reverso: 'Únicamente cuando el antecedente (hipótesis) $p$ es **verdadero** y el consecuente (conclusión) $q$ es **falso** ($V \\to F \\equiv F$). En los otros $3$ casos es verdadera.',
+    visual: 'tabla-condicional',
   },
   {
     id: 'fc-u2-6',
@@ -207,6 +232,7 @@ const FLASHCARDS_U2: FlashcardItem[] = [
     categoria: 'Bicondicional',
     frente: '¿Cuándo es verdadera la proposición bicondicional $p \\leftrightarrow q$ («$p$ si y sólo si $q$»)?',
     reverso: 'Cuando $p$ y $q$ tienen exactamente el **mismo** valor de verdad (ambas $V$ o ambas $F$).',
+    visual: 'tabla-bicondicional',
   },
   {
     id: 'fc-u2-9',
@@ -220,7 +246,8 @@ const FLASHCARDS_U2: FlashcardItem[] = [
     unidadId: 'unidad-2',
     categoria: 'De Morgan (Lógica)',
     frente: 'Enuncia las dos **Leyes de De Morgan para la Lógica**',
-    reverso: '$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ y $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$.',
+    reverso:
+      '- $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$\n- $\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$',
   },
   {
     id: 'fc-u2-11',
@@ -241,21 +268,24 @@ const FLASHCARDS_U2: FlashcardItem[] = [
     unidadId: 'unidad-2',
     categoria: 'Cuantificadores',
     frente: '¿Cómo se demuestra o refuta $\\forall x P(x)$ frente a $\\exists x P(x)$?',
-    reverso: '$\\forall x P(x)$ es falsa si basta **un contraejemplo** que incumpla $P(x)$. $\\exists x P(x)$ es verdadera si basta **un testigo** que cumpla $P(x)$.',
+    reverso:
+      '- $\\forall x P(x)$ es **falsa** si basta **un contraejemplo** que incumpla $P(x)$.\n- $\\exists x P(x)$ es **verdadera** si basta **un testigo** que cumpla $P(x)$.',
   },
   {
     id: 'fc-u2-14',
     unidadId: 'unidad-2',
     categoria: 'De Morgan Generalizadas',
     frente: 'Enuncia las **Leyes de De Morgan Generalizadas** para cuantificadores',
-    reverso: '$\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)$ y $\\neg(\\exists x P(x)) \\equiv \\forall x \\neg P(x)$.',
+    reverso:
+      '- $\\neg(\\forall x P(x)) \\equiv \\exists x \\neg P(x)$\n- $\\neg(\\exists x P(x)) \\equiv \\forall x \\neg P(x)$',
   },
   {
     id: 'fc-u2-15',
     unidadId: 'unidad-2',
     categoria: 'Cuantificadores anidados',
     frente: 'Diferencia clave entre $\\forall x \\exists y\\; P(x, y)$ y $\\exists x \\forall y\\; P(x, y)$',
-    reverso: 'En $\\forall x \\exists y\\; P(x, y)$ la elección de $y$ puede **depender de $x$**. En $\\exists x \\forall y\\; P(x, y)$ un único $x$ **fijo** debe servir para todo $y$.',
+    reverso:
+      '- En $\\forall x \\exists y\\; P(x, y)$ la elección de $y$ puede **depender de $x$**.\n- En $\\exists x \\forall y\\; P(x, y)$ un único $x$ **fijo** debe servir para todo $y$.',
   },
 ];
 
@@ -265,14 +295,16 @@ const FLASHCARDS_U3: FlashcardItem[] = [
     unidadId: 'unidad-3',
     categoria: 'Sistemas Matemáticos',
     frente: '¿Qué diferencia a los **axiomas**, las **definiciones** y los **términos no definidos**?',
-    reverso: '**Axiomas:** proposiciones asumidas verdaderas. **Definiciones:** conceptos rigurosos creados a partir de los existentes. **Términos no definidos:** conceptos definidos implícitamente por los axiomas (ej. punto, línea, plano, espacio muestral).',
+    reverso:
+      '- **Axiomas:** proposiciones asumidas verdaderas sin demostración.\n- **Definiciones:** conceptos rigurosos creados a partir de los existentes.\n- **Términos no definidos:** conceptos definidos implícitamente por los axiomas (ej. punto, línea, plano, espacio muestral).',
   },
   {
     id: 'fc-u3-2',
     unidadId: 'unidad-3',
     categoria: 'Sistemas Matemáticos',
     frente: 'Diferencia entre **teorema**, **lema** y **corolario**',
-    reverso: 'Un **teorema** es una proposición demostrada. Un **lema** es un teorema auxiliar útil para demostrar otros teoremas. Un **corolario** es un teorema que se sigue fácilmente de otro.',
+    reverso:
+      '- **Teorema:** proposición demostrada.\n- **Lema:** teorema auxiliar útil para demostrar otros teoremas.\n- **Corolario:** teorema que se sigue fácilmente de otro ya demostrado.',
   },
   {
     id: 'fc-u3-3',
@@ -280,13 +312,16 @@ const FLASHCARDS_U3: FlashcardItem[] = [
     categoria: 'Demostración directa',
     frente: '¿Cómo se estructura una **demostración directa** de $p \\to q$?',
     reverso: 'Se asume que la hipótesis $p$ es verdadera y, usando axiomas, definiciones, teoremas previos y reglas de inferencia, se deduce directamente que $q$ es verdadera.',
+    ejemplo:
+      'Probar «si $n$ es par, entonces $n^2$ es par»:\n1) Asumimos $p$: $n = 2k$ con $k \\in \\mathbb{Z}$.\n2) Calculamos: $n^2 = (2k)^2 = 4k^2 = 2(2k^2)$.\n3) Concluimos $q$: $n^2$ es par.',
   },
   {
     id: 'fc-u3-4',
     unidadId: 'unidad-3',
     categoria: 'Contraejemplos',
     frente: '¿Cómo se refuta un enunciado universal $\\forall x P(x)$?',
-    reverso: 'Exhibiendo **un único contraejemplo** $x$ del dominio de discurso para el cual $P(x)$ sea falso (p. ej., $n = 3$ refuta «$2^n + 1$ es primo» porque $2^3 + 1 = 9$).',
+    reverso: 'Exhibiendo **un único contraejemplo** $x$ del dominio de discurso para el cual $P(x)$ sea falso.',
+    ejemplo: 'Para refutar «$2^n + 1$ es primo para todo $n \\in \\mathbb{N}^+$», basta elegir $n = 3$, ya que $2^3 + 1 = 9 = 3 \\cdot 3$ no es primo.',
   },
   {
     id: 'fc-u3-5',
@@ -294,6 +329,8 @@ const FLASHCARDS_U3: FlashcardItem[] = [
     categoria: 'Contradicción',
     frente: '¿En qué consiste la **demostración por contradicción** (*Reductio ad absurdum*)?',
     reverso: 'Para demostrar $p \\to q$, se asume que $p \\land \\neg q$ es verdadera y se deriva una contradicción lógica.',
+    ejemplo:
+      'Probar «si $3n + 2$ es impar ($p$), entonces $n$ es impar ($q$)»:\n1) Suponemos $p \\land \\neg q$: $3n + 2$ es impar **y** $n$ es par ($n = 2k$).\n2) Sustituimos: $3(2k) + 2 = 2(3k + 1)$, luego $3n + 2$ sería **par** → contradicción con la hipótesis de que $3n + 2$ era impar.\n3) **Cierre:** como suponer $\\neg q$ ($n$ par) lleva a un absurdo, esa suposición es falsa; por tanto $q$ **debe ser verdadera** ($n$ es impar) y queda probado $p \\to q$.',
   },
   {
     id: 'fc-u3-6',
@@ -308,6 +345,8 @@ const FLASHCARDS_U3: FlashcardItem[] = [
     categoria: 'Contrarrecíproco',
     frente: '¿En qué consiste una **demostración por contrarrecíproco**?',
     reverso: 'En demostrar $p \\to q$ probando en su lugar la implicación lógicamente equivalente $\\neg q \\to \\neg p$.',
+    ejemplo:
+      'Probar «si $n^2$ es impar ($p$), entonces $n$ es impar ($q$)»:\n1) Planteamos $\\neg q \\to \\neg p$: «si $n$ es par, entonces $n^2$ es par».\n2) Si $n = 2k \\implies n^2 = 4k^2 = 2(2k^2)$, que es par.\n3) **Cierre:** como $\\neg q \\to \\neg p$ es verdadera y es equivalente a $p \\to q$, queda demostrado el enunciado original.',
   },
   {
     id: 'fc-u3-8',
@@ -315,27 +354,35 @@ const FLASHCARDS_U3: FlashcardItem[] = [
     categoria: 'Por casos',
     frente: '¿Cómo funciona una **demostración por casos** (demostración exhaustiva)?',
     reverso: 'Si $p = p_1 \\lor p_2 \\lor \\cdots \\lor p_n$, se prueba $p \\to q$ demostrando todas las implicaciones $(p_1 \\to q) \\land \\cdots \\land (p_n \\to q)$ sin omitir ningún caso.',
+    ejemplo:
+      'Probar que $n(n + 1)$ es par para todo $n \\in \\mathbb{Z}$:\n- **Caso 1 ($n$ par):** $n = 2k \\implies n(n + 1) = 2k(2k + 1) = 2[k(2k + 1)]$, que es par.\n- **Caso 2 ($n$ impar):** $n = 2k + 1$, así que $n + 1 = 2k + 2 = 2(k + 1)$. Sustituyendo en el producto: $n(n + 1) = (2k + 1) \\cdot 2(k + 1) = 2[(2k + 1)(k + 1)]$, que también es par.\n- **Cierre:** como todo entero $n$ es par o impar, $n(n + 1)$ es siempre par.',
   },
   {
     id: 'fc-u3-9',
     unidadId: 'unidad-3',
     categoria: 'Equivalencia',
     frente: '¿Cómo se demuestra un bicondicional $p \\leftrightarrow q$ y una equivalencia entre tres proposiciones?',
-    reverso: 'Para $p \\leftrightarrow q$ se prueban $(p \\to q)$ y $(q \\to p)$. Para tres proposiciones (1), (2), (3) basta probar el ciclo $(1) \\to (2) \\to (3) \\to (1)$.',
+    reverso:
+      '- **Bicondicional ($p \\leftrightarrow q$):** se prueban $(p \\to q)$ y $(q \\to p)$.\n- **Tres proposiciones (1), (2), (3):** basta probar el ciclo $(1) \\to (2) \\to (3) \\to (1)$.',
+    ejemplo:
+      'Para «$n$ es par $\\iff n^2$ es par»:\n- ($\\Rightarrow$) Directa: $n = 2k \\implies n^2 = 2(2k^2)$ par.\n- ($\\Leftarrow$) Contrarrecíproco: $n = 2k+1 \\implies n^2 = 2(2k^2+2k)+1$ impar.',
   },
   {
     id: 'fc-u3-10',
     unidadId: 'unidad-3',
     categoria: 'Existencia',
     frente: 'Diferencia entre **demostración constructiva** y **no constructiva** de $\\exists x P(x)$',
-    reverso: '**Constructiva:** exhibe un elemento concreto $a$ con $P(a)$ verdadera (ej. $p = 11$ para $2^p - 1 = 2047 = 23 \\cdot 89$). **No constructiva:** prueba que existe sin exhibirlo (ej. por contradicción).',
+    reverso:
+      '- **Constructiva:** exhibe un elemento concreto $a$ con $P(a)$ verdadera (ej. $p = 11$ para $2^p - 1 = 2047 = 23 \\cdot 89$).\n- **No constructiva:** prueba que existe sin exhibirlo (ej. por contradicción).',
   },
   {
     id: 'fc-u3-11',
     unidadId: 'unidad-3',
     categoria: 'Inducción Matemática',
     frente: 'Enuncia los dos pasos del **Principio de Inducción Matemática**',
-    reverso: '1) **Paso Base:** probar $S(1)$ (o $S(n_0)$). 2) **Paso Inductivo:** probar que para todo $n \\ge 1$, si $S(n)$ es verdadera (hipótesis de inducción), entonces $S(n + 1)$ es verdadera.',
+    reverso:
+      '1) **Paso Base:** probar $S(1)$ (o $S(n_0)$).\n2) **Paso Inductivo:** probar que para todo $n \\ge 1$, si $S(n)$ es verdadera (hipótesis de inducción), entonces $S(n + 1)$ es verdadera.',
+    visual: 'induccion-domino',
   },
   {
     id: 'fc-u3-12',
@@ -343,6 +390,7 @@ const FLASHCARDS_U3: FlashcardItem[] = [
     categoria: 'Inducción Matemática',
     frente: '¿Por qué es imprescindible comprobar el **Paso Base** en inducción?',
     reverso: 'Porque el Paso Inductivo solo demuestra una implicación ($S(n) \\to S(n + 1)$); sin un primer caso verdadero $S(n_0)$, la cadena nunca arranca.',
+    ejemplo: '$S(n): n = n + 1$ cumple el paso inductivo (sumando $1$ a ambos lados sale $n + 1 = n + 2$), pero es **falsa para todo $n$** porque falla el paso base ($1 \\neq 2$).',
   },
   {
     id: 'fc-u3-13',
@@ -356,7 +404,8 @@ const FLASHCARDS_U3: FlashcardItem[] = [
     unidadId: 'unidad-3',
     categoria: 'Errores comunes',
     frente: '¿Qué es el **razonamiento circular** y cuáles son los otros errores comunes en demostraciones?',
-    reverso: '**Razonamiento circular:** empezar asumiendo que $q$ es verdadera para probar $p \\to q$. Otros errores: probar $\\forall x P(x)$ solo con ejemplos, reutilizar notación o acabar probando $p \\to p$.',
+    reverso:
+      '- **Razonamiento circular:** empezar asumiendo que $q$ es verdadera para probar $p \\to q$.\n- **Otros errores:** probar $\\forall x P(x)$ solo con ejemplos, reutilizar notación o acabar probando $p \\to p$.',
   },
 ];
 
@@ -380,7 +429,9 @@ const FLASHCARDS_U4: FlashcardItem[] = [
     unidadId: 'unidad-4',
     categoria: 'Monotonía',
     frente: 'Diferencia entre **creciente** y **no decreciente** (y entre **decreciente** y **no creciente**)',
-    reverso: '**Creciente** exige desigualdad estricta ($s_i < s_j$); **no decreciente** permite términos iguales ($s_i \\le s_j$). Análogamente, **decreciente** ($s_i > s_j$) frente a **no creciente** ($s_i \\ge s_j$).',
+    reverso:
+      '- **Creciente** ($s_i < s_j$) exige desigualdad estricta; **no decreciente** ($s_i \\le s_j$) permite términos iguales.\n- **Decreciente** ($s_i > s_j$) frente a **no creciente** ($s_i \\ge s_j$).',
+    visual: 'secuencias-monotonia',
   },
   {
     id: 'fc-u4-4',
@@ -394,7 +445,8 @@ const FLASHCARDS_U4: FlashcardItem[] = [
     unidadId: 'unidad-4',
     categoria: 'Notación $\\sum$ y $\\prod$',
     frente: 'Define la **notación de suma (sigma)** y la **notación de producto**',
-    reverso: '$\\sum_{i=m}^n a_i := a_m + a_{m+1} + \\cdots + a_n$ y $\\prod_{i=m}^n a_i := a_m \\cdot a_{m+1} \\cdots a_n$.',
+    reverso:
+      '- **Suma:** $\\sum_{i=m}^n a_i := a_m + a_{m+1} + \\cdots + a_n$\n- **Producto:** $\\prod_{i=m}^n a_i := a_m \\cdot a_{m+1} \\cdots a_n$',
   },
   {
     id: 'fc-u4-6',
@@ -408,21 +460,25 @@ const FLASHCARDS_U4: FlashcardItem[] = [
     unidadId: 'unidad-4',
     categoria: 'Propiedades',
     frente: 'Enuncia las cuatro propiedades básicas de una relación $R$ en $X$',
-    reverso: '**Reflexiva:** $\\forall x,\\; xRx$. **Simétrica:** $xRy \\implies yRx$. **Antisimétrica:** $xRy \\land yRx \\implies x = y$. **Transitiva:** $xRy \\land yRz \\implies xRz$.',
+    reverso:
+      '- **Reflexiva:** $\\forall x,\\; xRx$\n- **Simétrica:** $xRy \\implies yRx$\n- **Antisimétrica:** $xRy \\land yRx \\implies x = y$\n- **Transitiva:** $xRy \\land yRz \\implies xRz$',
+    visual: 'relaciones-propiedades',
   },
   {
     id: 'fc-u4-8',
     unidadId: 'unidad-4',
     categoria: 'Propiedades (trampa)',
     frente: '¿Puede una relación ser **simétrica y antisimétrica** a la vez? ¿Y por qué $x > y$ es antisimétrica?',
-    reverso: 'Sí: la igualdad ($x = y$) es simétrica y antisimétrica a la vez. Además, $x > y$ es antisimétrica **por vacuidad**, porque nunca se cumple $x > y \\land y > x$.',
+    reverso:
+      '- **Sí:** la igualdad ($x = y$) es simétrica y antisimétrica a la vez.\n- **$x > y$ es antisimétrica por vacuidad**, porque nunca se cumple $x > y \\land y > x$.',
   },
   {
     id: 'fc-u4-9',
     unidadId: 'unidad-4',
     categoria: 'Órdenes',
     frente: '¿Qué diferencia un **orden parcial** de un **orden total**?',
-    reverso: 'Un **orden parcial** es reflexivo, antisimétrico y transitivo (puede tener pares incomparables, como «divide» en $\\mathbb{Z}^+$). Un **orden total** exige además que **todo** par de elementos sea comparable ($x \\preceq y$ o $y \\preceq x$, como $\\le$).',
+    reverso:
+      '- **Orden parcial:** reflexivo, antisimétrico y transitivo (puede tener pares incomparables, como «divide» en $\\mathbb{Z}^+$).\n- **Orden total:** exige además que **todo** par de elementos sea comparable ($x \\preceq y$ o $y \\preceq x$, como $\\le$).',
   },
   {
     id: 'fc-u4-10',
@@ -430,13 +486,15 @@ const FLASHCARDS_U4: FlashcardItem[] = [
     categoria: 'Equivalencia',
     frente: '¿Qué define una **relación de equivalencia** y qué es la **clase de equivalencia** $[a]$?',
     reverso: 'Es una relación **reflexiva, simétrica y transitiva**. Para cada $a \\in X$, su clase de equivalencia es $[a] = \\{x \\in X \\mid xRa\\}$, y las clases particionan $X$ en subconjuntos disjuntos.',
+    visual: 'equivalencia-particion',
   },
   {
     id: 'fc-u4-11',
     unidadId: 'unidad-4',
     categoria: 'Conservación de propiedades',
     frente: 'Si $R$ y $S$ cumplen cierta propiedad, ¿qué conservan $R^{-1}$, $R \\cap S$ y $R \\cup S$?',
-    reverso: 'Si $R$ es transitiva $\\implies R^{-1}$ transitiva; si $R, S$ reflexivas $\\implies R \\cap S$ reflexiva; si $R, S$ simétricas $\\implies R \\cup S$ simétrica; si $R, S$ antisimétricas $\\implies R \\cap S$ antisimétrica.',
+    reverso:
+      '- $R$ transitiva $\\implies R^{-1}$ transitiva.\n- $R, S$ reflexivas $\\implies R \\cap S$ reflexiva.\n- $R, S$ simétricas $\\implies R \\cup S$ simétrica.\n- $R, S$ antisimétricas $\\implies R \\cap S$ antisimétrica.',
   },
   {
     id: 'fc-u4-12',
@@ -495,7 +553,9 @@ const FLASHCARDS_U5: FlashcardItem[] = [
     unidadId: 'unidad-5',
     categoria: 'Estrategia',
     frente: '¿Qué **tres preguntas** debes hacerte siempre para elegir la fórmula combinatoria correcta?',
-    reverso: '**¿Orden? ¿Repetición? ¿Todos los elementos?** Si entran todos: $P$ o $PR$. Si eliges $k$ de $n$: (Orden Sí, Rep No) $\\to V$; (No, No) $\\to C$; (Sí, Sí) $\\to VR$; (No, Sí) $\\to CR$.',
+    reverso:
+      '**¿Orden? ¿Repetición? ¿Todos los elementos?**\n- Si entran todos: $P$ (sin rep.) o $PR$ (con rep.).\n- Si eliges $k$ de $n$ con orden: $V$ (sin rep.) o $VR$ (con rep.).\n- Si eliges $k$ de $n$ sin orden: $C$ (sin rep.) o $CR$ (con rep.).',
+    visual: 'combinatoria-arbol',
   },
   {
     id: 'fc-u5-8',
@@ -523,7 +583,8 @@ const FLASHCARDS_U5: FlashcardItem[] = [
     unidadId: 'unidad-5',
     categoria: 'Bolas en cajas',
     frente: 'Resume los 4 casos de colocar $k = 3$ bolas en $n = 5$ cajas diferentes',
-    reverso: 'Diferentes, máx. 1/caja: $V(5,3) = 60$. Iguales, máx. 1/caja: $C(5,3) = 10$. Diferentes, sin límite: $VR(5,3) = 125$. Iguales, sin límite: $CR(5,3) = \\binom{7}{3} = 35$.',
+    reverso:
+      '- **Diferentes, máx. 1/caja:** $V(5,3) = 60$\n- **Iguales, máx. 1/caja:** $C(5,3) = 10$\n- **Diferentes, sin límite:** $VR(5,3) = 125$\n- **Iguales, sin límite:** $CR(5,3) = \\binom{7}{3} = 35$',
   },
   {
     id: 'fc-u5-12',
@@ -540,7 +601,9 @@ const FLASHCARDS_U6: FlashcardItem[] = [
     unidadId: 'unidad-6',
     categoria: 'Definiciones',
     frente: 'Diferencia entre **grafo** $G = (V, E)$ y **digrafo** (grafo dirigido)',
-    reverso: 'En un **grafo** cada arista conecta un par **no ordenado** de vértices; en un **digrafo** cada arista conecta un par **ordenado** (con dirección).',
+    reverso:
+      '- **Grafo:** cada arista conecta un par **no ordenado** de vértices.\n- **Digrafo:** cada arista conecta un par **ordenado** (con dirección).',
+    visual: 'grafo-vs-digrafo',
   },
   {
     id: 'fc-u6-2',
@@ -554,14 +617,17 @@ const FLASHCARDS_U6: FlashcardItem[] = [
     unidadId: 'unidad-6',
     categoria: 'Tipos de grafos',
     frente: 'Define **grafo completo $K_n$** y **grafo bipartito completo $K_{m,n}$**',
-    reverso: '$K_n$ es un grafo simple con $n$ vértices y todas las $\\binom{n}{2}$ aristas posibles ($\\delta = n - 1$). $K_{m,n}$ particiona en $V_1$ ($m$) y $V_2$ ($n$) con todas las $m \\cdot n$ aristas entre ambos conjuntos.',
+    reverso:
+      '- **$K_n$:** grafo simple con $n$ vértices y todas las $\\binom{n}{2}$ aristas posibles ($\\delta = n - 1$).\n- **$K_{m,n}$:** particiona en $V_1$ ($m$) y $V_2$ ($n$) con todas las $m \\cdot n$ aristas entre ambos conjuntos.',
+    visual: 'grafo-kn-kmn',
   },
   {
     id: 'fc-u6-4',
     unidadId: 'unidad-6',
     categoria: 'Conectividad y ciclos',
     frente: 'Diferencia entre **camino simple**, **ciclo** y **ciclo simple**',
-    reverso: '**Camino simple:** sin vértices repetidos. **Ciclo:** camino cerrado ($v_0 = v_k$, $k \\ge 1$) sin repetir aristas. **Ciclo simple:** ciclo sin vértices repetidos salvo $v_0 = v_k$.',
+    reverso:
+      '- **Camino simple:** sin vértices repetidos.\n- **Ciclo:** camino cerrado ($v_0 = v_k$, $k \\ge 1$) sin repetir aristas.\n- **Ciclo simple:** ciclo sin vértices repetidos salvo $v_0 = v_k$.',
   },
   {
     id: 'fc-u6-5',
@@ -569,27 +635,32 @@ const FLASHCARDS_U6: FlashcardItem[] = [
     categoria: 'Grado de un vértice',
     frente: '¿Qué es el grado $\\delta(v)$ y cuánto aporta un **bucle**?',
     reverso: 'Es el número de aristas incidentes en $v$. **Cada bucle cuenta como $2$**. Un vértice es par si $\\delta(v)$ es par e impar si $\\delta(v)$ es impar.',
+    visual: 'grafo-grado-bucle',
   },
   {
     id: 'fc-u6-6',
     unidadId: 'unidad-6',
     categoria: 'Apretón de manos',
     frente: 'Enuncia el **Teorema del Apretón de Manos** y su corolario',
-    reverso: '$\\sum_{v \\in V} \\delta(v) = 2m$ (siendo $m = |E|$ aristas). **Corolario:** en cualquier grafo, el número de vértices con grado impar es siempre **par**.',
+    reverso:
+      '- **Teorema:** $\\sum_{v \\in V} \\delta(v) = 2m$ (siendo $m = |E|$ aristas).\n- **Corolario:** en cualquier grafo, el número de vértices con grado impar es siempre **par**.',
   },
   {
     id: 'fc-u6-7',
     unidadId: 'unidad-6',
     categoria: 'Ciclos',
     frente: 'Diferencia entre **camino/ciclo euleriano** y **camino/ciclo hamiltoniano**',
-    reverso: '**Euleriano:** recorre cada **arista** exactamente una vez. **Hamiltoniano:** visita cada **vértice** exactamente una vez. Es ciclo si comienza y termina en el mismo vértice.',
+    reverso:
+      '- **Euleriano:** recorre cada **arista** exactamente una vez.\n- **Hamiltoniano:** visita cada **vértice** exactamente una vez.\n- Es **ciclo** si comienza y termina en el mismo vértice.',
   },
   {
     id: 'fc-u6-8',
     unidadId: 'unidad-6',
     categoria: 'Teorema de Euler',
     frente: 'Enuncia las dos condiciones del **Teorema de Euler (1736)**',
-    reverso: 'En un grafo **conexo**: existe **ciclo euleriano** $\\iff$ todos los vértices tienen grado par; existe **camino euleriano (no ciclo)** $\\iff$ exactamente dos vértices tienen grado impar (origen y fin).',
+    reverso:
+      'En un grafo **conexo**:\n1) Existe **ciclo euleriano** $\\iff$ todos los vértices tienen grado par.\n2) Existe **camino euleriano (no ciclo)** $\\iff$ exactamente dos vértices tienen grado impar (origen y fin).',
+    visual: 'grafo-euler',
   },
   {
     id: 'fc-u6-9',
@@ -603,7 +674,9 @@ const FLASHCARDS_U6: FlashcardItem[] = [
     unidadId: 'unidad-6',
     categoria: 'Matriz de adyacencia',
     frente: '¿Cómo se construye la **matriz de adyacencia $A$** y qué mide $(A^n)_{i,j}$?',
-    reverso: '$a_{ij}$ ($i \\neq j$) es el nº de aristas entre $i$ y $j$; $a_{ii}$ es el **doble del nº de bucles** en $i$ (la suma de fila $i$ es $\\delta(v_i)$). $(A^n)_{i,j}$ es el número de caminos de longitud $n$ entre $i$ y $j$.',
+    reverso:
+      '- $a_{ij}$ ($i \\neq j$): número de aristas entre $i$ y $j$.\n- $a_{ii}$: **doble del número de bucles** en $i$ (la suma de la fila $i$ es $\\delta(v_i)$).\n- $(A^n)_{i,j}$: número de caminos de longitud $n$ entre $i$ y $j$.',
+    visual: 'grafo-matriz-adyacencia',
   },
   {
     id: 'fc-u6-11',
@@ -617,7 +690,9 @@ const FLASHCARDS_U6: FlashcardItem[] = [
     unidadId: 'unidad-6',
     categoria: 'Grafos planos',
     frente: '¿Por qué son no planos $K_5$ y $K_{3,3}$, y qué dice la caracterización de planaridad?',
-    reverso: '$K_5$ incumple $e \\le 3v - 6$ ($10 > 9$) y $K_{3,3}$ (sin triángulos) incumple $e \\le 2v - 4$ ($9 > 8$). Un grafo $G$ es plano $\\iff$ no contiene ningún subgrafo homeomorfo a $K_5$ ni a $K_{3,3}$.',
+    reverso:
+      '- **$K_5$:** incumple $e \\le 3v - 6$ ($10 > 9$).\n- **$K_{3,3}$** (sin triángulos): incumple $e \\le 2v - 4$ ($9 > 8$).\n- **Caracterización:** $G$ es plano $\\iff$ no contiene ningún subgrafo homeomorfo a $K_5$ ni a $K_{3,3}$.',
+    visual: 'grafo-k5-k33',
   },
 ];
 

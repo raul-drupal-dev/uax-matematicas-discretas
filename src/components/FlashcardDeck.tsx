@@ -7,6 +7,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { MathText } from './MathText';
+import { FlashcardVisual, FlashcardVisualId } from './FlashcardVisual';
 
 export interface FlashcardItem {
   id: string;
@@ -14,6 +15,8 @@ export interface FlashcardItem {
   categoria: string;
   frente: string;
   reverso: string;
+  ejemplo?: string;
+  visual?: FlashcardVisualId;
 }
 
 interface FlashcardDeckProps {
@@ -40,6 +43,106 @@ function getUnidadLabel(unidadId: string): string {
   const num = unidadId.replace('unidad-', '');
   return `U${num}`;
 }
+
+type ContentBlock =
+  | { kind: 'paragraph'; text: string }
+  | { kind: 'ul'; items: string[] }
+  | { kind: 'ol'; items: Array<{ num: string; text: string }> };
+
+function parseFlashcardBlocks(raw: string): ContentBlock[] {
+  const lines = raw
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  const blocks: ContentBlock[] = [];
+
+  for (const line of lines) {
+    const bulletMatch = line.match(/^-\s+(.*)$/);
+    if (bulletMatch) {
+      const prev = blocks[blocks.length - 1];
+      if (prev && prev.kind === 'ul') {
+        prev.items.push(bulletMatch[1]);
+      } else {
+        blocks.push({ kind: 'ul', items: [bulletMatch[1]] });
+      }
+      continue;
+    }
+
+    const numMatch = line.match(/^(\d+[).])\s+(.*)$/);
+    if (numMatch) {
+      const prev = blocks[blocks.length - 1];
+      if (prev && prev.kind === 'ol') {
+        prev.items.push({ num: numMatch[1], text: numMatch[2] });
+      } else {
+        blocks.push({ kind: 'ol', items: [{ num: numMatch[1], text: numMatch[2] }] });
+      }
+      continue;
+    }
+
+    blocks.push({ kind: 'paragraph', text: line });
+  }
+
+  return blocks;
+}
+
+const FlashcardAnswerContent: React.FC<{ text: string; compact?: boolean }> = ({
+  text,
+  compact = false,
+}) => {
+  const blocks = parseFlashcardBlocks(text);
+
+  return (
+    <div
+      className={`space-y-2 leading-relaxed text-slate-800 dark:text-slate-100 ${
+        compact ? 'text-sm sm:text-[15px]' : 'text-base sm:text-[17px]'
+      }`}
+    >
+      {blocks.map((block, bIdx) => {
+        if (block.kind === 'ul') {
+          return (
+            <ul key={bIdx} className="space-y-2">
+              {block.items.map((item, iIdx) => (
+                <li key={iIdx} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-sky-500 dark:bg-sky-400 mt-[0.62rem] shrink-0"
+                  />
+                  <span className="min-w-0">
+                    <MathText text={item} disableGlossaryRefs />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+
+        if (block.kind === 'ol') {
+          return (
+            <ol key={bIdx} className="space-y-2">
+              {block.items.map((item, iIdx) => (
+                <li key={iIdx} className="flex items-start gap-2.5">
+                  <span className="font-mono text-xs font-semibold text-sky-700 dark:text-sky-400 mt-1 shrink-0 tabular-nums">
+                    {item.num}
+                  </span>
+                  <span className="min-w-0">
+                    <MathText text={item.text} disableGlossaryRefs />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          );
+        }
+
+        return (
+          <p key={bIdx}>
+            <MathText text={block.text} disableGlossaryRefs />
+          </p>
+        );
+      })}
+    </div>
+  );
+};
 
 export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
   cards,
@@ -265,10 +368,23 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                 </div>
 
                 {/* Contenido central (Respuesta) */}
-                <div className="relative z-10 my-6 sm:my-8 px-1 sm:px-3">
-                  <div className="text-base sm:text-lg leading-relaxed text-slate-800 dark:text-slate-100">
-                    <MathText text={cardActual.reverso} block disableGlossaryRefs />
-                  </div>
+                <div className="relative z-10 my-5 sm:my-6 px-1 sm:px-3 space-y-4">
+                  <FlashcardAnswerContent text={cardActual.reverso} />
+
+                  {cardActual.ejemplo && (
+                    <div className="rounded-xl bg-amber-50/75 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 px-3.5 py-3 space-y-1.5">
+                      <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                        Ejemplo
+                      </div>
+                      <FlashcardAnswerContent text={cardActual.ejemplo} compact />
+                    </div>
+                  )}
+
+                  {cardActual.visual && (
+                    <div className="rounded-xl bg-white/85 dark:bg-slate-950/55 border border-sky-200/70 dark:border-sky-800/50 px-3 py-3">
+                      <FlashcardVisual id={cardActual.visual} />
+                    </div>
+                  )}
                 </div>
 
                 {/* Pie del reverso */}

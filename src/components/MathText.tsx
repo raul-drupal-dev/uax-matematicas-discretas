@@ -13,7 +13,7 @@ interface MathTextProps {
 }
 
 interface Segment {
-  type: 'text' | 'inline-math' | 'display-math';
+  type: 'text' | 'bold' | 'inline-math' | 'display-math';
   content: string;
 }
 
@@ -49,7 +49,27 @@ const GLOSSARY_REGEX =
       )
     : null;
 
-function parseMathSegments(input: string): Segment[] {
+function findClosingBold(input: string, from: number): number {
+  let i = from;
+  let inMath = false;
+  while (i < input.length) {
+    if (input[i] === '$' && input[i + 1] === '$') {
+      return -1; // No cruzar bloques display-math
+    }
+    if (input[i] === '$') {
+      inMath = !inMath;
+      i += 1;
+      continue;
+    }
+    if (!inMath && input[i] === '*' && input[i + 1] === '*') {
+      return i;
+    }
+    i += 1;
+  }
+  return -1;
+}
+
+function parseMathSegments(input: string, allowBold = true): Segment[] {
   const segments: Segment[] = [];
   let i = 0;
   let buffer = '';
@@ -83,6 +103,18 @@ function parseMathSegments(input: string): Segment[] {
           content: input.slice(i + 1, end),
         });
         i = end + 1;
+        continue;
+      }
+    }
+    if (allowBold && input[i] === '*' && input[i + 1] === '*') {
+      const end = findClosingBold(input, i + 2);
+      if (end !== -1 && end > i + 2) {
+        flushText();
+        segments.push({
+          type: 'bold',
+          content: input.slice(i + 2, end),
+        });
+        i = end + 2;
         continue;
       }
     }
@@ -248,6 +280,28 @@ export const MathText: React.FC<MathTextProps> = ({
         }
         if (seg.type === 'inline-math') {
           return <MathFormula key={idx} formula={seg.content} />;
+        }
+        if (seg.type === 'bold') {
+          const innerSegments = parseMathSegments(seg.content, false);
+          return (
+            <strong key={idx} className="font-semibold text-slate-900 dark:text-slate-50">
+              {innerSegments.map((inner, innerIdx) =>
+                inner.type === 'inline-math' ? (
+                  <MathFormula key={innerIdx} formula={inner.content} />
+                ) : (
+                  <React.Fragment key={innerIdx}>
+                    {annotateProseWithGlossary(
+                      inner.content,
+                      `${idx}-bi-${innerIdx}`,
+                      seenIds,
+                      irAGlosario,
+                      excludeGlossaryId
+                    )}
+                  </React.Fragment>
+                )
+              )}
+            </strong>
+          );
         }
         return (
           <React.Fragment key={idx}>
