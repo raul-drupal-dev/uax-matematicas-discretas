@@ -1,0 +1,665 @@
+{
+  "unidadId": "unidad-5",
+  "preguntas": [
+    {
+      "id": "iw-u5-p01",
+      "unidadId": "unidad-5",
+      "subtema": "Sintaxis básica de PHP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Con qué símbolo comienzan las variables en PHP?",
+      "opciones": [
+        "`@`",
+        "`&`",
+        "`#`",
+        "`$`"
+      ],
+      "respuestaCorrecta": "`$`",
+      "explicacion": "En PHP todas las variables se identifican precediendo su nombre con el símbolo `$` (por ejemplo, `$nombre` o `$edad`).",
+      "explicacionesOpciones": {
+        "`@`": "En PHP, `@` es el operador de control de errores que suprime mensajes de advertencia en una expresión, no un prefijo de variable.",
+        "`&`": "En PHP, `&` se usa para trabajar con referencias o como operador bit a bit, no para declarar variables.",
+        "`#`": "En PHP, `#` introduce un comentario de una sola línea (al igual que `//`) y en PHP 8+ forma parte de la sintaxis de atributos `#[...]`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p02",
+      "unidadId": "unidad-5",
+      "subtema": "Constantes en PHP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función permite definir una constante?",
+      "opciones": [
+        "`define()`",
+        "`isset()`",
+        "`echo()`",
+        "`require()`"
+      ],
+      "respuestaCorrecta": "`define()`",
+      "explicacion": "La función `define(\"NOMBRE\", valor)` crea una constante cuyo valor no cambia durante la ejecución del script y que se usa sin el símbolo `$`.",
+      "explicacionesOpciones": {
+        "`isset()`": "Comprueba si una variable está definida y su valor no es `null`, pero no declara constantes.",
+        "`echo()`": "Imprime una o varias cadenas en la salida enviada al cliente; no define constantes.",
+        "`require()`": "Incluye y evalúa un archivo externo en el script actual; no sirve para declarar constantes."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p03",
+      "unidadId": "unidad-5",
+      "subtema": "Arrays indexados en PHP",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si `$notas = [7, 8.5, 9]`, ¿qué devuelve `$notas[1]`?",
+      "opciones": [
+        "`8.5`",
+        "`9`",
+        "`7`",
+        "`1`"
+      ],
+      "respuestaCorrecta": "`8.5`",
+      "explicacion": "Los arrays indexados en PHP comienzan en el índice `0`: `$notas[0]` es `7`, `$notas[1]` es `8.5` y `$notas[2]` es `9`.",
+      "explicacionesOpciones": {
+        "`9`": "El valor `9` corresponde al índice `2` (`$notas[2]`), ya que el conteo empieza en `0`.",
+        "`7`": "El valor `7` es el primer elemento del array y se accede mediante el índice `0` (`$notas[0]`).",
+        "`1`": "`1` es el índice consultado, no el valor almacenado en esa posición del array."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p04",
+      "unidadId": "unidad-5",
+      "subtema": "Operadores en PHP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué operador concatena cadenas en PHP?",
+      "opciones": [
+        "`.`",
+        "`*`",
+        "`+`",
+        "`&`"
+      ],
+      "respuestaCorrecta": "`.`",
+      "explicacion": "En PHP el operador punto (`.`) une dos cadenas de texto (por ejemplo, `\"Hola \" . $nombre`), y `.=` permite concatenar y asignar.",
+      "explicacionesOpciones": {
+        "`*`": "Es el operador aritmético de multiplicación, no de concatenación de texto.",
+        "`+`": "A diferencia de JavaScript o Java, en PHP `+` realiza suma numérica (o unión de arrays), no concatenación de cadenas.",
+        "`&`": "En PHP actúa como operador bit a bit AND o para referencias, nunca para concatenar cadenas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p05",
+      "unidadId": "unidad-5",
+      "subtema": "Operadores de comparación",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué compara el operador `===`?",
+      "opciones": [
+        "Solo el valor",
+        "Solo el tipo",
+        "El valor y el tipo",
+        "La longitud de las cadenas"
+      ],
+      "respuestaCorrecta": "El valor y el tipo",
+      "explicacion": "El operador de identidad `===` realiza una comparación estricta: devuelve `true` únicamente si ambos operandos tienen el mismo valor y el mismo tipo de dato (sin conversión implícita).",
+      "explicacionesOpciones": {
+        "Solo el valor": "Comparar solo el valor tras realizar conversión de tipos es el comportamiento del operador de igualdad débil `==`, no de `===`.",
+        "Solo el tipo": "Ningún operador de comparación estándar comprueba únicamente el tipo; para inspeccionar el tipo se usan funciones como `gettype()` o `is_*()`.",
+        "La longitud de las cadenas": "La longitud de una cadena se obtiene con `strlen()`, no mediante el operador `===`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p06",
+      "unidadId": "unidad-5",
+      "subtema": "Operador ternario",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si `$nota = 7.5`, ¿qué devuelve `($nota >= 5) ? \"apto\" : \"no apto\"`?",
+      "opciones": [
+        "`apto`",
+        "`7.5`",
+        "`5`",
+        "`no apto`"
+      ],
+      "respuestaCorrecta": "`apto`",
+      "explicacion": "Como `7.5 >= 5` se evalúa a `true`, el operador ternario devuelve la expresión situada entre `?` y `:`, es decir, la cadena `\"apto\"`.",
+      "explicacionesOpciones": {
+        "`7.5`": "Es el valor de `$nota`, pero el ternario devuelve una de sus dos ramas (`\"apto\"` o `\"no apto\"`), no el valor de la variable evaluada.",
+        "`5`": "Es el umbral utilizado en la condición, no el resultado de la expresión ternaria.",
+        "`no apto`": "Esta rama solo se devolvería si la condición `$nota >= 5` fuera falsa."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p07",
+      "unidadId": "unidad-5",
+      "subtema": "Estructuras condicionales",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué instrucción evita continuar hacia los siguientes casos de un `switch`?",
+      "opciones": [
+        "`elseif`",
+        "`case`",
+        "`default`",
+        "`break`"
+      ],
+      "respuestaCorrecta": "`break`",
+      "explicacion": "La instrucción `break` detiene la ejecución del bloque `switch` en cuanto termina el caso coincidente, evitando el efecto cascada (*fall-through*) hacia los casos posteriores.",
+      "explicacionesOpciones": {
+        "`elseif`": "Pertenece a las estructuras `if / elseif / else` y no se utiliza dentro de un `switch` para cortar la ejecución.",
+        "`case`": "Declara cada una de las etiquetas de valor a comparar dentro del `switch`, pero por sí sola no impide seguir ejecutando las siguientes.",
+        "`default`": "Define la rama por defecto que se ejecuta cuando ningún `case` coincide, no interrumpe el flujo entre casos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p08",
+      "unidadId": "unidad-5",
+      "subtema": "Estructuras iterativas",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué bucle ejecuta su cuerpo al menos una vez?",
+      "opciones": [
+        "`for`",
+        "`foreach`",
+        "`do while`",
+        "`while`"
+      ],
+      "respuestaCorrecta": "`do while`",
+      "explicacion": "El bucle `do while` evalúa la condición al final de cada iteración, por lo que su bloque de instrucciones se ejecuta siempre al menos una vez incluso si la condición es falsa inicialmente.",
+      "explicacionesOpciones": {
+        "`for`": "Evalúa la condición antes de entrar en el cuerpo; si es falsa desde el inicio, no ejecuta ninguna iteración.",
+        "`foreach`": "Si el array o colección está vacío, el cuerpo del bucle `foreach` no se ejecuta ni una sola vez.",
+        "`while`": "Comprueba la condición antes de cada iteración; si es falsa al comienzo, el cuerpo nunca se ejecuta."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p09",
+      "unidadId": "unidad-5",
+      "subtema": "Arrays asociativos y bucles",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué bucle permite recorrer directamente las claves y valores de un array asociativo?",
+      "opciones": [
+        "`do while`",
+        "`if`",
+        "`switch`",
+        "`foreach`"
+      ],
+      "respuestaCorrecta": "`foreach`",
+      "explicacion": "Con `foreach ($array as $clave => $valor)` se iteran directamente todos los pares clave-valor de un array asociativo sin necesidad de gestionar índices manualmente.",
+      "explicacionesOpciones": {
+        "`do while`": "Es un bucle controlado por condición general y no extrae directamente claves y valores de un array asociativo.",
+        "`if`": "Es una estructura condicional de selección, no un bucle.",
+        "`switch`": "Es una estructura de selección múltiple, no un bucle de recorrido de arrays."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p10",
+      "unidadId": "unidad-5",
+      "subtema": "Inclusión de archivos en PHP",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué instrucción impide continuar normalmente si falta el archivo incluido?",
+      "opciones": [
+        "`include`",
+        "`require`",
+        "`echo`",
+        "`return`"
+      ],
+      "respuestaCorrecta": "`require`",
+      "explicacion": "Si el archivo indicado no existe, `require` provoca un error fatal y detiene la ejecución del script, a diferencia de `include`, que solo emite una advertencia (*warning*) y continúa.",
+      "explicacionesOpciones": {
+        "`include`": "Si el archivo no se encuentra, emite una advertencia (*warning*) pero permite que el resto del script siga ejecutándose.",
+        "`echo`": "Muestra texto en la salida; no incluye archivos externos.",
+        "`return`": "Finaliza una función o script devolviendo un valor, no incluye archivos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p11",
+      "unidadId": "unidad-5",
+      "subtema": "Funciones en PHP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué instrucción devuelve el resultado de una función?",
+      "opciones": [
+        "`break`",
+        "`define`",
+        "`return`",
+        "`echo`"
+      ],
+      "respuestaCorrecta": "`return`",
+      "explicacion": "La instrucción `return` finaliza la ejecución de la función actual y entrega el valor indicado al código que la invocó.",
+      "explicacionesOpciones": {
+        "`break`": "Sirve para salir de un bucle o de un bloque `switch`, no para devolver el valor de una función.",
+        "`define`": "Define una constante global, no retorna valores desde una función.",
+        "`echo`": "Imprime texto hacia la salida HTTP, pero no devuelve un valor utilizable por quien llama a la función."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p12",
+      "unidadId": "unidad-5",
+      "subtema": "Superglobales y parámetros HTTP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué superglobal recoge los parámetros de una URL como `producto.php?id=5`?",
+      "opciones": [
+        "`$_POST`",
+        "`$_GET`",
+        "`$_FILES`",
+        "`$_SESSION`"
+      ],
+      "respuestaCorrecta": "`$_GET`",
+      "explicacion": "El array superglobal `$_GET` contiene los parámetros enviados en la cadena de consulta (*query string*) de la URL; en el ejemplo, `$_GET['id']` valdría `'5'`.",
+      "explicacionesOpciones": {
+        "`$_POST`": "Recoge los datos enviados en el cuerpo de una petición HTTP `POST`, no en la cadena de consulta de la URL.",
+        "`$_FILES`": "Almacena la información de los archivos subidos mediante un formulario `multipart/form-data`.",
+        "`$_SESSION`": "Guarda variables persistentes de la sesión del usuario en el servidor entre distintas peticiones."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p13",
+      "unidadId": "unidad-5",
+      "subtema": "Superglobales y formularios",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué superglobal se utiliza habitualmente para recibir datos de un formulario enviado por `POST`?",
+      "opciones": [
+        "`$_SERVER`",
+        "`$_GET`",
+        "`$_COOKIE`",
+        "`$_POST`"
+      ],
+      "respuestaCorrecta": "`$_POST`",
+      "explicacion": "Cuando un formulario HTML se envía con `method=\"post\"`, PHP expone los pares campo-valor del cuerpo de la petición en el array asociativo superglobal `$_POST`.",
+      "explicacionesOpciones": {
+        "`$_SERVER`": "Contiene información del entorno del servidor y de la ejecución (cabeceras, rutas, método HTTP, IP), no los campos del formulario.",
+        "`$_GET`": "Recoge parámetros enviados en la URL (método `GET`), no en el cuerpo de una petición `POST`.",
+        "`$_COOKIE`": "Contiene las cookies enviadas por el navegador en la cabecera HTTP `Cookie`, no los datos de un formulario `POST`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p14",
+      "unidadId": "unidad-5",
+      "subtema": "Sesiones en PHP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función inicia o recupera una sesión PHP?",
+      "opciones": [
+        "`setcookie()`",
+        "`session_destroy()`",
+        "`session_start()`",
+        "`mysqli_connect()`"
+      ],
+      "respuestaCorrecta": "`session_start()`",
+      "explicacion": "`session_start()` crea una nueva sesión o reanuda la existente a partir del identificador de sesión, habilitando la lectura y escritura en `$_SESSION`.",
+      "explicacionesOpciones": {
+        "`setcookie()`": "Envía una cookie al navegador del cliente, pero no inicializa ni recupera la sesión PHP en `$_SESSION`.",
+        "`session_destroy()`": "Destruye todos los datos registrados de la sesión actual en el servidor en lugar de iniciarla.",
+        "`mysqli_connect()`": "Abre una conexión con un servidor de base de datos MySQL, no gestiona sesiones PHP."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p15",
+      "unidadId": "unidad-5",
+      "subtema": "Cookies y seguridad",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué atributo de una cookie impide su lectura directa mediante JavaScript?",
+      "opciones": [
+        "`Secure`",
+        "`Path`",
+        "`Domain`",
+        "`HttpOnly`"
+      ],
+      "respuestaCorrecta": "`HttpOnly`",
+      "explicacion": "El atributo `HttpOnly` bloquea el acceso a la cookie desde scripts del lado cliente (como `document.cookie`), reduciendo el riesgo de robo de sesiones ante ataques XSS.",
+      "explicacionesOpciones": {
+        "`Secure`": "Indica que el navegador solo debe enviar la cookie a través de conexiones cifradas HTTPS, pero no impide su lectura por JavaScript.",
+        "`Path`": "Restringe la ruta URL del sitio en la que el navegador enviará la cookie, no su visibilidad desde JavaScript.",
+        "`Domain`": "Especifica el dominio y subdominios para los que es válida la cookie, no bloquea el acceso desde `document.cookie`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p16",
+      "unidadId": "unidad-5",
+      "subtema": "Cookies en PHP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función permite establecer una cookie desde PHP?",
+      "opciones": [
+        "`session_start()`",
+        "`setcookie()`",
+        "`isset()`",
+        "`htmlspecialchars()`"
+      ],
+      "respuestaCorrecta": "`setcookie()`",
+      "explicacion": "`setcookie()` define una cookie que se envía junto con el resto de cabeceras HTTP al navegador (por ello debe invocarse antes de emitir salida al cliente).",
+      "explicacionesOpciones": {
+        "`session_start()`": "Inicia o reanuda la sesión PHP del lado servidor, no sirve para crear cookies personalizadas de aplicación.",
+        "`isset()`": "Comprueba si una variable o índice de array existe y no es `null`.",
+        "`htmlspecialchars()`": "Escapa caracteres especiales de HTML para evitar inyección de código en la vista, no crea cookies."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p17",
+      "unidadId": "unidad-5",
+      "subtema": "POO en PHP: constructores",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué método se ejecuta automáticamente al crear un objeto en PHP?",
+      "opciones": [
+        "`describir()`",
+        "`__construct()`",
+        "`__toString()`",
+        "`comer()`"
+      ],
+      "respuestaCorrecta": "`__construct()`",
+      "explicacion": "`__construct()` es el método mágico constructor de PHP y se invoca automáticamente cada vez que se instancia una clase con el operador `new`.",
+      "explicacionesOpciones": {
+        "`describir()`": "Es un método corriente definido por el programador; solo se ejecuta si se invoca explícitamente.",
+        "`__toString()`": "Es un método mágico que se ejecuta cuando el objeto se trata o convierte a cadena de texto, no al instanciarlo.",
+        "`comer()`": "Es un método convencional de ejemplo, no un método mágico de inicialización de objetos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p18",
+      "unidadId": "unidad-5",
+      "subtema": "POO en PHP: referencia a la instancia",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué representa `$this` dentro de un método de instancia?",
+      "opciones": [
+        "El objeto actual",
+        "El nombre del archivo",
+        "Una variable global",
+        "La clase padre exclusivamente"
+      ],
+      "respuestaCorrecta": "El objeto actual",
+      "explicacion": "Dentro de un método no estático de una clase, `$this` es una pseudovariable que referencia a la instancia concreta sobre la que se ha invocado el método, permitiendo acceder a sus propiedades y métodos con `$this->...`.",
+      "explicacionesOpciones": {
+        "El nombre del archivo": "Para obtener el archivo actual se usan constantes mágicas como `__FILE__`, no `$this`.",
+        "Una variable global": "`$this` solo tiene sentido en el ámbito del objeto actual y no corresponde a una variable global.",
+        "La clase padre exclusivamente": "Para invocar explícitamente miembros de la clase padre se emplea `parent::`, mientras que `$this` apunta a la instancia actual."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p19",
+      "unidadId": "unidad-5",
+      "subtema": "POO en PHP: herencia",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué palabra reservada permite que una clase herede de otra?",
+      "opciones": [
+        "`new`",
+        "`extends`",
+        "`public`",
+        "`function`"
+      ],
+      "respuestaCorrecta": "`extends`",
+      "explicacion": "En PHP la herencia simple entre clases se declara mediante `class Subclase extends ClasePadre`, heredando sus propiedades y métodos públicos y protegidos.",
+      "explicacionesOpciones": {
+        "`new`": "Se utiliza para crear una nueva instancia (objeto) de una clase, no para declarar herencia.",
+        "`public`": "Es un modificador de visibilidad que hace accesible una propiedad o método desde cualquier contexto.",
+        "`function`": "Se utiliza para declarar funciones o métodos dentro de una clase, no relaciones de herencia."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p20",
+      "unidadId": "unidad-5",
+      "subtema": "Bases de datos con MySQLi",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función establece una conexión con MySQL mediante `mysqli`?",
+      "opciones": [
+        "`mysqli_connect()`",
+        "`mysqli_fetch_assoc()`",
+        "`mysqli_query()`",
+        "`mysqli_close()`"
+      ],
+      "respuestaCorrecta": "`mysqli_connect()`",
+      "explicacion": "`mysqli_connect($host, $usuario, $password, $bd)` abre una nueva conexión con el servidor MySQL usando la extensión `mysqli` en estilo procedimental.",
+      "explicacionesOpciones": {
+        "`mysqli_fetch_assoc()`": "Extrae una fila de un conjunto de resultados ya obtenido, pero no abre la conexión.",
+        "`mysqli_query()`": "Ejecuta una consulta SQL sobre una conexión previamente abierta.",
+        "`mysqli_close()`": "Cierra una conexión `mysqli` existente en lugar de establecerla."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p21",
+      "unidadId": "unidad-5",
+      "subtema": "Sentencias SQL básicas",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué sentencia SQL permite insertar un nuevo alumno?",
+      "opciones": [
+        "`INSERT`",
+        "`UPDATE`",
+        "`SELECT`",
+        "`DELETE`"
+      ],
+      "respuestaCorrecta": "`INSERT`",
+      "explicacion": "La sentencia DML `INSERT INTO tabla (columnas) VALUES (...)` añade nuevos registros en una tabla de la base de datos.",
+      "explicacionesOpciones": {
+        "`UPDATE`": "Modifica valores de registros que ya existen en la tabla; no crea filas nuevas.",
+        "`SELECT`": "Consulta y recupera datos almacenados sin insertar registros.",
+        "`DELETE`": "Elimina filas existentes de una tabla."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p22",
+      "unidadId": "unidad-5",
+      "subtema": "Lectura de resultados en MySQLi",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función recupera la siguiente fila de un resultado como array asociativo?",
+      "opciones": [
+        "`mysqli_connect_error()`",
+        "`mysqli_fetch_assoc()`",
+        "`mysqli_error()`",
+        "`mysqli_query()`"
+      ],
+      "respuestaCorrecta": "`mysqli_fetch_assoc()`",
+      "explicacion": "`mysqli_fetch_assoc($resultado)` devuelve la siguiente fila del conjunto de resultados en forma de array asociativo donde cada clave coincide con el nombre de la columna, o `null` cuando no quedan más filas.",
+      "explicacionesOpciones": {
+        "`mysqli_connect_error()`": "Devuelve una cadena con la descripción del último error ocurrido al intentar conectar con MySQL.",
+        "`mysqli_error()`": "Devuelve el mensaje del último error producido en una operación sobre una conexión abierta.",
+        "`mysqli_query()`": "Envía y ejecuta la sentencia SQL en el servidor, devolviendo el objeto de resultado o un booleano, no una fila individual."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p23",
+      "unidadId": "unidad-5",
+      "subtema": "Gestión de conexiones MySQLi",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función libera una conexión `mysqli`?",
+      "opciones": [
+        "`mysqli_prepare()`",
+        "`mysqli_query()`",
+        "`mysqli_fetch_assoc()`",
+        "`mysqli_close()`"
+      ],
+      "respuestaCorrecta": "`mysqli_close()`",
+      "explicacion": "`mysqli_close($conexion)` cierra una conexión abierta previamente con MySQL y libera los recursos asociados.",
+      "explicacionesOpciones": {
+        "`mysqli_prepare()`": "Prepara una sentencia SQL con marcadores de parámetros para su posterior ejecución.",
+        "`mysqli_query()`": "Ejecuta una consulta SQL directa sobre la base de datos.",
+        "`mysqli_fetch_assoc()`": "Obtiene una fila de resultados como array asociativo, sin cerrar la conexión."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p24",
+      "unidadId": "unidad-5",
+      "subtema": "Seguridad: inyección SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la causa principal de la inyección SQL en el ejemplo de login de la unidad?",
+      "opciones": [
+        "Cerrar la conexión tras consultar",
+        "Incorporar datos del usuario directamente en la sentencia SQL",
+        "Recuperar filas como arrays asociativos",
+        "Utilizar parámetros en una consulta preparada"
+      ],
+      "respuestaCorrecta": "Incorporar datos del usuario directamente en la sentencia SQL",
+      "explicacion": "Concatenar o interpolar sin control entradas del usuario dentro del texto SQL permite que caracteres especiales o cláusulas (como `' OR '1'='1`) alteren la lógica original de la consulta.",
+      "explicacionesOpciones": {
+        "Cerrar la conexión tras consultar": "Cerrar la conexión es una buena práctica de gestión de recursos y no genera vulnerabilidades de inyección SQL.",
+        "Recuperar filas como arrays asociativos": "El formato en que PHP recibe las filas devueltas no modifica cómo el motor interpreta la consulta SQL.",
+        "Utilizar parámetros en una consulta preparada": "Al contrario, las consultas preparadas parametrizadas son precisamente la defensa principal contra la inyección SQL."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p25",
+      "unidadId": "unidad-5",
+      "subtema": "Consultas preparadas",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué mecanismo separa los valores del usuario de la estructura de una consulta SQL?",
+      "opciones": [
+        "Herencia de clases",
+        "Bucles `foreach`",
+        "Consultas preparadas",
+        "Cookies de sesión"
+      ],
+      "respuestaCorrecta": "Consultas preparadas",
+      "explicacion": "Las consultas preparadas compilan primero la plantilla SQL con marcadores (`?`) y envían después los valores del usuario por separado como datos puros, impidiendo que se interpreten como código SQL.",
+      "explicacionesOpciones": {
+        "Herencia de clases": "Es un mecanismo de reutilización en programación orientada a objetos sin relación con el aislamiento de consultas SQL.",
+        "Bucles `foreach`": "Sirven para recorrer colecciones y arrays, no para parametrizar sentencias SQL.",
+        "Cookies de sesión": "Permiten mantener el estado del usuario entre peticiones HTTP, no protegen la construcción de consultas SQL."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p26",
+      "unidadId": "unidad-5",
+      "subtema": "Consultas preparadas con MySQLi",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué significa `\"si\"` en `mysqli_stmt_bind_param()`?",
+      "opciones": [
+        "Un entero y una cadena",
+        "Dos enteros",
+        "Una cadena y un entero",
+        "Dos cadenas"
+      ],
+      "respuestaCorrecta": "Una cadena y un entero",
+      "explicacion": "En `mysqli_stmt_bind_param()`, cada carácter de la cadena de tipos corresponde posicionalmente a un parámetro: `s` indica *string* (cadena) e `i` indica *integer* (entero), por lo que `\"si\"` vincula primero una cadena y después un entero.",
+      "explicacionesOpciones": {
+        "Un entero y una cadena": "Ese orden se especificaría como `\"is\"`, ya que el orden de las letras sigue el orden exacto de los parámetros.",
+        "Dos enteros": "Dos parámetros enteros se indicarían con `\"ii\"`.",
+        "Dos cadenas": "Dos parámetros de tipo cadena se indicarían con `\"ss\"`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p27",
+      "unidadId": "unidad-5",
+      "subtema": "Seguridad: XSS",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué caracteriza al XSS almacenado?",
+      "opciones": [
+        "El servidor rechaza todas las cookies",
+        "El contenido malicioso queda guardado y se muestra posteriormente",
+        "El contenido solo se devuelve en la petición que lo contiene",
+        "La consulta SQL siempre falla"
+      ],
+      "respuestaCorrecta": "El contenido malicioso queda guardado y se muestra posteriormente",
+      "explicacion": "En el XSS almacenado (*stored* o persistente), el script inyectado se persiste en el servidor (por ejemplo, en una base de datos de comentarios) y se ejecuta en el navegador de cualquier usuario que consulte posteriormente esa página.",
+      "explicacionesOpciones": {
+        "El servidor rechaza todas las cookies": "El ataque XSS no consiste en rechazar cookies; de hecho, suele aprovecharse para leerlas o suplantar acciones en el navegador.",
+        "El contenido solo se devuelve en la petición que lo contiene": "Esa es la definición del XSS reflejado (*reflected XSS*), no del XSS almacenado.",
+        "La consulta SQL siempre falla": "XSS es una inyección de código en el navegador del cliente (HTML/JavaScript), no un error en la ejecución de SQL."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p28",
+      "unidadId": "unidad-5",
+      "subtema": "Prevención de XSS en PHP",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función PHP permite escapar caracteres especiales al mostrar texto en HTML?",
+      "opciones": [
+        "`htmlspecialchars()`",
+        "`mysqli_query()`",
+        "`session_start()`",
+        "`password_hash()`"
+      ],
+      "respuestaCorrecta": "`htmlspecialchars()`",
+      "explicacion": "`htmlspecialchars()` convierte caracteres con significado en HTML (como `<`, `>`, `\"`, `'` y `&`) en entidades HTML seguras (`&lt;`, `&gt;`, etc.), evitando que el navegador interprete texto de usuario como etiquetas o scripts.",
+      "explicacionesOpciones": {
+        "`mysqli_query()`": "Ejecuta una consulta SQL contra MySQL; no escapa salidas HTML.",
+        "`session_start()`": "Inicia o recupera una sesión PHP, sin relación con el escapado de texto HTML.",
+        "`password_hash()`": "Calcula un hash criptográfico seguro para almacenar contraseñas, no escapa caracteres HTML."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p29",
+      "unidadId": "unidad-5",
+      "subtema": "Node.js y npm",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué comando inicializa un proyecto Node.js y genera `package.json`?",
+      "opciones": [
+        "`node server.js`",
+        "`npm install jquery`",
+        "`npm init`",
+        "`node -v`"
+      ],
+      "respuestaCorrecta": "`npm init`",
+      "explicacion": "El comando `npm init` (o `npm init -y` para aceptar valores por defecto) crea el archivo `package.json` con los metadatos, scripts y dependencias del proyecto Node.js.",
+      "explicacionesOpciones": {
+        "`node server.js`": "Ejecuta el archivo JavaScript `server.js` con el entorno Node.js, pero no inicializa el proyecto ni crea `package.json`.",
+        "`npm install jquery`": "Instala el paquete `jquery` en un proyecto; no es el comando de inicialización interactiva del proyecto.",
+        "`node -v`": "Muestra únicamente la versión instalada de Node.js."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u5-p30",
+      "unidadId": "unidad-5",
+      "subtema": "Servidor HTTP en Node.js",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué evento de una petición Node.js indica que ha terminado de recibirse el cuerpo?",
+      "opciones": [
+        "`listen`",
+        "`data`",
+        "`request`",
+        "`end`"
+      ],
+      "respuestaCorrecta": "`end`",
+      "explicacion": "En Node.js el objeto `req` es un flujo de lectura (*Readable Stream*): emite eventos `data` conforme llegan los fragmentos del cuerpo y dispara `end` cuando ya se han recibido todos los datos y el cuerpo está completo.",
+      "explicacionesOpciones": {
+        "`listen`": "No es el evento de fin del cuerpo de la petición; `server.listen()` es el método para poner el servidor a escuchar en un puerto.",
+        "`data`": "Se dispara cada vez que llega un fragmento (*chunk*) del cuerpo, pero no garantiza que sea el último.",
+        "`request`": "Se emite en el servidor HTTP al recibir una nueva petición entrante, antes de terminar de leer su cuerpo."
+      },
+      "importante": true
+    }
+  ]
+}

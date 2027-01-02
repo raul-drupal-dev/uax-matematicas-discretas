@@ -1,0 +1,665 @@
+{
+  "unidadId": "unidad-6",
+  "preguntas": [
+    {
+      "id": "iw-u6-p01",
+      "unidadId": "unidad-6",
+      "subtema": "Fundamentos del diseño responsivo",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el objetivo principal del diseño responsivo?",
+      "opciones": [
+        "Eliminar las hojas de estilo.",
+        "Adaptar una misma web a distintos tamaños de pantalla.",
+        "Sustituir HTML por JavaScript.",
+        "Crear una base de datos por dispositivo."
+      ],
+      "respuestaCorrecta": "Adaptar una misma web a distintos tamaños de pantalla.",
+      "explicacion": "El diseño web responsivo (*Responsive Web Design*) busca que una única versión del sitio ajuste su diseño, tipografía e imágenes de forma fluida a móviles, tabletas y escritorios.",
+      "explicacionesOpciones": {
+        "Eliminar las hojas de estilo.": "Al contrario, el diseño responsivo se apoya intensivamente en CSS (rejillas fluidas, Flexbox, Grid y *media queries*).",
+        "Sustituir HTML por JavaScript.": "HTML sigue definiendo la estructura semántica del documento; el diseño responsivo no lo reemplaza por JavaScript.",
+        "Crear una base de datos por dispositivo.": "El diseño responsivo actúa en la capa de presentación del cliente y no requiere separar bases de datos según el dispositivo."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p02",
+      "unidadId": "unidad-6",
+      "subtema": "CSS Grid",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué propiedad activa CSS Grid en un contenedor?",
+      "opciones": [
+        "`position: grid`",
+        "`display: grid`",
+        "`display: block`",
+        "`flex-direction: grid`"
+      ],
+      "respuestaCorrecta": "`display: grid`",
+      "explicacion": "Aplicar `display: grid` (o `display: inline-grid`) convierte un elemento en un contenedor de cuadrícula bidimensional cuyos hijos directos pasan a ser ítems de la rejilla.",
+      "explicacionesOpciones": {
+        "`position: grid`": "No es un valor válido de la propiedad `position` (`static`, `relative`, `absolute`, `fixed`, `sticky`).",
+        "`display: block`": "Genera una caja de bloque estándar que apila elementos verticalmente, sin habilitar una rejilla CSS Grid.",
+        "`flex-direction: grid`": "`flex-direction` pertenece a Flexbox y solo admite valores como `row` o `column`, no `grid`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p03",
+      "unidadId": "unidad-6",
+      "subtema": "CSS Grid y unidad fr",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué proporción ocupa la columna central con `grid-template-columns: 1fr 2fr 1fr`, descontando los espacios?",
+      "opciones": [
+        "50 %",
+        "25 %",
+        "33 %",
+        "75 %"
+      ],
+      "respuestaCorrecta": "50 %",
+      "explicacion": "La suma total de fracciones es `1fr + 2fr + 1fr = 4fr`. Por tanto, la columna central recibe `2 / 4` del espacio disponible, lo que equivale exactamente al 50 %.",
+      "explicacionesOpciones": {
+        "25 %": "El 25 % (`1 / 4`) corresponde a cada una de las columnas laterales (`1fr`), no a la central.",
+        "33 %": "Correspondería a tres columnas iguales (`1fr 1fr 1fr`), pero aquí la central tiene el doble de peso (`2fr`).",
+        "75 %": "Equivaldría a `3 / 4` del espacio, lo cual exigiría una distribución como `3fr` sobre `4fr` totales."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p04",
+      "unidadId": "unidad-6",
+      "subtema": "Sistema de rejilla de Bootstrap",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuántas columnas tiene la rejilla estándar de Bootstrap?",
+      "opciones": [
+        "10",
+        "12",
+        "8",
+        "16"
+      ],
+      "respuestaCorrecta": "12",
+      "explicacion": "La rejilla predeterminada de Bootstrap divide cada fila (`.row`) en 12 columnas porque 12 es divisible de forma exacta por 2, 3, 4 y 6, facilitando múltiples diseños simétricos.",
+      "explicacionesOpciones": {
+        "10": "10 no permite dividir fácilmente en tercios o cuartos enteros y no es el estándar de Bootstrap.",
+        "8": "8 no es divisible por 3 y no corresponde al sistema estándar de Bootstrap.",
+        "16": "Aunque algunos frameworks antiguos ofrecían 16 columnas, la rejilla estándar de Bootstrap utiliza 12."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p05",
+      "unidadId": "unidad-6",
+      "subtema": "Breakpoints en Bootstrap",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué efecto tiene `col-12 col-md-4` en Bootstrap?",
+      "opciones": [
+        "Ancho completo en móvil y cuatro columnas desde `md`.",
+        "Cuatro columnas en móvil y doce desde `md`.",
+        "Doce columnas en todas las pantallas.",
+        "Cuatro columnas en todas las pantallas."
+      ],
+      "respuestaCorrecta": "Ancho completo en móvil y cuatro columnas desde `md`.",
+      "explicacion": "Bootstrap sigue el enfoque *Mobile First*: `col-12` aplica desde el ancho más pequeño (ocupando las 12 columnas, es decir, el 100 % en móvil) y `col-md-4` sobrescribe el ancho a 4 de las 12 columnas a partir del *breakpoint* `md`.",
+      "explicacionesOpciones": {
+        "Cuatro columnas en móvil y doce desde `md`.": "Invierte el significado de las clases: ese comportamiento correspondería a `col-4 col-md-12`.",
+        "Doce columnas en todas las pantallas.": "Ignora la clase `col-md-4`, que reduce el elemento a 4 columnas desde pantallas medianas en adelante.",
+        "Cuatro columnas en todas las pantallas.": "Ignora `col-12`, que hace que en pantallas inferiores a `md` ocupe el ancho completo."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p06",
+      "unidadId": "unidad-6",
+      "subtema": "Media queries",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuándo se aplica `@media screen and (max-width: 768px)`?",
+      "opciones": [
+        "Solo con viewport exactamente de 768 px.",
+        "Solo al imprimir.",
+        "En pantalla con viewport de hasta 768 px.",
+        "Solo con viewport superior a 768 px."
+      ],
+      "respuestaCorrecta": "En pantalla con viewport de hasta 768 px.",
+      "explicacion": "La regla combina el medio `screen` (pantallas) con la condición `max-width: 768px`, que se cumple cuando el ancho del *viewport* es menor o igual que 768 px.",
+      "explicacionesOpciones": {
+        "Solo con viewport exactamente de 768 px.": "`max-width` define un límite máximo (≤ 768 px), no una igualdad exacta (que sería `width: 768px`).",
+        "Solo al imprimir.": "Para impresión se utiliza el medio `print`, mientras que `screen` apunta a pantallas.",
+        "Solo con viewport superior a 768 px.": "Para anchos mayores o iguales a un umbral se utiliza `min-width`, no `max-width`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p07",
+      "unidadId": "unidad-6",
+      "subtema": "Estrategias de diseño responsivo",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué estrategia consiste en diseñar primero para móviles?",
+      "opciones": [
+        "Progressive Testing",
+        "Server Side Rendering",
+        "Mobile First",
+        "Desktop First"
+      ],
+      "respuestaCorrecta": "Mobile First",
+      "explicacion": "*Mobile First* parte de los estilos base optimizados para pantallas pequeñas y añade progresivamente mejoras para pantallas más grandes mediante *media queries* con `min-width`.",
+      "explicacionesOpciones": {
+        "Progressive Testing": "No es el nombre de la estrategia de maquetación responsiva basada en empezar por dispositivos móviles.",
+        "Server Side Rendering": "Se refiere a renderizar el HTML en el servidor antes de enviarlo al navegador, no al orden de diseño por tamaño de pantalla.",
+        "Desktop First": "Es la estrategia inversa: diseña primero para escritorio y adapta hacia pantallas más pequeñas usando `max-width`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p08",
+      "unidadId": "unidad-6",
+      "subtema": "Configuración del viewport",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué etiqueta permite ajustar el viewport al ancho del dispositivo?",
+      "opciones": [
+        "`<link rel=\"stylesheet\" href=\"estilos.css\">`",
+        "`<meta name=\"charset\" content=\"UTF-8\">`",
+        "`<meta name=\"description\" content=\"Web\">`",
+        "`<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`"
+      ],
+      "respuestaCorrecta": "`<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`",
+      "explicacion": "La metaetiqueta `viewport` con `width=device-width, initial-scale=1.0` indica al navegador móvil que iguale el ancho lógico del *viewport* al ancho real del dispositivo con escala inicial 1:1.",
+      "explicacionesOpciones": {
+        "`<link rel=\"stylesheet\" href=\"estilos.css\">`": "Enlaza una hoja de estilos externa CSS, pero no configura el *viewport* del navegador.",
+        "`<meta name=\"charset\" content=\"UTF-8\">`": "Hace referencia a la codificación de caracteres (que además en HTML5 se escribe `<meta charset=\"UTF-8\">`), no al *viewport*.",
+        "`<meta name=\"description\" content=\"Web\">`": "Proporciona un resumen descriptivo de la página para buscadores (SEO), sin efecto sobre el escalado en móviles."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p09",
+      "unidadId": "unidad-6",
+      "subtema": "Imágenes responsivas",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué combinación CSS permite reducir una imagen sin deformarla?",
+      "opciones": [
+        "`width: 100%; height: 100px;`",
+        "`max-width: 100%; height: auto;`",
+        "`min-width: 100%; height: 100px;`",
+        "`width: 500px; height: 500px;`"
+      ],
+      "respuestaCorrecta": "`max-width: 100%; height: auto;`",
+      "explicacion": "`max-width: 100%` evita que la imagen desborde su contenedor (reduciéndola si el contenedor es más estrecho) y `height: auto` recalcula la altura proporcionalmente para mantener su relación de aspecto.",
+      "explicacionesOpciones": {
+        "`width: 100%; height: 100px;`": "Fija una altura rígida de `100px` mientras el ancho varía, lo que distorsiona la proporción original de la imagen.",
+        "`min-width: 100%; height: 100px;`": "Fuerza un ancho mínimo y una altura fija de `100px`, deformando la imagen e impidiendo reducirla por debajo del 100 %.",
+        "`width: 500px; height: 500px;`": "Impone dimensiones fijas que deforman imágenes no cuadradas y provocan desbordamiento en pantallas estrechas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p10",
+      "unidadId": "unidad-6",
+      "subtema": "Unidades relativas al viewport",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuánto equivale `4vw` si el viewport mide 1000 px de ancho?",
+      "opciones": [
+        "40 px",
+        "250 px",
+        "4 px",
+        "400 px"
+      ],
+      "respuestaCorrecta": "40 px",
+      "explicacion": "La unidad `1vw` equivale al 1 % del ancho del *viewport*. Para un ancho de 1000 px, `1vw = 10 px`, de modo que `4vw = 4 × 10 px = 40 px`.",
+      "explicacionesOpciones": {
+        "250 px": "Resultaría de dividir `1000 / 4`, lo que corresponde al 25 % (`25vw`), no al 4 %.",
+        "4 px": "Confunde `4vw` con píxeles absolutos (`4px`) en lugar de calcular el 4 % de 1000 px.",
+        "400 px": "Corresponde al 40 % del ancho del *viewport* (`40vw`), un orden de magnitud superior a `4vw`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p11",
+      "unidadId": "unidad-6",
+      "subtema": "Formato XML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué significa XML?",
+      "opciones": [
+        "Extensible Markup Language",
+        "External Modeling Language",
+        "Executable Markup Logic",
+        "Extended Machine Language"
+      ],
+      "respuestaCorrecta": "Extensible Markup Language",
+      "explicacion": "XML son las siglas de *Extensible Markup Language* (Lenguaje de Marcado Extensible), diseñado para estructurar, almacenar e intercambiar datos mediante etiquetas personalizables.",
+      "explicacionesOpciones": {
+        "External Modeling Language": "No corresponde al estándar XML; la M significa *Markup* y la X hace referencia a *Extensible*.",
+        "Executable Markup Logic": "XML es un lenguaje de marcado para describir datos, no un lenguaje lógico ejecutable.",
+        "Extended Machine Language": "No es un lenguaje máquina; XML es legible por humanos y se basa en etiquetas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p12",
+      "unidadId": "unidad-6",
+      "subtema": "XML bien formado",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué requisito debe cumplir un documento XML bien formado?",
+      "opciones": [
+        "Contener exclusivamente valores numéricos.",
+        "Tener todas las etiquetas con el mismo nombre.",
+        "Carecer de atributos.",
+        "Tener un único elemento raíz."
+      ],
+      "respuestaCorrecta": "Tener un único elemento raíz.",
+      "explicacion": "Todo documento XML bien formado debe encapsular toda su estructura dentro de un único elemento raíz, además de cerrar todas las etiquetas, anidarlas correctamente y respetar mayúsculas y minúsculas.",
+      "explicacionesOpciones": {
+        "Contener exclusivamente valores numéricos.": "XML almacena texto arbitrario de cualquier tipo, no únicamente números.",
+        "Tener todas las etiquetas con el mismo nombre.": "En XML se definen nombres de etiquetas distintos según la semántica de cada dato.",
+        "Carecer de atributos.": "Los elementos XML pueden incluir atributos entre comillas sin ningún problema."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p13",
+      "unidadId": "unidad-6",
+      "subtema": "Sintaxis XML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En `<alumno id=\"1\">Ana</alumno>`, ¿qué es `id`?",
+      "opciones": [
+        "Un comentario.",
+        "Un atributo.",
+        "Una etiqueta de cierre.",
+        "El elemento raíz obligatorio."
+      ],
+      "respuestaCorrecta": "Un atributo.",
+      "explicacion": "En XML, los pares `nombre=\"valor\"` situados dentro de la etiqueta de apertura proporcionan metadatos del elemento y se denominan atributos; en este caso, `id` es un atributo del elemento `<alumno>`.",
+      "explicacionesOpciones": {
+        "Un comentario.": "Los comentarios en XML se escriben delimitados entre `<!--` y `-->`.",
+        "Una etiqueta de cierre.": "La etiqueta de cierre en el ejemplo es `</alumno>`, no `id`.",
+        "El elemento raíz obligatorio.": "El elemento del fragmento es `<alumno>`, mientras que `id` es solo uno de sus atributos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p14",
+      "unidadId": "unidad-6",
+      "subtema": "JSON en JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función convierte una cadena JSON válida en un valor JavaScript?",
+      "opciones": [
+        "`JSON.parse()`",
+        "`JSON.stringify()`",
+        "`JSON.encode()`",
+        "`JSON.format()`"
+      ],
+      "respuestaCorrecta": "`JSON.parse()`",
+      "explicacion": "`JSON.parse()` analiza (*parsea*) una cadena de texto en formato JSON válido y construye el valor u objeto JavaScript equivalente.",
+      "explicacionesOpciones": {
+        "`JSON.stringify()`": "Realiza la operación inversa: serializa un valor u objeto JavaScript a una cadena JSON.",
+        "`JSON.encode()`": "No existe en el objeto estándar `JSON` de JavaScript (en PHP existe `json_encode()`).",
+        "`JSON.format()`": "No es un método estándar del objeto `JSON` en JavaScript."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p15",
+      "unidadId": "unidad-6",
+      "subtema": "JSON en JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función convierte un objeto JavaScript en texto JSON?",
+      "opciones": [
+        "`JSON.stringify()`",
+        "`JSON.read()`",
+        "`JSON.decode()`",
+        "`JSON.parse()`"
+      ],
+      "respuestaCorrecta": "`JSON.stringify()`",
+      "explicacion": "`JSON.stringify()` serializa un objeto, array o valor primitivo de JavaScript en una cadena de texto con sintaxis JSON lista para transmitirse o almacenarse.",
+      "explicacionesOpciones": {
+        "`JSON.read()`": "No es un método estándar del objeto `JSON` en JavaScript.",
+        "`JSON.decode()`": "No existe en el estándar de JavaScript (su análogo en PHP es `json_decode()`, que además realiza la conversión inversa).",
+        "`JSON.parse()`": "Realiza la operación opuesta: transforma texto JSON en un valor JavaScript."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p16",
+      "unidadId": "unidad-6",
+      "subtema": "Reglas sintácticas de JSON",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de estas representaciones es JSON válido?",
+      "opciones": [
+        "`{\"edad\":20,\"becado\":true,}`",
+        "`{\"edad\":20,\"becado\":true}`",
+        "`{'edad':20,'becado':true}`",
+        "`{edad:20,becado:true}`"
+      ],
+      "respuestaCorrecta": "`{\"edad\":20,\"becado\":true}`",
+      "explicacion": "La especificación JSON exige que todas las claves estén encerradas entre comillas dobles (`\"`), admite números y booleanos sin comillas (`20`, `true`) y prohíbe las comas finales.",
+      "explicacionesOpciones": {
+        "`{\"edad\":20,\"becado\":true,}`": "Incluye una coma final (*trailing comma*) tras `true`, lo cual es un error de sintaxis en JSON estándar.",
+        "`{'edad':20,'becado':true}`": "Utiliza comillas simples en lugar de comillas dobles; JSON solo permite comillas dobles para claves y cadenas.",
+        "`{edad:20,becado:true}`": "Las claves no están entre comillas dobles; eso es válido en un objeto literal de JavaScript, pero no en JSON."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p17",
+      "unidadId": "unidad-6",
+      "subtema": "Formato YAML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué elemento define principalmente la jerarquía en YAML?",
+      "opciones": [
+        "Las etiquetas de cierre.",
+        "La indentación con espacios.",
+        "Los puntos y coma.",
+        "Los tabuladores obligatorios."
+      ],
+      "respuestaCorrecta": "La indentación con espacios.",
+      "explicacion": "YAML representa el anidamiento y la jerarquía de objetos y listas mediante sangrado consistente con espacios, buscando máxima legibilidad humana.",
+      "explicacionesOpciones": {
+        "Las etiquetas de cierre.": "Son propias de lenguajes de marcado como XML o HTML, no de YAML.",
+        "Los puntos y coma.": "YAML no utiliza puntos y coma para delimitar niveles jerárquicos.",
+        "Los tabuladores obligatorios.": "De hecho, la especificación de YAML prohíbe el uso de tabuladores para la indentación estructural."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p18",
+      "unidadId": "unidad-6",
+      "subtema": "Usos de YAML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué formato se utiliza habitualmente en Docker Compose y Kubernetes para configuración?",
+      "opciones": [
+        "CSS",
+        "SVG",
+        "YAML",
+        "HTML"
+      ],
+      "respuestaCorrecta": "YAML",
+      "explicacion": "YAML es el estándar de facto para manifiestos de Kubernetes y archivos `docker-compose.yml` gracias a su sintaxis limpia, jerárquica y con soporte de comentarios.",
+      "explicacionesOpciones": {
+        "CSS": "Es un lenguaje de hojas de estilo para definir la presentación visual de documentos web.",
+        "SVG": "Es un formato basado en XML para gráficos vectoriales escalables, no para configuración de contenedores.",
+        "HTML": "Es el lenguaje de marcado para estructurar páginas web, no archivos de orquestación de infraestructura."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p19",
+      "unidadId": "unidad-6",
+      "subtema": "Comparativa de formatos de datos",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué formato no admite comentarios en su sintaxis estándar?",
+      "opciones": [
+        "YAML",
+        "XML",
+        "HTML",
+        "JSON"
+      ],
+      "respuestaCorrecta": "JSON",
+      "explicacion": "El estándar JSON (RFC 8259) no incluye sintaxis de comentarios, por lo que añadir `//` o `/* ... */` en un archivo JSON puro produce un error de análisis.",
+      "explicacionesOpciones": {
+        "YAML": "YAML admite comentarios de línea precedidos por el carácter `#`.",
+        "XML": "XML permite comentarios delimitados con `<!-- ... -->`.",
+        "HTML": "HTML soporta comentarios con la sintaxis `<!-- ... -->`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p20",
+      "unidadId": "unidad-6",
+      "subtema": "Fundamentos de AJAX",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la principal finalidad de AJAX?",
+      "opciones": [
+        "Reemplazar las bases de datos relacionales.",
+        "Aplicar estilos según el ancho de pantalla.",
+        "Intercambiar datos y actualizar partes de una página sin recargarla entera.",
+        "Convertir JavaScript en PHP."
+      ],
+      "respuestaCorrecta": "Intercambiar datos y actualizar partes de una página sin recargarla entera.",
+      "explicacion": "AJAX (*Asynchronous JavaScript and XML*) permite realizar peticiones HTTP asíncronas en segundo plano al servidor y actualizar dinámicamente el DOM de la página sin recargar el documento completo.",
+      "explicacionesOpciones": {
+        "Reemplazar las bases de datos relacionales.": "AJAX es una técnica de comunicación entre cliente y servidor; el almacenamiento sigue recayendo en el servidor y su base de datos.",
+        "Aplicar estilos según el ancho de pantalla.": "Esa es la función de las *media queries* de CSS dentro del diseño responsivo.",
+        "Convertir JavaScript en PHP.": "AJAX no transpila ni traduce lenguajes; comunica JavaScript en el navegador con cualquier backend (PHP, Node.js, etc.)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p21",
+      "unidadId": "unidad-6",
+      "subtema": "XMLHttpRequest y estados",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué indica `readyState` igual a `4` en `XMLHttpRequest`?",
+      "opciones": [
+        "La respuesta HTTP es necesariamente 200.",
+        "La petición aún no se ha configurado.",
+        "Solo se han recibido las cabeceras.",
+        "La operación ha finalizado."
+      ],
+      "respuestaCorrecta": "La operación ha finalizado.",
+      "explicacion": "En `XMLHttpRequest`, `readyState === 4` (`DONE`) significa que la transferencia de datos ha concluido por completo, ya sea con éxito o con error HTTP (por eso además debe comprobarse `status`).",
+      "explicacionesOpciones": {
+        "La respuesta HTTP es necesariamente 200.": "Que la operación haya terminado (`readyState === 4`) no garantiza éxito; el código `status` podría ser `404`, `500`, etc.",
+        "La petición aún no se ha configurado.": "Ese estado inicial (`UNSENT`) corresponde a `readyState === 0`.",
+        "Solo se han recibido las cabeceras.": "La recepción de cabeceras (`HEADERS_RECEIVED`) corresponde a `readyState === 2`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p22",
+      "unidadId": "unidad-6",
+      "subtema": "Métodos de XMLHttpRequest",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué método de `XMLHttpRequest` envía realmente la petición?",
+      "opciones": [
+        "`open()`",
+        "`parse()`",
+        "`writeHead()`",
+        "`send()`"
+      ],
+      "respuestaCorrecta": "`send()`",
+      "explicacion": "En `XMLHttpRequest`, primero se configura el método y la URL con `open()`, y posteriormente `send()` dispara el envío efectivo de la petición HTTP al servidor.",
+      "explicacionesOpciones": {
+        "`open()`": "Solo inicializa y configura la petición (método HTTP, URL y asincronía), pero todavía no la transmite por la red.",
+        "`parse()`": "Es un método del objeto `JSON` (`JSON.parse()`), no de `XMLHttpRequest`.",
+        "`writeHead()`": "Es un método del objeto respuesta (`res`) en un servidor HTTP de Node.js, no de `XMLHttpRequest`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p23",
+      "unidadId": "unidad-6",
+      "subtema": "Comprobación de respuesta en XMLHttpRequest",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué condición comprueba que la petición `XMLHttpRequest` ha terminado con estado HTTP 200?",
+      "opciones": [
+        "`xhr.readyState === 1 && xhr.status === 200`",
+        "`xhr.readyState === 4 && xhr.status === 404`",
+        "`xhr.readyState === 2 && xhr.status === 200`",
+        "`xhr.readyState === 4 && xhr.status === 200`"
+      ],
+      "respuestaCorrecta": "`xhr.readyState === 4 && xhr.status === 200`",
+      "explicacion": "`xhr.readyState === 4` verifica que la operación ha finalizado completamente y `xhr.status === 200` confirma que el servidor respondió con el código HTTP `200 OK`.",
+      "explicacionesOpciones": {
+        "`xhr.readyState === 1 && xhr.status === 200`": "`readyState === 1` (`OPENED`) indica que se llamó a `open()`, pero la petición todavía no ha terminado.",
+        "`xhr.readyState === 4 && xhr.status === 404`": "Comprueba un error `404 Not Found` (recurso no encontrado), no una respuesta exitosa `200 OK`.",
+        "`xhr.readyState === 2 && xhr.status === 200`": "`readyState === 2` (`HEADERS_RECEIVED`) indica que solo han llegado las cabeceras y aún falta recibir el cuerpo completo."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p24",
+      "unidadId": "unidad-6",
+      "subtema": "AJAX con jQuery",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función de jQuery permite realizar peticiones AJAX?",
+      "opciones": [
+        "`$.ajax()`",
+        "`$.grid()`",
+        "`$.listen()`",
+        "`$.parse()`"
+      ],
+      "respuestaCorrecta": "`$.ajax()`",
+      "explicacion": "jQuery ofrece `$.ajax()` como método principal configurable para enviar peticiones HTTP asíncronas especificando URL, método, datos y manejadores de respuesta.",
+      "explicacionesOpciones": {
+        "`$.grid()`": "No existe como función estándar de jQuery para realizar peticiones AJAX.",
+        "`$.listen()`": "No es el método AJAX de jQuery (`listen()` se asocia a servidores HTTP en Node.js).",
+        "`$.parse()`": "No es la función AJAX de jQuery (para analizar datos existen utilidades como `JSON.parse()`)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p25",
+      "unidadId": "unidad-6",
+      "subtema": "Fetch API",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué devuelve inicialmente `fetch()`?",
+      "opciones": [
+        "Una cadena HTML completa.",
+        "Un código HTTP numérico.",
+        "Una promesa.",
+        "Un objeto JSON ya procesado."
+      ],
+      "respuestaCorrecta": "Una promesa.",
+      "explicacion": "La función `fetch()` trabaja de forma asíncrona devolviendo una `Promise` que se resuelve en un objeto `Response` cuando llegan las cabeceras de la respuesta del servidor.",
+      "explicacionesOpciones": {
+        "Una cadena HTML completa.": "Para leer el cuerpo como texto o HTML hay que esperar la promesa y llamar a `response.text()`.",
+        "Un código HTTP numérico.": "El código de estado se consulta mediante `response.status` una vez resuelta la promesa.",
+        "Un objeto JSON ya procesado.": "Primero se resuelve la promesa a `Response` y luego debe invocarse `response.json()` para obtener los datos parseados."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p26",
+      "unidadId": "unidad-6",
+      "subtema": "Fetch API y JSON",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué método de la respuesta Fetch permite procesar su cuerpo como JSON?",
+      "opciones": [
+        "`response.open()`",
+        "`response.send()`",
+        "`response.json()`",
+        "`response.stringify()`"
+      ],
+      "respuestaCorrecta": "`response.json()`",
+      "explicacion": "`response.json()` lee el flujo del cuerpo de la respuesta Fetch y devuelve una nueva promesa que se resuelve con el resultado de analizar el texto como JSON.",
+      "explicacionesOpciones": {
+        "`response.open()`": "No existe en el objeto `Response` de Fetch; `open()` es un método de `XMLHttpRequest`.",
+        "`response.send()`": "No pertenece a `Response` de Fetch; `send()` pertenece a `XMLHttpRequest`.",
+        "`response.stringify()`": "No existe en `Response`; `stringify()` es un método del objeto global `JSON` para serializar hacia texto."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p27",
+      "unidadId": "unidad-6",
+      "subtema": "JSON en PHP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función PHP convierte un array en una representación JSON?",
+      "opciones": [
+        "`htmlspecialchars()`",
+        "`json_encode()`",
+        "`json_decode()`",
+        "`mysqli_fetch_assoc()`"
+      ],
+      "respuestaCorrecta": "`json_encode()`",
+      "explicacion": "`json_encode()` serializa un array o valor de PHP en una cadena con formato JSON válida, ideal para devolver respuestas desde una API REST o un endpoint AJAX.",
+      "explicacionesOpciones": {
+        "`htmlspecialchars()`": "Escapa caracteres especiales para mostrar texto de forma segura en HTML, no genera JSON.",
+        "`json_decode()`": "Realiza la operación contraria: convierte una cadena JSON en un objeto o array de PHP.",
+        "`mysqli_fetch_assoc()`": "Extrae una fila de resultados de MySQL como array asociativo PHP, pero no la serializa a JSON."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p28",
+      "unidadId": "unidad-6",
+      "subtema": "Seguridad y manipulación del DOM",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué propiedad del DOM permite insertar texto sin interpretarlo como HTML?",
+      "opciones": [
+        "`textContent`",
+        "`document.write()`",
+        "`innerHTML`",
+        "`outerHTML`"
+      ],
+      "respuestaCorrecta": "`textContent`",
+      "explicacion": "Asignar un valor a `textContent` inserta texto plano literalmente en el nodo del DOM sin analizar etiquetas HTML ni ejecutar scripts, ayudando a prevenir ataques XSS en el cliente.",
+      "explicacionesOpciones": {
+        "`document.write()`": "Es un método (no una propiedad) que escribe e interpreta código HTML directamente en el flujo del documento.",
+        "`innerHTML`": "Analiza la cadena asignada como marcado HTML y sustituye los nodos hijos del elemento, lo que conlleva riesgo de XSS con datos no confiables.",
+        "`outerHTML`": "Interpreta la cadena como HTML y reemplaza incluso al propio elemento completo en el DOM."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p29",
+      "unidadId": "unidad-6",
+      "subtema": "Pruebas de APIs HTTP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué herramienta es especialmente adecuada para probar peticiones y respuestas de una API HTTP?",
+      "opciones": [
+        "Jira",
+        "Composer",
+        "Bootstrap",
+        "Postman"
+      ],
+      "respuestaCorrecta": "Postman",
+      "explicacion": "Postman es un cliente especializado para construir, enviar, inspeccionar y automatizar pruebas sobre peticiones HTTP (`GET`, `POST`, `PUT`, `DELETE`, cabeceras y cuerpos JSON/XML) contra APIs.",
+      "explicacionesOpciones": {
+        "Jira": "Es una herramienta de gestión de proyectos y seguimiento de incidencias, no un cliente de pruebas de APIs.",
+        "Composer": "Es el gestor de dependencias de paquetes para proyectos PHP.",
+        "Bootstrap": "Es un framework CSS/JS orientado al diseño responsivo de interfaces web."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u6-p30",
+      "unidadId": "unidad-6",
+      "subtema": "Pruebas de seguridad web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué herramienta permite realizar pruebas automatizadas de seguridad web?",
+      "opciones": [
+        "Selenium",
+        "BrowserStack",
+        "OWASP ZAP",
+        "Jenkins"
+      ],
+      "respuestaCorrecta": "OWASP ZAP",
+      "explicacion": "OWASP ZAP (*Zed Attack Proxy*) es una herramienta de código abierto diseñada para escaneo y pruebas de seguridad en aplicaciones web, detectando vulnerabilidades como XSS o inyección SQL.",
+      "explicacionesOpciones": {
+        "Selenium": "Se emplea para automatizar navegadores y realizar pruebas funcionales *end-to-end*, no escaneos de seguridad.",
+        "BrowserStack": "Es una plataforma en la nube para probar la compatibilidad visual y funcional de webs en distintos navegadores y dispositivos reales.",
+        "Jenkins": "Es un servidor de automatización para integración y despliegue continuos (CI/CD), no un escáner específico de vulnerabilidades web."
+      },
+      "importante": true
+    }
+  ]
+}

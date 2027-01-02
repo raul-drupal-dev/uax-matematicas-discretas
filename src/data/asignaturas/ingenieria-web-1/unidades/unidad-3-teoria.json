@@ -1,0 +1,301 @@
+{
+  "unidadId": "unidad-3",
+  "titulo": "Unidad 3: Programación del lado del cliente",
+  "profesor": "Jesús Gil Ruiz (UAX)",
+  "fecha": "Curso 2026/2027",
+  "totalDiapositivas": 28,
+  "secciones": [
+    {
+      "id": "programacion-front-end",
+      "titulo": "1. Programación Front-End: cliente frente a servidor",
+      "diapositivas": "Páginas 1–6",
+      "resumen": "Objetivos de la unidad, reparto de responsabilidades entre Front-End y Back-End y los tres pilares de la capa cliente.",
+      "bloques": [
+        {
+          "id": "iw-u3-nota-objetivos",
+          "tipo": "nota",
+          "diapositiva": 3,
+          "titulo": "Objetivos de aprendizaje",
+          "contenido": "HTML aporta la estructura, CSS la presentación y JavaScript el comportamiento. En esta unidad se persiguen cuatro objetivos:",
+          "lista": [
+            "**Lógica en `JavaScript`:** dominar variables, tipos de datos, estructuras de control, funciones y eventos.",
+            "**`JavaScript` y el `DOM`:** acceder, manipular y modificar elementos `HTML` y `CSS`.",
+            "**Experiencias interactivas:** actualizar contenidos de la página de forma dinámica.",
+            "**Resolución de desafíos:** practicar problemas reales de interacción entre `JavaScript` y el `DOM`."
+          ]
+        },
+        {
+          "id": "iw-u3-tabla-cliente-servidor",
+          "tipo": "tabla",
+          "diapositiva": 5,
+          "titulo": "Comparativa: lado del cliente (Front-End) frente al lado del servidor (Back-End)",
+          "contenido": "La programación web se divide en dos capas complementarias con papeles diferenciados:",
+          "tabla": {
+            "encabezados": ["Aspecto", "Lado del cliente (Front-End)", "Lado del servidor (Back-End)"],
+            "filas": [
+              {
+                "celdas": ["**Lugar de ejecución**", "En el navegador del usuario.", "En un servidor web."]
+              },
+              {
+                "celdas": ["**Responsabilidades**", "Presentación e interacción con el usuario.", "Lógica de negocio y gestión de datos."]
+              },
+              {
+                "celdas": ["**Lenguajes**", "`HTML`, `CSS` y `JavaScript`.", "`Python`, `Ruby`, `PHP`… (y `JavaScript` con `Node.js`)."]
+              },
+              {
+                "celdas": ["**Seguridad**", "Proteger al usuario y prevenir ataques en el navegador.", "Proteger el servicio y el propio servidor."]
+              },
+              {
+                "celdas": ["**Escalabilidad**", "Eficiencia y experiencia de usuario.", "Escalabilidad y gestión de recursos."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u3-def-elementos-frontend",
+          "tipo": "definicion",
+          "diapositiva": 6,
+          "titulo": "Elementos del Front-End",
+          "contenido": "El **Front-End** es la capa visible con la que interactúa el usuario, construida sobre `HTML` (estructura), `CSS` (presentación) y `JavaScript` (interactividad):",
+          "lista": [
+            "**Interfaz de usuario:** disposición de elementos, estilos, colores y componentes visuales.",
+            "**Interacción en tiempo real:** validar formularios, cargar contenido dinámico y actualizar datos sin recargar la página.",
+            "**Requisitos del cliente:** depende del navegador y del dispositivo, lo que exige compatibilidad y adaptación a distintos tamaños de pantalla."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "javascript-fundamentos",
+      "titulo": "2. JavaScript: historia, variables, control, funciones, eventos y promesas",
+      "diapositivas": "Páginas 7–18",
+      "resumen": "Evolución de JavaScript y ECMAScript, declaración de variables (var, let, const), arrays y objetos, condicionales, bucles, funciones, paso por valor y referencia, funciones flecha, eventos y promesas.",
+      "bloques": [
+        {
+          "id": "iw-u3-tabla-historia-js",
+          "tipo": "tabla",
+          "diapositiva": 8,
+          "titulo": "Historia y estandarización de JavaScript",
+          "tabla": {
+            "encabezados": ["Hito", "Acontecimiento"],
+            "filas": [
+              {
+                "celdas": ["**1995**", "Brendan Eich crea el lenguaje en Netscape (inicialmente llamado `LiveScript`, después `JavaScript`; no tiene relación con Java)."]
+              },
+              {
+                "celdas": ["**1997**", "Se estandariza como `ECMAScript` (ECMA). Microsoft desarrolla `JScript`, generando incompatibilidades entre navegadores."]
+              },
+              {
+                "celdas": ["**2006**", "Aparece `jQuery`, que simplifica la manipulación del `DOM`."]
+              },
+              {
+                "celdas": ["**2009**", "Nace `Node.js`, llevando `JavaScript` también al lado del servidor."]
+              },
+              {
+                "celdas": ["**2010 en adelante**", "Se consolidan `HTML5` y `AJAX` y surgen frameworks y bibliotecas como `Angular`, `React` y `Vue.js`. Hoy `ECMAScript` evoluciona con revisiones anuales."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u3-def-variables",
+          "tipo": "definicion",
+          "diapositiva": 9,
+          "titulo": "Variables y ámbito: var, let y const",
+          "contenido": "En `JavaScript` los comentarios pueden ser de una línea (`// ...`) o de bloque (`/* ... */`). Las variables se declaran con tres palabras clave:",
+          "lista": [
+            "**`var`:** se comporta con alcance global o de función (si se modifica dentro de un bloque puede afectar al exterior); no se recomienda su uso.",
+            "**`let`:** variable local de **ámbito de bloque** (`{ ... }`), modificable dentro de ese bloque. Acceder fuera produce `ReferenceError`.",
+            "**`const`:** variable de ámbito de bloque que **no puede reasignarse** tras inicializarse (intentarlo lanza `TypeError`).",
+            "**Regla práctica:** usar `const` por defecto y `let` únicamente cuando la variable deba reasignarse."
+          ]
+        },
+        {
+          "id": "iw-u3-def-arrays-objetos",
+          "tipo": "definicion",
+          "diapositiva": 10,
+          "titulo": "Estructuras compuestas: arrays y objetos",
+          "lista": [
+            "**Arrays:** agrupan varios valores (incluso de distinto tipo) indexados desde `0`. Se accede mediante índice (`frutas[0]`), se añaden elementos con `.push(...)` y se consulta su longitud con `.length`.",
+            "**Objetos:** agrupan pares `nombre: valor` (**propiedades**) y funciones asociadas (**métodos**, donde `this` referencia al propio objeto). Se accede con notación de punto (`alumno.nombre`) o de corchete (`alumno['edad']`)."
+          ]
+        },
+        {
+          "id": "iw-u3-def-condicionales",
+          "tipo": "definicion",
+          "diapositiva": 11,
+          "titulo": "Condicionales: if/else, operador ternario y switch",
+          "lista": [
+            "**`if` / `else`:** ejecuta un bloque si la condición se cumple y otro alternativo si es falsa.",
+            "**Operador ternario (`cond ? valor1 : valor2`):** forma compacta equivalente a un `if-else` simple; devuelve `valor1` si la condición es verdadera y `valor2` si es falsa.",
+            "**`switch`:** evalúa una expresión y la compara en orden con cada `case`. Al coincidir ejecuta las instrucciones hasta encontrar un `break` o el final (**sin `break` continúa ejecutando los casos siguientes aunque no coincidan**). Si ninguno coincide ejecuta `default` (opcional)."
+          ]
+        },
+        {
+          "id": "iw-u3-tabla-bucles",
+          "tipo": "tabla",
+          "diapositiva": 13,
+          "titulo": "Bucles en JavaScript",
+          "contenido": "Si la condición de salida nunca deja de cumplirse se produce un **bucle infinito**. Los cinco bucles principales son:",
+          "tabla": {
+            "encabezados": ["Bucle", "Comportamiento y uso"],
+            "filas": [
+              {
+                "celdas": ["`for (inicio; condición; actualización)`", "El más compacto y habitual cuando se conoce el patrón de iteración."]
+              },
+              {
+                "celdas": ["`while (condición)`", "Comprueba la condición antes de cada iteración (puede no ejecutarse ninguna vez)."]
+              },
+              {
+                "celdas": ["`do { ... } while (condición)`", "Evalúa la condición al final, garantizando que el cuerpo se ejecute **al menos una vez**."]
+              },
+              {
+                "celdas": ["`for (const clave in objeto)`", "Recorre las **claves** de las propiedades enumerables de un objeto."]
+              },
+              {
+                "celdas": ["`for (const item of array)`", "Recorre directamente los **valores** de los elementos de un iterable (como un array)."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u3-def-funciones",
+          "tipo": "definicion",
+          "diapositiva": 14,
+          "titulo": "Funciones, paso por valor/referencia y funciones flecha (=>)",
+          "contenido": "Una **función** asocia un nombre a una secuencia de instrucciones reutilizable que puede recibir parámetros y devolver un resultado mediante `return`. La definición por sí sola no ejecuta código hasta que se realiza la **llamada**.",
+          "lista": [
+            "**Paso por valor (primitivos):** números, cadenas o booleanos se copian al pasarlos como argumento, por lo que modificar el parámetro dentro de la función no altera la variable original.",
+            "**Paso por referencia (arrays y objetos):** al modificar el contenido de un array u objeto recibido (por ejemplo `lista.push('nuevo')`), el cambio se refleja en el original.",
+            "**Funciones flecha (`=>`, introducidas en ES6):** sintaxis concisa `(parametros) => expresion` útil para funciones pequeñas y anónimas (callbacks). **Limitaciones:** no son adecuadas para definir métodos de objetos y **no pueden usarse como constructores con `new`**."
+          ]
+        },
+        {
+          "id": "iw-u3-def-eventos",
+          "tipo": "definicion",
+          "diapositiva": 17,
+          "titulo": "Eventos en JavaScript",
+          "contenido": "El modelo de eventos permite reaccionar a las acciones del usuario y del navegador mediante tres componentes:",
+          "lista": [
+            "**Objetos fuente:** elementos `HTML` (botones, enlaces, formularios…) que emiten eventos como `click`, `mouseover` o `submit`.",
+            "**Objeto de evento (`e`):** creado por el navegador con información contextual (tipo de evento `e.type`, objetivo, coordenadas del ratón, teclas pulsadas).",
+            "**Oyentes (*listeners*):** funciones registradas en la fuente con `addEventListener('click', (e) => ...)` que se ejecutan cuando ocurre el evento."
+          ]
+        },
+        {
+          "id": "iw-u3-def-promesas",
+          "tipo": "definicion",
+          "diapositiva": 18,
+          "titulo": "Promesas: programación asíncrona",
+          "contenido": "Una **Promise** (`new Promise((resolve, reject) => ...)`) gestiona operaciones asíncronas como peticiones de red, carga de datos o lectura de archivos, facilitando componer y secuenciar tareas.",
+          "lista": [
+            "**Tres estados posibles:** **`pending`** (pendiente, estado inicial), **`fulfilled`** (cumplida mediante `resolve(valor)`) y **`rejected`** (rechazada mediante `reject(error)`).",
+            "**Encadenamiento y manejo de errores:** `.then((valor) => ...)` se ejecuta cuando la promesa se cumple; `.catch((error) => ...)` captura y gestiona su rechazo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "el-dom",
+      "titulo": "3. El DOM (Document Object Model)",
+      "diapositivas": "Páginas 19–23",
+      "resumen": "Concepto de DOM como árbol de nodos, tipos de nodo y métodos principales para seleccionar, modificar, crear y eliminar elementos.",
+      "bloques": [
+        {
+          "id": "iw-u3-def-dom",
+          "tipo": "definicion",
+          "diapositiva": 20,
+          "titulo": "¿Qué es el DOM y cómo se estructura?",
+          "contenido": "El **DOM** (*Document Object Model*) es la representación en forma de **árbol de objetos** de la estructura de un documento `HTML` (o `XML`). Cada etiqueta se convierte en un nodo anidado bajo `document -> html -> head / body` que `JavaScript` puede leer y modificar en tiempo real sin recargar la página.",
+          "lista": [
+            "**Capacidades principales:** acceso a contenido y atributos, creación/modificación/eliminación de nodos, cambio dinámico de estilos CSS y escucha de eventos."
+          ]
+        },
+        {
+          "id": "iw-u3-tabla-tipos-nodo",
+          "tipo": "tabla",
+          "diapositiva": 22,
+          "titulo": "Tipos de nodo en el DOM",
+          "tabla": {
+            "encabezados": ["Tipo de nodo", "Descripción"],
+            "filas": [
+              {
+                "celdas": ["**`Document`**", "Nodo raíz que representa todo el documento `HTML`."]
+              },
+              {
+                "celdas": ["**`Element`**", "Etiquetas como `<div>`, `<p>`, `<a>`, `<h1>`, con atributos y nodos hijos."]
+              },
+              {
+                "celdas": ["**`Text`**", "El contenido textual situado dentro de un elemento (`<p>Texto aquí</p>`)."]
+              },
+              {
+                "celdas": ["**Atributo**", "Información adicional de una etiqueta (por ejemplo `href` en `<a href=\"...\">`)."]
+              },
+              {
+                "celdas": ["**`Comment`**", "Comentarios del código `HTML`, invisibles para el usuario."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u3-tabla-metodos-dom",
+          "tipo": "tabla",
+          "diapositiva": 23,
+          "titulo": "Seleccionar, modificar, crear y eliminar elementos del DOM",
+          "tabla": {
+            "encabezados": ["Operación", "Métodos y propiedades clave"],
+            "filas": [
+              {
+                "celdas": ["**Seleccionar**", "`document.getElementById('titulo')`, `document.querySelector('ul li')` (devuelve el **primer** elemento coincidente), `document.querySelectorAll('.item')` (devuelve **todos** los coincidentes)."]
+              },
+              {
+                "celdas": ["**Modificar contenido y estilo**", "`el.textContent = 'Nuevo título'` (texto plano sin interpretarlo como HTML), `el.style.color = 'crimson'`, `el.classList.add('destacado')`, `el.setAttribute('title', 'Pista')`."]
+              },
+              {
+                "celdas": ["**Crear e insertar**", "`const li = document.createElement('li')` seguido de `padre.appendChild(li)`."]
+              },
+              {
+                "celdas": ["**Eliminar**", "`li.remove()` elimina el nodo del árbol del documento."]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "practica-dom-ejercicios",
+      "titulo": "4. Práctica: lista de tareas interactiva y ejercicios propuestos",
+      "diapositivas": "Páginas 24–28",
+      "resumen": "Aplicación integradora de selección del DOM, eventos, validación y manipulación de nodos, junto con los ejercicios propuestos de la unidad.",
+      "bloques": [
+        {
+          "id": "iw-u3-ej-lista-tareas",
+          "tipo": "ejemplo",
+          "diapositiva": 25,
+          "titulo": "Ejemplo práctico: lista de tareas interactiva",
+          "contenido": "Combina un `<input id=\"nueva\">`, un `<button id=\"anadir\">` y una lista `<ul id=\"lista\">` para ilustrar el flujo completo de interactividad en cliente:",
+          "lista": [
+            "**Selección del DOM:** obtiene referencias al campo y a la lista con `document.getElementById(...)`.",
+            "**Eventos y función flecha:** registra un listener `click` sobre el botón `anadir`.",
+            "**Validación de entrada:** ignora entradas vacías con `if (campo.value.trim() === '') return;`.",
+            "**Creación e inserción de nodos:** crea un `<li>` con `document.createElement('li')`, asigna `li.textContent = campo.value` y lo inserta con `lista.appendChild(li)`.",
+            "**Eliminación de nodos:** añade un listener al propio `<li>` para eliminarlo al hacer clic (`li.remove()`) y limpia `campo.value = ''`.",
+            "**Desafío de ampliación:** marcar tareas completadas con `classList.toggle` y persistir la lista para que no se pierda al recargar."
+          ]
+        },
+        {
+          "id": "iw-u3-nota-ejercicios-propuestos",
+          "tipo": "nota",
+          "diapositiva": 26,
+          "titulo": "Ejercicios propuestos de práctica",
+          "lista": [
+            "**1. Contador:** un botón que incremente un número en pantalla y otro que lo reinicie.",
+            "**2. Validación:** comprobar con `JavaScript` que un campo no está vacío antes de enviar el formulario.",
+            "**3. Cambio de tema:** alternar entre tema claro y oscuro modificando una clase en el `body`.",
+            "**4. Carga simulada:** crear una promesa que tarde un segundo y escriba el resultado en el `DOM` con `.then()` y `.catch()`."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1211 @@
+{
+  "unidadId": "unidad-4",
+  "preguntas": [
+    {
+      "id": "iw-u4-p01",
+      "unidadId": "unidad-4",
+      "subtema": "Bases de datos SQL y NoSQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué caracteriza al modelo relacional?",
+      "opciones": [
+        "Documentos sin tablas obligatorias",
+        "Exclusivamente pares clave-valor",
+        "Tablas con filas y columnas y relaciones mediante claves",
+        "Nodos sin atributos"
+      ],
+      "respuestaCorrecta": "Tablas con filas y columnas y relaciones mediante claves",
+      "explicacion": "El modelo relacional organiza los datos en tablas con un esquema definido de filas (registros) y columnas (atributos), conectando distintas tablas entre sí mediante claves primarias y claves foráneas.",
+      "explicacionesOpciones": {
+        "Documentos sin tablas obligatorias": "Esa estructura flexible corresponde a bases de datos NoSQL orientadas a documentos, como MongoDB, no al modelo relacional.",
+        "Exclusivamente pares clave-valor": "El almacenamiento basado únicamente en pares clave-valor pertenece a las bases de datos NoSQL clave-valor (por ejemplo, Redis).",
+        "Nodos sin atributos": "Los nodos y aristas son propios de las bases de datos orientadas a grafos, y además los nodos suelen almacenar propiedades o atributos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p02",
+      "unidadId": "unidad-4",
+      "subtema": "Bases de datos SQL y NoSQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tecnología corresponde al modelo NoSQL?",
+      "opciones": [
+        "PostgreSQL",
+        "MongoDB",
+        "SQLite",
+        "MySQL"
+      ],
+      "respuestaCorrecta": "MongoDB",
+      "explicacion": "MongoDB es un sistema de gestión de bases de datos NoSQL orientado a documentos (almacena registros en formato BSON/JSON sin esquema rígido de tablas).",
+      "explicacionesOpciones": {
+        "PostgreSQL": "PostgreSQL es un sistema de gestión de bases de datos relacional (SQL).",
+        "SQLite": "SQLite es un motor de base de datos relacional (SQL) ligero y embebido.",
+        "MySQL": "MySQL es uno de los sistemas de gestión de bases de datos relacionales (SQL) más utilizados en desarrollo web."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p03",
+      "unidadId": "unidad-4",
+      "subtema": "Bases de datos SQL y NoSQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué criterio debe orientar la elección entre SQL y NoSQL?",
+      "opciones": [
+        "La extensión del archivo PHP",
+        "Los datos y requisitos del proyecto",
+        "El navegador utilizado",
+        "El color de la interfaz"
+      ],
+      "respuestaCorrecta": "Los datos y requisitos del proyecto",
+      "explicacion": "La elección entre SQL y NoSQL depende de la estructura de los datos, las relaciones entre entidades, las necesidades de consistencia transaccional y la escalabilidad que exija el proyecto.",
+      "explicacionesOpciones": {
+        "La extensión del archivo PHP": "Los scripts PHP usan la extensión `.php` independientemente de si se conectan a una base de datos SQL o NoSQL.",
+        "El navegador utilizado": "La base de datos opera en el servidor y no depende del navegador del cliente.",
+        "El color de la interfaz": "El diseño visual del cliente no condiciona la arquitectura de persistencia de datos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p04",
+      "unidadId": "unidad-4",
+      "subtema": "Bases de datos SQL y NoSQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué modelo resulta especialmente apropiado para transacciones empresariales complejas con estructura definida?",
+      "opciones": [
+        "Clave-valor necesariamente",
+        "Ningún modelo persistente",
+        "Documental necesariamente",
+        "Relacional"
+      ],
+      "respuestaCorrecta": "Relacional",
+      "explicacion": "El modelo relacional ofrece esquemas bien definidos, integridad referencial mediante claves y transacciones ACID, lo que lo hace idóneo para sistemas empresariales complejos.",
+      "explicacionesOpciones": {
+        "Clave-valor necesariamente": "Las bases de datos clave-valor están orientadas a accesos muy rápidos por clave (como cachés o sesiones), no a relaciones ni transacciones complejas.",
+        "Ningún modelo persistente": "Las transacciones empresariales requieren persistencia fiable y duradera en disco.",
+        "Documental necesariamente": "El modelo documental destaca por su flexibilidad de esquema, pero no es obligatorio ni el referente principal cuando se priorizan esquemas estrictos y relaciones complejas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p05",
+      "unidadId": "unidad-4",
+      "subtema": "Consultas SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué cláusula selecciona la tabla de origen?",
+      "opciones": [
+        "`HAVING`",
+        "`ORDER BY`",
+        "`FROM`",
+        "`WHERE`"
+      ],
+      "respuestaCorrecta": "`FROM`",
+      "explicacion": "La cláusula `FROM` indica de qué tabla (o tablas) se obtienen los registros en una consulta SQL.",
+      "explicacionesOpciones": {
+        "`HAVING`": "La cláusula `HAVING` filtra grupos ya agregados tras aplicar `GROUP BY`, no indica la tabla de origen.",
+        "`ORDER BY`": "La cláusula `ORDER BY` define el criterio de ordenación del resultado final.",
+        "`WHERE`": "La cláusula `WHERE` filtra filas individuales según una condición lógica antes de agrupar."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p06",
+      "unidadId": "unidad-4",
+      "subtema": "Consultas SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué consulta recupera únicamente los nombres de alumnos mayores de 18 años?",
+      "opciones": [
+        "`SELECT nombre FROM alumnos WHERE edad > 18;`",
+        "`SELECT nombre FROM alumnos ORDER BY edad;`",
+        "`SELECT * FROM alumnos WHERE edad > 18;`",
+        "`SELECT nombre FROM alumnos WHERE edad >= 18;`"
+      ],
+      "respuestaCorrecta": "`SELECT nombre FROM alumnos WHERE edad > 18;`",
+      "explicacion": "`SELECT nombre` proyecta únicamente la columna del nombre y `WHERE edad > 18` filtra estrictamente a los alumnos cuya edad supera los 18 años.",
+      "explicacionesOpciones": {
+        "`SELECT nombre FROM alumnos ORDER BY edad;`": "No filtra por edad; devuelve los nombres de todos los alumnos ordenados de menor a mayor edad.",
+        "`SELECT * FROM alumnos WHERE edad > 18;`": "El comodín `*` recupera todas las columnas de la tabla en lugar de únicamente el nombre.",
+        "`SELECT nombre FROM alumnos WHERE edad >= 18;`": "El operador `>=` incluye también a los alumnos que tienen exactamente 18 años, no solo a los estrictamente mayores de 18."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p07",
+      "unidadId": "unidad-4",
+      "subtema": "Consultas SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué cláusula permite filtrar grupos según `COUNT(*)`?",
+      "opciones": [
+        "`HAVING`",
+        "`ORDER BY`",
+        "`FROM`",
+        "`WHERE`"
+      ],
+      "respuestaCorrecta": "`HAVING`",
+      "explicacion": "`HAVING` se evalúa después de `GROUP BY` y permite aplicar condiciones sobre funciones de agregación como `COUNT(*)`, `SUM()` o `AVG()`.",
+      "explicacionesOpciones": {
+        "`ORDER BY`": "`ORDER BY` únicamente ordena los resultados obtenidos, no filtra grupos.",
+        "`FROM`": "`FROM` especifica la tabla de origen de la consulta.",
+        "`WHERE`": "`WHERE` filtra filas individuales antes de agrupar y no puede evaluar directamente funciones de agregación como `COUNT(*)`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p08",
+      "unidadId": "unidad-4",
+      "subtema": "Consultas SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué orden de escritura es correcto?",
+      "opciones": [
+        "`SELECT`, `FROM`, `HAVING`, `WHERE`, `GROUP BY`, `ORDER BY`",
+        "`SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`",
+        "`FROM`, `SELECT`, `GROUP BY`, `WHERE`, `ORDER BY`, `HAVING`",
+        "`SELECT`, `WHERE`, `FROM`, `HAVING`, `GROUP BY`, `ORDER BY`"
+      ],
+      "respuestaCorrecta": "`SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`",
+      "explicacion": "La sintaxis estándar de una consulta SQL exige escribir las cláusulas en este orden: `SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING` y finalmente `ORDER BY`.",
+      "explicacionesOpciones": {
+        "`SELECT`, `FROM`, `HAVING`, `WHERE`, `GROUP BY`, `ORDER BY`": "Sitúa `HAVING` antes de `WHERE` y `GROUP BY`, lo cual produce un error de sintaxis en SQL.",
+        "`FROM`, `SELECT`, `GROUP BY`, `WHERE`, `ORDER BY`, `HAVING`": "Una consulta de selección debe comenzar por `SELECT`, y `WHERE` debe ir antes de `GROUP BY` y `HAVING` antes de `ORDER BY`.",
+        "`SELECT`, `WHERE`, `FROM`, `HAVING`, `GROUP BY`, `ORDER BY`": "Coloca `WHERE` antes de `FROM` y `HAVING` antes de `GROUP BY`, infringiendo el orden sintáctico de SQL."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p09",
+      "unidadId": "unidad-4",
+      "subtema": "Consultas SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo se ordenan las edades de mayor a menor?",
+      "opciones": [
+        "`ORDER BY edad ASC`",
+        "`ORDER BY edad DESC`",
+        "`HAVING edad DESC`",
+        "`GROUP BY edad DESC`"
+      ],
+      "respuestaCorrecta": "`ORDER BY edad DESC`",
+      "explicacion": "La cláusula `ORDER BY` acompañada del modificador `DESC` ordena los registros de forma descendente, es decir, de mayor a menor.",
+      "explicacionesOpciones": {
+        "`ORDER BY edad ASC`": "`ASC` (orden ascendente, el valor por defecto) ordena las edades de menor a mayor.",
+        "`HAVING edad DESC`": "`HAVING` sirve para filtrar grupos con una condición lógica, no para ordenar filas.",
+        "`GROUP BY edad DESC`": "`GROUP BY` agrupa registros por valores comunes de una columna; la ordenación del resultado debe hacerse con `ORDER BY`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p10",
+      "unidadId": "unidad-4",
+      "subtema": "Modificación de datos y estructura SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué instrucción añade una fila a una tabla existente?",
+      "opciones": [
+        "`UPDATE`",
+        "`INSERT INTO`",
+        "`CREATE TABLE`",
+        "`ALTER TABLE`"
+      ],
+      "respuestaCorrecta": "`INSERT INTO`",
+      "explicacion": "`INSERT INTO` inserta nuevos registros (filas) en una tabla ya existente especificando sus columnas y valores.",
+      "explicacionesOpciones": {
+        "`UPDATE`": "`UPDATE` modifica valores en filas que ya existen en la tabla, no inserta filas nuevas.",
+        "`CREATE TABLE`": "`CREATE TABLE` define y crea una tabla nueva vacía en la base de datos.",
+        "`ALTER TABLE`": "`ALTER TABLE` modifica la estructura de una tabla existente (por ejemplo, añadiendo o eliminando columnas), no sus filas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p11",
+      "unidadId": "unidad-4",
+      "subtema": "Modificación de datos y estructura SQL",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ocurre al ejecutar `UPDATE alumnos SET edad = 20` sin `WHERE`?",
+      "opciones": [
+        "Se elimina la tabla",
+        "Se actualizan todas las filas",
+        "Solo se actualiza la primera fila",
+        "No se modifica ninguna fila"
+      ],
+      "respuestaCorrecta": "Se actualizan todas las filas",
+      "explicacion": "Cuando una sentencia `UPDATE` omite la cláusula `WHERE`, no hay filtro de registros y el cambio (`edad = 20`) se aplica masivamente a todas las filas de la tabla `alumnos`.",
+      "explicacionesOpciones": {
+        "Se elimina la tabla": "`UPDATE` solo modifica datos existentes; para eliminar una tabla completa se usa `DROP TABLE`.",
+        "Solo se actualiza la primera fila": "SQL opera sobre conjuntos completos de filas; sin `WHERE` ni `LIMIT`, afecta a todos los registros.",
+        "No se modifica ninguna fila": "La omisión de `WHERE` no invalida la sentencia: por el contrario, selecciona todos los registros para actualizarlos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p12",
+      "unidadId": "unidad-4",
+      "subtema": "Modificación de datos y estructura SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué instrucción añade una columna a una tabla existente?",
+      "opciones": [
+        "`CREATE USER`",
+        "`INSERT INTO`",
+        "`UPDATE`",
+        "`ALTER TABLE`"
+      ],
+      "respuestaCorrecta": "`ALTER TABLE`",
+      "explicacion": "`ALTER TABLE` (por ejemplo, `ALTER TABLE alumnos ADD COLUMN email VARCHAR(100);`) modifica el esquema de una tabla existente para añadir, cambiar o eliminar columnas.",
+      "explicacionesOpciones": {
+        "`CREATE USER`": "`CREATE USER` crea una nueva cuenta de usuario en el gestor de bases de datos.",
+        "`INSERT INTO`": "`INSERT INTO` añade filas (datos) a la tabla, no columnas a su estructura.",
+        "`UPDATE`": "`UPDATE` cambia los valores almacenados en filas existentes sin alterar la definición de columnas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p13",
+      "unidadId": "unidad-4",
+      "subtema": "Modificación de datos y estructura SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué diferencia existe entre `DELETE FROM` y `DROP TABLE`?",
+      "opciones": [
+        "`DELETE FROM` elimina siempre la estructura",
+        "Ambas eliminan únicamente columnas",
+        "`DROP TABLE` solo elimina una fila",
+        "`DROP TABLE` elimina también la estructura de la tabla"
+      ],
+      "respuestaCorrecta": "`DROP TABLE` elimina también la estructura de la tabla",
+      "explicacion": "`DELETE FROM` borra registros (filas) manteniendo la tabla y su esquema intactos, mientras que `DROP TABLE` elimina por completo tanto los datos como la propia definición de la tabla.",
+      "explicacionesOpciones": {
+        "`DELETE FROM` elimina siempre la estructura": "Es justo al contrario: `DELETE FROM` solo borra filas y conserva la estructura de la tabla.",
+        "Ambas eliminan únicamente columnas": "Ninguna de las dos sirve para eliminar columnas individuales (eso se hace con `ALTER TABLE ... DROP COLUMN`).",
+        "`DROP TABLE` solo elimina una fila": "`DROP TABLE` destruye la tabla entera con todas sus filas y su esquema."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p14",
+      "unidadId": "unidad-4",
+      "subtema": "Modificación de datos y estructura SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué comprobación recomienda la presentación antes de ejecutar un `DELETE` condicionado?",
+      "opciones": [
+        "Ejecutar `DROP TABLE`",
+        "Conceder todos los permisos",
+        "Ejecutar `SELECT` con la misma condición",
+        "Eliminar la condición `WHERE`"
+      ],
+      "respuestaCorrecta": "Ejecutar `SELECT` con la misma condición",
+      "explicacion": "Probar primero un `SELECT` con exactamente la misma cláusula `WHERE` permite verificar qué filas se verán afectadas antes de borrarlas de forma irreversible con `DELETE`.",
+      "explicacionesOpciones": {
+        "Ejecutar `DROP TABLE`": "Ejecutar `DROP TABLE` destruiría toda la tabla y sus datos, provocando una pérdida total.",
+        "Conceder todos los permisos": "Ampliar privilegios no verifica qué filas se borrarán y además aumenta el riesgo de seguridad.",
+        "Eliminar la condición `WHERE`": "Quitar `WHERE` en un `DELETE` provocaría el borrado de absolutamente todas las filas de la tabla."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p15",
+      "unidadId": "unidad-4",
+      "subtema": "Permisos y seguridad en SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué permisos necesita un usuario que únicamente consulta e inserta alumnos?",
+      "opciones": [
+        "`UPDATE` y `DELETE`",
+        "`SELECT` y `DROP`",
+        "`SELECT` e `INSERT`",
+        "`ALL PRIVILEGES`"
+      ],
+      "respuestaCorrecta": "`SELECT` e `INSERT`",
+      "explicacion": "Aplicando el principio de mínimo privilegio, para consultar registros se requiere únicamente `SELECT` y para añadir nuevos registros únicamente `INSERT`.",
+      "explicacionesOpciones": {
+        "`UPDATE` y `DELETE`": "Esos permisos permiten modificar y borrar filas existentes, pero no consultar (`SELECT`) ni insertar (`INSERT`).",
+        "`SELECT` y `DROP`": "`DROP` concede capacidad para eliminar tablas o bases de datos completas y no permite insertar filas.",
+        "`ALL PRIVILEGES`": "Conceder todos los privilegios otorga permisos innecesarios y peligrosos (como borrar tablas o modificar usuarios), vulnerando el mínimo privilegio."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p16",
+      "unidadId": "unidad-4",
+      "subtema": "Permisos y seguridad en SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué instrucción concede permisos a un usuario?",
+      "opciones": [
+        "`DROP USER`",
+        "`CREATE TABLE`",
+        "`SELECT`",
+        "`GRANT`"
+      ],
+      "respuestaCorrecta": "`GRANT`",
+      "explicacion": "La sentencia DCL `GRANT` otorga privilegios específicos (como `SELECT`, `INSERT` o `UPDATE`) sobre bases de datos o tablas a un usuario.",
+      "explicacionesOpciones": {
+        "`DROP USER`": "`DROP USER` elimina una cuenta de usuario existente en lugar de asignarle permisos.",
+        "`CREATE TABLE`": "`CREATE TABLE` define una tabla nueva y no gestiona privilegios de usuarios.",
+        "`SELECT`": "`SELECT` es una consulta de lectura de datos (y también el nombre de un permiso), pero no es la instrucción que concede privilegios."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p17",
+      "unidadId": "unidad-4",
+      "subtema": "Permisos y seguridad en SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué principio recomienda evitar que la aplicación se conecte como administrador?",
+      "opciones": [
+        "Mínimo privilegio",
+        "Agrupación de registros",
+        "Ordenación descendente",
+        "Escalabilidad horizontal"
+      ],
+      "respuestaCorrecta": "Mínimo privilegio",
+      "explicacion": "El principio de mínimo privilegio establece que cada usuario o aplicación debe contar únicamente con los permisos estrictamente necesarios para sus tareas, reduciendo el impacto de posibles fallos o ataques.",
+      "explicacionesOpciones": {
+        "Agrupación de registros": "Es una operación de consulta (`GROUP BY`) para resumir filas, no un principio de seguridad.",
+        "Ordenación descendente": "Es un criterio de ordenación de resultados (`ORDER BY ... DESC`), sin relación con permisos.",
+        "Escalabilidad horizontal": "Se refiere a ampliar la capacidad de un sistema añadiendo más servidores, no al control de privilegios."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p18",
+      "unidadId": "unidad-4",
+      "subtema": "Funciones de agregación SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función cuenta categorías diferentes?",
+      "opciones": [
+        "`MAX(categoria)`",
+        "`COUNT(DISTINCT categoria)`",
+        "`COUNT(*)`",
+        "`SUM(categoria)`"
+      ],
+      "respuestaCorrecta": "`COUNT(DISTINCT categoria)`",
+      "explicacion": "Combinar `COUNT()` con `DISTINCT` cuenta únicamente los valores únicos (sin duplicados y excluyendo `NULL`) presentes en la columna `categoria`.",
+      "explicacionesOpciones": {
+        "`MAX(categoria)`": "Devuelve el valor máximo (alfabético o numérico) de la columna, no el recuento de categorías distintas.",
+        "`COUNT(*)`": "Cuenta el número total de filas de la tabla o grupo, incluyendo categorías repetidas.",
+        "`SUM(categoria)`": "Suma valores numéricos de una columna y no tiene sentido para contar categorías distintas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p19",
+      "unidadId": "unidad-4",
+      "subtema": "Funciones de agregación SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Si los precios son 10, 20 y 30, ¿qué devuelve `AVG(precio)`?",
+      "opciones": [
+        "3",
+        "30",
+        "20",
+        "60"
+      ],
+      "respuestaCorrecta": "20",
+      "explicacion": "`AVG(precio)` calcula la media aritmética de los valores no nulos: (10 + 20 + 30) / 3 = 60 / 3 = 20.",
+      "explicacionesOpciones": {
+        "3": "3 es el número de registros, resultado que devolvería `COUNT(precio)`.",
+        "30": "30 es el valor máximo, resultado que devolvería `MAX(precio)`.",
+        "60": "60 es la suma total, resultado que devolvería `SUM(precio)`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p20",
+      "unidadId": "unidad-4",
+      "subtema": "Funciones de agregación SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función devuelve el precio más bajo?",
+      "opciones": [
+        "`MIN(precio)`",
+        "`MAX(precio)`",
+        "`AVG(precio)`",
+        "`SUM(precio)`"
+      ],
+      "respuestaCorrecta": "`MIN(precio)`",
+      "explicacion": "La función de agregación `MIN()` devuelve el valor mínimo encontrado en la columna especificada.",
+      "explicacionesOpciones": {
+        "`MAX(precio)`": "Devuelve el precio más alto, no el más bajo.",
+        "`AVG(precio)`": "Devuelve el precio medio (promedio aritmético) de todos los registros.",
+        "`SUM(precio)`": "Devuelve la suma acumulada de todos los precios."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p21",
+      "unidadId": "unidad-4",
+      "subtema": "Funciones de agregación SQL",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué finalidad tiene `AS` en `SELECT AVG(edad) AS media FROM alumnos`?",
+      "opciones": [
+        "Filtrar las edades",
+        "Ordenar los registros",
+        "Asignar un alias al resultado",
+        "Crear una tabla"
+      ],
+      "respuestaCorrecta": "Asignar un alias al resultado",
+      "explicacion": "La palabra clave `AS` asigna un nombre temporal (alias), en este caso `media`, a la columna calculada en el conjunto de resultados para que sea más legible y fácil de referenciar.",
+      "explicacionesOpciones": {
+        "Filtrar las edades": "El filtrado de registros se realiza con `WHERE` (o `HAVING` sobre grupos), no con `AS`.",
+        "Ordenar los registros": "La ordenación se indica mediante `ORDER BY`.",
+        "Crear una tabla": "Crear una tabla requiere `CREATE TABLE`; `AS` en una proyección `SELECT` solo renombra la columna en la salida."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p22",
+      "unidadId": "unidad-4",
+      "subtema": "Funciones de agregación SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué consulta obtiene el número de alumnos por edad?",
+      "opciones": [
+        "`SELECT edad FROM alumnos ORDER BY edad;`",
+        "`SELECT COUNT(*) FROM alumnos;`",
+        "`SELECT edad, SUM(edad) FROM alumnos GROUP BY edad;`",
+        "`SELECT edad, COUNT(*) FROM alumnos GROUP BY edad;`"
+      ],
+      "respuestaCorrecta": "`SELECT edad, COUNT(*) FROM alumnos GROUP BY edad;`",
+      "explicacion": "`GROUP BY edad` agrupa los registros que comparten la misma edad y `COUNT(*)` cuenta cuántos alumnos pertenecen a cada grupo.",
+      "explicacionesOpciones": {
+        "`SELECT edad FROM alumnos ORDER BY edad;`": "Lista la edad de cada alumno ordenada, sin agrupar ni contar cuántos alumnos tienen cada edad.",
+        "`SELECT COUNT(*) FROM alumnos;`": "Devuelve únicamente el total global de alumnos en la tabla, sin desglosarlos por edad.",
+        "`SELECT edad, SUM(edad) FROM alumnos GROUP BY edad;`": "Suma los valores de `edad` dentro de cada grupo en lugar de contar el número de alumnos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p23",
+      "unidadId": "unidad-4",
+      "subtema": "Fundamentos de PHP y entorno servidor",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Dónde se ejecuta normalmente el código PHP de una aplicación web?",
+      "opciones": [
+        "En el servidor",
+        "En la hoja CSS",
+        "En el navegador del usuario",
+        "En el servidor DNS exclusivamente"
+      ],
+      "respuestaCorrecta": "En el servidor",
+      "explicacion": "PHP es un lenguaje de programación del lado del servidor: el servidor web procesa el script mediante el intérprete PHP y envía únicamente la salida generada (habitualmente HTML) al cliente.",
+      "explicacionesOpciones": {
+        "En la hoja CSS": "CSS es un lenguaje de estilos interpretado por el navegador y no ejecuta código PHP.",
+        "En el navegador del usuario": "En el navegador se ejecutan HTML, CSS y JavaScript del lado cliente, nunca el código fuente PHP.",
+        "En el servidor DNS exclusivamente": "El servidor DNS solo traduce nombres de dominio a direcciones IP; no ejecuta aplicaciones web PHP."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p24",
+      "unidadId": "unidad-4",
+      "subtema": "Fundamentos de PHP y entorno servidor",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué herramienta de XAMPP permite administrar gráficamente la base de datos desde el navegador?",
+      "opciones": [
+        "Apache",
+        "Perl",
+        "El intérprete PHP",
+        "phpMyAdmin"
+      ],
+      "respuestaCorrecta": "phpMyAdmin",
+      "explicacion": "phpMyAdmin es una aplicación web incluida en XAMPP que ofrece una interfaz gráfica en el navegador para crear bases de datos, tablas, usuarios y ejecutar consultas SQL sobre MySQL/MariaDB.",
+      "explicacionesOpciones": {
+        "Apache": "Apache es el servidor web HTTP que atiende las peticiones de los navegadores, no el gestor gráfico de bases de datos.",
+        "Perl": "Perl es otro lenguaje de programación incluido en el paquete XAMPP.",
+        "El intérprete PHP": "El intérprete PHP ejecuta los scripts `.php` en el servidor, pero no es por sí mismo una herramienta gráfica de administración de bases de datos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p25",
+      "unidadId": "unidad-4",
+      "subtema": "Fundamentos de PHP y entorno servidor",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué resultado genera `date('H:i:s')` en PHP?",
+      "opciones": [
+        "Hora, minutos y segundos",
+        "Solo minutos",
+        "Día, mes y año",
+        "Una consulta SQL"
+      ],
+      "respuestaCorrecta": "Hora, minutos y segundos",
+      "explicacion": "En la función `date()` de PHP, `H` representa la hora en formato 24 horas (00–23), `i` los minutos (00–59) y `s` los segundos (00–59).",
+      "explicacionesOpciones": {
+        "Solo minutos": "Para obtener solo minutos se usaría `date('i')`, mientras que `'H:i:s'` incluye también hora y segundos.",
+        "Día, mes y año": "Para día, mes y año se emplean especificadores de fecha como `'d/m/Y'` o `'Y-m-d'`.",
+        "Una consulta SQL": "`date()` es una función estándar de formato de fecha y hora en PHP, sin relación con SQL."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p26",
+      "unidadId": "unidad-4",
+      "subtema": "Fundamentos de PHP y entorno servidor",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué recibe el navegador al solicitar un archivo PHP correctamente procesado que genera HTML?",
+      "opciones": [
+        "La contraseña de la base de datos",
+        "El HTML generado",
+        "El código PHP original",
+        "El fichero de configuración de Apache"
+      ],
+      "respuestaCorrecta": "El HTML generado",
+      "explicacion": "El servidor ejecuta el código PHP antes de responder a la petición HTTP, por lo que el navegador solo recibe el documento HTML resultante de esa ejecución.",
+      "explicacionesOpciones": {
+        "La contraseña de la base de datos": "Las credenciales definidas en el servidor nunca se envían al navegador salvo un fallo grave de configuración o programación.",
+        "El código PHP original": "Si el servidor procesa correctamente PHP, las etiquetas `<?php ... ?>` se ejecutan en el servidor y nunca llegan al cliente.",
+        "El fichero de configuración de Apache": "La configuración interna del servidor web permanece privada en el servidor y no forma parte de la respuesta HTML."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p27",
+      "unidadId": "unidad-4",
+      "subtema": "Formularios, parámetros y seguridad en PHP",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué expresión recupera el parámetro `nom` de la URL del ejemplo `ej2.php`?",
+      "opciones": [
+        "`$GET['nom']`",
+        "`$_POST['nom']`",
+        "`$_GET['edad']`",
+        "`$_GET['nom']`"
+      ],
+      "respuestaCorrecta": "`$_GET['nom']`",
+      "explicacion": "Los parámetros enviados en la cadena de consulta de la URL (método HTTP GET) se leen en PHP mediante el array superglobal `$_GET`, indicando la clave `'nom'`.",
+      "explicacionesOpciones": {
+        "`$GET['nom']`": "Le falta el guion bajo inicial; la variable superglobal correcta en PHP es `$_GET`, no `$GET`.",
+        "`$_POST['nom']`": "`$_POST` recupera datos enviados en el cuerpo de una petición HTTP POST, no parámetros de la URL.",
+        "`$_GET['edad']`": "Accede a un parámetro distinto (`edad`) en lugar del parámetro `nom` solicitado."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p28",
+      "unidadId": "unidad-4",
+      "subtema": "Formularios, parámetros y seguridad en PHP",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función recomienda la presentación para escapar datos antes de mostrarlos como HTML?",
+      "opciones": [
+        "`htmlspecialchars()`",
+        "`execute()`",
+        "`bind_param()`",
+        "`date()`"
+      ],
+      "respuestaCorrecta": "`htmlspecialchars()`",
+      "explicacion": "`htmlspecialchars()` convierte caracteres especiales como `<`, `>`, `\"` y `&` en entidades HTML seguras, evitando que los datos introducidos por el usuario se interpreten como código HTML o JavaScript (prevención de ataques XSS).",
+      "explicacionesOpciones": {
+        "`execute()`": "En MySQLi o PDO, `execute()` ejecuta una consulta SQL preparada; no escapa texto para HTML.",
+        "`bind_param()`": "`bind_param()` vincula variables a los marcadores de una consulta preparada en MySQLi para prevenir inyección SQL, no XSS en HTML.",
+        "`date()`": "`date()` formatea fechas y horas en PHP, no realiza escape de caracteres HTML."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p29",
+      "unidadId": "unidad-4",
+      "subtema": "Formularios, parámetros y seguridad en PHP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué atributo del formulario indica el archivo PHP que procesará los datos?",
+      "opciones": [
+        "`action`",
+        "`name`",
+        "`type`",
+        "`method`"
+      ],
+      "respuestaCorrecta": "`action`",
+      "explicacion": "El atributo `action` de la etiqueta `<form>` especifica la URL o ruta del script del servidor (por ejemplo, `procesar.php`) al que se enviarán los datos del formulario.",
+      "explicacionesOpciones": {
+        "`name`": "El atributo `name` identifica el nombre de un campo (o del propio formulario) para referenciar sus valores al enviarlos.",
+        "`type`": "El atributo `type` pertenece a controles como `<input>` o `<button>` y define el tipo de campo (texto, número, envío, etc.).",
+        "`method`": "El atributo `method` indica el método HTTP de envío (`GET` o `POST`), no la ruta del archivo receptor."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p30",
+      "unidadId": "unidad-4",
+      "subtema": "PHP y MySQLi (consultas preparadas)",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En MySQLi, ¿qué significa `bind_param('si', $nom, $edad)`?",
+      "opciones": [
+        "Ejecuta directamente la consulta",
+        "Vincula dos enteros",
+        "Vincula una cadena y un entero a los parámetros de la consulta",
+        "Concatena los valores al texto SQL"
+      ],
+      "respuestaCorrecta": "Vincula una cadena y un entero a los parámetros de la consulta",
+      "explicacion": "En `bind_param()`, el primer argumento indica el tipo de cada parámetro: `'s'` corresponde a cadena (*string*, para `$nom`) e `'i'` a entero (*integer*, para `$edad`), vinculándolos de forma segura a los marcadores `?` de la sentencia preparada.",
+      "explicacionesOpciones": {
+        "Ejecuta directamente la consulta": "`bind_param()` únicamente asocia los valores a los parámetros; la ejecución posterior requiere llamar a `execute()`.",
+        "Vincula dos enteros": "Para vincular dos enteros la cadena de tipos sería `'ii'`, no `'si'`.",
+        "Concatena los valores al texto SQL": "Las consultas preparadas separan la estructura SQL de los datos precisamente para evitar concatenaciones y prevenir la inyección SQL."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u4-p31",
+      "unidadId": "unidad-4",
+      "subtema": "Programación Back-End",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Por qué el cliente nunca ve el código fuente original del servidor en una aplicación web?",
+      "opciones": [
+        "Porque el navegador cifra automáticamente el código antes de descargarlo",
+        "Porque el Back-End genera las páginas dinámicamente en el servidor antes de enviarlas al navegador",
+        "Porque el servidor solo envía hojas de estilo CSS sin contenido HTML",
+        "Porque el protocolo HTTP impide transmitir texto plano"
+      ],
+      "respuestaCorrecta": "Porque el Back-End genera las páginas dinámicamente en el servidor antes de enviarlas al navegador",
+      "explicacion": "El Back-End ejecuta la lógica de negocio en el servidor y genera dinámicamente la respuesta que se envía al navegador, manteniendo oculto el código fuente original del servidor.",
+      "explicacionesOpciones": {
+        "Porque el navegador cifra automáticamente el código antes de descargarlo": "El navegador no recibe el código fuente del servidor ni lo cifra; únicamente recibe el resultado ya generado.",
+        "Porque el servidor solo envía hojas de estilo CSS sin contenido HTML": "El servidor devuelve habitualmente HTML generado dinámicamente junto con los recursos necesarios, no solo CSS.",
+        "Porque el protocolo HTTP impide transmitir texto plano": "HTTP transmite texto plano (como HTML, CSS o JSON) sin impedimento; el código del servidor no se envía porque se ejecuta antes en el servidor."
+      }
+    },
+    {
+      "id": "iw-u4-p32",
+      "unidadId": "unidad-4",
+      "subtema": "Programación Back-End",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes grupos reúne únicamente lenguajes habituales de programación Back-End?",
+      "opciones": [
+        "`HTML`, `CSS` y `SQL`",
+        "`PHP`, `Python`, `Ruby`, `C#` y `JavaScript` con `Node.js`",
+        "`HTML`, `PHP` y `CSS`",
+        "`DNS`, `HTTP` y `IP`"
+      ],
+      "respuestaCorrecta": "`PHP`, `Python`, `Ruby`, `C#` y `JavaScript` con `Node.js`",
+      "explicacion": "Los lenguajes habituales para desarrollar la lógica del lado del servidor (Back-End) son `PHP`, `Ruby`, `Python`, `C#` y `JavaScript` ejecutado en el servidor con `Node.js`.",
+      "explicacionesOpciones": {
+        "`HTML`, `CSS` y `SQL`": "`HTML` y `CSS` son tecnologías de estructura y presentación en el navegador (Front-End), no lenguajes de programación Back-End.",
+        "`HTML`, `PHP` y `CSS`": "Solo `PHP` es un lenguaje Back-End; `HTML` y `CSS` pertenecen al lado del cliente.",
+        "`DNS`, `HTTP` y `IP`": "Son protocolos y sistemas de red, no lenguajes de programación del lado del servidor."
+      }
+    },
+    {
+      "id": "iw-u4-p33",
+      "unidadId": "unidad-4",
+      "subtema": "Programación Back-End",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la comunicación cliente-servidor mediante `HTTP`, ¿qué mecanismos utiliza el Back-End para mantener el estado?",
+      "opciones": [
+        "Sesiones y cookies",
+        "Direcciones `IP` y tablas `DNS`",
+        "Alias `AS` y funciones de agregado",
+        "Carpetas locales y hojas `CSS`"
+      ],
+      "respuestaCorrecta": "Sesiones y cookies",
+      "explicacion": "Al atender solicitudes y respuestas `HTTP`, el Back-End emplea sesiones y cookies para mantener el estado del usuario entre distintas peticiones.",
+      "explicacionesOpciones": {
+        "Direcciones `IP` y tablas `DNS`": "`IP` y `DNS` sirven para identificar servidores y resolver nombres de dominio, no para mantener el estado de la sesión de un usuario.",
+        "Alias `AS` y funciones de agregado": "Son elementos de consulta en `SQL`, sin relación con el mantenimiento del estado en `HTTP`.",
+        "Carpetas locales y hojas `CSS`": "Las hojas `CSS` solo definen el aspecto visual en el navegador y no gestionan el estado de la comunicación cliente-servidor."
+      }
+    },
+    {
+      "id": "iw-u4-p34",
+      "unidadId": "unidad-4",
+      "subtema": "Programación Back-End",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Dentro del acceso seguro en el Back-End, ¿qué dos vulnerabilidades se busca prevenir al validar las entradas de los usuarios?",
+      "opciones": [
+        "Inyección SQL y XSS",
+        "Error de `DNS` y falta de `IP`",
+        "Ordenación descendente y agrupación",
+        "Sobrecarga de `CSS` y ausencia de `HTML`"
+      ],
+      "respuestaCorrecta": "Inyección SQL y XSS",
+      "explicacion": "El acceso seguro en el Back-End incluye validar las entradas para prevenir ataques de inyección SQL y XSS, además de aplicar autenticación y autorización.",
+      "explicacionesOpciones": {
+        "Error de `DNS` y falta de `IP`": "Son incidencias de red y direccionamiento, no ataques derivados de entradas de usuario sin validar.",
+        "Ordenación descendente y agrupación": "Son operaciones normales de consultas `SQL` (`ORDER BY DESC` y `GROUP BY`), no vulnerabilidades.",
+        "Sobrecarga de `CSS` y ausencia de `HTML`": "No son vulnerabilidades de seguridad asociadas a la validación de entradas en el servidor."
+      }
+    },
+    {
+      "id": "iw-u4-p35",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es un servidor web?",
+      "opciones": [
+        "Un lenguaje de consulta para bases de datos relacionales",
+        "El software que se ejecuta en un servidor físico o virtual y recibe, procesa y responde solicitudes mediante `HTTP` o `HTTPS`",
+        "Un navegador especializado únicamente en mostrar imágenes estáticas",
+        "Una herramienta gráfica para editar tablas de `MySQL`"
+      ],
+      "respuestaCorrecta": "El software que se ejecuta en un servidor físico o virtual y recibe, procesa y responde solicitudes mediante `HTTP` o `HTTPS`",
+      "explicacion": "Un servidor web es el software alojado en un servidor físico o virtual que atiende peticiones `HTTP`/`HTTPS` de los clientes, devolviendo ficheros estáticos o el resultado de ejecutar scripts.",
+      "explicacionesOpciones": {
+        "Un lenguaje de consulta para bases de datos relacionales": "Esa definición corresponde a `SQL`, no a un servidor web.",
+        "Un navegador especializado únicamente en mostrar imágenes estáticas": "El navegador es el cliente web, no el servidor, y además un servidor web puede servir tanto ficheros estáticos como contenido dinámico.",
+        "Una herramienta gráfica para editar tablas de `MySQL`": "Esa función corresponde a utilidades como `phpMyAdmin`, no al servidor web."
+      }
+    },
+    {
+      "id": "iw-u4-p36",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la diferencia principal entre los métodos `GET` y `POST` al enviar datos al servidor?",
+      "opciones": [
+        "Con `GET` los datos viajan ocultos en el cuerpo y con `POST` visibles en la URL",
+        "Con `GET` los datos viajan visibles en la URL y con `POST` se envían de forma oculta en el cuerpo de la petición",
+        "`GET` solo funciona con bases de datos NoSQL y `POST` con bases de datos SQL",
+        "`POST` no requiere servidor web para procesarse"
+      ],
+      "respuestaCorrecta": "Con `GET` los datos viajan visibles en la URL y con `POST` se envían de forma oculta en el cuerpo de la petición",
+      "explicacion": "En `HTTP`, `GET` adjunta los datos de forma visible en la propia URL, mientras que `POST` los envía ocultos dentro del cuerpo de la petición.",
+      "explicacionesOpciones": {
+        "Con `GET` los datos viajan ocultos en el cuerpo y con `POST` visibles en la URL": "Invierte ambos métodos: es `GET` el que muestra los datos en la URL y `POST` el que los incluye en el cuerpo.",
+        "`GET` solo funciona con bases de datos NoSQL y `POST` con bases de datos SQL": "Ambos son métodos del protocolo `HTTP` independientes del tipo de base de datos utilizado.",
+        "`POST` no requiere servidor web para procesarse": "Tanto `GET` como `POST` son solicitudes `HTTP` que deben ser recibidas y procesadas por un servidor web."
+      }
+    },
+    {
+      "id": "iw-u4-p37",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué papel cumplen las direcciones `IP` y el sistema `DNS` en el acceso a un servidor web?",
+      "opciones": [
+        "`IP` almacena las contraseñas de usuario y `DNS` ejecuta los scripts `PHP`",
+        "Cada servidor posee una dirección `IP` única y `DNS` asocia los nombres de dominio a esa dirección `IP`",
+        "`DNS` asigna el lenguaje Back-End y `IP` define el esquema de tablas `SQL`",
+        "`IP` sustituye al protocolo `HTTPS` cuando se usan formularios `POST`"
+      ],
+      "respuestaCorrecta": "Cada servidor posee una dirección `IP` única y `DNS` asocia los nombres de dominio a esa dirección `IP`",
+      "explicacion": "Cada servidor en la red cuenta con una dirección `IP` única, y el sistema `DNS` permite asociar nombres de dominio legibles a dicha dirección `IP`.",
+      "explicacionesOpciones": {
+        "`IP` almacena las contraseñas de usuario y `DNS` ejecuta los scripts `PHP`": "Ni `IP` guarda credenciales ni `DNS` ejecuta scripts del servidor.",
+        "`DNS` asigna el lenguaje Back-End y `IP` define el esquema de tablas `SQL`": "`DNS` e `IP` pertenecen a la capa de red y direccionamiento, no a la programación ni al diseño de bases de datos.",
+        "`IP` sustituye al protocolo `HTTPS` cuando se usan formularios `POST`": "`IP` es el direccionamiento del servidor y convive con `HTTP`/`HTTPS`, no lo sustituye."
+      }
+    },
+    {
+      "id": "iw-u4-p38",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la secuencia correcta de los 5 pasos de una solicitud `HTTP` desde que el usuario escribe la URL hasta ver el resultado?",
+      "opciones": [
+        "Recepción → Enrutamiento → Búsqueda del recurso / script → Construcción de la respuesta → Envío al navegador",
+        "Enrutamiento → Recepción → Construcción de la respuesta → Búsqueda del recurso / script → Envío al navegador",
+        "Recepción → Búsqueda del recurso / script → Envío al navegador → Enrutamiento → Construcción de la respuesta",
+        "Construcción de la respuesta → Recepción → Enrutamiento → Búsqueda del recurso / script → Envío al navegador"
+      ],
+      "respuestaCorrecta": "Recepción → Enrutamiento → Búsqueda del recurso / script → Construcción de la respuesta → Envío al navegador",
+      "explicacion": "El ciclo sigue cinco fases ordenadas: recepción de la solicitud URL, enrutamiento para identificar el recurso, búsqueda del recurso o ejecución del script, construcción de la respuesta con encabezados `HTTP` y envío al navegador.",
+      "explicacionesOpciones": {
+        "Enrutamiento → Recepción → Construcción de la respuesta → Búsqueda del recurso / script → Envío al navegador": "El servidor no puede enrutar antes de recibir la solicitud ni construir la respuesta antes de obtener el recurso o ejecutar el script.",
+        "Recepción → Búsqueda del recurso / script → Envío al navegador → Enrutamiento → Construcción de la respuesta": "No se puede enviar la respuesta al navegador antes de enrutar ni antes de construir dicha respuesta.",
+        "Construcción de la respuesta → Recepción → Enrutamiento → Búsqueda del recurso / script → Envío al navegador": "La construcción de la respuesta es el cuarto paso, nunca el primero."
+      }
+    },
+    {
+      "id": "iw-u4-p39",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En el flujo de una solicitud `HTTP`, ¿en qué paso se compone el recurso solicitado junto con metadatos como los encabezados `HTTP`?",
+      "opciones": [
+        "Recepción",
+        "Enrutamiento",
+        "Construcción de la respuesta",
+        "Envío al navegador"
+      ],
+      "respuestaCorrecta": "Construcción de la respuesta",
+      "explicacion": "Durante la construcción de la respuesta (paso 4), el servidor empaqueta el recurso obtenido o generado dinámicamente junto con sus metadatos, como los encabezados `HTTP`.",
+      "explicacionesOpciones": {
+        "Recepción": "En la recepción el navegador envía la solicitud de la URL por la red hacia el servidor.",
+        "Enrutamiento": "En el enrutamiento el servidor determina qué recurso concreto se está pidiendo (página, imagen, script…).",
+        "Envío al navegador": "En el envío al navegador la respuesta ya construida viaja de vuelta para ser mostrada al usuario."
+      }
+    },
+    {
+      "id": "iw-u4-p40",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué servidor web destaca por ser ligero, muy eficiente con muchas solicitudes simultáneas y habitual en altas cargas y balanceo?",
+      "opciones": [
+        "`Nginx`",
+        "`Microsoft IIS`",
+        "`XAMPP`",
+        "`phpMyAdmin`"
+      ],
+      "respuestaCorrecta": "`Nginx`",
+      "explicacion": "`Nginx` es un servidor web ligero y muy eficiente gestionando un gran número de solicitudes simultáneas, muy utilizado en escenarios de alta carga y balanceo.",
+      "explicacionesOpciones": {
+        "`Microsoft IIS`": "`Microsoft IIS` es el servidor web desarrollado por Microsoft, habitual en entornos `Windows Server`.",
+        "`XAMPP`": "`XAMPP` no es un servidor web aislado, sino un paquete de desarrollo local que integra `Apache`, `MySQL` y `PHP`.",
+        "`phpMyAdmin`": "`phpMyAdmin` es una herramienta gráfica web para administrar bases de datos `MySQL`, no un servidor web."
+      }
+    },
+    {
+      "id": "iw-u4-p41",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes afirmaciones describe correctamente a `Apache`, `Microsoft IIS` y `XAMPP`?",
+      "opciones": [
+        "`XAMPP` es un paquete de desarrollo local que integra `Apache`, `MySQL` y `PHP` en una sola instalación",
+        "`Microsoft IIS` es un paquete exclusivo para servidores Linux de código abierto",
+        "`Apache` es un gestor de bases de datos NoSQL orientado a documentos",
+        "`XAMPP` sustituye al navegador web para interpretar `HTML` y `CSS`"
+      ],
+      "respuestaCorrecta": "`XAMPP` es un paquete de desarrollo local que integra `Apache`, `MySQL` y `PHP` en una sola instalación",
+      "explicacion": "`XAMPP` reúne `Apache`, `MySQL` y `PHP` en una única instalación para desarrollo local; `Apache` es un servidor web multiplataforma de código abierto y `Microsoft IIS` es habitual en `Windows Server`.",
+      "explicacionesOpciones": {
+        "`Microsoft IIS` es un paquete exclusivo para servidores Linux de código abierto": "`Microsoft IIS` está desarrollado por Microsoft y es habitual en entornos `Windows Server`, no es exclusivo de Linux.",
+        "`Apache` es un gestor de bases de datos NoSQL orientado a documentos": "`Apache` es un servidor web muy popular, multiplataforma, estable y versátil, no una base de datos NoSQL.",
+        "`XAMPP` sustituye al navegador web para interpretar `HTML` y `CSS`": "`XAMPP` provee el entorno de servidor local; el resultado sigue visualizándose en el navegador."
+      }
+    },
+    {
+      "id": "iw-u4-p42",
+      "unidadId": "unidad-4",
+      "subtema": "Frameworks de desarrollo Back-End",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es un framework de desarrollo Back-End?",
+      "opciones": [
+        "Un conjunto de herramientas, bibliotecas, reglas y convenciones predefinidas que facilita el desarrollo del lado del servidor",
+        "Un servidor físico dedicado exclusivamente a almacenar imágenes",
+        "Un sustituto del lenguaje `SQL` que impide usar bases de datos relacionales",
+        "Un navegador web con soporte nativo para ejecutar código `C#`"
+      ],
+      "respuestaCorrecta": "Un conjunto de herramientas, bibliotecas, reglas y convenciones predefinidas que facilita el desarrollo del lado del servidor",
+      "explicacion": "Un framework Back-End proporciona herramientas, bibliotecas, reglas y convenciones ya definidas para agilizar y estructurar la creación de aplicaciones web en el servidor.",
+      "explicacionesOpciones": {
+        "Un servidor físico dedicado exclusivamente a almacenar imágenes": "Un framework es software de desarrollo, no hardware ni un almacén de imágenes.",
+        "Un sustituto del lenguaje `SQL` que impide usar bases de datos relacionales": "Al contrario, los frameworks facilitan la conexión y gestión de bases de datos, incluidas las relacionales.",
+        "Un navegador web con soporte nativo para ejecutar código `C#`": "Un framework Back-End opera en el servidor, no es un navegador del cliente."
+      }
+    },
+    {
+      "id": "iw-u4-p43",
+      "unidadId": "unidad-4",
+      "subtema": "Frameworks de desarrollo Back-End",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ventaja aporta un framework Back-End al desarrollo de aplicaciones web?",
+      "opciones": [
+        "Organiza el código en capas, favorece la reutilización, automatiza tareas y aporta mecanismos de seguridad y gestión de la capa web",
+        "Elimina la necesidad de contar con un servidor web o protocolo `HTTP`",
+        "Permite que el código del servidor se ejecute directamente en el navegador del usuario",
+        "Garantiza que no sea necesario validar nunca las entradas del usuario"
+      ],
+      "respuestaCorrecta": "Organiza el código en capas, favorece la reutilización, automatiza tareas y aporta mecanismos de seguridad y gestión de la capa web",
+      "explicacion": "Los frameworks aportan organización en capas, reutilización de módulos, patrones y convenciones, automatización (BD, pruebas, configuración) y gestión de seguridad, rutas, parámetros y respuestas `HTTP`.",
+      "explicacionesOpciones": {
+        "Elimina la necesidad de contar con un servidor web o protocolo `HTTP`": "Las aplicaciones creadas con frameworks siguen comunicándose mediante `HTTP`/`HTTPS` a través de un servidor web.",
+        "Permite que el código del servidor se ejecute directamente en el navegador del usuario": "La lógica Back-End continúa ejecutándose exclusivamente en el servidor.",
+        "Garantiza que no sea necesario validar nunca las entradas del usuario": "Aunque ofrece mecanismos contra amenazas comunes, la validación de entradas sigue siendo esencial en el Back-End."
+      }
+    },
+    {
+      "id": "iw-u4-p44",
+      "unidadId": "unidad-4",
+      "subtema": "Frameworks de desarrollo Back-End",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué framework Back-End de `Node.js` destaca por ser minimalista, flexible e ideal para crear APIs?",
+      "opciones": [
+        "`Express.js`",
+        "`Laravel`",
+        "`Django`",
+        "`ASP.NET`"
+      ],
+      "respuestaCorrecta": "`Express.js`",
+      "explicacion": "`Express.js` es un framework Back-End para `Node.js` que destaca por ser minimalista y flexible, muy adecuado para el desarrollo de APIs.",
+      "explicacionesOpciones": {
+        "`Laravel`": "`Laravel` es un framework de `PHP` conocido por su sintaxis elegante y completa para aplicaciones web modernas.",
+        "`Django`": "`Django` es un framework de alto nivel de `Python` orientado al desarrollo rápido y sencillo.",
+        "`ASP.NET`": "`ASP.NET` es el framework web de Microsoft basado en `C#`."
+      }
+    },
+    {
+      "id": "iw-u4-p45",
+      "unidadId": "unidad-4",
+      "subtema": "Frameworks de desarrollo Back-End",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes emparejamientos entre framework Back-End y lenguaje de programación es correcto?",
+      "opciones": [
+        "`Laravel` — `Python`",
+        "`Ruby on Rails` — `C#`",
+        "`Django` — `PHP`",
+        "`ASP.NET` — `C#`"
+      ],
+      "respuestaCorrecta": "`ASP.NET` — `C#`",
+      "explicacion": "`ASP.NET` es el framework de Microsoft para `C#`; por su parte, `Laravel` corresponde a `PHP`, `Django` a `Python`, `Ruby on Rails` a `Ruby` y `Express.js` a `Node.js`.",
+      "explicacionesOpciones": {
+        "`Laravel` — `Python`": "`Laravel` es un framework de `PHP`, no de `Python`.",
+        "`Ruby on Rails` — `C#`": "`Ruby on Rails` pertenece al lenguaje `Ruby`, no a `C#`.",
+        "`Django` — `PHP`": "`Django` es un framework de `Python`, no de `PHP`."
+      }
+    },
+    {
+      "id": "iw-u4-p46",
+      "unidadId": "unidad-4",
+      "subtema": "Permisos y seguridad en SQL",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Para qué se ejecuta la instrucción `FLUSH PRIVILEGES;` tras gestionar permisos en `MySQL`?",
+      "opciones": [
+        "Para revocar todos los permisos del administrador",
+        "Para recargar los privilegios y que los cambios surtan efecto de inmediato",
+        "Para eliminar todas las tablas de la base de datos",
+        "Para crear automáticamente un usuario con acceso total"
+      ],
+      "respuestaCorrecta": "Para recargar los privilegios y que los cambios surtan efecto de inmediato",
+      "explicacion": "`FLUSH PRIVILEGES;` recarga las tablas de privilegios del servidor de base de datos para aplicar inmediatamente los cambios realizados sobre usuarios y permisos.",
+      "explicacionesOpciones": {
+        "Para revocar todos los permisos del administrador": "No revoca permisos; simplemente recarga los privilegios actuales en memoria.",
+        "Para eliminar todas las tablas de la base de datos": "No borra tablas ni datos; la eliminación de tablas se realiza con `DROP TABLE`.",
+        "Para crear automáticamente un usuario con acceso total": "Los usuarios se crean con `CREATE USER` y los permisos se asignan con `GRANT`."
+      }
+    },
+    {
+      "id": "iw-u4-p47",
+      "unidadId": "unidad-4",
+      "subtema": "Fundamentos de PHP y entorno servidor",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué significan las siglas `PHP` y quién inició su desarrollo en 1994?",
+      "opciones": [
+        "*Hypertext Preprocessor*, iniciado en 1994 por Rasmus Lerdorf",
+        "*Private Host Protocol*, iniciado en 1994 por Microsoft",
+        "*Personal HTML Parser*, iniciado en 1994 por el equipo de Nginx",
+        "*Hyperlink Processing Program*, iniciado en 1994 para bases de datos NoSQL"
+      ],
+      "respuestaCorrecta": "*Hypertext Preprocessor*, iniciado en 1994 por Rasmus Lerdorf",
+      "explicacion": "`PHP` (*Hypertext Preprocessor*) fue iniciado en 1994 por Rasmus Lerdorf como scripts en C y publicado en 1995 como *Personal Home Page Tools*, evolucionando hasta `PHP 8`.",
+      "explicacionesOpciones": {
+        "*Private Host Protocol*, iniciado en 1994 por Microsoft": "`PHP` no es un protocolo ni fue iniciado por Microsoft.",
+        "*Personal HTML Parser*, iniciado en 1994 por el equipo de Nginx": "Las siglas corresponden a *Hypertext Preprocessor* y su creador fue Rasmus Lerdorf.",
+        "*Hyperlink Processing Program*, iniciado en 1994 para bases de datos NoSQL": "`PHP` es un lenguaje interpretado de propósito general del lado del servidor, no un programa exclusivo para NoSQL."
+      }
+    },
+    {
+      "id": "iw-u4-p48",
+      "unidadId": "unidad-4",
+      "subtema": "Fundamentos de PHP y entorno servidor",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En un entorno local con `XAMPP`, ¿en qué carpeta se deben guardar los archivos `.php` para acceder a ellos desde `http://localhost/...`?",
+      "opciones": [
+        "`htdocs`",
+        "`mysql`",
+        "`bin`",
+        "`logs`"
+      ],
+      "respuestaCorrecta": "`htdocs`",
+      "explicacion": "En `XAMPP`, la carpeta `htdocs` es el directorio raíz público del servidor `Apache` desde donde se sirven los archivos `.php` accesibles mediante `http://localhost/...`.",
+      "explicacionesOpciones": {
+        "`mysql`": "Contiene los ficheros y datos del servidor de base de datos `MySQL`, no los scripts web públicos.",
+        "`bin`": "Suele alojar ejecutables binarios del sistema, no los documentos web publicados en `localhost`.",
+        "`logs`": "Almacena archivos de registro de actividad y errores, no los scripts `.php` servidos al navegador."
+      }
+    },
+    {
+      "id": "iw-u4-p49",
+      "unidadId": "unidad-4",
+      "subtema": "Formularios, parámetros y seguridad en PHP",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tipo de ataque se facilita si un script `PHP` imprime directamente `$_GET['nom']` en el `HTML` sin escaparlo con `htmlspecialchars()`?",
+      "opciones": [
+        "Ataque XSS (*Cross-Site Scripting*)",
+        "Bloqueo del servidor `DNS`",
+        "Eliminación automática de la carpeta `htdocs`",
+        "Conversión de `POST` en `GET`"
+      ],
+      "respuestaCorrecta": "Ataque XSS (*Cross-Site Scripting*)",
+      "explicacion": "Mostrar datos recibidos del usuario (como `$_GET['nom']`) sin escaparlos previamente con `htmlspecialchars()` permite inyectar código HTML o JavaScript malicioso en la página, abriendo la puerta a ataques XSS.",
+      "explicacionesOpciones": {
+        "Bloqueo del servidor `DNS`": "Un parámetro sin escapar en la salida HTML afecta a la seguridad del contenido en el navegador, no al servicio `DNS`.",
+        "Eliminación automática de la carpeta `htdocs`": "No borraría la carpeta del servidor web; el riesgo directo es la ejecución de código no deseado en el navegador del cliente (XSS).",
+        "Conversión de `POST` en `GET`": "El escape con `htmlspecialchars()` protege la salida HTML y no altera el método de la petición HTTP."
+      }
+    },
+    {
+      "id": "iw-u4-p50",
+      "unidadId": "unidad-4",
+      "subtema": "PHP y MySQLi (consultas preparadas)",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al insertar datos de un formulario `POST` en `MySQL` mediante `mysqli`, ¿por qué se recomienda usar `prepare()` y `bind_param()` en lugar de concatenar las variables en la consulta `SQL`?",
+      "opciones": [
+        "Porque las sentencias preparadas evitan ataques de inyección SQL",
+        "Porque `mysqli` no permite usar variables que empiecen por `$`",
+        "Porque `prepare()` convierte automáticamente la base de datos en NoSQL",
+        "Porque `bind_param()` oculta el código HTML al navegador"
+      ],
+      "respuestaCorrecta": "Porque las sentencias preparadas evitan ataques de inyección SQL",
+      "explicacion": "Usar sentencias preparadas (`$c->prepare(...)` junto con `$q->bind_param(...)`) separa la plantilla SQL de los datos del usuario, evitando la inyección SQL que sí podría producirse al concatenar texto directamente.",
+      "explicacionesOpciones": {
+        "Porque `mysqli` no permite usar variables que empiecen por `$`": "Todas las variables en `PHP` empiezan por `$` y se pasan precisamente como argumentos a `bind_param()`.",
+        "Porque `prepare()` convierte automáticamente la base de datos en NoSQL": "Las sentencias preparadas son propias del acceso seguro a bases de datos relacionales `SQL`.",
+        "Porque `bind_param()` oculta el código HTML al navegador": "`bind_param()` protege las consultas a la base de datos frente a inyección SQL; el navegador sí necesita recibir el HTML generado."
+      }
+    },
+    {
+      "id": "iw-u4-vf01",
+      "unidadId": "unidad-4",
+      "subtema": "Modificación de datos y estructura SQL",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Ejecutar una sentencia `UPDATE` o `DELETE` sin cláusula `WHERE` modifica o elimina únicamente el primer registro de la tabla.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Si se omite la cláusula `WHERE` en un `UPDATE` o `DELETE`, la operación afecta a todas las filas de la tabla; por eso conviene comprobar antes la condición con un `SELECT`.",
+      "importante": true
+    },
+    {
+      "id": "iw-u4-vf02",
+      "unidadId": "unidad-4",
+      "subtema": "Modificación de datos y estructura SQL",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Tanto `DELETE FROM` como `DROP TABLE` eliminan por completo la estructura de la tabla además de sus datos.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. `DELETE FROM` elimina filas manteniendo intacta la estructura de la tabla, mientras que `DROP TABLE` elimina por completo tanto la tabla como todos sus datos.",
+      "importante": true
+    },
+    {
+      "id": "iw-u4-vf03",
+      "unidadId": "unidad-4",
+      "subtema": "Consultas SQL",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "En una consulta `SQL`, `WHERE` filtra registros individuales antes de agrupar y `HAVING` filtra los grupos ya formados tras `GROUP BY`.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. `WHERE` filtra filas individuales y `HAVING` se aplica sobre los grupos creados por `GROUP BY` (por ejemplo, `HAVING COUNT(*) > 1`).",
+      "importante": true
+    },
+    {
+      "id": "iw-u4-vf04",
+      "unidadId": "unidad-4",
+      "subtema": "Permisos y seguridad en SQL",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Según el principio de mínimo privilegio, es recomendable que una aplicación web se conecte a la base de datos como administrador con `ALL PRIVILEGES`.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. El principio de mínimo privilegio indica que una aplicación web nunca debería conectarse como administrador, sino con una cuenta que disponga únicamente de los permisos estrictamente necesarios.",
+      "importante": true
+    },
+    {
+      "id": "iw-u4-vf05",
+      "unidadId": "unidad-4",
+      "subtema": "PHP y MySQLi (consultas preparadas)",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "En `PHP` con `mysqli`, utilizar sentencias preparadas mediante `prepare()` y `bind_param()` ayuda a evitar ataques de inyección SQL.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Las sentencias preparadas separan la consulta SQL de los valores introducidos por el usuario, evitando la inyección SQL frente a la concatenación directa.",
+      "importante": true
+    },
+    {
+      "id": "iw-u4-vf06",
+      "unidadId": "unidad-4",
+      "subtema": "Fundamentos de PHP y entorno servidor",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Cuando un servidor web procesa correctamente un archivo `.php`, el navegador recibe el `HTML` generado y nunca ve el código fuente `PHP` original.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. El código `PHP` se ejecuta en el servidor para generar el contenido dinámicamente antes de enviarlo, por lo que el cliente nunca accede al código fuente original del servidor.",
+      "importante": true
+    },
+    {
+      "id": "iw-u4-vf07",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En una petición `HTTP` con el método `POST`, los datos enviados por el usuario viajan visibles en la URL.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Los datos viajan visibles en la URL cuando se usa `GET`; con `POST`, se envían de forma oculta en el cuerpo de la petición."
+    },
+    {
+      "id": "iw-u4-vf08",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "`XAMPP` es un paquete de desarrollo local que integra `Apache`, `MySQL` y `PHP` en una sola instalación.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. `XAMPP` agrupa el servidor web `Apache`, la base de datos `MySQL` y el intérprete `PHP` en una única instalación pensada para desarrollo local."
+    },
+    {
+      "id": "iw-u4-vf09",
+      "unidadId": "unidad-4",
+      "subtema": "Frameworks de desarrollo Back-End",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "`Django` es un framework Back-End de `PHP` y `Laravel` es un framework Back-End de `Python`.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Es al contrario: `Laravel` es un framework Back-End de `PHP` y `Django` es un framework de alto nivel de `Python`."
+    },
+    {
+      "id": "iw-u4-vf10",
+      "unidadId": "unidad-4",
+      "subtema": "Servidor web y ciclo HTTP",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Cada servidor web tiene una dirección `IP` única y `DNS` permite asociar los nombres de dominio a esa dirección.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Cada servidor posee una dirección `IP` única y el sistema `DNS` asocia los nombres de dominio a dicha dirección `IP`."
+    },
+    {
+      "id": "iw-u4-vf11",
+      "unidadId": "unidad-4",
+      "subtema": "Bases de datos SQL y NoSQL",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Las bases de datos NoSQL requieren siempre un esquema predefinido de tablas con filas, columnas y claves foráneas.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. El esquema predefinido de tablas y claves pertenece al modelo relacional (`SQL`); las bases de datos NoSQL trabajan con esquemas flexibles basados en documentos, grafos, columnas o clave-valor."
+    },
+    {
+      "id": "iw-u4-vf12",
+      "unidadId": "unidad-4",
+      "subtema": "Fundamentos de PHP y entorno servidor",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En `PHP`, las variables comienzan por el símbolo `$` y `echo` escribe en el `HTML` devuelto al navegador.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. En `PHP` el prefijo `$` identifica a las variables (como `$hora` o `$nom`) y `echo` genera salida en el `HTML` que recibe el navegador."
+    }
+  ]
+}

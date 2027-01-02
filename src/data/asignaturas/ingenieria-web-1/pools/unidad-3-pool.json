@@ -1,0 +1,1043 @@
+{
+  "unidadId": "unidad-3",
+  "preguntas": [
+    {
+      "id": "iw-u3-p01",
+      "unidadId": "unidad-3",
+      "subtema": "Arquitectura cliente-servidor y JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué responsabilidad debe mantenerse en el servidor aunque exista validación en el navegador?",
+      "opciones": [
+        "Aplicar los estilos CSS",
+        "Gestionar el diseño adaptable",
+        "Verificar las reglas de negocio y los permisos",
+        "Actualizar el texto de un botón"
+      ],
+      "respuestaCorrecta": "Verificar las reglas de negocio y los permisos",
+      "explicacion": "La validación en el navegador mejora la experiencia de usuario dando respuesta inmediata, pero puede omitirse o manipularse desde el cliente. Por seguridad e integridad de datos, el servidor siempre debe verificar las reglas de negocio, la autenticación y los permisos.",
+      "explicacionesOpciones": {
+        "Aplicar los estilos CSS": "El renderizado y la aplicación de hojas de estilo CSS corresponden al navegador en el lado del cliente, no al servidor.",
+        "Gestionar el diseño adaptable": "El diseño adaptable (media queries, rejillas flexibles) se evalúa y aplica en el cliente según el tamaño de la ventana del dispositivo.",
+        "Actualizar el texto de un botón": "Modificar el contenido visible de un control en la interfaz es una tarea de manipulación del DOM en el navegador."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p02",
+      "unidadId": "unidad-3",
+      "subtema": "Arquitectura cliente-servidor y JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué papel desempeña JavaScript en la combinación HTML, CSS y JavaScript?",
+      "opciones": [
+        "Implementar comportamiento e interacción",
+        "Almacenar necesariamente todos los datos",
+        "Definir exclusivamente la estructura",
+        "Sustituir el protocolo HTTP"
+      ],
+      "respuestaCorrecta": "Implementar comportamiento e interacción",
+      "explicacion": "En la arquitectura estándar del cliente web, HTML aporta la estructura semántica, CSS la presentación visual y JavaScript aporta la lógica, el comportamiento dinámico y la respuesta a la interacción del usuario.",
+      "explicacionesOpciones": {
+        "Almacenar necesariamente todos los datos": "El almacenamiento persistente y compartido de datos reside principalmente en bases de datos del servidor, no obligatoriamente en JavaScript.",
+        "Definir exclusivamente la estructura": "La estructura semántica del documento corresponde a HTML, no a JavaScript.",
+        "Sustituir el protocolo HTTP": "JavaScript puede realizar peticiones mediante HTTP (por ejemplo con `fetch()`), pero no sustituye al protocolo de comunicación."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p03",
+      "unidadId": "unidad-3",
+      "subtema": "ECMAScript y evolución de JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué relación existe entre ECMAScript y JavaScript?",
+      "opciones": [
+        "ECMAScript es un servidor web",
+        "ECMAScript es una biblioteca de CSS",
+        "ECMAScript especifica el estándar del lenguaje",
+        "JavaScript es una variante de Java"
+      ],
+      "respuestaCorrecta": "ECMAScript especifica el estándar del lenguaje",
+      "explicacion": "ECMAScript (especificación ECMA-262) define el estándar oficial de sintaxis, tipos y semántica del lenguaje del que JavaScript es la implementación más conocida.",
+      "explicacionesOpciones": {
+        "ECMAScript es un servidor web": "ECMAScript es una especificación de lenguaje mantenida por ECMA International, no un software de servidor web.",
+        "ECMAScript es una biblioteca de CSS": "No tiene relación con hojas de estilo ni es una biblioteca de CSS.",
+        "JavaScript es una variante de Java": "Pese a la similitud en el nombre, JavaScript y Java son lenguajes distintos con diseños y modelos de ejecución diferentes."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p04",
+      "unidadId": "unidad-3",
+      "subtema": "ECMAScript y evolución de JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué permitió Node.js en 2009?",
+      "opciones": [
+        "Introducir por primera vez el DOM",
+        "Ejecutar JavaScript fuera del navegador, incluido el servidor",
+        "Eliminar la necesidad de HTML",
+        "Convertir JavaScript en Java"
+      ],
+      "respuestaCorrecta": "Ejecutar JavaScript fuera del navegador, incluido el servidor",
+      "explicacion": "Node.js creó un entorno de ejecución basado en el motor V8 que permitió correr JavaScript en sistemas operativos de servidor y consola, ampliando el lenguaje más allá del navegador.",
+      "explicacionesOpciones": {
+        "Introducir por primera vez el DOM": "El DOM existía desde finales de los años noventa en los navegadores y es propio del entorno cliente, no de Node.js.",
+        "Eliminar la necesidad de HTML": "HTML sigue siendo el lenguaje fundamental para estructurar documentos web en el navegador.",
+        "Convertir JavaScript en Java": "Node.js ejecuta directamente JavaScript mediante el motor V8; no lo compila ni transforma en Java."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p05",
+      "unidadId": "unidad-3",
+      "subtema": "Variables, constantes y ámbito",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ocurre con `let x = 1; if (true) { let x = 2; }` al consultar `x` fuera del bloque?",
+      "opciones": [
+        "Vale `1`",
+        "Se produce un error por redeclaración",
+        "Vale `undefined`",
+        "Vale `2`"
+      ],
+      "respuestaCorrecta": "Vale `1`",
+      "explicacion": "Las variables declaradas con `let` tienen ámbito de bloque. El `let x = 2` dentro del bloque `if` crea una variable local independiente que oculta a la externa solo dentro de las llaves; al salir del bloque, `x` conserva su valor original `1`.",
+      "explicacionesOpciones": {
+        "Se produce un error por redeclaración": "Solo habría error si se redeclarase `x` con `let` dentro del mismo bloque; en un bloque anidado es completamente válido (shadowing).",
+        "Vale `undefined`": "La variable externa `x` fue inicializada con `1` y sigue existiendo con ese valor tras finalizar el bloque.",
+        "Vale `2`": "Solo valdría `2` si dentro del bloque se hubiera reasignado (`x = 2`) sin volver a declarar `let`, o si se hubiese usado `var` (ámbito de función)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p06",
+      "unidadId": "unidad-3",
+      "subtema": "Variables, constantes y ámbito",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ocurre con `const a = [1, 2]; a.push(3);`?",
+      "opciones": [
+        "Se produce un error por modificar una constante",
+        "Se crea automáticamente otro array",
+        "El array sigue teniendo dos elementos",
+        "El array contiene tres elementos"
+      ],
+      "respuestaCorrecta": "El array contiene tres elementos",
+      "explicacion": "`const` impide reasignar el identificador `a` a otro valor o referencia, pero no vuelve inmutable el contenido del objeto o array al que apunta. Por ello `a.push(3)` añade el tercer elemento sin error, dejando `[1, 2, 3]`.",
+      "explicacionesOpciones": {
+        "Se produce un error por modificar una constante": "Solo se lanzaría un `TypeError` al intentar reasignar `a` (por ejemplo `a = [1, 2, 3]`), no al mutar sus elementos internos.",
+        "Se crea automáticamente otro array": "El método `push()` muta el array existente in situ y devuelve la nueva longitud, sin crear un array distinto.",
+        "El array sigue teniendo dos elementos": "`a.push(3)` sí se ejecuta correctamente y añade `3` al final del array, pasando de dos a tres elementos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p07",
+      "unidadId": "unidad-3",
+      "subtema": "Variables, constantes y ámbito",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ocurre con `const n = 4; n = 5;`?",
+      "opciones": [
+        "`n` vale `undefined`",
+        "Se produce un `TypeError`",
+        "`n` vale `5`",
+        "Se convierte en una variable `let`"
+      ],
+      "respuestaCorrecta": "Se produce un `TypeError`",
+      "explicacion": "Una variable declarada con `const` no puede ser reasignada después de su inicialización. Al intentar ejecutar `n = 5`, el motor de JavaScript lanza un `TypeError`.",
+      "explicacionesOpciones": {
+        "`n` vale `undefined`": "La sentencia falla en tiempo de ejecución con un `TypeError`; la constante nunca pasa a valer `undefined`.",
+        "`n` vale `5`": "La reasignación está prohibida para identificadores declarados con `const`, por lo que `n` no puede actualizarse a `5`.",
+        "Se convierte en una variable `let`": "JavaScript nunca cambia automáticamente una declaración `const` a `let`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p08",
+      "unidadId": "unidad-3",
+      "subtema": "Arrays y objetos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué devuelve `a.length` tras `const a = ['x', 42]; a[0] = 'y'; a.push('z');`?",
+      "opciones": [
+        "`4`",
+        "`3`",
+        "`2`",
+        "`1`"
+      ],
+      "respuestaCorrecta": "`3`",
+      "explicacion": "El array comienza con 2 elementos (`['x', 42]`). La asignación `a[0] = 'y'` sustituye el primer elemento sin cambiar la longitud (`['y', 42]`), y `a.push('z')` añade un tercer elemento al final (`['y', 42, 'z']`), por lo que `a.length` devuelve `3`.",
+      "explicacionesOpciones": {
+        "`4`": "Modificar `a[0]` reemplaza un elemento existente en lugar de añadir uno nuevo, así que el total no llega a `4`.",
+        "`2`": "Dos era la longitud inicial antes de ejecutar `a.push('z')`, que incrementa el número de elementos en uno.",
+        "`1`": "El array nunca se reduce a un único elemento; parte de dos elementos y acaba con tres."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p09",
+      "unidadId": "unidad-3",
+      "subtema": "Arrays y objetos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué devuelve el método `saludar() { return this.nombre; }` al invocarlo como `alumno.saludar()`, si `alumno.nombre` es `'Ana'`?",
+      "opciones": [
+        "`nombre`",
+        "`alumno`",
+        "`Ana`",
+        "`undefined`"
+      ],
+      "respuestaCorrecta": "`Ana`",
+      "explicacion": "Al invocar `saludar()` como método del objeto `alumno`, `this` se enlaza dinámicamente al propio objeto `alumno`, por lo que `this.nombre` evalúa la propiedad `alumno.nombre` y devuelve `'Ana'`.",
+      "explicacionesOpciones": {
+        "`nombre`": "`this.nombre` accede al valor almacenado en la propiedad, no devuelve el texto literal del nombre de la propiedad.",
+        "`alumno`": "No devuelve el nombre de la variable del objeto, sino el valor de su propiedad `nombre`.",
+        "`undefined`": "Como `alumno.nombre` está definido con `'Ana'` y el método se invoca sobre `alumno`, `this.nombre` sí encuentra el valor."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p10",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué valor obtiene `r` con `const r = 5 >= 5 ? 'A' : 'S';`?",
+      "opciones": [
+        "`5`",
+        "`A`",
+        "`true`",
+        "`S`"
+      ],
+      "respuestaCorrecta": "`A`",
+      "explicacion": "La condición `5 >= 5` evalúa a `true` (5 es mayor o igual que 5), por lo que el operador condicional ternario devuelve la expresión situada tras `?`, es decir, `'A'`.",
+      "explicacionesOpciones": {
+        "`5`": "El número `5` forma parte de la comparación booleana, pero no es ninguno de los posibles resultados del operador ternario.",
+        "`true`": "`true` es el resultado de la condición `5 >= 5`, pero el operador ternario devuelve la rama correspondiente (`'A'`), no la condición en sí.",
+        "`S`": "La rama tras `:` solo se devolvería si la condición fuese falsa, lo cual no ocurre porque `5 >= 5` es verdadera."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p11",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En un `switch`, ¿qué sucede si coincide un `case` y no hay `break` antes del siguiente `case`?",
+      "opciones": [
+        "Se ejecutan también las instrucciones del siguiente caso",
+        "Se vuelve a evaluar el `switch` desde el inicio",
+        "Se detiene siempre al final del caso coincidente",
+        "Se ejecuta únicamente `default`"
+      ],
+      "respuestaCorrecta": "Se ejecutan también las instrucciones del siguiente caso",
+      "explicacion": "En JavaScript, una sentencia `switch` presenta comportamiento de caída en cascada (fall-through): sin `break` (o `return`/`throw`), la ejecución continúa secuencialmente por las instrucciones del siguiente `case` sin volver a comprobar su etiqueta.",
+      "explicacionesOpciones": {
+        "Se vuelve a evaluar el `switch` desde el inicio": "Un `switch` no es un bucle; la expresión se evalúa una sola vez y nunca reinicia su evaluación automáticamente.",
+        "Se detiene siempre al final del caso coincidente": "No se detiene de forma automática; es necesario incluir explícitamente `break` para salir del bloque `switch`.",
+        "Se ejecuta únicamente `default`": "La rama `default` solo se alcanza si no coincide ningún `case` o si la ejecución cae hasta ella tras recorrer los casos intermedios sin `break`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p12",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuántas iteraciones realiza `for (let i = 0; i < 5; i++)`?",
+      "opciones": [
+        "5",
+        "4",
+        "0",
+        "6"
+      ],
+      "respuestaCorrecta": "5",
+      "explicacion": "La variable `i` toma sucesivamente los valores `0`, `1`, `2`, `3` y `4`, ejecutando el cuerpo del bucle 5 veces; cuando `i` alcanza `5`, la condición `i < 5` es falsa y el bucle termina.",
+      "explicacionesOpciones": {
+        "4": "Aunque el último valor procesado de `i` es `4`, al empezar desde `0` se cuentan 5 valores en total (`0, 1, 2, 3, 4`).",
+        "0": "La condición inicial `0 < 5` es verdadera, por lo que el bucle sí entra en el cuerpo.",
+        "6": "Para realizar 6 iteraciones desde `0` la condición debería ser `i <= 5`, no `i < 5`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p13",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué distingue `do-while` de `while`?",
+      "opciones": [
+        "`do-while` no admite condiciones",
+        "Ambos evalúan siempre la condición antes del cuerpo",
+        "`while` siempre ejecuta el cuerpo una vez",
+        "El cuerpo de `do-while` se ejecuta al menos una vez"
+      ],
+      "respuestaCorrecta": "El cuerpo de `do-while` se ejecuta al menos una vez",
+      "explicacion": "En un bucle `do-while`, el bloque de código se ejecuta primero y la condición de continuación se comprueba al final, garantizando al menos una ejecución aunque la condición sea falsa desde el principio.",
+      "explicacionesOpciones": {
+        "`do-while` no admite condiciones": "Todo bucle `do-while` requiere obligatoriamente una condición en su cláusula `while (condición)`.",
+        "Ambos evalúan siempre la condición antes del cuerpo": "Solo `while` evalúa la condición antes de entrar; `do-while` la evalúa después de ejecutar el cuerpo.",
+        "`while` siempre ejecuta el cuerpo una vez": "Si la condición de un `while` es falsa al inicio, su cuerpo se ejecuta cero veces."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p14",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué recorre `for-of` sobre un array?",
+      "opciones": [
+        "Los valores de sus elementos",
+        "Los nombres de todas sus propiedades",
+        "Solo los índices numéricos",
+        "Las claves de un objeto no iterable"
+      ],
+      "respuestaCorrecta": "Los valores de sus elementos",
+      "explicacion": "El bucle `for...of` recorre directamente los valores producidos por cualquier objeto iterable, como los elementos de un array, los caracteres de una cadena o las entradas de un `Set`.",
+      "explicacionesOpciones": {
+        "Los nombres de todas sus propiedades": "Recorrer los nombres de propiedades enumerables corresponde a `for...in`, no a `for...of`.",
+        "Solo los índices numéricos": "`for...of` entrega directamente cada elemento almacenado, no su posición o índice.",
+        "Las claves de un objeto no iterable": "Usar `for...of` sobre un objeto ordinario no iterable produce un `TypeError`; para recorrer claves de objetos se emplea `for...in` o `Object.keys()`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p15",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué recorre `for-in` sobre un objeto ordinario?",
+      "opciones": [
+        "Únicamente sus métodos",
+        "Los valores sin acceder a las claves",
+        "Las claves de sus propiedades enumerables",
+        "Exclusivamente los valores numéricos"
+      ],
+      "respuestaCorrecta": "Las claves de sus propiedades enumerables",
+      "explicacion": "El bucle `for...in` itera sobre los nombres (claves de tipo cadena) de todas las propiedades enumerables de un objeto, incluyendo las heredadas en su cadena de prototipos.",
+      "explicacionesOpciones": {
+        "Únicamente sus métodos": "`for...in` recorre todas las claves enumerables del objeto, tanto datos primitivos u objetos como funciones asignadas a propiedades.",
+        "Los valores sin acceder a las claves": "`for...in` devuelve las claves; para obtener los valores se debe acceder con `objeto[clave]` o usar `Object.values()`.",
+        "Exclusivamente los valores numéricos": "No filtra por tipo de dato; entrega los nombres de las propiedades independientemente del tipo de valor que guarden."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p16",
+      "unidadId": "unidad-3",
+      "subtema": "Funciones y funciones flecha",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué sucede al definir una función sin invocarla?",
+      "opciones": [
+        "Se ejecuta inmediatamente",
+        "Su cuerpo no se ejecuta por la mera definición",
+        "Se elimina del ámbito",
+        "Devuelve siempre cero"
+      ],
+      "respuestaCorrecta": "Su cuerpo no se ejecuta por la mera definición",
+      "explicacion": "Definir una función solo registra su código en memoria bajo su identificador o referencia. Las instrucciones de su cuerpo no se ejecutan hasta que se invoca explícitamente (por ejemplo, con `miFuncion()`).",
+      "explicacionesOpciones": {
+        "Se ejecuta inmediatamente": "Una función declarada no se ejecuta automáticamente al definirse salvo que se invoque de forma explícita (como en una IIFE).",
+        "Se elimina del ámbito": "La función permanece disponible en su ámbito mientras sea accesible, aunque aún no haya sido llamada.",
+        "Devuelve siempre cero": "Si no se invoca, no se ejecuta ni produce ningún valor de retorno."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p17",
+      "unidadId": "unidad-3",
+      "subtema": "Funciones y funciones flecha",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué imprime `let x = 5; function f(n) { n = n * 2; } f(x); console.log(x);`?",
+      "opciones": [
+        "`10`",
+        "`undefined`",
+        "`0`",
+        "`5`"
+      ],
+      "respuestaCorrecta": "`5`",
+      "explicacion": "Los valores primitivos (como los números) se pasan a las funciones por valor: el parámetro `n` recibe una copia de `5`. Multiplicar `n` por 2 dentro de `f` solo modifica el parámetro local y deja intacta la variable externa `x`, que sigue valiendo `5`.",
+      "explicacionesOpciones": {
+        "`10`": "`10` es el nuevo valor del parámetro local `n` dentro de `f`, pero ese cambio no afecta a la variable externa `x`.",
+        "`undefined`": "`f(x)` devuelve `undefined` al no tener `return`, pero `console.log(x)` imprime la variable `x`, no el retorno de `f(x)`.",
+        "`0`": "En ningún punto del código se asigna `0` a `x`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p18",
+      "unidadId": "unidad-3",
+      "subtema": "Funciones y funciones flecha",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ocurre con `const a = [1,2]; function f(b) { b.push(3); } f(a);`?",
+      "opciones": [
+        "Se produce un error por `const`",
+        "`a` contiene `[1,2]`",
+        "`a` contiene `[1,2,3]`",
+        "`a` pasa a ser `undefined`"
+      ],
+      "respuestaCorrecta": "`a` contiene `[1,2,3]`",
+      "explicacion": "Al pasar el array `a` como argumento, el parámetro `b` recibe una referencia al mismo array en memoria. Por ello, `b.push(3)` muta el array compartido y `a` pasa a contener `[1, 2, 3]`.",
+      "explicacionesOpciones": {
+        "Se produce un error por `const`": "`const` impide reasignar la variable `a`, pero permite mutar el contenido del array referenciado.",
+        "`a` contiene `[1,2]`": "Los arrays no se clonan automáticamente al pasarlos a una función; tanto `a` como `b` apuntan a la misma instancia.",
+        "`a` pasa a ser `undefined`": "Llamar a una función sin `return` no modifica el valor de la referencia pasada como argumento."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p19",
+      "unidadId": "unidad-3",
+      "subtema": "Funciones y funciones flecha",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es una función flecha equivalente a `function sumar(a,b) { return a+b; }`?",
+      "opciones": [
+        "`const sumar = (a,b) => a+b;`",
+        "`const sumar = (a,b) => { a+b; };`",
+        "`const sumar = () => a+b;`",
+        "`const sumar = (a,b) => a-b;`"
+      ],
+      "respuestaCorrecta": "`const sumar = (a,b) => a+b;`",
+      "explicacion": "Cuando una función flecha tiene una única expresión sin llaves `{ ... }`, devuelve de forma implícita el resultado de evaluar dicha expresión, haciendo `(a,b) => a+b` equivalente a `{ return a+b; }`.",
+      "explicacionesOpciones": {
+        "`const sumar = (a,b) => { a+b; };`": "Al incluir llaves `{ ... }` se abre un bloque de sentencias y se requiere `return` explícito; sin él, la función siempre devuelve `undefined`.",
+        "`const sumar = () => a+b;`": "Omite los parámetros `a` y `b` en la firma, por lo que no acepta los dos operandos recibidos al invocarse.",
+        "`const sumar = (a,b) => a-b;`": "Realiza una resta (`a-b`) en lugar de una suma (`a+b`)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p20",
+      "unidadId": "unidad-3",
+      "subtema": "Funciones y funciones flecha",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué limitación tienen las funciones flecha?",
+      "opciones": [
+        "No pueden actuar como oyentes de eventos",
+        "No pueden devolver valores",
+        "No pueden recibir argumentos",
+        "No pueden utilizarse como constructores con `new`"
+      ],
+      "respuestaCorrecta": "No pueden utilizarse como constructores con `new`",
+      "explicacion": "Las funciones flecha no tienen su propio enlace de `this` ni la capacidad interna de construcción, por lo que intentar instanciarlas con el operador `new` lanza un `TypeError`.",
+      "explicacionesOpciones": {
+        "No pueden actuar como oyentes de eventos": "Las funciones flecha se utilizan habitualmente como callbacks en `addEventListener()`, por ejemplo `(e) => { ... }`.",
+        "No pueden devolver valores": "Pueden devolver cualquier valor, tanto de forma implícita (sin llaves) como explícita mediante `return`.",
+        "No pueden recibir argumentos": "Admiten cero, uno o múltiples parámetros en su lista de parámetros."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p21",
+      "unidadId": "unidad-3",
+      "subtema": "Eventos y asincronía",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En `addEventListener('click', (e) => console.log(e.type))`, ¿qué representa `e`?",
+      "opciones": [
+        "El nombre de la variable global",
+        "El objeto de evento",
+        "El texto del botón",
+        "La función oyente"
+      ],
+      "respuestaCorrecta": "El objeto de evento",
+      "explicacion": "Cuando se dispara un evento, el navegador pasa automáticamente a la función oyente un objeto de evento (`Event` o una subclase como `MouseEvent`) con propiedades como `type`, `target` y métodos como `preventDefault()`.",
+      "explicacionesOpciones": {
+        "El nombre de la variable global": "`e` es un parámetro local de la función manejadora, no el nombre de una variable global.",
+        "El texto del botón": "Para acceder al texto del elemento se consultaría `e.target.textContent`, ya que `e` es el objeto de evento completo.",
+        "La función oyente": "La función oyente es el callback `(e) => console.log(e.type)` que recibe a `e` como argumento."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p22",
+      "unidadId": "unidad-3",
+      "subtema": "Eventos y asincronía",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué estado tiene una promesa antes de cumplirse o rechazarse?",
+      "opciones": [
+        "`fulfilled`",
+        "`deleted`",
+        "`pending`",
+        "`rejected`"
+      ],
+      "respuestaCorrecta": "`pending`",
+      "explicacion": "Una `Promise` nace en estado `pending` (pendiente) mientras la operación asíncrona sigue en curso, y solo puede transitar una vez hacia `fulfilled` (cumplida) o `rejected` (rechazada).",
+      "explicacionesOpciones": {
+        "`fulfilled`": "Indica que la promesa ya se ha resuelto satisfactoriamente con un valor.",
+        "`deleted`": "No existe ningún estado llamado `deleted` en el ciclo de vida estándar de una promesa.",
+        "`rejected`": "Indica que la promesa ya ha fallado y se ha rechazado con un motivo o error."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p23",
+      "unidadId": "unidad-3",
+      "subtema": "Eventos y asincronía",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué método permite gestionar el rechazo de una promesa en una cadena?",
+      "opciones": [
+        "`querySelector()`",
+        "`push()`",
+        "`appendChild()`",
+        "`catch()`"
+      ],
+      "respuestaCorrecta": "`catch()`",
+      "explicacion": "En una cadena de promesas (`promesa.then(...).catch(...)`), el método `catch()` registra el manejador encargado de capturar y gestionar errores o rechazos ocurridos en pasos anteriores.",
+      "explicacionesOpciones": {
+        "`querySelector()`": "Es un método del DOM para localizar el primer elemento que coincide con un selector CSS.",
+        "`push()`": "Es un método de `Array` que añade uno o más elementos al final de un array.",
+        "`appendChild()`": "Es un método del DOM para insertar un nodo hijo al final de un nodo padre."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p24",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué representa el DOM?",
+      "opciones": [
+        "Un fichero CSS exclusivamente",
+        "Un árbol de objetos que representa el documento",
+        "Un protocolo de transporte",
+        "El código SQL de la aplicación"
+      ],
+      "respuestaCorrecta": "Un árbol de objetos que representa el documento",
+      "explicacion": "El DOM (Document Object Model) es la representación en memoria del documento HTML/XML como una estructura jerárquica en árbol de nodos y objetos que JavaScript puede consultar y modificar dinámicamente.",
+      "explicacionesOpciones": {
+        "Un fichero CSS exclusivamente": "El CSS tiene su propio modelo de objetos (CSSOM); el DOM modela la estructura del documento HTML.",
+        "Un protocolo de transporte": "El protocolo de comunicación web es HTTP/HTTPS (sobre TCP/QUIC), no el DOM.",
+        "El código SQL de la aplicación": "SQL es el lenguaje de consulta para bases de datos relacionales en el servidor, independiente del DOM del navegador."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p25",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En `<p>Hola</p>`, ¿qué tipo de nodo representa `Hola`?",
+      "opciones": [
+        "`Comment`",
+        "`Element`",
+        "`Document`",
+        "`Text`"
+      ],
+      "respuestaCorrecta": "`Text`",
+      "explicacion": "En el árbol del DOM, la etiqueta `<p>` genera un nodo de tipo `Element`, mientras que el contenido textual `Hola` que se encuentra en su interior se representa como un nodo hijo de tipo `Text`.",
+      "explicacionesOpciones": {
+        "`Comment`": "Los nodos `Comment` representan comentarios HTML escritos con la sintaxis `<!-- ... -->`.",
+        "`Element`": "El nodo `Element` corresponde a la etiqueta `<p>`, no al texto contenido dentro de ella.",
+        "`Document`": "El nodo `Document` es la raíz completa del árbol del documento (`document`), no un fragmento textual."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p26",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué método devuelve el primer elemento que coincide con un selector CSS?",
+      "opciones": [
+        "`querySelectorAll()`",
+        "`createElement()`",
+        "`querySelector()`",
+        "`appendChild()`"
+      ],
+      "respuestaCorrecta": "`querySelector()`",
+      "explicacion": "`querySelector()` recibe un selector CSS y devuelve únicamente el primer nodo `Element` del documento (o del subárbol donde se invoque) que coincida, o `null` si no encuentra ninguno.",
+      "explicacionesOpciones": {
+        "`querySelectorAll()`": "Devuelve una colección estática (`NodeList`) con todos los elementos que coinciden con el selector, no solo el primero.",
+        "`createElement()`": "Crea un nuevo nodo `Element` en memoria a partir del nombre de la etiqueta, no busca elementos existentes.",
+        "`appendChild()`": "Inserta un nodo como último hijo de otro nodo, no selecciona elementos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p27",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué método permite seleccionar todos los elementos con clase `item`?",
+      "opciones": [
+        "`document.querySelector('.item')`",
+        "`document.querySelectorAll('.item')`",
+        "`document.getElementById('item')`",
+        "`document.createElement('item')`"
+      ],
+      "respuestaCorrecta": "`document.querySelectorAll('.item')`",
+      "explicacion": "`document.querySelectorAll('.item')` usa el selector de clase `.item` y devuelve un `NodeList` con todos los elementos del documento que poseen esa clase.",
+      "explicacionesOpciones": {
+        "`document.querySelector('.item')`": "Solo devuelve la primera coincidencia con la clase `item`, omitiendo el resto de elementos.",
+        "`document.getElementById('item')`": "Busca un único elemento por su atributo `id=\"item\"`, no elementos por su atributo `class`.",
+        "`document.createElement('item')`": "Crea un nuevo elemento HTML llamado `<item>` en lugar de seleccionar elementos existentes."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p28",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué operación cambia el texto de un elemento sin interpretar el valor como marcado HTML?",
+      "opciones": [
+        "`elemento.setAttribute('title', valor)`",
+        "`elemento.classList.add(valor)`",
+        "`elemento.textContent = valor`",
+        "`elemento.style.color = valor`"
+      ],
+      "respuestaCorrecta": "`elemento.textContent = valor`",
+      "explicacion": "Asignar un valor a `textContent` inserta la cadena como texto plano literal, evitando que el navegador la parsee como etiquetas HTML (a diferencia de `innerHTML`) y reduciendo el riesgo de inyección XSS.",
+      "explicacionesOpciones": {
+        "`elemento.setAttribute('title', valor)`": "Modifica el atributo `title` (información emergente) del elemento, no su contenido de texto visible.",
+        "`elemento.classList.add(valor)`": "Añade una clase CSS al elemento para cambiar su estilo, sin modificar su texto.",
+        "`elemento.style.color = valor`": "Cambia el color CSS en línea del texto del elemento, no el contenido textual."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p29",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué secuencia crea e inserta correctamente un elemento `li` en una lista `ul` existente?",
+      "opciones": [
+        "`document.getElementById('li').remove();`",
+        "`const li = document.createElement('li'); ul.appendChild(li);`",
+        "`ul.createElement('li');`",
+        "`const li = document.querySelector('li'); li.remove();`"
+      ],
+      "respuestaCorrecta": "`const li = document.createElement('li'); ul.appendChild(li);`",
+      "explicacion": "Primero se crea el nuevo nodo `<li>` en memoria mediante `document.createElement('li')` y después se acopla al árbol del DOM como hijo de la lista existente con `ul.appendChild(li)`.",
+      "explicacionesOpciones": {
+        "`document.getElementById('li').remove();`": "Busca un elemento con `id=\"li\"` y lo elimina del DOM en lugar de crear e insertar un nuevo elemento.",
+        "`ul.createElement('li');`": "`createElement()` es un método del objeto `document`, no de un elemento HTML como `ul`, por lo que produce un `TypeError`.",
+        "`const li = document.querySelector('li'); li.remove();`": "Selecciona el primer `<li>` existente y lo elimina del DOM en vez de añadir uno nuevo."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p30",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la lista de tareas de la unidad, ¿qué efecto tiene `if (campo.value.trim() === '') return;`?",
+      "opciones": [
+        "Elimina todas las tareas existentes",
+        "Impide añadir tareas vacías o compuestas solo por espacios",
+        "Recarga la página al pulsar el botón",
+        "Convierte la entrada en un número"
+      ],
+      "respuestaCorrecta": "Impide añadir tareas vacías o compuestas solo por espacios",
+      "explicacion": "El método `trim()` elimina los espacios en blanco al inicio y al final del texto introducido en `campo.value`. Si tras limpiarlo resulta una cadena vacía (`''`), `return` interrumpe la función inmediatamente y evita crear una tarea sin contenido útil.",
+      "explicacionesOpciones": {
+        "Elimina todas las tareas existentes": "La instrucción solo corta la ejecución de la función actual con `return`; no borra ningún nodo de la lista.",
+        "Recarga la página al pulsar el botón": "No provoca ninguna recarga del navegador; para evitar la recarga de un formulario se usa `e.preventDefault()`, mientras que `return` solo sale de la función.",
+        "Convierte la entrada en un número": "`trim()` devuelve siempre una cadena de texto sin espacios laterales; no realiza conversiones numéricas como `Number()` o `parseInt()`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u3-p31",
+      "unidadId": "unidad-3",
+      "subtema": "Arquitectura cliente-servidor y JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En la comparativa entre Front-End y Back-End, ¿cuál es el enfoque principal de la seguridad y la escalabilidad en el lado del cliente?",
+      "opciones": [
+        "Proteger al usuario frente a ataques en el navegador y priorizar la eficiencia y experiencia de usuario",
+        "Proteger el servidor web y gestionar los recursos de bases de datos",
+        "Ejecutar exclusivamente Python y PHP en un servidor remoto",
+        "Evitar cualquier dependencia del navegador o del dispositivo del usuario"
+      ],
+      "respuestaCorrecta": "Proteger al usuario frente a ataques en el navegador y priorizar la eficiencia y experiencia de usuario",
+      "explicacion": "En el lado del cliente (Front-End), el código se ejecuta en el navegador del usuario; su seguridad se centra en proteger al usuario y prevenir ataques en el navegador, y su escalabilidad en la eficiencia y la experiencia de usuario.",
+      "explicacionesOpciones": {
+        "Proteger el servidor web y gestionar los recursos de bases de datos": "Proteger el servicio y el servidor, así como la gestión de recursos y datos, son responsabilidades del lado del servidor (Back-End).",
+        "Ejecutar exclusivamente Python y PHP en un servidor remoto": "Esos lenguajes y la ejecución en un servidor web corresponden al Back-End, no al Front-End.",
+        "Evitar cualquier dependencia del navegador o del dispositivo del usuario": "El Front-End depende precisamente del navegador y del dispositivo, por lo que exige compatibilidad y adaptación a distintos tamaños de pantalla."
+      }
+    },
+    {
+      "id": "iw-u3-p32",
+      "unidadId": "unidad-3",
+      "subtema": "ECMAScript y evolución de JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Quién creó JavaScript en 1995 en Netscape y cuál fue su nombre inicial?",
+      "opciones": [
+        "Brendan Eich, con el nombre inicial `LiveScript`",
+        "Microsoft, con el nombre inicial `JScript`",
+        "ECMA International, con el nombre inicial `ECMAScript`",
+        "Brendan Eich, con el nombre inicial `jQuery`"
+      ],
+      "respuestaCorrecta": "Brendan Eich, con el nombre inicial `LiveScript`",
+      "explicacion": "En 1995, Brendan Eich creó el lenguaje en Netscape bajo el nombre inicial `LiveScript`, que posteriormente pasó a llamarse `JavaScript` (sin relación con Java).",
+      "explicacionesOpciones": {
+        "Microsoft, con el nombre inicial `JScript`": "Microsoft desarrolló `JScript` en 1997, cuando el lenguaje ya se estaba estandarizando como `ECMAScript`, generando incompatibilidades entre navegadores.",
+        "ECMA International, con el nombre inicial `ECMAScript`": "`ECMAScript` fue la estandarización realizada en 1997, dos años después de la creación del lenguaje en Netscape.",
+        "Brendan Eich, con el nombre inicial `jQuery`": "`jQuery` apareció en 2006 como una biblioteca para simplificar la manipulación del DOM, no como el nombre original de JavaScript."
+      }
+    },
+    {
+      "id": "iw-u3-p33",
+      "unidadId": "unidad-3",
+      "subtema": "ECMAScript y evolución de JavaScript",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué hito de 2006 en la historia de JavaScript simplificó notablemente la manipulación del DOM?",
+      "opciones": [
+        "La aparición de `jQuery`",
+        "El desarrollo de `JScript` por Microsoft",
+        "El nacimiento de `Node.js`",
+        "La publicación inicial de `LiveScript`"
+      ],
+      "respuestaCorrecta": "La aparición de `jQuery`",
+      "explicacion": "En 2006 apareció `jQuery`, una biblioteca de JavaScript que facilitó y simplificó el acceso y la manipulación del DOM entre navegadores.",
+      "explicacionesOpciones": {
+        "El desarrollo de `JScript` por Microsoft": "`JScript` surgió en 1997 y provocó incompatibilidades entre navegadores, no simplificó el DOM en 2006.",
+        "El nacimiento de `Node.js`": "`Node.js` nació en 2009 para llevar JavaScript al lado del servidor.",
+        "La publicación inicial de `LiveScript`": "`LiveScript` fue el nombre inicial de JavaScript en 1995 en Netscape."
+      }
+    },
+    {
+      "id": "iw-u3-p34",
+      "unidadId": "unidad-3",
+      "subtema": "Variables, constantes y ámbito",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué sintaxis permite escribir comentarios de una línea y de bloque en JavaScript?",
+      "opciones": [
+        "`// ...` para una línea y `/* ... */` para bloque",
+        "`# ...` para una línea y `<!-- ... -->` para bloque",
+        "`-- ...` para una línea y `/* ... */` para bloque",
+        "`<!-- ... -->` para una línea y `// ...` para bloque"
+      ],
+      "respuestaCorrecta": "`// ...` para una línea y `/* ... */` para bloque",
+      "explicacion": "En JavaScript los comentarios de una sola línea comienzan con `//` y los comentarios de bloque o multilínea se delimitan entre `/*` y `*/`.",
+      "explicacionesOpciones": {
+        "`# ...` para una línea y `<!-- ... -->` para bloque": "`#` es propio de lenguajes como Python y `<!-- ... -->` corresponde a comentarios en HTML, no en JavaScript.",
+        "`-- ...` para una línea y `/* ... */` para bloque": "`--` no inicia comentarios en JavaScript; la sintaxis de una línea es `//`.",
+        "`<!-- ... -->` para una línea y `// ...` para bloque": "`<!-- ... -->` pertenece a HTML y `//` sirve solo para comentarios de una línea, no de bloque."
+      }
+    },
+    {
+      "id": "iw-u3-p35",
+      "unidadId": "unidad-3",
+      "subtema": "Variables, constantes y ámbito",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ocurre si se intenta acceder a una variable declarada con `let` fuera del bloque `{ ... }` donde fue definida?",
+      "opciones": [
+        "Se produce un `ReferenceError`",
+        "Se produce un `TypeError`",
+        "La variable pasa a tener alcance global automáticamente",
+        "Devuelve siempre `null`"
+      ],
+      "respuestaCorrecta": "Se produce un `ReferenceError`",
+      "explicacion": "Las variables declaradas con `let` tienen ámbito de bloque (`{ ... }`), por lo que no existen fuera de esas llaves y acceder a ellas desde el exterior lanza un `ReferenceError`.",
+      "explicacionesOpciones": {
+        "Se produce un `TypeError`": "`TypeError` se produce al intentar reasignar una variable declarada con `const`, no al acceder fuera de ámbito a una variable `let`.",
+        "La variable pasa a tener alcance global automáticamente": "El alcance global o de función corresponde a `var`, no a `let`.",
+        "Devuelve siempre `null`": "JavaScript no sustituye una variable inexistente en el ámbito por `null`; lanza un `ReferenceError`."
+      }
+    },
+    {
+      "id": "iw-u3-p36",
+      "unidadId": "unidad-3",
+      "subtema": "Arrays y objetos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Dado un objeto `alumno` con las propiedades `nombre` y `edad`, ¿qué dos notaciones válidas permiten acceder a sus propiedades en JavaScript?",
+      "opciones": [
+        "Notación de punto (`alumno.nombre`) y notación de corchete (`alumno['edad']`)",
+        "Notación de punto (`alumno.nombre`) y notación de paréntesis (`alumno('edad')`)",
+        "Notación de flecha (`alumno->nombre`) y notación de corchete (`alumno['edad']`)",
+        "Únicamente notación de punto, ya que los corchetes solo existen para arrays"
+      ],
+      "respuestaCorrecta": "Notación de punto (`alumno.nombre`) y notación de corchete (`alumno['edad']`)",
+      "explicacion": "En JavaScript se puede acceder a las propiedades de un objeto tanto mediante notación de punto (`alumno.nombre`) como mediante notación de corchete indicando el nombre de la propiedad como cadena (`alumno['edad']`).",
+      "explicacionesOpciones": {
+        "Notación de punto (`alumno.nombre`) y notación de paréntesis (`alumno('edad')`)": "Los paréntesis se usan para invocar funciones, no para acceder a propiedades de un objeto.",
+        "Notación de flecha (`alumno->nombre`) y notación de corchete (`alumno['edad']`)": "JavaScript no utiliza el operador `->` para acceder a propiedades de objetos.",
+        "Únicamente notación de punto, ya que los corchetes solo existen para arrays": "Los corchetes también son válidos en objetos pasando la clave como cadena, por ejemplo `alumno['edad']`."
+      }
+    },
+    {
+      "id": "iw-u3-p37",
+      "unidadId": "unidad-3",
+      "subtema": "Eventos y asincronía",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En el modelo de eventos de JavaScript, ¿qué papel cumplen el objeto fuente y el oyente (*listener*)?",
+      "opciones": [
+        "El objeto fuente es el elemento HTML que emite el evento y el oyente es la función registrada con `addEventListener` que se ejecuta al ocurrir",
+        "El objeto fuente es el callback y el oyente es la propiedad `e.type` del navegador",
+        "El objeto fuente es siempre el servidor web y el oyente es el archivo CSS",
+        "Ambos términos designan el objeto de evento `e` creado por el navegador"
+      ],
+      "respuestaCorrecta": "El objeto fuente es el elemento HTML que emite el evento y el oyente es la función registrada con `addEventListener` que se ejecuta al ocurrir",
+      "explicacion": "El modelo de eventos consta de tres componentes: los objetos fuente (elementos HTML como botones o formularios que emiten eventos), el objeto de evento (`e`, con información contextual como `e.type`) y los oyentes (*listeners*), que son funciones registradas con `addEventListener`.",
+      "explicacionesOpciones": {
+        "El objeto fuente es el callback y el oyente es la propiedad `e.type` del navegador": "El callback es el oyente (*listener*), mientras que `e.type` es una propiedad del objeto de evento que indica el tipo de evento ocurrido.",
+        "El objeto fuente es siempre el servidor web y el oyente es el archivo CSS": "Los eventos del DOM ocurren en el navegador sobre elementos HTML y se gestionan con funciones JavaScript.",
+        "Ambos términos designan el objeto de evento `e` creado por el navegador": "El objeto de evento `e` es el tercer componente, distinto tanto del elemento HTML fuente como de la función oyente."
+      }
+    },
+    {
+      "id": "iw-u3-p38",
+      "unidadId": "unidad-3",
+      "subtema": "Eventos y asincronía",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al crear una promesa con `new Promise((resolve, reject) => ...)`, ¿qué sucede cuando se invoca `resolve(valor)`?",
+      "opciones": [
+        "La promesa pasa al estado `fulfilled` y se ejecuta el manejador registrado en `.then()`",
+        "La promesa pasa al estado `rejected` y se ejecuta el manejador de `.catch()`",
+        "La promesa permanece indefinidamente en estado `pending`",
+        "La promesa se convierte en un evento `click` del DOM"
+      ],
+      "respuestaCorrecta": "La promesa pasa al estado `fulfilled` y se ejecuta el manejador registrado en `.then()`",
+      "explicacion": "Una promesa comienza en estado `pending`; invocar `resolve(valor)` la cumple (estado `fulfilled`) y dispara `.then((valor) => ...)`, mientras que `reject(error)` la rechaza (`rejected`) y se captura con `.catch()`.",
+      "explicacionesOpciones": {
+        "La promesa pasa al estado `rejected` y se ejecuta el manejador de `.catch()`": "Ese es el efecto de invocar `reject(error)`, no `resolve(valor)`.",
+        "La promesa permanece indefinidamente en estado `pending`": "Solo permanece en `pending` mientras no se invoque ni `resolve` ni `reject`.",
+        "La promesa se convierte en un evento `click` del DOM": "Las promesas son un mecanismo de programación asíncrona independiente de los eventos de ratón del DOM."
+      }
+    },
+    {
+      "id": "iw-u3-p39",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En la clasificación de tipos de nodo del DOM, ¿qué representan respectivamente los nodos `Document` y `Comment`?",
+      "opciones": [
+        "`Document` es el nodo raíz de todo el documento HTML y `Comment` representa los comentarios HTML invisibles para el usuario",
+        "`Document` representa una etiqueta `<div>` y `Comment` representa el texto visible dentro de un `<p>`",
+        "`Document` almacena atributos como `href` y `Comment` representa enlaces `<a>`",
+        "`Document` solo existe en archivos XML y `Comment` es una función de JavaScript"
+      ],
+      "respuestaCorrecta": "`Document` es el nodo raíz de todo el documento HTML y `Comment` representa los comentarios HTML invisibles para el usuario",
+      "explicacion": "En el DOM se distinguen nodos `Document` (nodo raíz del documento), `Element` (etiquetas como `<div>` o `<p>`), `Text` (contenido textual), Atributo (como `href` en `<a>`) y `Comment` (comentarios del código HTML, invisibles para el usuario).",
+      "explicacionesOpciones": {
+        "`Document` representa una etiqueta `<div>` y `Comment` representa el texto visible dentro de un `<p>`": "Las etiquetas son nodos `Element` y el texto visible en su interior corresponde a nodos `Text`.",
+        "`Document` almacena atributos como `href` y `Comment` representa enlaces `<a>`": "La información adicional como `href` corresponde al tipo de nodo Atributo y `<a>` es un nodo `Element`.",
+        "`Document` solo existe en archivos XML y `Comment` es una función de JavaScript": "`Document` es la raíz de todo documento HTML en el DOM y `Comment` es un nodo que refleja comentarios HTML."
+      }
+    },
+    {
+      "id": "iw-u3-p40",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué diferencia práctica existe entre `el.classList.add('destacado')` y `el.classList.toggle('destacado')`?",
+      "opciones": [
+        "`add` añade la clase al elemento, mientras que `toggle` la añade si no está presente y la quita si ya lo está",
+        "`add` crea un nuevo nodo `Element` y `toggle` lo elimina del árbol del DOM",
+        "`add` cambia el atributo `id` y `toggle` cambia el texto con `textContent`",
+        "Ambos métodos son idénticos y siempre añaden la clase sin poder retirarla"
+      ],
+      "respuestaCorrecta": "`add` añade la clase al elemento, mientras que `toggle` la añade si no está presente y la quita si ya lo está",
+      "explicacion": "`classList.add('destacado')` agrega la clase CSS al elemento, mientras que `classList.toggle('destacado')` alterna su presencia (resulta útil para marcar tareas completadas o alternar estados visuales).",
+      "explicacionesOpciones": {
+        "`add` crea un nuevo nodo `Element` y `toggle` lo elimina del árbol del DOM": "Crear y eliminar nodos corresponde a `document.createElement()` y `elemento.remove()`, no a `classList`.",
+        "`add` cambia el atributo `id` y `toggle` cambia el texto con `textContent`": "`classList` opera exclusivamente sobre las clases CSS del elemento, no sobre su `id` ni su contenido textual.",
+        "Ambos métodos son idénticos y siempre añaden la clase sin poder retirarla": "`toggle` precisamente retira la clase si el elemento ya la tenía, a diferencia de `add`."
+      }
+    },
+    {
+      "id": "iw-u3-p41",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué efecto tiene ejecutar `el.setAttribute('title', 'Pista')` sobre un elemento del DOM?",
+      "opciones": [
+        "Establece o actualiza el atributo `title` del elemento con el valor `'Pista'`",
+        "Sustituye el texto visible interno del elemento por `'Pista'`",
+        "Añade la clase CSS `'Pista'` a la lista de clases del elemento",
+        "Inserta un nuevo elemento hijo `<title>` dentro de `el`"
+      ],
+      "respuestaCorrecta": "Establece o actualiza el atributo `title` del elemento con el valor `'Pista'`",
+      "explicacion": "El método `setAttribute(nombre, valor)` modifica o asigna un atributo HTML concreto en el elemento seleccionado; en este caso fija el atributo `title` a `'Pista'`.",
+      "explicacionesOpciones": {
+        "Sustituye el texto visible interno del elemento por `'Pista'`": "Para cambiar el contenido textual interno del elemento se utiliza `el.textContent = 'Pista'`, no `setAttribute`.",
+        "Añade la clase CSS `'Pista'` a la lista de clases del elemento": "Para añadir una clase CSS se emplea `el.classList.add('Pista')`.",
+        "Inserta un nuevo elemento hijo `<title>` dentro de `el`": "Para crear e insertar un nodo hijo se requieren `document.createElement(...)` y `el.appendChild(...)`."
+      }
+    },
+    {
+      "id": "iw-u3-p42",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué método elimina directamente un nodo `li` del árbol del DOM, tal como se hace al pulsar una tarea para borrarla?",
+      "opciones": [
+        "`li.remove()`",
+        "`li.appendChild()`",
+        "`document.createElement('li')`",
+        "`li.textContent = ''`"
+      ],
+      "respuestaCorrecta": "`li.remove()`",
+      "explicacion": "El método `li.remove()` elimina el propio nodo `<li>` del árbol del documento HTML, a diferencia de `createElement` y `appendChild`, que sirven para crear e insertar nodos.",
+      "explicacionesOpciones": {
+        "`li.appendChild()`": "`appendChild()` inserta un nodo hijo dentro de un elemento padre, no elimina el nodo del DOM.",
+        "`document.createElement('li')`": "`createElement()` crea un nuevo nodo `<li>` en memoria, no borra ninguno existente.",
+        "`li.textContent = ''`": "Vaciar `textContent` borra el texto interior, pero deja el nodo `<li>` vacío presente en el árbol del DOM."
+      }
+    },
+    {
+      "id": "iw-u3-vf01",
+      "unidadId": "unidad-3",
+      "subtema": "Variables, constantes y ámbito",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "En JavaScript, declarar un array con `const` impide añadir nuevos elementos mediante `.push()`.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. `const` impide reasignar la variable a otro valor o referencia, pero no vuelve inmutable el contenido del array, por lo que `.push()` sigue funcionando sin error.",
+      "importante": true
+    },
+    {
+      "id": "iw-u3-vf02",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "En una sentencia `switch`, si un `case` coincide y no contiene `break`, la ejecución continúa por las instrucciones de los casos siguientes aunque no coincidan.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Sin `break`, un `switch` continúa ejecutando secuencialmente los casos siguientes tras una coincidencia hasta encontrar un `break` o llegar al final del bloque.",
+      "importante": true
+    },
+    {
+      "id": "iw-u3-vf03",
+      "unidadId": "unidad-3",
+      "subtema": "Funciones y funciones flecha",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Las funciones flecha (`=>`) introducidas en ES6 pueden utilizarse como constructores con el operador `new`.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Una de las limitaciones principales de las funciones flecha es que no pueden usarse como constructores con `new` ni son adecuadas para definir métodos de objetos.",
+      "importante": true
+    },
+    {
+      "id": "iw-u3-vf04",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "El bucle `do-while` evalúa la condición al final, garantizando que su cuerpo se ejecute al menos una vez.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. A diferencia de `while` (que comprueba la condición antes de entrar), `do-while` ejecuta primero el cuerpo y evalúa la condición después, asegurando al menos una iteración.",
+      "importante": true
+    },
+    {
+      "id": "iw-u3-vf05",
+      "unidadId": "unidad-3",
+      "subtema": "Control de flujo y bucles",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "El bucle `for...of` recorre las claves de las propiedades enumerables de un objeto, mientras que `for...in` recorre directamente los valores de un array.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Es al revés: `for...in` recorre las claves de las propiedades enumerables de un objeto y `for...of` recorre directamente los valores de los elementos de un iterable como un array.",
+      "importante": true
+    },
+    {
+      "id": "iw-u3-vf06",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Asignar una cadena a `elemento.textContent` modifica el texto del elemento como texto plano sin interpretarlo como código HTML.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. `textContent` inserta literalmente el contenido textual sin parsearlo como etiquetas HTML.",
+      "importante": true
+    },
+    {
+      "id": "iw-u3-vf07",
+      "unidadId": "unidad-3",
+      "subtema": "ECMAScript y evolución de JavaScript",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "JavaScript fue creado en 1995 por Brendan Eich como una variante directa del lenguaje Java.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Aunque Brendan Eich lo creó en 1995 en Netscape (inicialmente llamado `LiveScript`), JavaScript no tiene relación con Java."
+    },
+    {
+      "id": "iw-u3-vf08",
+      "unidadId": "unidad-3",
+      "subtema": "Variables, constantes y ámbito",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Intentar acceder a una variable declarada con `let` fuera del bloque `{ ... }` donde se declaró produce un `ReferenceError`.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. `let` define variables locales de ámbito de bloque, por lo que referenciarlas fuera de ese bloque lanza un `ReferenceError`."
+    },
+    {
+      "id": "iw-u3-vf09",
+      "unidadId": "unidad-3",
+      "subtema": "Funciones y funciones flecha",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Cuando se pasa un valor primitivo como argumento a una función en JavaScript, modificar el parámetro dentro de la función no altera la variable original.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Los primitivos (números, cadenas o booleanos) se pasan por valor, es decir, la función recibe una copia y la variable original permanece intacta."
+    },
+    {
+      "id": "iw-u3-vf10",
+      "unidadId": "unidad-3",
+      "subtema": "Eventos y asincronía",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Una promesa en JavaScript comienza en estado `fulfilled` y pasa a `pending` cuando se invoca `resolve()`.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Una promesa nace siempre en estado `pending` (pendiente) y pasa a `fulfilled` (cumplida) cuando se llama a `resolve(valor)`."
+    },
+    {
+      "id": "iw-u3-vf11",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "El método `document.querySelector('.item')` devuelve todos los elementos del documento que tienen la clase `item`.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. `querySelector()` devuelve únicamente el primer elemento coincidente; para obtener todos los elementos con la clase `item` se debe usar `document.querySelectorAll('.item')`."
+    },
+    {
+      "id": "iw-u3-vf12",
+      "unidadId": "unidad-3",
+      "subtema": "DOM: nodos, selección y manipulación",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En el árbol del DOM, los comentarios del código HTML se representan mediante nodos de tipo `Comment`, invisibles para el usuario.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. `Comment` es uno de los tipos de nodo del DOM y representa los comentarios del código HTML, que no son visibles para el usuario."
+    }
+  ]
+}

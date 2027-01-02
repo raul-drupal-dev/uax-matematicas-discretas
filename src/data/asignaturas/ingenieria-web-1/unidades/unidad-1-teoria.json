@@ -1,0 +1,571 @@
+{
+  "unidadId": "unidad-1",
+  "titulo": "Unidad 1: Introducción a la Ingeniería Web",
+  "profesor": "Jesús Gil Ruiz (UAX)",
+  "fecha": "Curso 2025/2026",
+  "totalDiapositivas": 22,
+  "secciones": [
+    {
+      "id": "introduccion-y-objetivos",
+      "titulo": "1. Introducción y objetivos",
+      "diapositivas": "Páginas 1–4",
+      "resumen": "Definición de Ingeniería Web y aplicación web, sus ventajas y desafíos frente a las aplicaciones tradicionales, ciclo de vida y objetivos de la unidad.",
+      "bloques": [
+        {
+          "id": "iw-u1-def-ingenieria-web",
+          "tipo": "definicion",
+          "diapositiva": 3,
+          "titulo": "Definición de Ingeniería Web",
+          "contenido": "La **Ingeniería Web** es la disciplina que se ocupa del diseño, desarrollo, despliegue y mantenimiento de aplicaciones web de calidad, siguiendo los principios y metodologías de la Ingeniería del software.",
+          "lista": [
+            "**Propósito:** surge como respuesta a la necesidad de aplicar una metodología sistemática y rigurosa al desarrollo de aplicaciones web que garantice su calidad y su éxito.",
+            "**Ciclo de vida completo:** abarca desde la planificación hasta el mantenimiento, pasando por el análisis, el diseño, la implementación y el despliegue."
+          ]
+        },
+        {
+          "id": "iw-u1-def-aplicacion-web",
+          "tipo": "definicion",
+          "diapositiva": 3,
+          "titulo": "Aplicación web: concepto, ventajas y desafíos",
+          "contenido": "Una **aplicación web** es un programa informático que se ejecuta en un servidor web y al que se accede a través de un navegador web utilizando el protocolo `HTTP`.",
+          "lista": [
+            "**Ventajas frente a las aplicaciones tradicionales:** accesibilidad, escalabilidad, interoperabilidad y facilidad de actualización.",
+            "**Desafíos y complejidades:** heterogeneidad, distribución, seguridad y rendimiento."
+          ]
+        },
+        {
+          "id": "iw-u1-nota-objetivos",
+          "tipo": "nota",
+          "diapositiva": 4,
+          "titulo": "Objetivos de la unidad y de la asignatura",
+          "contenido": "La asignatura proporciona los conocimientos y habilidades necesarios para diseñar, desarrollar y mantener aplicaciones web de calidad utilizando las tecnologías, herramientas y estándares más relevantes de la web. En esta unidad se persiguen cuatro objetivos específicos:",
+          "lista": [
+            "Comprender los fundamentos de la ingeniería web y su importancia en la era digital.",
+            "Familiarizarse con la arquitectura cliente-servidor y los protocolos web esenciales (`HTTP`/`HTTPS`).",
+            "Explorar la evolución histórica de la web y sus implicaciones en el desarrollo web moderno.",
+            "Establecer una base sólida para los conceptos y habilidades que se abordarán en las unidades posteriores del curso."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vision-global-ingenieria-web",
+      "titulo": "2. Visión global de la Ingeniería Web",
+      "diapositivas": "Páginas 5–7",
+      "resumen": "Integración entre ingeniería de software y diseño web, trabajo colaborativo multidisciplinar, enfoque cíclico ágil, control de versiones con Git y los nueve pilares fundamentales de la disciplina.",
+      "bloques": [
+        {
+          "id": "iw-u1-def-disciplinas-y-colaboracion",
+          "tipo": "definicion",
+          "diapositiva": 5,
+          "titulo": "Convergencia entre Ingeniería de Software y Diseño Web",
+          "contenido": "La ingeniería web combina dos disciplinas bien diferenciadas: los principios de la **ingeniería de software** (programación y funcionalidad) y el **diseño web** (diseño visual y experiencia del usuario), con el objetivo conjunto de crear aplicaciones y sitios web de calidad.",
+          "lista": [
+            "**Trabajo colaborativo multidisciplinar:** ingenieros de software y diseñadores web colaboran estrechamente para lograr un equilibrio entre funcionalidad y estética.",
+            "**Equilibrio funcionalidad–experiencia de usuario:** un sitio web técnicamente sólido y funcional puede no satisfacer a los usuarios si no resulta atractivo ni fácil de usar.",
+            "**Proceso cíclico de mejora continua:** la ingeniería web moderna opera de forma cíclica —similar a las tecnologías ágiles—, construyendo, probando y ajustando continuamente los aspectos funcionales y de diseño para adaptarse a las necesidades cambiantes de los usuarios."
+          ]
+        },
+        {
+          "id": "iw-u1-ej-restaurante-y-tienda",
+          "tipo": "ejemplo",
+          "diapositiva": 5,
+          "titulo": "Analogía del restaurante y ejemplo de una tienda online",
+          "lista": [
+            "**Analogía de la cocina de un restaurante:** el sitio web es el plato estrella que se sirve a los clientes; el diseñador web actúa como el chef encargado de la presentación atractiva (diseño visual y experiencia de usuario), mientras que el ingeniero de software es el personal de cocina que prepara los ingredientes y la receta (programación y funcionalidad).",
+            "**Ejemplo de una tienda online:** el ingeniero de software garantiza que los usuarios puedan añadir productos al carrito y realizar pagos de manera segura, mientras que el diseñador web se enfoca en que la tienda resulte atractiva y fácil de navegar."
+          ]
+        },
+        {
+          "id": "iw-u1-def-metodologias-agiles",
+          "tipo": "definicion",
+          "diapositiva": 6,
+          "titulo": "Tecnologías ágiles (Agile) y control de versiones con Git",
+          "lista": [
+            "**Tecnología ágil:** forma de desarrollar software y gestionar proyectos basada en la flexibilidad, la colaboración y la entrega incremental de software. El término *ágil* alude a la capacidad de responder rápida y eficientemente a los cambios en los requisitos del proyecto. Entre las metodologías ágiles destacan **Scrum** (basado en iteraciones o *sprints*) y **Kanban** (basado en flujo de trabajo).",
+            "**`Git`:** sistema de control de versiones diseñado por Linus Torvalds que permite registrar los cambios realizados en los archivos y volver a versiones anteriores si algo sale mal. Mejora la eficiencia, seguridad y flexibilidad del desarrollo y resulta imprescindible en proyectos colaborativos medianos y grandes."
+          ]
+        },
+        {
+          "id": "iw-u1-tabla-conceptos-clave",
+          "tipo": "tabla",
+          "diapositiva": 6,
+          "titulo": "Conceptos fundamentales de la Ingeniería Web",
+          "contenido": "Además de la ingeniería de software y el diseño web, la disciplina engloba nueve áreas clave que condicionan la calidad final de una aplicación web:",
+          "tabla": {
+            "encabezados": ["Concepto", "Descripción y alcance"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Usabilidad y Experiencia de Usuario**",
+                  "Creación de interfaces de usuario intuitivas y atrayentes que proporcionen una experiencia agradable al interactuar con el sitio web o la aplicación."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Diseño Responsivo**",
+                  "Adaptabilidad a diferentes tamaños de pantalla y dispositivos para que los sitios web se vean y funcionen de manera óptima en computadoras de escritorio, tabletas y dispositivos móviles."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Seguridad Web**",
+                  "Implementación de medidas para proteger los datos del usuario y prevenir ataques como el robo de datos o la inyección de código malicioso; incluye `HTTPS`, autenticación, autorización y auditorías de seguridad."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Accesibilidad Web**",
+                  "Creación de sitios web utilizables por todas las personas, incluyendo aquellas con discapacidades, cumpliendo las pautas de accesibilidad como las **WCAG** (conjunto de recomendaciones para crear contenido web accesible)."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Rendimiento y Optimización**",
+                  "Asegurar carga rápida y experiencia fluida mediante la compresión de recursos, la minimización de solicitudes `HTTP` y la optimización de imágenes."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Bases de Datos**",
+                  "Conexión e interacción eficiente con bases de datos para almacenar y recuperar información en aplicaciones web."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Pruebas y Depuración**",
+                  "Realización de pruebas unitarias, pruebas de integración y pruebas funcionales para garantizar el funcionamiento correcto del software."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Gestión de Proyectos**",
+                  "Organización y ejecución eficiente de proyectos web apoyándose en metodologías como **Agile** y herramientas como `Git`."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Ética y Cumplimiento Legal**",
+                  "Comprensión de las implicaciones éticas y legales del trabajo profesional y cumplimiento de las regulaciones de privacidad y seguridad de datos."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "historia-y-evolucion-web",
+      "titulo": "3. Historia y evolución de la Web (Web 1.0, 2.0 y 3.0)",
+      "diapositivas": "Páginas 8–10",
+      "resumen": "Evolución desde páginas estáticas HTML hasta aplicaciones interactivas con AJAX, frameworks modernos de JavaScript, APIs y Aplicaciones Web Progresivas (PWA).",
+      "bloques": [
+        {
+          "id": "iw-u1-tabla-evolucion-web",
+          "tipo": "tabla",
+          "diapositiva": 8,
+          "titulo": "Etapas históricas de la Web: 1.0, 2.0 y 3.0",
+          "contenido": "La web ha evolucionado desde documentos estáticos sin interacción hasta aplicaciones complejas, altamente interactivas y conectadas mediante `APIs`:",
+          "tabla": {
+            "encabezados": ["Etapa", "Periodo", "Características y tecnologías clave"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Web 1.0**",
+                  "1990–2000",
+                  "Páginas web estáticas escritas en `HTML`. Sitios simples sin interacción dinámica ni tecnología para generar dinamismo; técnicas de diseño centradas en la estructura y el formato."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Web 2.0**",
+                  "2000–2010",
+                  "Introducción de la interacción dinámica con tecnologías como `JavaScript`. Popularización de redes sociales, blogs y aplicaciones colaborativas. Avance clave con `AJAX` (*Asynchronous JavaScript and XML*), que permite actualizar contenido sin recargar la página completa para una experiencia más fluida y veloz."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Web 3.0**",
+                  "2010–hoy",
+                  "Aplicaciones web complejas ejecutadas en el navegador mediante frameworks y bibliotecas de `JavaScript` (`React`, `Angular`, `Vue.js`). Uso esencial de `APIs` para intercambiar datos con servicios en la nube, diseño centrado en el usuario, mayor accesibilidad, diseño responsivo y auge de las aplicaciones web progresivas (`PWA`)."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u1-def-frameworks-y-pwa",
+          "tipo": "definicion",
+          "diapositiva": 8,
+          "titulo": "Frameworks de JavaScript y Aplicaciones Web Progresivas (PWA)",
+          "contenido": "En la Web 3.0 destacan las herramientas para construir interfaces altamente interactivas y la convergencia con los dispositivos móviles:",
+          "lista": [
+            "**`React`:** biblioteca desarrollada por Facebook para construir interfaces de usuario interactivas y dinámicas en aplicaciones web de una sola página y en aplicaciones móviles.",
+            "**`Angular`:** framework desarrollado por Google que ofrece un conjunto completo de herramientas para aplicaciones web complejas y escalables; se basa en el patrón de diseño **MVC** (*Model-View-Controller*).",
+            "**`Vue.js`:** framework de código abierto para crear interfaces de usuario reactivas y progresivas; destaca por su flexibilidad y facilidad de aprendizaje.",
+            "**Aplicaciones Web Progresivas (`PWA`):** impulsadas por el crecimiento de los dispositivos móviles, ofrecen experiencias similares a las de las aplicaciones nativas en dispositivos móviles sin dejar de ser aplicaciones web."
+          ]
+        },
+        {
+          "id": "iw-u1-def-api",
+          "tipo": "definicion",
+          "diapositiva": 9,
+          "titulo": "API (Application Programming Interface)",
+          "contenido": "Una **API** (*Application Programming Interface*) es un conjunto de reglas y protocolos que permite a diferentes aplicaciones o sistemas comunicarse entre sí. Actúa como intermediario para que un software acceda a las funciones de otro sin necesidad de conocer sus detalles internos.",
+          "lista": [
+            "**Papel en la web moderna:** resulta esencial para el intercambio de datos entre aplicaciones web y servicios en la nube, impulsando aplicaciones más versátiles y conectadas."
+          ]
+        },
+        {
+          "id": "iw-u1-ej-api-openweathermap",
+          "tipo": "ejemplo",
+          "diapositiva": 9,
+          "titulo": "Ejemplo práctico: consumo de la API de OpenWeatherMap con JavaScript",
+          "contenido": "Una página `HTML` con código `JavaScript` puede consultar datos meteorológicos de cualquier ciudad del mundo a través de la API de OpenWeatherMap tras registrarse y obtener una clave de API (*API Key*):",
+          "lista": [
+            "**Estructura `HTML`:** documento con `<!DOCTYPE html>`, metadatos (`<meta charset=\"UTF-8\">` y `viewport`), un encabezado `<h1>Pronóstico del Tiempo</h1>` y un párrafo `<p id=\"resultado\">` donde se mostrará la respuesta.",
+            "**Construcción de la petición:** dentro de `<script>` se definen la clave (`const Key = 'TU_API_KEY';`) y la ciudad (`const city = 'Madrid';`), formando la URL de consulta hacia `https://api.openweathermap.org/data/2.5/weather` con los parámetros `q` (ciudad) y `appid` (clave).",
+            "**Solicitud asíncrona con `fetch`:** se invoca `fetch(apiUrl)` y se transforma la respuesta a objeto JSON mediante `.then(response => response.json())`.",
+            "**Procesamiento y actualización del DOM:** se accede al elemento con `document.getElementById('resultado')`, se extraen `data.main.temp` (temperatura) y `data.weather[0].description` (descripción) y se actualiza `resultadoElement.textContent`.",
+            "**Gestión de errores:** el bloque `.catch(error => ...)` registra el fallo con `console.error('Se produjo un error:', error)` y muestra un mensaje de error al usuario en la página."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arquitecturas-y-protocolos",
+      "titulo": "4. Arquitecturas web y protocolos fundamentales",
+      "diapositivas": "Páginas 11–16",
+      "resumen": "Estructura de un sistema web, aspectos clave (cliente-servidor, capas, estado, escalabilidad y seguridad), arquitecturas monolítica, microservicios y serverless, y protocolos esenciales de red y web.",
+      "bloques": [
+        {
+          "id": "iw-u1-def-arquitectura-web",
+          "tipo": "definicion",
+          "diapositiva": 11,
+          "titulo": "Arquitectura web",
+          "contenido": "La **arquitectura web** es la estructura y organización de un sistema web, incluyendo todos sus componentes tecnológicos y su interacción. Define cómo se construirá y funcionará una aplicación o sitio web, influyendo directamente en su escalabilidad, rendimiento, seguridad, mantenimiento y experiencia de usuario."
+        },
+        {
+          "id": "iw-u1-def-aspectos-clave-arq",
+          "tipo": "definicion",
+          "diapositiva": 11,
+          "titulo": "Aspectos clave de la arquitectura web",
+          "lista": [
+            "**Modelo Cliente / Servidor:** el cliente suele ser un navegador web que solicita y muestra información; el servidor web (como `Apache`, `Nginx` o `IIS`) almacena y entrega datos en respuesta a las solicitudes.",
+            "**Arquitectura en capas:** normalmente se organiza en tres capas con roles específicos: **Capa de presentación (Front-End)** para la interfaz de usuario (`HTML`, `CSS` y `JavaScript`); **Capa de lógica o de negocio (Back-End)** para la funcionalidad (`Python`, `Ruby`, `PHP`, etc.); y **Capa de datos** para almacenar y gestionar la información en bases de datos relacionales (`SQL`) o no relacionales (`NoSQL`).",
+            "**Protocolos web:** `HTTP` (*Hypertext Transfer Protocol*) define cómo se solicita y entrega la información entre cliente y servidor; `HTTPS` (*HTTP Secure*) añade seguridad cifrando los datos transmitidos.",
+            "**Estado y sesiones:** `HTTP` es un protocolo sin estado (cada solicitud se procesa de manera independiente), por lo que las **sesiones** y las **cookies** permiten mantener el seguimiento del estado del usuario a través de múltiples solicitudes.",
+            "**Escalabilidad:** capacidad de soportar el crecimiento en usuarios y tráfico mediante técnicas como la distribución de la carga, el uso de servidores redundantes y los sistemas de caché.",
+            "**Seguridad:** incorporación de medidas para proteger los datos y prevenir ataques como la **Inyección de SQL**, la **falsificación de solicitudes entre sitios (`CSRF`)** y el ***Cross-Site Scripting* (`XSS`)**.",
+            "**`APIs`:** habilitan la comunicación entre aplicaciones y con servicios externos, haciendo los sistemas más versátiles y conectados.",
+            "**Mantenimiento y evolución:** diseño orientado al largo plazo para adaptarse con flexibilidad a nuevas funcionalidades y cambios en los requisitos."
+          ]
+        },
+        {
+          "id": "iw-u1-def-arquitectura-monolitica",
+          "tipo": "definicion",
+          "diapositiva": 12,
+          "titulo": "Arquitectura Monolítica",
+          "contenido": "En una **arquitectura monolítica**, toda la aplicación se desarrolla como un único código base y se ejecuta en un solo proceso del servidor; todas las funciones y componentes se integran en una única unidad de implementación.",
+          "lista": [
+            "**Ventajas:** sencillez de desarrollo y mantenimiento por su estructura simple; facilidad de despliegue (un solo proceso que gestionar); ideal para aplicaciones pequeñas o prototipos.",
+            "**Desventajas:** escalabilidad limitada tanto verticalmente (añadir más recursos a un servidor) como horizontalmente (añadir más servidores); dificultad de mantenimiento y extensión al crecer en tamaño y complejidad; menor flexibilidad al actualizar partes sin afectar al resto."
+          ]
+        },
+        {
+          "id": "iw-u1-def-microservicios",
+          "tipo": "definicion",
+          "diapositiva": 13,
+          "titulo": "Arquitectura de Microservicios",
+          "contenido": "En la **arquitectura de microservicios**, la aplicación se divide en pequeños servicios independientes, cada uno con su propia lógica y base de datos, que se comunican mediante `APIs` y pueden estar escritos en distintos lenguajes de programación.",
+          "lista": [
+            "**Ventajas:** escalabilidad individual de cada servicio según la demanda; flexibilidad y mantenimiento independiente que simplifica actualizaciones y corrección de errores; resistencia a fallos (la caída de un servicio no afecta necesariamente a toda la aplicación).",
+            "**Desventajas:** mayor complejidad operativa y de desarrollo al gestionar múltiples servicios; costes de coordinación (sobrecarga y latencia en la comunicación por `API` si no se gestiona adecuadamente); exige una planificación cuidadosa."
+          ]
+        },
+        {
+          "id": "iw-u1-def-serverless",
+          "tipo": "definicion",
+          "diapositiva": 14,
+          "titulo": "Arquitectura Serverless",
+          "contenido": "En la **arquitectura serverless**, las aplicaciones se componen principalmente de pequeñas unidades de código llamadas **funciones sin servidor** o **funciones lambda** (en referencia a `AWS Lambda`) que ejecutan tareas específicas en respuesta a eventos dentro de entornos administrados por el proveedor de la nube.",
+          "lista": [
+            "**Proveedores populares:** `AWS Lambda` (Amazon Web Services), `Azure Functions` (Microsoft Azure) y `Google Cloud Functions` (Google Cloud).",
+            "**Ventajas:** escalabilidad automática (creación de instancias temporales ante eventos y eliminación al bajar la carga); sin administración de servidores ni del sistema operativo; facilidad de implementación e iteración rápida; costes basados estrictamente en el tiempo de ejecución real.",
+            "**Desventajas:** limitaciones de tiempo de ejecución (problemático para tareas prolongadas); complejidad al gestionar muchas funciones en aplicaciones grandes sin una estructura clara; requiere un cambio de mentalidad respecto a los modelos tradicionales."
+          ]
+        },
+        {
+          "id": "iw-u1-tabla-comparativa-arquitecturas",
+          "tipo": "tabla",
+          "diapositiva": 12,
+          "titulo": "Comparativa de tipos de arquitectura web",
+          "tabla": {
+            "encabezados": ["Arquitectura", "Unidad de ejecución", "Ventajas clave", "Desventajas clave"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Monolítica**",
+                  "Código único en un solo proceso de servidor.",
+                  "Sencillez, despliegue fácil, ideal para apps pequeñas o prototipos.",
+                  "Escalabilidad limitada, mantenimiento difícil al crecer, baja flexibilidad."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Microservicios**",
+                  "Servicios pequeños e independientes con su propia lógica y BD comunicados por `API`.",
+                  "Escalabilidad selectiva, despliegue/mantenimiento independiente, resistencia a fallos.",
+                  "Mayor complejidad operativa, sobrecarga/latencia de coordinación, planificación exigente."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Serverless**",
+                  "Funciones sin servidor (*lambda*) activadas por eventos en la nube.",
+                  "Escalado automático, sin gestión de servidores, pago por uso real, iteración rápida.",
+                  "Límites de tiempo de ejecución, complejidad en apps grandes, cambio de mentalidad."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u1-tabla-protocolos",
+          "tipo": "tabla",
+          "diapositiva": 15,
+          "titulo": "Protocolos fundamentales en la arquitectura web",
+          "contenido": "Cada protocolo desempeña un papel específico en la comunicación y transferencia de datos en Internet y en la web:",
+          "tabla": {
+            "encabezados": ["Protocolo / Estilo", "Nombre completo", "Función principal"],
+            "filas": [
+              {
+                "celdas": [
+                  "`HTTP` / `HTTPS`",
+                  "*Hypertext Transfer Protocol* / *HTTP Secure*",
+                  "Protocolo base de la World Wide Web para transferir páginas, imágenes y archivos mediante solicitudes y respuestas entre cliente y servidor. `HTTPS` añade cifrado a la comunicación para mayor seguridad."
+                ]
+              },
+              {
+                "celdas": [
+                  "`SMTP`",
+                  "*Simple Mail Transfer Protocol*",
+                  "Protocolo utilizado para enviar correos electrónicos desde clientes a servidores de correo saliente, que luego los derivan a sus destinatarios."
+                ]
+              },
+              {
+                "celdas": [
+                  "`POP3` e `IMAP`",
+                  "*Post Office Protocol v3* / *Internet Message Access Protocol*",
+                  "Recuperación de correos desde servidores de correo entrante. `POP3` descarga los mensajes al cliente y los elimina del servidor; `IMAP` es más moderno y versátil, permitiendo leer y organizar correos en el servidor sin eliminarlos."
+                ]
+              },
+              {
+                "celdas": [
+                  "`FTP`",
+                  "*File Transfer Protocol*",
+                  "Transferencia de archivos (carga y descarga) entre cliente y servidor; especialmente útil para la administración remota de sitios web."
+                ]
+              },
+              {
+                "celdas": [
+                  "`DNS`",
+                  "*Domain Name System*",
+                  "Traduce nombres de dominio legibles por humanos en direcciones `IP` empleadas por las computadoras para localizar recursos en la web."
+                ]
+              },
+              {
+                "celdas": [
+                  "`TCP/IP`",
+                  "*Transmission Control Protocol / Internet Protocol*",
+                  "Suite base de Internet: `TCP` asegura la transmisión confiable de datos, `IP` enruta paquetes, e incluye protocolos como `ICMP` (gestión de errores) y `ARP` (asociación de direcciones `IP` con direcciones `MAC`)."
+                ]
+              },
+              {
+                "celdas": [
+                  "`WebSocket`",
+                  "*WebSocket*",
+                  "Comunicación bidireccional y en tiempo real entre cliente y servidor, empleada en aplicaciones con actualización constante de datos como chats en línea y juegos multijugador."
+                ]
+              },
+              {
+                "celdas": [
+                  "`REST`",
+                  "*Representational State Transfer*",
+                  "No es un protocolo en sí, sino una arquitectura que utiliza los métodos `HTTP` (`GET`, `POST`, `PUT`, `DELETE`) para acceder y manipular recursos web; ampliamente utilizado en servicios web y `APIs`."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tendencias-ingenieria-web",
+      "titulo": "5. Tendencias actuales y futuras en Ingeniería Web",
+      "diapositivas": "Páginas 17–19",
+      "resumen": "Tendencias vigentes (JAMstack, serverless computing, IA/ML, Mobile-First, multiplataforma, blockchain, ciberseguridad y CDN) y evolución futura (Web 4.0, RA/RV, voz, sostenibilidad, dApps, Edge Computing, computación cuántica y RGPD).",
+      "bloques": [
+        {
+          "id": "iw-u1-tabla-tendencias-actuales",
+          "tipo": "tabla",
+          "diapositiva": 17,
+          "titulo": "Tendencias actuales en Ingeniería Web",
+          "contenido": "Las tendencias actuales reflejan los cambios en tecnologías, enfoques arquitectónicos y demandas del mercado:",
+          "tabla": {
+            "encabezados": ["Tendencia actual", "Descripción y tecnologías destacadas"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Desarrollo `JAMstack`**",
+                  "*JavaScript, APIs y Markup*: enfoque arquitectónico que separa la interfaz de usuario, la lógica del servidor y los datos mediante `APIs` para crear sitios rápidos y seguros sin interactuar directamente con una base de datos ni ejecutar código en el servidor web. Generadores populares de sitios estáticos: `Jekyll`, `Gatsby`, `Hugo` y `Next.js`."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Serverless computing**",
+                  "Modelo de computación en la nube para ejecutar aplicaciones bajo demanda (`AWS Lambda`, `Azure Functions`) sin gestionar servidores físicos o virtuales directamente, delegando administración, escalabilidad y mantenimiento al proveedor."
+                ]
+              },
+              {
+                "celdas": [
+                  "**IA y Machine Learning (ML)**",
+                  "Integración para recomendaciones personalizadas, chatbots inteligentes y análisis predictivos. Bibliotecas como `TensorFlow.js` permiten ejecutar modelos de ML directamente en el navegador."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Diseño responsivo avanzado y *Mobile-First***",
+                  "Enfoque en el que los sitios web se diseñan primero para dispositivos móviles y posteriormente se escalan a pantallas más grandes."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Desarrollo móvil y web en paralelo**",
+                  "Enfoques como `React Native` y `Flutter` permiten desarrollar aplicaciones para múltiples plataformas compartiendo un solo código base."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Blockchain y criptomonedas**",
+                  "Mejoran la seguridad, transparencia y eficiencia (finanzas, logística), habilitando aplicaciones descentralizadas, pagos seguros y autenticación innovadora, aunque plantean desafíos técnicos y legales."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Seguridad cibernética**",
+                  "Prioridad crítica que exige prácticas sólidas como la autenticación de dos factores (`2FA`) y el cifrado de datos para proteger la información del usuario."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Optimización de rendimiento web**",
+                  "Aceleración de la velocidad de carga mediante compresión de recursos, minimización de solicitudes `HTTP` y distribución de contenido a través de `CDN` (*Content Delivery Network*)."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u1-def-cdn",
+          "tipo": "definicion",
+          "diapositiva": 18,
+          "titulo": "CDN (Content Delivery Network)",
+          "contenido": "Una **`CDN`** (*Content Delivery Network*) es un método de distribución eficiente de contenido en Internet formado por una red de servidores ubicados en diferentes lugares geográficos que almacenan copias en caché de imágenes, vídeos, archivos `HTML` y otros recursos web para entregarlos a los usuarios de manera optimizada."
+        },
+        {
+          "id": "iw-u1-tabla-tendencias-futuras",
+          "tipo": "tabla",
+          "diapositiva": 18,
+          "titulo": "Tendencias futuras en Ingeniería Web",
+          "contenido": "El desarrollo web a medio y largo plazo apunta hacia una web más inteligente, inmersiva, distribuida, sostenible y regulada:",
+          "tabla": {
+            "encabezados": ["Tendencia futura", "Descripción e impacto previsto"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Web 4.0 y Web semántica**",
+                  "Centrada en la inteligencia artificial y la web semántica: añade información formal que describe el contenido, significado y relación de los datos para que las máquinas puedan entenderla y procesarla, logrando una web más personalizada y contextual y motores de búsqueda más inteligentes."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Realidad aumentada y Realidad virtual**",
+                  "Integración creciente en la web para ofrecer experiencias tridimensionales y colaborativas en el diseño web."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Interfaces de voz y Asistentes virtuales**",
+                  "Adaptación de sitios y aplicaciones web para reconocer instrucciones de voz y convivir con asistentes como Siri, Alexa y Google Assistant."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Desarrollo web sostenible**",
+                  "Creación de sitios web eficientes en consumo de energía y recursos para reducir su huella ambiental."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Aplicaciones web descentralizadas (`dApps`)**",
+                  "Basadas en tecnologías blockchain para ofrecer mayor descentralización y seguridad en ámbitos como las finanzas y la gestión de datos."
+                ]
+              },
+              {
+                "celdas": [
+                  "***Edge Computing***",
+                  "Computación en el borde de la red que acerca la ejecución de aplicaciones y servicios a los usuarios finales —frente a la computación centralizada en servidores remotos en la nube—, mejorando la latencia y la velocidad de respuesta."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Integración de IA y ML a gran escala**",
+                  "Expansión hacia recomendaciones de contenido, análisis avanzados de datos y chatbots cada vez más inteligentes."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Programación y computación cuántica**",
+                  "Se espera un impacto significativo tanto en el procesamiento de datos como en la seguridad en la web."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Privacidad y Cumplimiento normativo**",
+                  "Protección constante de la información del usuario y cumplimiento de regulaciones como el **`RGPD`** (Reglamento General de Protección de Datos)."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusiones-y-bibliografia",
+      "titulo": "6. Conclusiones y bibliografía",
+      "diapositivas": "Páginas 20–22",
+      "resumen": "Síntesis de los pilares estudiados en la unidad y lecturas clásicas recomendadas para profundizar en el origen y la arquitectura de la web.",
+      "bloques": [
+        {
+          "id": "iw-u1-nota-conclusiones",
+          "tipo": "nota",
+          "diapositiva": 20,
+          "titulo": "Conclusiones de la unidad",
+          "contenido": "Comprender la historia, la arquitectura, los protocolos y las tendencias actuales y futuras de la web resulta esencial para desenvolverse en la Ingeniería Web. La visión global del pasado y la evolución de la disciplina sienta las bases para mantenerse actualizado como profesional competente en un entorno tecnológico en continua transformación."
+        },
+        {
+          "id": "iw-u1-nota-bibliografia",
+          "tipo": "nota",
+          "diapositiva": 21,
+          "titulo": "Bibliografía recomendada",
+          "contenido": "Dos obras clásicas de referencia para explorar el origen, funcionamiento, estructura y diseño de la web:",
+          "lista": [
+            "Tim Berners-Lee: *Weaving the Web: The Original Design and Ultimate Destiny of the World Wide Web*.",
+            "Leon Shklar y Rich Rosen: *Web Application Architecture: Principles, Protocols and Practices*."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "unidadId": "unidad-2",
+  "titulo": "Unidad 2: Fundamentos del Desarrollo Web",
+  "profesor": "Jesús Gil Ruiz (UAX)",
+  "fecha": "Curso 2026/2027",
+  "totalDiapositivas": 53,
+  "secciones": [
+    {
+      "id": "introduccion-evolucion-web",
+      "titulo": "1. Introducción, objetivos y evolución del desarrollo web",
+      "diapositivas": "Páginas 1–4",
+      "resumen": "Visión general de la unidad, objetivos de aprendizaje y evolución histórica del desarrollo web desde 1991 hasta las aplicaciones actuales.",
+      "bloques": [
+        {
+          "id": "iw-u2-nota-objetivos",
+          "tipo": "nota",
+          "diapositiva": 3,
+          "titulo": "Objetivos de aprendizaje y vigencia de los fundamentos",
+          "contenido": "Aunque los frameworks cambien con el tiempo, los fundamentos —`HTML` semántico, `Flexbox` y `Grid`, diseño responsive y accesibilidad— permanecen vigentes. La unidad persigue cuatro objetivos:",
+          "lista": [
+            "**Dominio técnico:** `HTML5`, `CSS3`, `JavaScript ES6+` y `Node.js`.",
+            "**Configuración profesional:** editor de código, control de versiones y depuración avanzada.",
+            "**Arquitectura web:** estructurar páginas siguiendo estándares y criterios de accesibilidad.",
+            "**Implementación práctica:** crear páginas funcionales y resolver problemas reales."
+          ]
+        },
+        {
+          "id": "iw-u2-tabla-evolucion",
+          "tipo": "tabla",
+          "diapositiva": 4,
+          "titulo": "Evolución del desarrollo web",
+          "contenido": "Comprender la evolución explica por qué existen estándares y múltiples soluciones para un mismo problema. Cada generación se apoya en la anterior y mantiene la compatibilidad hacia atrás:",
+          "tabla": {
+            "encabezados": ["Etapa", "Características principales"],
+            "filas": [
+              {
+                "celdas": [
+                  "**1991**",
+                  "Tim Berners-Lee crea el primer navegador y el primer servidor web."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Web 1.0**",
+                  "Páginas estáticas construidas con `HTML` básico."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Web 2.0**",
+                  "Interactividad mediante `Ajax` y `JavaScript`."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Actualidad**",
+                  "`SPA` (Single Page Applications), inteligencia artificial, blockchain y aplicaciones descentralizadas."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entorno-desarrollo",
+      "titulo": "2. Entorno de desarrollo",
+      "diapositivas": "Páginas 5–9",
+      "resumen": "Editores de código, extensiones y atajos esenciales de Visual Studio Code, configuración del entorno local y componentes de XAMPP.",
+      "bloques": [
+        {
+          "id": "iw-u2-def-editores",
+          "tipo": "definicion",
+          "diapositiva": 6,
+          "titulo": "Editores de código",
+          "contenido": "Un buen editor de código agiliza la escritura, la depuración y la integración con el control de versiones:",
+          "lista": [
+            "**Visual Studio Code (recomendado en el curso):** el más popular; gratuito, de código abierto y con un enorme ecosistema de extensiones. Incluye `IntelliSense`, depuración y soporte de `Git` integrados.",
+            "**Sublime Text:** muy rápido, adecuado para proyectos grandes, con edición mediante varios cursores y API de plugins.",
+            "**Atom:** editor hackeable creado por GitHub; fue discontinuado oficialmente en 2022, aunque conserva comunidad."
+          ]
+        },
+        {
+          "id": "iw-u2-tabla-vscode",
+          "tipo": "tabla",
+          "diapositiva": 7,
+          "titulo": "Visual Studio Code: extensiones esenciales y atajos de productividad",
+          "contenido": "Dominar el editor ahorra tiempo y automatiza tareas repetitivas (el coloreado de pares de llaves ya viene integrado en VS Code):",
+          "tabla": {
+            "encabezados": ["Extensión / Atajo", "Función"],
+            "filas": [
+              {
+                "celdas": ["`ESLint`", "Análisis estático de `JavaScript`."]
+              },
+              {
+                "celdas": ["`Prettier`", "Formato automático y consistente del código."]
+              },
+              {
+                "celdas": ["`Live Server`", "Servidor local con recarga automática en vivo."]
+              },
+              {
+                "celdas": ["`GitLens`", "Historial y anotaciones de `Git` directamente en el editor."]
+              },
+              {
+                "celdas": ["`Path Intellisense`", "Autocompletado de rutas de archivos."]
+              },
+              {
+                "celdas": ["`Ctrl+P` / `Ctrl+Shift+P`", "Buscar archivos / abrir la paleta de comandos."]
+              },
+              {
+                "celdas": ["`Alt+Clic` / `Ctrl+D`", "Crear varios cursores / seleccionar la siguiente ocurrencia."]
+              },
+              {
+                "celdas": ["`Ctrl+/` / `F12`", "Comentar líneas / ir a la definición."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u2-def-entorno-local",
+          "tipo": "definicion",
+          "diapositiva": 8,
+          "titulo": "Entorno de desarrollo local y XAMPP",
+          "contenido": "Un **entorno de desarrollo local** robusto permite trabajar de forma aislada, probar cambios sin afectar a producción y experimentar con seguridad. Se compone de cuatro piezas principales:",
+          "lista": [
+            "**Editor (IDE):** `Visual Studio Code` con extensiones web.",
+            "**Servidor web local (`XAMPP`):** paquete multiplataforma que reúne `Apache`, `MySQL`/`MariaDB`, `PHP` y `Perl` en una única instalación en minutos.",
+            "**Base de datos:** `MySQL` (o `MariaDB`) administrada visualmente mediante `phpMyAdmin`.",
+            "**Control de versiones:** `Git`, con `GitHub` o `GitLab` como repositorio remoto.",
+            "**Panel de control de `XAMPP`:** permite iniciar y detener servicios desde un único punto y cubre lo necesario para aplicaciones dinámicas con base de datos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nodejs",
+      "titulo": "3. Node.js: JavaScript fuera del navegador",
+      "diapositivas": "Páginas 10–12",
+      "resumen": "Origen, arquitectura orientada a eventos y E/S no bloqueante de Node.js, motor V8 y ventajas técnicas.",
+      "bloques": [
+        {
+          "id": "iw-u2-def-nodejs",
+          "tipo": "definicion",
+          "diapositiva": 11,
+          "titulo": "Node.js y su arquitectura",
+          "contenido": "**Node.js** (creado en 2009 por Ryan Dahl) es un entorno de ejecución que permite ejecutar `JavaScript` **fuera del navegador** (por ejemplo, en el servidor) utilizando el **motor V8** de Chrome.",
+          "lista": [
+            "**Arquitectura:** basada en eventos y **E/S no bloqueante**, mediante un único hilo con bucle de eventos (*event loop*) en lugar de un hilo por conexión.",
+            "**Casos de uso ideales:** APIs REST, aplicaciones en tiempo real (chats, juegos), streaming y microservicios.",
+            "**Adopción en la industria:** empresas como Netflix, LinkedIn, PayPal o Uber emplean `Node.js` en parte de su infraestructura."
+          ]
+        },
+        {
+          "id": "iw-u2-tabla-ventajas-nodejs",
+          "tipo": "tabla",
+          "diapositiva": 12,
+          "titulo": "Ventajas técnicas de Node.js",
+          "tabla": {
+            "encabezados": ["Ventaja", "Descripción"],
+            "filas": [
+              {
+                "celdas": ["**Rendimiento**", "El motor V8 compila a código máquina y el modelo asíncrono atiende miles de conexiones simultáneas."]
+              },
+              {
+                "celdas": ["**Ecosistema NPM**", "El mayor registro de software, con millones de paquetes reutilizables."]
+              },
+              {
+                "celdas": ["**JavaScript full-stack**", "Un mismo lenguaje en cliente y servidor que permite compartir código y lógica de validación."]
+              },
+              {
+                "celdas": ["**Desarrollo ágil**", "Ciclos rápidos y recarga en caliente sin fase de compilación tradicional."]
+              },
+              {
+                "celdas": ["**Tiempo real**", "Soporte natural de comunicación bidireccional con `WebSockets` y `Socket.io`."]
+              },
+              {
+                "celdas": ["**Comunidad**", "Una de las mayores comunidades técnicas con abundantes tutoriales, cursos y soporte."]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "devtools-depuracion",
+      "titulo": "4. Herramientas de depuración (DevTools)",
+      "diapositivas": "Páginas 13–19",
+      "resumen": "Paneles de Chrome DevTools y Firefox Developer Tools: Elements, Console, Network, Sources (Debugger), Performance y Application (almacenamiento web).",
+      "bloques": [
+        {
+          "id": "iw-u2-def-devtools",
+          "tipo": "definicion",
+          "diapositiva": 14,
+          "titulo": "DevTools del navegador",
+          "contenido": "Las **DevTools** (`Chrome DevTools`, `Firefox Developer Tools` y similares) ofrecen depuración, análisis de rendimiento, manipulación del `DOM`, simulación de dispositivos y redes, y auditorías de accesibilidad y buenas prácticas:",
+          "lista": [
+            "**`Elements`:** inspeccionar y editar temporalmente el `DOM` y los estilos CSS.",
+            "**`Console`:** ejecutar y registrar código `JavaScript` en vivo.",
+            "**`Network`:** inspeccionar peticiones y respuestas `HTTP`.",
+            "**`Sources`:** depurador con puntos de interrupción (*breakpoints*).",
+            "**`Performance`:** grabar y analizar el rendimiento del navegador.",
+            "**`Application`:** consultar y gestionar el almacenamiento web del cliente."
+          ]
+        },
+        {
+          "id": "iw-u2-def-elements-console",
+          "tipo": "definicion",
+          "diapositiva": 15,
+          "titulo": "Inspector de elementos y Consola de JavaScript",
+          "lista": [
+            "**Inspector (`Elements`):** permite inspección en vivo resaltando el elemento en pantalla, edición temporal de `HTML` y `CSS` (no persiste al recargar), panel de estilos con origen y prioridad, y visualización del **box model** (márgenes, bordes, padding y contenido). Sirve para depurar layout, detectar desbordamientos y fallos responsive, copiar selectores CSS precisos y comprobar especificidad.",
+            "**Consola (`Console`):** centro neurálgico de la depuración web. Ejecuta `JavaScript` en vivo con acceso al `DOM` y variables globales, dispone de historial y autocompletado, y ofrece métodos como `console.log()`, `console.error()`, `console.warn()`, `console.table()`, `console.group()`, `console.time()` / `console.timeEnd()` y `console.profile()`."
+          ]
+        },
+        {
+          "id": "iw-u2-def-network-debugger",
+          "tipo": "definicion",
+          "diapositiva": 17,
+          "titulo": "Panel Network y Debugger (Sources)",
+          "lista": [
+            "**`Network` (peticiones `HTTP`):** muestra URL y método (`GET`, `POST`, `PUT`, `DELETE`), código de estado (`200`, `404`, `500`), tamaño, tiempo de carga, tipo de contenido, cabeceras y cuerpo, y la línea temporal (`DNS`, conexión, `TLS`, espera, descarga). Su **cascada (*waterfall*)** refleja orden, duración y dependencias entre recursos para detectar archivos pesados, peticiones fallidas, recursos bloqueantes y mejoras de caché y compresión.",
+            "**`Debugger` (`Sources`):** permite colocar **breakpoints** haciendo clic en el número de línea para pausar la ejecución, inspeccionar variables del *scope* actual, globales y la pila de llamadas (*call stack*), evaluar expresiones en **Watch** y avanzar paso a paso con **Step Over** (ejecuta la línea), **Step Into** (entra en la función) y **Step Out** (sale de ella)."
+          ]
+        },
+        {
+          "id": "iw-u2-tabla-performance-application",
+          "tipo": "tabla",
+          "diapositiva": 19,
+          "titulo": "Panel Performance y almacenamiento web en Application",
+          "contenido": "El panel **Performance** graba parsing, `JS`, estilos, layout, painting y red; las tareas de más de **50 ms** en el hilo principal provocan **jank** (tirones), y permite detectar *long tasks* y *layout thrashing* para aplicar mejoras como diferir scripts y *lazy loading*. En el panel **Application** se inspeccionan los mecanismos de almacenamiento web:",
+          "tabla": {
+            "encabezados": ["Almacenamiento", "Características"],
+            "filas": [
+              {
+                "celdas": ["**`Cookies`**", "Aproximadamente `4 KB`; viajan automáticamente en cada petición `HTTP`."]
+              },
+              {
+                "celdas": ["**`Local Storage`**", "Persistente, almacén clave-valor de unos `5–10 MB`."]
+              },
+              {
+                "celdas": ["**`Session Storage`**", "Almacén clave-valor que se borra al cerrar la pestaña."]
+              },
+              {
+                "celdas": ["**`IndexedDB`**", "Base de datos `NoSQL` estructurada en el cliente."]
+              },
+              {
+                "celdas": ["**`Cache Storage`**", "Conserva recursos y respuestas `HTTP` para `Service Workers` y modo offline."]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "html-estructura-formularios-tablas",
+      "titulo": "5. HTML: estructura, semántica, formularios y tablas",
+      "diapositivas": "Páginas 20–31",
+      "resumen": "HTML como lenguaje de marcado declarativo, esqueleto HTML5, elementos semánticos, texto, listas, enlaces, imágenes, formularios, tipos de input, validación, tablas y validador del W3C.",
+      "bloques": [
+        {
+          "id": "iw-u2-def-html",
+          "tipo": "definicion",
+          "diapositiva": 21,
+          "titulo": "HTML: lenguaje de marcado y estructura base HTML5",
+          "contenido": "**HTML** (*HyperText Markup Language*), creado por Tim Berners-Lee en 1991 y mantenido hoy como «estándar vivo», es un **lenguaje declarativo de marcado** que define la estructura y el contenido de los documentos web mediante etiquetas. No es un lenguaje de programación (no tiene variables, condicionales ni bucles).",
+          "lista": [
+            "**Hipertexto y marcado:** enlaza documentos entre sí formando la web y anota cada fragmento de contenido con su significado.",
+            "**`HTML5`:** aporta elementos semánticos, multimedia nativa, `Canvas` y almacenamiento local sin depender de plugins como Flash.",
+            "**Estructura mínima del documento:** `<!DOCTYPE html>` (declara HTML5), `<html lang=\"es\">` (accesibilidad y SEO), `<head>` con `<meta charset=\"UTF-8\">`, `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`, `<meta name=\"description\">`, `<title>`, `<link rel=\"stylesheet\">`, `<script src=\"script.js\" defer></script>`, y `<body>` con todo el contenido visible."
+          ]
+        },
+        {
+          "id": "iw-u2-tabla-html-semantico",
+          "tipo": "tabla",
+          "diapositiva": 23,
+          "titulo": "Elementos semánticos de HTML5",
+          "tabla": {
+            "encabezados": ["Etiqueta", "Función semántica"],
+            "filas": [
+              {
+                "celdas": ["`<header>`", "Logos, navegación y títulos introductorios."]
+              },
+              {
+                "celdas": ["`<nav>`", "Enlaces principales de navegación; orienta a lectores de pantalla."]
+              },
+              {
+                "celdas": ["`<main>`", "Contenido principal y único de la página (solo uno visible)."]
+              },
+              {
+                "celdas": ["`<article>`", "Contenido autónomo e independiente (noticia, post, tarjeta)."]
+              },
+              {
+                "celdas": ["`<section>`", "Agrupación temática con su propio encabezado."]
+              },
+              {
+                "celdas": ["`<aside>`", "Contenido tangencial o complementario (barras laterales)."]
+              },
+              {
+                "celdas": ["`<footer>`", "Pie de página: copyright, políticas y datos de contacto."]
+              },
+              {
+                "celdas": ["`<figure>` y `<figcaption>`", "Imagen o recurso ilustrativo junto con su leyenda descriptiva."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u2-def-texto-listas-enlaces",
+          "tipo": "definicion",
+          "diapositiva": 24,
+          "titulo": "Texto, listas, enlaces e imágenes",
+          "lista": [
+            "**Encabezados (`<h1>` a `<h6>`):** usar un solo `<h1>` por página y sin saltarse niveles; son clave para buscadores y lectores de pantalla.",
+            "**Semántica antes que apariencia:** preferir `<strong>` (importancia fuerte) y `<em>` (énfasis) frente a `<b>` e `<i>`, además de `<mark>`, `<del>`, `<ins>`, `<sub>`, `<sup>`, `<code>` y `<pre>`.",
+            "**Listas:** desordenadas (`<ul>`) cuando el orden no importa, ordenadas (`<ol>`) para pasos o rankings, y de definición (`<dl>` con `<dt>` y `<dd>`) para glosarios y pares clave-valor. Dentro de `<ul>` y `<ol>` solo deben ir elementos `<li>` (que sí pueden anidarse).",
+            "**Enlaces (`<a>`):** soportan destinos externos, internos, anclas (`#seccion`), correo (`mailto:`) y teléfono (`tel:`). Al usar `target=\"_blank\"` conviene añadir `rel=\"noopener\"`; otros atributos habituales son `rel=\"nofollow\"`, `download` y `title`.",
+            "**Imágenes (`<img>`):** el atributo `alt` es obligatorio por accesibilidad; indicar `width` y `height` evita saltos de layout; `loading=\"lazy\"` difiere la carga y `srcset` ofrece imágenes responsive."
+          ]
+        },
+        {
+          "id": "iw-u2-tabla-inputs-html5",
+          "tipo": "tabla",
+          "diapositiva": 28,
+          "titulo": "Formularios HTML y tipos de input en HTML5",
+          "contenido": "Los formularios recogen datos del usuario y habilitan la interacción bidireccional con el servidor. Deben ser accesibles, contar con validación en cliente y servidor, ofrecer feedback claro y estructurarse con `<label>`, `<fieldset>` y el tipo de `input` adecuado:",
+          "tabla": {
+            "encabezados": ["Tipo de input", "Comportamiento y uso"],
+            "filas": [
+              {
+                "celdas": ["`text` / `email` / `url`", "Texto de una línea; `email` valida formato y muestra teclado con `@`; `url` valida direcciones."]
+              },
+              {
+                "celdas": ["`password`", "Oculta visualmente los caracteres introducidos, pero **no los cifra** (el cifrado en tránsito corresponde a `HTTPS`)."]
+              },
+              {
+                "celdas": ["`number` / `tel`", "`number` acepta solo números (`min`, `max`, `step`); `tel` muestra teclado numérico sin validar formato."]
+              },
+              {
+                "celdas": ["`date` / `time` / `range` / `color`", "Selectores nativos de fecha/hora, deslizador y selector de color hexadecimal."]
+              },
+              {
+                "celdas": ["`file`", "Subida de archivos (atributos `accept`, `multiple`)."]
+              },
+              {
+                "celdas": ["`checkbox` / `radio`", "`checkbox` es on/off independiente; `radio` es excluyente dentro de un grupo con el mismo `name`."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u2-nota-validacion-formularios",
+          "tipo": "nota",
+          "diapositiva": 29,
+          "titulo": "Validación de formularios: cliente frente a servidor",
+          "contenido": "HTML5 proporciona validación declarativa mediante atributos como `required`, `pattern` (expresión regular), `min`/`max`/`step` y `minlength`/`maxlength`, personalizable desde `JavaScript` mediante el evento `invalid` y `input.setCustomValidity(...)`.",
+          "lista": [
+            "**Regla de seguridad imprescindible:** la validación en el cliente mejora la experiencia de usuario, pero **nunca sustituye a la validación en el servidor**, ya que un usuario puede desactivar `JavaScript` o manipular directamente las peticiones HTTP."
+          ]
+        },
+        {
+          "id": "iw-u2-def-tablas-validacion-w3c",
+          "tipo": "definicion",
+          "diapositiva": 30,
+          "titulo": "Tablas HTML y validación con el W3C",
+          "lista": [
+            "**Tablas HTML (`<table>`):** reservadas **solo para datos tabulares** (nunca para maquetar el layout, donde se usan `CSS Grid` y `Flexbox`). Utilizan `<caption>` (título descriptivo), `<thead>`, `<tbody>`, `<tfoot>`, `<th>` con `scope=\"col\"` o `scope=\"row\"` por accesibilidad, `<td>`, y `colspan`/`rowspan` para combinar celdas.",
+            "**Validación HTML (`validator.w3.org`):** el validador del W3C detecta etiquetas sin cerrar, atributos duplicados, anidamiento inválido y elementos obsoletos, aportando compatibilidad entre navegadores, mejor SEO y accesibilidad, mantenimiento más sencillo y menos errores sutiles."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "css-selectores-layout-responsive",
+      "titulo": "6. CSS: cascada, selectores, layout, responsive y ecosistema",
+      "diapositivas": "Páginas 32–49",
+      "resumen": "Cascada y especificidad, selectores y combinadores, box model, tipografía, colores, posicionamiento, Flexbox, CSS Grid, media queries, animaciones, variables CSS, BEM, buenas prácticas, preprocesadores, frameworks y herramientas del ecosistema.",
+      "bloques": [
+        {
+          "id": "iw-u2-def-css-selectores",
+          "tipo": "definicion",
+          "diapositiva": 33,
+          "titulo": "Cascada, especificidad, selectores y combinadores CSS",
+          "contenido": "**CSS** (*Cascading Style Sheets*) controla la presentación visual (colores, tipografía, layout, espaciado y animaciones), separada de la estructura (`HTML`) y el comportamiento (`JavaScript`). La **cascada** resuelve conflictos entre reglas mediante **especificidad** y **herencia**.",
+          "lista": [
+            "**Selectores básicos y jerarquía de especificidad:** universal (`*`) < tipo (`p`, `div`) < clase (`.destacado`, reutilizable) < ID (`#encabezado`, único y de máxima especificidad).",
+            "**Selectores de atributo:** `input[type=\"email\"]`, `a[href^=\"https\"]` (empieza por), `img[alt*=\"logo\"]` (contiene); operadores `=`, `^=`, `$=`, `*=`, `~=`, `|=`.",
+            "**Pseudo-clases:** `:hover`, `:active` y `:focus` para interacción; `:first-child` y `:nth-child(odd)` para posición.",
+            "**Combinadores:** descendiente (`div p`), hijo directo (`div > p`), hermano adyacente (`h1 + p`) y hermanos posteriores (`h1 ~ p`)."
+          ]
+        },
+        {
+          "id": "iw-u2-def-box-model",
+          "tipo": "definicion",
+          "diapositiva": 36,
+          "titulo": "Box Model y box-sizing",
+          "contenido": "Todo elemento CSS se representa como una caja compuesta de dentro hacia fuera por cuatro capas:",
+          "lista": [
+            "**`content`:** área de texto e imágenes (`width` y `height`).",
+            "**`padding`:** espacio interior entre el contenido y el borde.",
+            "**`border`:** línea con grosor, estilo y color alrededor del padding.",
+            "**`margin`:** espacio exterior alrededor del borde (puede colapsar en vertical).",
+            "**`content-box` vs `border-box`:** con `box-sizing: content-box`, un elemento de `width: 200px`, `padding: 20px` y `border: 5px` ocupa `250px` totales; con `box-sizing: border-box`, padding y borde quedan incluidos en los `200px` declarados (por eso muchos resets lo aplican globalmente)."
+          ]
+        },
+        {
+          "id": "iw-u2-def-tipografia-colores-fondos",
+          "tipo": "definicion",
+          "diapositiva": 37,
+          "titulo": "Tipografía, colores y fondos",
+          "lista": [
+            "**Tipografía:** `font-family` con lista de respaldos, `font-size` (`px`, `em`, `rem`, `%`, `vw`, `vh`), `font-weight` (`400` normal, `700` bold, escala `100–900`), `line-height` (`1.5–1.8` sin unidad para legibilidad), `text-align`, `text-decoration`, `text-transform` y `letter-spacing`/`word-spacing`.",
+            "**Colores:** por nombre (`red`, `darkblue`, 147 nombres), hexadecimal (`#FF5733`, `#F73`), `RGB`/`RGBA` (`rgb(255, 87, 51)` con canal alfa) y `HSL`/`HSLA` (variar saturación y luminosidad facilita paletas armoniosas).",
+            "**Fondos:** `background-color`, `background-image`, `background-repeat`, `background-position` y `background-size` (o el atajo `background`). `cover` cubre todo el contenedor pudiendo recortar la imagen; `contain` la muestra completa pudiendo dejar huecos."
+          ]
+        },
+        {
+          "id": "iw-u2-tabla-position",
+          "tipo": "tabla",
+          "diapositiva": 39,
+          "titulo": "Posicionamiento CSS: propiedad position",
+          "tabla": {
+            "encabezados": ["Valor", "Comportamiento"],
+            "filas": [
+              {
+                "celdas": ["`static`", "Valor por defecto; sigue el flujo normal del documento (`top`/`left` no tienen efecto)."]
+              },
+              {
+                "celdas": ["`relative`", "Se desplaza desde su posición original, pero conserva su hueco en el flujo."]
+              },
+              {
+                "celdas": ["`absolute`", "Sale del flujo normal y se posiciona respecto al ancestro posicionado más cercano."]
+              },
+              {
+                "celdas": ["`fixed`", "Relativo al viewport; permanece fijo al hacer scroll (cabeceras y botones flotantes)."]
+              },
+              {
+                "celdas": ["`sticky`", "Actúa como `relative` hasta alcanzar un umbral de scroll y entonces se queda pegado."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u2-def-flexbox-grid",
+          "tipo": "definicion",
+          "diapositiva": 40,
+          "titulo": "Flexbox y CSS Grid",
+          "lista": [
+            "**`Flexbox` (layout unidimensional):** se activa con `display: flex`. En el contenedor se configuran `flex-direction` (`row` o `column`), `justify-content` (eje principal), `align-items` (eje transversal), `flex-wrap` y `gap`. En los hijos se controlan `flex-grow`, `flex-shrink` y `flex-basis` (atajo `flex`), `align-self` y `order`.",
+            "**`CSS Grid` (layout bidimensional — filas y columnas a la vez):** se activa con `display: grid`. Permite definir `grid-template-columns`, `grid-template-rows`, `gap` y `grid-template-areas` (asignadas con `grid-area`). La unidad `fr` reparte el espacio disponible proporcionalmente (en `1fr 2fr`, la segunda columna mide el doble que la primera)."
+          ]
+        },
+        {
+          "id": "iw-u2-def-responsive-animaciones-variables",
+          "tipo": "definicion",
+          "diapositiva": 42,
+          "titulo": "Diseño responsive, animaciones y variables CSS",
+          "lista": [
+            "**Media queries y Mobile-First:** diseñar primero la base para móvil y añadir complejidad en pantallas mayores mediante `@media (min-width: 768px)` o `1200px` produce código más limpio y mejor rendimiento. También se pueden consultar orientación, resolución y modo oscuro (`@media (prefers-color-scheme: dark)`).",
+            "**Transiciones y animaciones:** `transition` interpola entre dos estados (mejor especificar propiedades concretas que `all`); `@keyframes` con `animation` define animaciones multipaso (`forwards` mantiene el estado final, `infinite` repite sin fin; funciones de ritmo como `ease`, `linear`, `cubic-bezier`).",
+            "**Variables CSS (*custom properties*):** declaradas en `:root` con prefijo `--` (ej. `--color-primario`) y leídas con `var(--color-primario)`. A diferencia de Sass, son **dinámicas en tiempo de ejecución**, responden a media queries y permiten cambiar de tema modificando un atributo como `[data-theme=\"dark\"]`."
+          ]
+        },
+        {
+          "id": "iw-u2-def-bem-buenas-practicas",
+          "tipo": "definicion",
+          "diapositiva": 45,
+          "titulo": "Metodología BEM y buenas prácticas de CSS",
+          "lista": [
+            "**Metodología `BEM` (Block–Element–Modifier):** organiza clases en **Block** (`.tarjeta`, componente independiente), **Element** (`.tarjeta__cuerpo`, parte sin sentido propio) y **Modifier** (`.tarjeta--destacada`, variación). Elimina ambigüedades de alcance en proyectos grandes.",
+            "**Organización y rendimiento:** estructurar en variables/resets, layout global, componentes y páginas; evitar selectores muy profundos o demasiado específicos; agrupar reglas y usar *critical CSS*.",
+            "**Accesibilidad (WCAG AA):** contraste mínimo de **4.5:1** en texto normal y **3:1** en texto grande, foco visible y no depender únicamente del color.",
+            "**Nomenclatura y compatibilidad:** nombrar por propósito (`.boton-primario`, no `.boton-azul`); apoyarse en `Autoprefixer`, pruebas en varios navegadores y `Can I Use`."
+          ]
+        },
+        {
+          "id": "iw-u2-tabla-ecosistema-css",
+          "tipo": "tabla",
+          "diapositiva": 47,
+          "titulo": "Preprocesadores, frameworks CSS y herramientas del ecosistema web",
+          "tabla": {
+            "encabezados": ["Categoría", "Herramientas y propósito"],
+            "filas": [
+              {
+                "celdas": ["**Preprocesadores**", "`Sass`/`SCSS` y `Less`: aportan variables, anidamiento, mixins (`@mixin`/`@include`) y operaciones, compilándose a CSS estándar. `SCSS` es un superconjunto de CSS (todo CSS válido es SCSS válido)."]
+              },
+              {
+                "celdas": ["**Frameworks CSS**", "**Bootstrap** ofrece componentes prediseñados y grid responsive (rapidez y consistencia, riesgo de diseños genéricos); **Tailwind CSS** es *utility-first* con clases de bajo nivel para diseños personalizados con flexibilidad total."]
+              },
+              {
+                "celdas": ["**Control de versiones y paquetes**", "`Git` y `GitHub` (ramas, pull requests, issues, CI/CD); `NPM` y `Yarn` (dependencias, scripts y versionado semántico)."]
+              },
+              {
+                "celdas": ["**Build, calidad y auditoría**", "`Webpack` y `Vite` (empaquetadores; Vite destaca por su rapidez con `HMR`), `Babel` (transpila JS moderno), `ESLint` y `Prettier` (errores y formato), y `Lighthouse` (auditoría de rendimiento, accesibilidad, PWA y SEO en Chrome)."]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "proyecto-practico-conclusiones",
+      "titulo": "7. Proyecto práctico: landing page responsive en 6 pasos",
+      "diapositivas": "Páginas 50–53",
+      "resumen": "Flujo completo en seis fases para construir, validar y optimizar una primera página web responsive.",
+      "bloques": [
+        {
+          "id": "iw-u2-ej-landing-page",
+          "tipo": "ejemplo",
+          "diapositiva": 51,
+          "titulo": "Construcción de una landing page responsive (6 pasos)",
+          "lista": [
+            "**1. Planificar:** definir propósito, audiencia y contenido; elaborar wireframes para móvil y escritorio.",
+            "**2. `HTML` semántico:** estructurar `header`, sección hero, secciones de contenido, `aside` y `footer`, añadiendo `ARIA` cuando sea necesario.",
+            "**3. `CSS` mobile-first:** definir variables CSS, maquetación con `Flexbox`/`Grid`, tipografía y paleta de color.",
+            "**4. Responsive:** añadir media queries y probar tanto con DevTools como en dispositivos reales.",
+            "**5. Interactividad:** incorporar estados `:hover`, transiciones y un formulario con validación `HTML5`.",
+            "**6. Optimizar y validar:** pasar el validador del W3C, optimizar imágenes, auditar con `Lighthouse` y dejar el código comentado."
+          ]
+        }
+      ]
+    }
+  ]
+}

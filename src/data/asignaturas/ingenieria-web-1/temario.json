@@ -1,0 +1,74 @@
+{
+  "asignatura": "Ingeniería Web I",
+  "grado": "Grado en Inteligencia Artificial y Computación",
+  "universidad": "Universidad Alfonso X el Sabio (UAX)",
+  "profesor": "Jesús Gil Ruiz",
+  "fechaMaterial": "Curso 2025/2026",
+  "configExamen": {
+    "duracionMinutos": 90,
+    "preguntasTest": 30,
+    "preguntasPorUnidad": 5,
+    "ejerciciosPracticos": 0,
+    "criterioDominioAciertosSeguidos": 2
+  },
+  "unidades": [
+    {
+      "id": "unidad-1",
+      "numero": 1,
+      "titulo": "Unidad 1: Introducción a la Ingeniería Web",
+      "subtitulo": "Visión global, evolución de la Web (1.0, 2.0 y 3.0), arquitecturas web, protocolos fundamentales y tendencias",
+      "disponible": true,
+      "estado": "Teoría y tests disponibles",
+      "totalDiapositivas": 22,
+      "totalEjercicios": 0
+    },
+    {
+      "id": "unidad-2",
+      "numero": 2,
+      "titulo": "Unidad 2: Fundamentos del Desarrollo Web",
+      "subtitulo": "Entornos (VS Code, XAMPP, Node.js), DevTools, HTML semántico, formularios, tablas, CSS, selectores, box model y diseño",
+      "disponible": true,
+      "estado": "Teoría y tests disponibles",
+      "totalDiapositivas": 53,
+      "totalEjercicios": 0
+    },
+    {
+      "id": "unidad-3",
+      "numero": 3,
+      "titulo": "Unidad 3: Programación del lado del cliente",
+      "subtitulo": "JavaScript moderno (ECMAScript), ámbito, estructuras de control, funciones, eventos, promesas y DOM",
+      "disponible": true,
+      "estado": "Teoría y tests disponibles",
+      "totalDiapositivas": 28,
+      "totalEjercicios": 0
+    },
+    {
+      "id": "unidad-4",
+      "numero": 4,
+      "titulo": "Unidad 4: Programación del lado del servidor I",
+      "subtitulo": "Bases de datos relacionales vs NoSQL, SQL (SELECT, GROUP BY, HAVING, DML, DDL, permisos) y fundamentos de PHP",
+      "disponible": true,
+      "estado": "Teoría y tests disponibles",
+      "totalDiapositivas": 28,
+      "totalEjercicios": 0
+    },
+    {
+      "id": "unidad-5",
+      "numero": 5,
+      "titulo": "Unidad 5: Programación del lado del servidor II",
+      "subtitulo": "Variables, arrays, operadores, estructuras de control, funciones, superglobales, sesiones y formularios en PHP",
+      "disponible": true,
+      "estado": "Tests disponibles",
+      "totalEjercicios": 0
+    },
+    {
+      "id": "unidad-6",
+      "numero": 6,
+      "titulo": "Unidad 6: Diseño responsivo, AJAX y formatos de datos",
+      "subtitulo": "CSS Grid, Bootstrap, media queries, Mobile First, viewport, AJAX, XML y JSON",
+      "disponible": true,
+      "estado": "Tests disponibles",
+      "totalEjercicios": 0
+    }
+  ]
+}

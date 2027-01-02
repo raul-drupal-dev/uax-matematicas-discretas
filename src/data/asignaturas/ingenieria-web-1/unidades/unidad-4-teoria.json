@@ -1,0 +1,309 @@
+{
+  "unidadId": "unidad-4",
+  "titulo": "Unidad 4: Programación del lado del servidor I",
+  "profesor": "Jesús Gil Ruiz (UAX)",
+  "fecha": "Curso 2026/2027",
+  "totalDiapositivas": 28,
+  "secciones": [
+    {
+      "id": "programacion-back-end",
+      "titulo": "1. Programación Back-End",
+      "diapositivas": "Páginas 1–5",
+      "resumen": "Papel del lado del servidor, generación dinámica de páginas, lenguajes habituales, seguridad y rendimiento.",
+      "bloques": [
+        {
+          "id": "iw-u4-nota-objetivos",
+          "tipo": "nota",
+          "diapositiva": 3,
+          "titulo": "Objetivos de aprendizaje",
+          "lista": [
+            "**Back-End:** explicar el desarrollo del lado del servidor y su papel en la arquitectura web.",
+            "**Front-End vs Back-End:** diferenciar claramente ambas capas de una aplicación web.",
+            "**Frameworks:** identificar los frameworks más utilizados en el lado del servidor.",
+            "**Bases de datos y `SQL`:** describir los conceptos fundamentales y las sentencias básicas.",
+            "**`PHP`:** aplicar conocimientos elementales de `PHP` en una aplicación web."
+          ]
+        },
+        {
+          "id": "iw-u4-def-backend",
+          "tipo": "definicion",
+          "diapositiva": 5,
+          "titulo": "Qué hace el Back-End",
+          "contenido": "El **Back-End** ejecuta en el servidor la lógica de negocio y las operaciones complejas: cálculos, acceso a bases de datos, autenticación y autorización. Las páginas se generan dinámicamente antes de enviarse al navegador, por lo que **el cliente nunca ve el código fuente original del servidor**.",
+          "lista": [
+            "**Lenguajes habituales:** `PHP`, `Ruby`, `Python`, `C#` y `JavaScript` con `Node.js`.",
+            "**Bases de datos:** conexión y manipulación de datos garantizando integridad y seguridad.",
+            "**Cliente-servidor:** atención de solicitudes y respuestas `HTTP`, usando **sesiones y cookies** para mantener el estado.",
+            "**Acceso seguro:** validar entradas para prevenir **inyección SQL** y **XSS**, junto con autenticación y autorización.",
+            "**Rendimiento:** velocidad de carga y capacidad para atender muchas solicitudes simultáneas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servidor-web",
+      "titulo": "2. Servidor web y ciclo de una solicitud HTTP",
+      "diapositivas": "Páginas 6–9",
+      "resumen": "Definición de servidor web, métodos GET y POST, IP y DNS, flujo paso a paso de una petición y servidores más utilizados.",
+      "bloques": [
+        {
+          "id": "iw-u4-def-servidor-web",
+          "tipo": "definicion",
+          "diapositiva": 7,
+          "titulo": "Qué es un servidor web: GET, POST, IP y DNS",
+          "contenido": "Un **servidor web** es el software que se ejecuta en un servidor físico o virtual y que recibe, procesa y responde a las solicitudes de los clientes web mediante `HTTP` o `HTTPS`. El navegador solicita un recurso y el servidor decide qué devolver: un fichero estático o el resultado de ejecutar un script.",
+          "lista": [
+            "**`GET`:** los datos viajan visibles en la URL.",
+            "**`POST`:** los datos se envían al servidor de forma oculta en el cuerpo de la petición.",
+            "**`IP` y `DNS`:** cada servidor posee una dirección `IP` única y los nombres de dominio se asocian a ella mediante `DNS`."
+          ]
+        },
+        {
+          "id": "iw-u4-def-ciclo-solicitud",
+          "tipo": "definicion",
+          "diapositiva": 8,
+          "titulo": "Una solicitud HTTP, paso a paso",
+          "lista": [
+            "**1. Recepción (Solicitud URL):** el usuario escribe una URL y el navegador envía la solicitud por la red.",
+            "**2. Enrutamiento:** el servidor determina qué recurso se pide (página, imagen, script…).",
+            "**3. Búsqueda del recurso / script:** si es dinámico, ejecuta scripts o consulta la base de datos.",
+            "**4. Construcción de la respuesta:** compone el recurso solicitado junto con metadatos como los encabezados `HTTP`.",
+            "**5. Envío al navegador:** la respuesta viaja de vuelta al navegador, que la muestra al usuario."
+          ]
+        },
+        {
+          "id": "iw-u4-tabla-servidores",
+          "tipo": "tabla",
+          "diapositiva": 9,
+          "titulo": "Servidores web más utilizados",
+          "tabla": {
+            "encabezados": ["Servidor / Paquete", "Características principales"],
+            "filas": [
+              {
+                "celdas": ["**`Apache`**", "Muy popular, de código abierto, multiplataforma, estable, versátil y bien documentado."]
+              },
+              {
+                "celdas": ["**`Nginx`**", "Muy eficiente con muchas solicitudes simultáneas, ligero; habitual en altas cargas y balanceo."]
+              },
+              {
+                "celdas": ["**`Microsoft IIS`**", "Desarrollado por Microsoft; habitual en entornos `Windows Server`."]
+              },
+              {
+                "celdas": ["**`XAMPP`**", "Paquete de desarrollo local que integra `Apache` + `MySQL` + `PHP` en una sola instalación."]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "frameworks-backend",
+      "titulo": "3. Frameworks de desarrollo Back-End",
+      "diapositivas": "Páginas 10–12",
+      "resumen": "Qué es un framework de servidor, qué ventajas aporta y ejemplos representativos por lenguaje.",
+      "bloques": [
+        {
+          "id": "iw-u4-def-framework",
+          "tipo": "definicion",
+          "diapositiva": 11,
+          "titulo": "Qué es un framework Back-End",
+          "contenido": "Un **framework** es un conjunto de herramientas, bibliotecas, reglas y convenciones predefinidas que facilita el desarrollo de aplicaciones web del lado del servidor.",
+          "lista": [
+            "**Organización:** estructura el código en capas.",
+            "**Reutilización:** ofrece módulos, bibliotecas y funciones listas para usar.",
+            "**Patrones y convenciones:** promueve código coherente y legible.",
+            "**Automatización:** agiliza tareas de bases de datos, pruebas y configuración.",
+            "**Seguridad y capa web:** aporta mecanismos contra amenazas comunes y gestiona la conexión a BD, rutas, parámetros y respuestas `HTTP`."
+          ]
+        },
+        {
+          "id": "iw-u4-tabla-frameworks",
+          "tipo": "tabla",
+          "diapositiva": 12,
+          "titulo": "Ejemplos de frameworks Back-End",
+          "contenido": "Con fines educativos se comienza desarrollando de forma directa sin frameworks para dominar las bases; posteriormente destacan:",
+          "tabla": {
+            "encabezados": ["Framework", "Lenguaje", "Para qué destaca"],
+            "filas": [
+              {
+                "celdas": ["**`Laravel`**", "`PHP`", "Sintaxis elegante y completa para aplicaciones web modernas."]
+              },
+              {
+                "celdas": ["**`Express.js`**", "`Node.js`", "Minimalista y flexible; ideal para APIs."]
+              },
+              {
+                "celdas": ["**`Django`**", "`Python`", "Alto nivel; desarrollo rápido y sencillo."]
+              },
+              {
+                "celdas": ["**`Ruby on Rails`**", "`Ruby`", "Desarrollo ágil y sencillo de aplicaciones web."]
+              },
+              {
+                "celdas": ["**`ASP.NET`**", "`C#`", "Framework de Microsoft para desarrollo web."]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bases-de-datos",
+      "titulo": "4. Bases de datos: relacionales frente a NoSQL",
+      "diapositivas": "Páginas 13–14",
+      "resumen": "Comparativa entre el modelo relacional (SQL) y los modelos no relacionales (NoSQL).",
+      "bloques": [
+        {
+          "id": "iw-u4-tabla-relacionales-nosql",
+          "tipo": "tabla",
+          "diapositiva": 14,
+          "titulo": "Bases de datos relacionales vs no relacionales (NoSQL)",
+          "contenido": "En entornos complejos se combinan ambos enfoques: la elección depende de la naturaleza de los datos y de los requisitos del proyecto.",
+          "tabla": {
+            "encabezados": ["Aspecto", "Relacionales (SQL)", "No relacionales (NoSQL)"],
+            "filas": [
+              {
+                "celdas": ["**Esquema**", "Predefinido: tablas con filas y columnas.", "Flexible, sin esquema rígido."]
+              },
+              {
+                "celdas": ["**Relaciones / Modelo**", "Claves primarias y foráneas.", "Documentos, grafos, columnas o clave-valor."]
+              },
+              {
+                "celdas": ["**Lenguaje de consulta**", "`SQL`.", "Según el tipo: lenguajes propios, `JSON`, `JavaScript`…"]
+              },
+              {
+                "celdas": ["**Fortalezas**", "Estructuras definidas y transacciones complejas.", "Escalabilidad horizontal, grandes volúmenes y alta concurrencia."]
+              },
+              {
+                "celdas": ["**Ejemplos**", "`MySQL`, `PostgreSQL`, `SQLite`, `Oracle`, `SQL Server`.", "`MongoDB`, `Cassandra`, `CouchDB`, `Redis`."]
+              },
+              {
+                "celdas": ["**Casos de uso**", "Gestión empresarial, finanzas, webs con transacciones.", "Big data, tiempo real, datos no uniformes."]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lenguaje-sql",
+      "titulo": "5. Lenguaje SQL: consultas, modificación, permisos y agregados",
+      "diapositivas": "Páginas 15–20",
+      "resumen": "Cláusulas de consulta y orden de escritura, operaciones DML y DDL, gestión de usuarios y privilegios, funciones de agregado y práctica de SQL.",
+      "bloques": [
+        {
+          "id": "iw-u4-def-sql-consulta",
+          "tipo": "definicion",
+          "diapositiva": 16,
+          "titulo": "Operaciones de consulta SQL y orden de escritura",
+          "contenido": "El orden correcto de escritura de una consulta `SELECT` completa es: **`SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY`**.",
+          "lista": [
+            "**`SELECT`:** especifica los campos a recuperar (`*` selecciona todas las columnas).",
+            "**`FROM`:** indica la tabla o tablas de origen.",
+            "**`WHERE`:** filtra registros individuales que cumplan una condición.",
+            "**`GROUP BY`:** agrupa las filas por uno o más campos.",
+            "**`HAVING`:** filtra los grupos ya formados (por ejemplo `HAVING COUNT(*) > 1`).",
+            "**`ORDER BY`:** ordena el resultado por una o más columnas (`ASC` ascendente o `DESC` descendente)."
+          ]
+        },
+        {
+          "id": "iw-u4-def-sql-modificacion",
+          "tipo": "definicion",
+          "diapositiva": 17,
+          "titulo": "Operaciones de modificación (DML) y estructura (DDL)",
+          "lista": [
+            "**`INSERT INTO tabla (col1, col2) VALUES ('v1', 'v2');`** añade nuevos registros.",
+            "**`UPDATE tabla SET columna = 'nuevo_valor' WHERE condición;`** modifica registros existentes.",
+            "**`DELETE FROM tabla WHERE condición;`** elimina filas manteniendo la estructura de la tabla.",
+            "**`CREATE TABLE` / `ALTER TABLE` / `DROP TABLE`:** crean una tabla, modifican su estructura (ej. `ALTER TABLE tabla ADD columna_nueva VARCHAR(50)`) o eliminan por completo la tabla y todos sus datos.",
+            "**Precaución crítica:** ejecutar `UPDATE` o `DELETE` sin `WHERE` afecta a **todas las filas** de la tabla; conviene probar siempre antes con un `SELECT` usando la misma condición `WHERE`."
+          ]
+        },
+        {
+          "id": "iw-u4-def-sql-usuarios-permisos",
+          "tipo": "definicion",
+          "diapositiva": 18,
+          "titulo": "Usuarios, permisos y principio de mínimo privilegio",
+          "lista": [
+            "**Gestión de usuarios:** `CREATE USER 'usuario'@'localhost' IDENTIFIED BY 'clave';` y `DROP USER 'usuario'@'localhost';`.",
+            "**Concesión de permisos (`GRANT`):** permite otorgar permisos concretos sobre bases de datos y tablas, por ejemplo `GRANT SELECT, INSERT ON bd.ej_tabla TO 'usuario'@'localhost';` (en lugar de `GRANT ALL PRIVILEGES ON *.*`).",
+            "**`FLUSH PRIVILEGES;`:** recarga los privilegios para que los cambios surtan efecto de inmediato.",
+            "**Principio de mínimo privilegio:** dar a cada usuario únicamente los permisos estrictamente necesarios; una aplicación web **nunca** debería conectarse como administrador."
+          ]
+        },
+        {
+          "id": "iw-u4-tabla-funciones-agregado",
+          "tipo": "tabla",
+          "diapositiva": 19,
+          "titulo": "Funciones de agregado en SQL",
+          "contenido": "La cláusula `AS` asigna un alias al resultado. Combinadas con `GROUP BY`, resumen cada grupo:",
+          "tabla": {
+            "encabezados": ["Función", "Qué calcula", "Ejemplo"],
+            "filas": [
+              {
+                "celdas": ["`SUM()`", "Suma de los valores de una columna.", "`SELECT SUM(precio) FROM productos;`"]
+              },
+              {
+                "celdas": ["`COUNT()`", "Número de filas o de valores distintos (`DISTINCT`).", "`SELECT COUNT(DISTINCT categoria) AS categorias_distintas FROM productos;`"]
+              },
+              {
+                "celdas": ["`AVG()`", "Promedio de los valores de una columna.", "`SELECT AVG(precio) AS precio_promedio FROM productos;`"]
+              },
+              {
+                "celdas": ["`MIN()`", "Valor mínimo de una columna.", "`SELECT MIN(precio) AS precio_minimo FROM productos;`"]
+              },
+              {
+                "celdas": ["`MAX()`", "Valor máximo de una columna.", "`SELECT MAX(precio) AS precio_maximo FROM productos;`"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "iw-u4-ej-practica-sql",
+          "tipo": "ejemplo",
+          "diapositiva": 20,
+          "titulo": "Práctica guiada de SQL (phpMyAdmin o consola MySQL)",
+          "lista": [
+            "**1. Crear:** crear la base de datos `prueba` y la tabla `alumnos (nombre VARCHAR(50), edad INT)`.",
+            "**2. Insertar:** insertar 5 alumnos con distintas edades.",
+            "**3. Consultar:** obtener los mayores de 18 ordenados por edad descendente (`ORDER BY edad DESC`).",
+            "**4. Agregar:** calcular la edad media (`AVG`) y el número de alumnos por edad (`GROUP BY`).",
+            "**5. Modificar:** actualizar la edad de un alumno con `WHERE` y comprobar el resultado.",
+            "**6. Permisos:** crear un usuario que solo pueda ejecutar `SELECT` e `INSERT` sobre `alumnos`."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "php-primer-contacto",
+      "titulo": "6. PHP: primer contacto con el lenguaje del servidor",
+      "diapositivas": "Páginas 21–28",
+      "resumen": "Historia y características de PHP, casos de uso y tres ejemplos prácticos: hora del sistema, recepción por GET y formulario POST con mysqli y sentencias preparadas.",
+      "bloques": [
+        {
+          "id": "iw-u4-def-php-historia",
+          "tipo": "definicion",
+          "diapositiva": 22,
+          "titulo": "Historia, características y usos de PHP",
+          "contenido": "**PHP** (*Hypertext Preprocessor*) es un lenguaje interpretado de propósito general que se ejecuta en el servidor para generar contenido web dinámico.",
+          "lista": [
+            "**Evolución:** iniciado en 1994 por **Rasmus Lerdorf** como scripts en C, publicado en 1995 como *Personal Home Page Tools*, y evolucionado desde `PHP 3` hasta `PHP 8` con importantes mejoras de rendimiento.",
+            "**Características:** sintaxis amigable similar a C y Perl, integración directa con `HTML`, soporte amplio de bases de datos (`MySQL`, `PostgreSQL`, `SQLite`…) y gran comunidad.",
+            "**Usos habituales:** sitios y CMS (`WordPress`, `Joomla`, `Drupal`, foros y tiendas virtuales), automatización empresarial y formularios, APIs y servicios web, y scripts de procesamiento de ficheros y tareas administrativas."
+          ]
+        },
+        {
+          "id": "iw-u4-ej-php-ejemplos",
+          "tipo": "ejemplo",
+          "diapositiva": 24,
+          "titulo": "Ejemplos fundamentales de PHP en XAMPP",
+          "contenido": "El código `PHP` se escribe entre `<?php ... ?>` dentro de ficheros `.php` (en la carpeta `htdocs` de `XAMPP`, accesibles en `http://localhost/...`), las variables empiezan por `$` y `echo` escribe en el `HTML` devuelto al navegador:",
+          "lista": [
+            "**Ejemplo 1 — Hora del sistema:** `$hora = date('H:i:s'); echo \"<p>La hora actual es $hora</p>\";` — el navegador solo recibe el `HTML` ya generado.",
+            "**Ejemplo 2 — Datos por URL (`GET`):** en `ej2.php?nom=Pepe&edad=18`, el script lee `$_GET['nom']` y `$_GET['edad']`. **Seguridad:** nunca mostrar datos recibidos sin escaparlos con `htmlspecialchars()`, pues abre la puerta a ataques **XSS**.",
+            "**Ejemplo 3 — Formulario `POST` y base de datos (`mysqli`):** un formulario con `method=\"post\"` envía `$_POST['nom']` y `(int) $_POST['edad']` a `ej3.php`, que se conecta con `new mysqli('localhost', 'root', '', 'prueba')` y ejecuta una **sentencia preparada**: `$q = $c->prepare('INSERT INTO alumnos (nombre, edad) VALUES (?, ?)'); $q->bind_param('si', $nom, $edad); $q->execute();`.",
+            "**Seguridad contra inyección SQL:** usar sentencias preparadas (`prepare` + `bind_param`) evita la **inyección SQL**, a diferencia de concatenar texto del usuario directamente en la consulta."
+          ]
+        }
+      ]
+    }
+  ]
+}

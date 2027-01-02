@@ -1,0 +1,1509 @@
+{
+  "unidadId": "unidad-1",
+  "preguntas": [
+    {
+      "id": "iw-u1-p01",
+      "unidadId": "unidad-1",
+      "subtema": "Concepto de Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es la ingeniería web?",
+      "opciones": [
+        "El diseño gráfico de sitios web.",
+        "La disciplina que aplica principios de ingeniería al desarrollo de aplicaciones web.",
+        "El estudio de redes informáticas.",
+        "Un conjunto de técnicas de marketing digital."
+      ],
+      "respuestaCorrecta": "La disciplina que aplica principios de ingeniería al desarrollo de aplicaciones web.",
+      "explicacion": "La ingeniería web traslada principios sistemáticos, disciplinados y cuantificables de la ingeniería al análisis, diseño, desarrollo, pruebas, despliegue y mantenimiento de aplicaciones web.",
+      "explicacionesOpciones": {
+        "El diseño gráfico de sitios web.": "El diseño gráfico forma parte de la interfaz visual, pero la ingeniería web abarca también arquitectura, programación, pruebas, seguridad y mantenimiento.",
+        "El estudio de redes informáticas.": "Las redes informáticas son la infraestructura subyacente, no el objeto central de la ingeniería web.",
+        "Un conjunto de técnicas de marketing digital.": "El marketing digital busca captación y conversión de usuarios, no la construcción ingenieril del sistema web."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p02",
+      "unidadId": "unidad-1",
+      "subtema": "Concepto de Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el principal objetivo de la ingeniería web?",
+      "opciones": [
+        "Aumentar el tráfico web.",
+        "Garantizar la calidad, fiabilidad y éxito de las aplicaciones web.",
+        "Reducir los costos de desarrollo.",
+        "Diseñar páginas estáticas en HTML."
+      ],
+      "respuestaCorrecta": "Garantizar la calidad, fiabilidad y éxito de las aplicaciones web.",
+      "explicacion": "El propósito esencial de la ingeniería web es asegurar que las aplicaciones web sean robustas, fiables, usables, seguras y cumplan los objetivos técnicos y de negocio.",
+      "explicacionesOpciones": {
+        "Aumentar el tráfico web.": "Incrementar las visitas es una meta de posicionamiento (SEO) o marketing, no el objetivo principal de la ingeniería web.",
+        "Reducir los costos de desarrollo.": "La eficiencia en costes es deseable, pero está subordinada a lograr sistemas web fiables y de alta calidad.",
+        "Diseñar páginas estáticas en HTML.": "La ingeniería web aborda aplicaciones interactivas y complejas, mucho más allá de simples documentos estáticos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p03",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué protocolo se utiliza para acceder a aplicaciones web?",
+      "opciones": [
+        "FTP",
+        "TCP/IP",
+        "HTTP",
+        "SMTP"
+      ],
+      "respuestaCorrecta": "HTTP",
+      "explicacion": "HTTP (Hypertext Transfer Protocol) es el protocolo de capa de aplicación que permite al navegador solicitar recursos y comunicarse con servidores web.",
+      "explicacionesOpciones": {
+        "FTP": "FTP (File Transfer Protocol) está orientado a la transferencia de archivos, no al acceso habitual a aplicaciones web.",
+        "TCP/IP": "TCP/IP es la pila de protocolos de transporte y red sobre la que se apoyan muchos protocolos, incluido HTTP, pero no es el protocolo específico de acceso web.",
+        "SMTP": "SMTP (Simple Mail Transfer Protocol) se utiliza para el envío de correos electrónicos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p04",
+      "unidadId": "unidad-1",
+      "subtema": "Aplicaciones web",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes NO es una ventaja de las aplicaciones web?",
+      "opciones": [
+        "Accesibilidad",
+        "Escalabilidad",
+        "Portabilidad limitada",
+        "Facilidad de actualización"
+      ],
+      "respuestaCorrecta": "Portabilidad limitada",
+      "explicacion": "Precisamente una de las grandes ventajas de las aplicaciones web es su alta portabilidad multiplataforma a través del navegador, por lo que una «portabilidad limitada» no es una ventaja sino lo contrario.",
+      "explicacionesOpciones": {
+        "Accesibilidad": "Sí es una ventaja destacada: se puede acceder a la aplicación desde cualquier dispositivo con navegador y conexión.",
+        "Escalabilidad": "Sí es una ventaja: la arquitectura web permite crecer en capacidad para atender a más usuarios.",
+        "Facilidad de actualización": "Sí es una ventaja: los cambios se despliegan en el servidor y quedan disponibles de inmediato para todos los usuarios sin reinstalar nada."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p05",
+      "unidadId": "unidad-1",
+      "subtema": "Ingeniería web moderna",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes es una característica clave de la ingeniería web moderna?",
+      "opciones": [
+        "Enfoque estático y centralizado.",
+        "Proceso lineal sin iteraciones.",
+        "Mejora continua y desarrollo iterativo.",
+        "Enfoque exclusivo en el backend."
+      ],
+      "respuestaCorrecta": "Mejora continua y desarrollo iterativo.",
+      "explicacion": "Las aplicaciones web evolucionan constantemente ante nuevos requisitos y comentarios de los usuarios, por lo que la ingeniería web moderna se basa en ciclos iterativos y mejora continua.",
+      "explicacionesOpciones": {
+        "Enfoque estático y centralizado.": "El entorno web actual es altamente dinámico y suele distribuirse en múltiples capas o servicios.",
+        "Proceso lineal sin iteraciones.": "Un enfoque rígido y sin retroalimentación dificulta adaptarse a los rápidos cambios propios de los proyectos web.",
+        "Enfoque exclusivo en el backend.": "La ingeniería web integra tanto el frontend (interfaz y experiencia de usuario) como el backend y la infraestructura."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p06",
+      "unidadId": "unidad-1",
+      "subtema": "Roles en Ingeniería Web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la analogía del restaurante, el diseñador web se compara con:",
+      "opciones": [
+        "El camarero.",
+        "El chef.",
+        "El cliente.",
+        "El administrador del local."
+      ],
+      "respuestaCorrecta": "El chef.",
+      "explicacion": "En la analogía del restaurante, el diseñador web equivale al chef porque diseña el plato, cuida la presentación visual y crea la experiencia que percibirá el comensal (usuario).",
+      "explicacionesOpciones": {
+        "El camarero.": "El camarero actúa como intermediario entre cocina y comensal (comparable a una API o capa de comunicación), no como el diseñador del plato.",
+        "El cliente.": "El cliente representa al usuario final que consume la aplicación web.",
+        "El administrador del local.": "El administrador corresponde a tareas de gestión del proyecto o de la infraestructura, no al diseño visual y de experiencia."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p07",
+      "unidadId": "unidad-1",
+      "subtema": "Roles en Ingeniería Web",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "En la analogía del restaurante, el ingeniero de software es equivalente a:",
+      "opciones": [
+        "El personal de cocina.",
+        "El cliente.",
+        "El proveedor.",
+        "El crítico gastronómico."
+      ],
+      "respuestaCorrecta": "El personal de cocina.",
+      "explicacion": "El ingeniero de software se compara con el personal de cocina que ejecuta los procesos internos, prepara cada componente y asegura que el resultado funcione correctamente según lo diseñado.",
+      "explicacionesOpciones": {
+        "El cliente.": "El cliente representa al usuario final que utiliza la aplicación.",
+        "El proveedor.": "El proveedor suministra materias primas externas, comparable a servicios o fuentes de datos externas.",
+        "El crítico gastronómico.": "El crítico evalúa el resultado final, más cercano a un auditor o evaluador externo que a quien construye el sistema."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p08",
+      "unidadId": "unidad-1",
+      "subtema": "Experiencia de usuario (UX)",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué busca la ingeniería web en la experiencia del usuario?",
+      "opciones": [
+        "Funcionalidad sin diseño.",
+        "Equilibrio entre estética y usabilidad.",
+        "Seguridad sin interacción.",
+        "Automatización total."
+      ],
+      "respuestaCorrecta": "Equilibrio entre estética y usabilidad.",
+      "explicacion": "Una buena experiencia de usuario (UX) combina una presentación atractiva (estética) con facilidad de uso, claridad e intuición (usabilidad).",
+      "explicacionesOpciones": {
+        "Funcionalidad sin diseño.": "Descuidar el diseño perjudica la comprensión, la confianza y la satisfacción del usuario.",
+        "Seguridad sin interacción.": "La seguridad es esencial, pero una aplicación web existe precisamente para permitir la interacción eficaz del usuario.",
+        "Automatización total.": "La automatización puede ayudar en ciertos flujos, pero no sustituye el equilibrio entre estética y usabilidad."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p09",
+      "unidadId": "unidad-1",
+      "subtema": "Metodologías ágiles",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué metodología se asocia con los procesos cíclicos e iterativos en la ingeniería web?",
+      "opciones": [
+        "Waterfall",
+        "Scrum o Kanban",
+        "Prince2",
+        "ITIL"
+      ],
+      "respuestaCorrecta": "Scrum o Kanban",
+      "explicacion": "Scrum y Kanban son marcos ágiles orientados a entregas frecuentes, retroalimentación continua e iteración rápida, muy adecuados para el desarrollo web.",
+      "explicacionesOpciones": {
+        "Waterfall": "El modelo en cascada (Waterfall) es secuencial y rígido: cada fase debe completarse antes de pasar a la siguiente.",
+        "Prince2": "PRINCE2 es una metodología estructurada de gestión de proyectos basada en fases controladas, no el enfoque iterativo ágil típico de desarrollo web.",
+        "ITIL": "ITIL es un marco de gestión de servicios de TI centrado en operación y soporte, no una metodología iterativa de desarrollo de software."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p10",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué significa «Diseño Responsivo»?",
+      "opciones": [
+        "Diseño con inteligencia artificial.",
+        "Adaptabilidad del sitio web a distintos dispositivos y pantallas.",
+        "Diseño exclusivo para móviles.",
+        "Diseño con retroalimentación automática."
+      ],
+      "respuestaCorrecta": "Adaptabilidad del sitio web a distintos dispositivos y pantallas.",
+      "explicacion": "El diseño responsivo (Responsive Web Design) permite que la maquetación, imágenes y tipografías se ajusten fluidamente al tamaño y orientación de móviles, tabletas y escritorios.",
+      "explicacionesOpciones": {
+        "Diseño con inteligencia artificial.": "No tiene relación con IA; se basa en rejillas fluidas, imágenes flexibles y consultas de medios en CSS.",
+        "Diseño exclusivo para móviles.": "El diseño responsivo abarca todos los tamaños de pantalla, no únicamente dispositivos móviles.",
+        "Diseño con retroalimentación automática.": "El término responsivo hace referencia a la respuesta de la interfaz al tamaño de la ventana, no a sistemas automáticos de feedback."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p11",
+      "unidadId": "unidad-1",
+      "subtema": "Accesibilidad web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué son las pautas WCAG?",
+      "opciones": [
+        "Reglas de optimización SEO.",
+        "Recomendaciones para accesibilidad web.",
+        "Protocolos de transferencia de datos.",
+        "Frameworks de desarrollo web."
+      ],
+      "respuestaCorrecta": "Recomendaciones para accesibilidad web.",
+      "explicacion": "WCAG (Web Content Accessibility Guidelines) son las directrices internacionales del W3C que establecen cómo hacer el contenido web accesible para todas las personas, incluidas aquellas con discapacidades.",
+      "explicacionesOpciones": {
+        "Reglas de optimización SEO.": "Aunque la accesibilidad puede beneficiar indirectamente al SEO, las WCAG se enfocan en garantizar el acceso inclusivo al contenido.",
+        "Protocolos de transferencia de datos.": "No definen cómo viajan los paquetes por la red, sino criterios de accesibilidad de contenidos e interfaces.",
+        "Frameworks de desarrollo web.": "No son herramientas ni librerías de programación, sino un estándar de recomendaciones."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p12",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos web y seguridad",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué protocolo añade cifrado al HTTP?",
+      "opciones": [
+        "FTP",
+        "SSH",
+        "HTTPS",
+        "DNS"
+      ],
+      "respuestaCorrecta": "HTTPS",
+      "explicacion": "HTTPS (Hypertext Transfer Protocol Secure) combina HTTP con TLS/SSL para cifrar la comunicación entre navegador y servidor, garantizando confidencialidad e integridad.",
+      "explicacionesOpciones": {
+        "FTP": "FTP sirve para transferir archivos y en su versión básica tampoco cifra el tráfico.",
+        "SSH": "SSH (Secure Shell) proporciona acceso remoto cifrado a sistemas y servidores, no es la extensión cifrada de HTTP.",
+        "DNS": "DNS traduce nombres de dominio en direcciones IP; no cifra las comunicaciones HTTP."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p13",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitectura web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué modelo describe la relación entre cliente y servidor?",
+      "opciones": [
+        "Peer to Peer",
+        "Cliente-Servidor",
+        "Distribuido",
+        "Centralizado"
+      ],
+      "respuestaCorrecta": "Cliente-Servidor",
+      "explicacion": "El modelo Cliente-Servidor estructura la comunicación web en dos roles: el cliente envía peticiones (por ejemplo, desde el navegador) y el servidor las procesa y devuelve respuestas.",
+      "explicacionesOpciones": {
+        "Peer to Peer": "En Peer to Peer (P2P) todos los nodos actúan simultáneamente como clientes y servidores sin una separación fija de roles.",
+        "Distribuido": "Es un término amplio para sistemas repartidos en múltiples nodos que colaboran, no el nombre específico de la relación petición-respuesta cliente y servidor.",
+        "Centralizado": "Se refiere a concentrar el control o el procesamiento en un único punto, pero no nombra específicamente la interacción cliente-servidor."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p14",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tipo de arquitectura agrupa todo el código en una sola unidad ejecutable?",
+      "opciones": [
+        "Microservicios",
+        "Serverless",
+        "Monolítica",
+        "Distribuida"
+      ],
+      "respuestaCorrecta": "Monolítica",
+      "explicacion": "En una arquitectura monolítica, todos los módulos de la aplicación (interfaz, lógica de negocio y acceso a datos) se compilan y despliegan como una única unidad ejecutable.",
+      "explicacionesOpciones": {
+        "Microservicios": "Divide el sistema en múltiples servicios pequeños, independientes y desplegables por separado.",
+        "Serverless": "Ejecuta funciones pequeñas y desacopladas bajo demanda gestionadas por un proveedor cloud.",
+        "Distribuida": "Reparte componentes en distintos nodos o procesos conectados en red en lugar de agruparlos en un solo ejecutable."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p15",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es una ventaja de la arquitectura de microservicios?",
+      "opciones": [
+        "Mayor simplicidad.",
+        "Menor rendimiento.",
+        "Escalabilidad y flexibilidad.",
+        "Requiere menos planificación."
+      ],
+      "respuestaCorrecta": "Escalabilidad y flexibilidad.",
+      "explicacion": "Los microservicios permiten escalar de forma independiente solo los servicios con mayor carga y evolucionar o cambiar la tecnología de cada módulo con mayor flexibilidad.",
+      "explicacionesOpciones": {
+        "Mayor simplicidad.": "Por el contrario, los microservicios introducen complejidad operativa en red, despliegue, monitoreo y consistencia de datos.",
+        "Menor rendimiento.": "Un menor rendimiento sería una desventaja, no una ventaja.",
+        "Requiere menos planificación.": "Al revés: diseñar límites de servicio, contratos de API y observabilidad exige una planificación cuidadosa."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p16",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es una arquitectura serverless?",
+      "opciones": [
+        "Un sistema sin red.",
+        "Una arquitectura que ejecuta funciones bajo demanda sin gestionar servidores.",
+        "Una arquitectura sin base de datos.",
+        "Un sistema totalmente local."
+      ],
+      "respuestaCorrecta": "Una arquitectura que ejecuta funciones bajo demanda sin gestionar servidores.",
+      "explicacion": "En serverless, el proveedor de la nube aprovisiona, escala y administra los servidores automáticamente; el equipo desarrollador solo escribe y despliega funciones que se ejecutan ante eventos.",
+      "explicacionesOpciones": {
+        "Un sistema sin red.": "Las arquitecturas serverless dependen completamente de la red y de servicios en la nube.",
+        "Una arquitectura sin base de datos.": "Las funciones serverless interactúan habitualmente con bases de datos gestionadas y servicios de almacenamiento.",
+        "Un sistema totalmente local.": "Serverless es un modelo de computación en la nube, no de ejecución exclusivamente local."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p17",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué protocolo traduce los nombres de dominio a direcciones IP?",
+      "opciones": [
+        "DNS",
+        "SMTP",
+        "TCP",
+        "REST"
+      ],
+      "respuestaCorrecta": "DNS",
+      "explicacion": "DNS (Domain Name System) resuelve nombres legibles por humanos (como un dominio web) en las direcciones IP necesarias para localizar el servidor destino.",
+      "explicacionesOpciones": {
+        "SMTP": "SMTP se emplea para el envío de correo electrónico entre servidores y clientes.",
+        "TCP": "TCP gestiona el transporte fiable y ordenado de paquetes, no la resolución de nombres de dominio.",
+        "REST": "REST es un estilo arquitectónico para diseñar APIs sobre HTTP, no un protocolo de resolución de dominios."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p18",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos de Internet",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de estos protocolos se usa para el envío de correos electrónicos?",
+      "opciones": [
+        "POP3",
+        "SMTP",
+        "FTP",
+        "IMAP"
+      ],
+      "respuestaCorrecta": "SMTP",
+      "explicacion": "SMTP (Simple Mail Transfer Protocol) es el protocolo estándar encargado de enviar y enrutar mensajes de correo electrónico.",
+      "explicacionesOpciones": {
+        "POP3": "POP3 se utiliza para recibir y descargar correos electrónicos del servidor, no para enviarlos.",
+        "FTP": "FTP está diseñado para transferir archivos entre cliente y servidor.",
+        "IMAP": "IMAP sirve para consultar y sincronizar correos almacenados en el servidor, no para su envío."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p19",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos de Internet",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué diferencia principal existe entre POP3 e IMAP?",
+      "opciones": [
+        "POP3 elimina los correos del servidor, mientras que IMAP los mantiene.",
+        "IMAP usa menos almacenamiento.",
+        "POP3 es más moderno.",
+        "IMAP no permite organización de correos."
+      ],
+      "respuestaCorrecta": "POP3 elimina los correos del servidor, mientras que IMAP los mantiene.",
+      "explicacion": "De forma clásica, POP3 descarga los mensajes al dispositivo cliente y los borra del servidor, mientras que IMAP los conserva y sincroniza en el servidor para acceder desde múltiples dispositivos.",
+      "explicacionesOpciones": {
+        "IMAP usa menos almacenamiento.": "Al conservar los mensajes y carpetas en el servidor, IMAP suele consumir más almacenamiento en el servidor que POP3.",
+        "POP3 es más moderno.": "IMAP surgió precisamente para superar las limitaciones de POP3 en escenarios multidispositivo.",
+        "IMAP no permite organización de correos.": "Al contrario: IMAP permite crear carpetas, etiquetas y sincronizar el estado de los mensajes directamente en el servidor."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p20",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tecnología permite comunicación bidireccional en tiempo real entre cliente y servidor?",
+      "opciones": [
+        "HTTP",
+        "WebSocket",
+        "TCP",
+        "REST"
+      ],
+      "respuestaCorrecta": "WebSocket",
+      "explicacion": "WebSocket establece una conexión persistente full-duplex sobre una sola conexión TCP, permitiendo que tanto el cliente como el servidor envíen mensajes en tiempo real sin tener que abrir una petición HTTP cada vez.",
+      "explicacionesOpciones": {
+        "HTTP": "HTTP sigue tradicionalmente un modelo petición-respuesta iniciado por el cliente, no comunicación bidireccional persistente nativa.",
+        "TCP": "TCP es un protocolo de transporte de nivel inferior; en aplicaciones web la tecnología específica de capa de aplicación para tiempo real bidireccional es WebSocket.",
+        "REST": "REST es un estilo arquitectónico basado en peticiones HTTP sin estado, no un canal bidireccional persistente en tiempo real."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p21",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué representa el enfoque JAMstack?",
+      "opciones": [
+        "Java, Angular y MongoDB.",
+        "JavaScript, APIs y Markup.",
+        "Jupyter, Apache y Microservicios.",
+        "JSON, Apache y Markdown."
+      ],
+      "respuestaCorrecta": "JavaScript, APIs y Markup.",
+      "explicacion": "JAMstack desacopla la capa de presentación del backend combinando JavaScript para la interactividad, APIs reutilizables para la lógica dinámica y Markup (HTML prerrenderizado) servido habitualmente desde una CDN.",
+      "explicacionesOpciones": {
+        "Java, Angular y MongoDB.": "No se refiere a un conjunto concreto de lenguajes o bases de datos como Java o MongoDB.",
+        "Jupyter, Apache y Microservicios.": "Jupyter es un entorno de notebooks y Apache un servidor web; ninguno forma parte de las siglas JAM.",
+        "JSON, Apache y Markdown.": "Aunque Markdown puede generar marcado, las siglas oficiales JAM corresponden a JavaScript, APIs y Markup."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p22",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué caracteriza a la tendencia Serverless computing?",
+      "opciones": [
+        "Uso de servidores dedicados.",
+        "Ejecución de código sin preocuparse por la infraestructura.",
+        "Enfoque en hardware propio.",
+        "Procesamiento local."
+      ],
+      "respuestaCorrecta": "Ejecución de código sin preocuparse por la infraestructura.",
+      "explicacion": "Serverless computing abstrae por completo la administración de servidores: el proveedor gestiona el aprovisionamiento, el escalado y el mantenimiento mientras el desarrollador se centra en el código.",
+      "explicacionesOpciones": {
+        "Uso de servidores dedicados.": "Los servidores dedicados requieren gestión directa de capacidad e infraestructura, justo lo opuesto al enfoque serverless.",
+        "Enfoque en hardware propio.": "Serverless se ejecuta en infraestructura cloud administrada por terceros, no sobre hardware propio (on-premise).",
+        "Procesamiento local.": "El código se ejecuta en la nube bajo demanda, no en la máquina local del usuario."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p23",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tendencia actual integra chatbots e inteligencia predictiva?",
+      "opciones": [
+        "Realidad aumentada.",
+        "Inteligencia Artificial y Machine Learning.",
+        "Edge Computing.",
+        "Web 3.0."
+      ],
+      "respuestaCorrecta": "Inteligencia Artificial y Machine Learning.",
+      "explicacion": "La integración de Inteligencia Artificial y Machine Learning en la web impulsa asistentes conversacionales (chatbots), personalización avanzada, recomendaciones e inteligencia predictiva.",
+      "explicacionesOpciones": {
+        "Realidad aumentada.": "La realidad aumentada superpone contenido digital al entorno físico, no se centra en chatbots ni analítica predictiva.",
+        "Edge Computing.": "Edge Computing acerca el cómputo al borde de la red para reducir latencia, no es la disciplina de chatbots e inteligencia predictiva.",
+        "Web 3.0.": "La Web 3.0 se vincula sobre todo a descentralización, blockchain y propiedad de datos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p24",
+      "unidadId": "unidad-1",
+      "subtema": "Evolución y futuro de la Web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tendencia futura se centrará en la comprensión semántica de los datos por las máquinas?",
+      "opciones": [
+        "Web 4.0 y Web semántica.",
+        "Web 2.0.",
+        "Blockchain.",
+        "Realidad aumentada."
+      ],
+      "respuestaCorrecta": "Web 4.0 y Web semántica.",
+      "explicacion": "La Web semántica y la evolución hacia la Web 4.0 buscan que las máquinas interpreten el significado y el contexto de los datos para ofrecer interacciones más inteligentes y autónomas.",
+      "explicacionesOpciones": {
+        "Web 2.0.": "La Web 2.0 corresponde a la web social y participativa centrada en contenido generado por usuarios e interactividad con AJAX.",
+        "Blockchain.": "Blockchain es una tecnología de registro distribuido e inmutable, orientada a descentralización y confianza, no a comprensión semántica.",
+        "Realidad aumentada.": "Se enfoca en experiencias visuales interactivas sobre el mundo real, no en el procesamiento semántico de datos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p25",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué nueva tendencia busca optimizar el consumo energético de los sitios web?",
+      "opciones": [
+        "Web semántica.",
+        "Desarrollo web sostenible.",
+        "Computación cuántica.",
+        "Aplicaciones descentralizadas."
+      ],
+      "respuestaCorrecta": "Desarrollo web sostenible.",
+      "explicacion": "El desarrollo web sostenible aplica prácticas de eficiencia en código, transferencia de datos, caché y alojamiento verde para minimizar el consumo energético y la huella de carbono de las aplicaciones web.",
+      "explicacionesOpciones": {
+        "Web semántica.": "Se orienta a estructurar los datos para que las máquinas comprendan su significado, no a la eficiencia energética.",
+        "Computación cuántica.": "Es un paradigma de cálculo basado en mecánica cuántica, no una práctica de optimización energética de sitios web.",
+        "Aplicaciones descentralizadas.": "Las dApps priorizan la descentralización en redes distribuidas; de hecho, algunos mecanismos de consenso consumen mucha energía."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p26",
+      "unidadId": "unidad-1",
+      "subtema": "Concepto de Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la finalidad principal de la Ingeniería Web?",
+      "opciones": [
+        "Diseñar únicamente elementos visuales.",
+        "Aplicar métodos sistemáticos para diseñar, desarrollar, desplegar y mantener aplicaciones web.",
+        "Sustituir el desarrollo de software por diseño gráfico.",
+        "Crear exclusivamente aplicaciones de escritorio."
+      ],
+      "respuestaCorrecta": "Aplicar métodos sistemáticos para diseñar, desarrollar, desplegar y mantener aplicaciones web.",
+      "explicacion": "La Ingeniería Web proporciona procesos, métodos y herramientas sistemáticas que cubren todo el ciclo de vida de las aplicaciones web, desde su diseño hasta su despliegue y mantenimiento continuo.",
+      "explicacionesOpciones": {
+        "Diseñar únicamente elementos visuales.": "La parte visual es solo una dimensión; la disciplina abarca también requisitos, arquitectura, programación, pruebas y operación.",
+        "Sustituir el desarrollo de software por diseño gráfico.": "No reemplaza el desarrollo de software, sino que lo complementa e integra con diseño y buenas prácticas ingenieriles.",
+        "Crear exclusivamente aplicaciones de escritorio.": "Su ámbito específico son las aplicaciones y sistemas ejecutados sobre tecnologías web."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p27",
+      "unidadId": "unidad-1",
+      "subtema": "Desafíos de las aplicaciones web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes es un desafío propio de las aplicaciones web?",
+      "opciones": [
+        "La imposibilidad de acceder desde distintos dispositivos.",
+        "La ausencia de comunicación entre componentes.",
+        "La heterogeneidad de navegadores, dispositivos y sistemas operativos.",
+        "La eliminación de las amenazas de seguridad."
+      ],
+      "respuestaCorrecta": "La heterogeneidad de navegadores, dispositivos y sistemas operativos.",
+      "explicacion": "Una aplicación web debe funcionar de manera consistente y usable en una gran variedad de navegadores, tamaños de pantalla, capacidades de hardware y sistemas operativos.",
+      "explicacionesOpciones": {
+        "La imposibilidad de acceder desde distintos dispositivos.": "Ocurre justo lo contrario: el acceso multidispositivo es una ventaja fundamental de la web.",
+        "La ausencia de comunicación entre componentes.": "Las aplicaciones web se basan precisamente en la comunicación continua entre cliente, servidor, APIs y bases de datos.",
+        "La eliminación de las amenazas de seguridad.": "La exposición pública en Internet incrementa la superficie de ataque, por lo que la seguridad sigue siendo un reto constante."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p28",
+      "unidadId": "unidad-1",
+      "subtema": "Roles en Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En la analogía de la cocina de un restaurante, ¿qué representa el diseñador web?",
+      "opciones": [
+        "El chef que cuida la presentación y la experiencia.",
+        "El proveedor de la base de datos.",
+        "El administrador de la red.",
+        "El personal que procesa los pagos."
+      ],
+      "respuestaCorrecta": "El chef que cuida la presentación y la experiencia.",
+      "explicacion": "Al igual que un chef define cómo se presenta el plato para agradar al comensal, el diseñador web concibe la interfaz visual y la experiencia de usuario.",
+      "explicacionesOpciones": {
+        "El proveedor de la base de datos.": "Corresponde al suministro o almacenamiento de datos, no al diseño visual ni de experiencia.",
+        "El administrador de la red.": "Se ocupa de la conectividad y la infraestructura de red, fuera del rol del diseñador web.",
+        "El personal que procesa los pagos.": "Equivale a pasarelas o servicios transaccionales de backend, no al diseñador de la interfaz."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p29",
+      "unidadId": "unidad-1",
+      "subtema": "Metodologías ágiles",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué caracteriza a Kanban frente a Scrum?",
+      "opciones": [
+        "Utiliza obligatoriamente sprints de cuatro semanas.",
+        "Exige los mismos roles que Scrum.",
+        "No permite modificar las prioridades.",
+        "Gestiona un flujo continuo de trabajo y límites WIP explícitos."
+      ],
+      "respuestaCorrecta": "Gestiona un flujo continuo de trabajo y límites WIP explícitos.",
+      "explicacion": "A diferencia de Scrum, que trabaja por iteraciones cerradas (sprints) y roles definidos, Kanban se centra en visualizar un flujo continuo en un tablero y limitar el trabajo en curso (WIP, Work In Progress) para evitar cuellos de botella.",
+      "explicacionesOpciones": {
+        "Utiliza obligatoriamente sprints de cuatro semanas.": "Los sprints son propios de Scrum (y además suelen durar entre una y cuatro semanas), no de Kanban.",
+        "Exige los mismos roles que Scrum.": "Kanban no prescribe roles obligatorios como Product Owner o Scrum Master.",
+        "No permite modificar las prioridades.": "Kanban es precisamente muy flexible para repriorizar tareas pendientes en cualquier momento siempre que haya capacidad disponible."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p30",
+      "unidadId": "unidad-1",
+      "subtema": "Accesibilidad web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuáles son los cuatro principios de accesibilidad WCAG?",
+      "opciones": [
+        "Rápido, seguro, modular y portable.",
+        "Perceptible, operable, comprensible y robusto.",
+        "Visual, dinámico, responsivo y escalable.",
+        "Simple, distribuido, público y abierto."
+      ],
+      "respuestaCorrecta": "Perceptible, operable, comprensible y robusto.",
+      "explicacion": "Las pautas WCAG se articulan en torno a cuatro principios (regla mnemotécnica POUR): la información debe ser Perceptible, la interfaz Operable, el contenido Comprensible y el código Robusto para ser interpretado por distintos agentes y tecnologías de asistencia.",
+      "explicacionesOpciones": {
+        "Rápido, seguro, modular y portable.": "Son atributos generales de calidad del software, no los cuatro principios oficiales de WCAG.",
+        "Visual, dinámico, responsivo y escalable.": "Son propiedades de diseño y arquitectura web, no los principios de accesibilidad del W3C.",
+        "Simple, distribuido, público y abierto.": "No corresponden a la clasificación de accesibilidad definida en WCAG."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p31",
+      "unidadId": "unidad-1",
+      "subtema": "Control de versiones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Para qué se utiliza Git en proyectos web?",
+      "opciones": [
+        "Para sustituir las pruebas de integración.",
+        "Para cifrar todo el tráfico HTTP.",
+        "Para registrar versiones, colaborar mediante ramas y recuperar cambios anteriores.",
+        "Para almacenar sesiones de usuario."
+      ],
+      "respuestaCorrecta": "Para registrar versiones, colaborar mediante ramas y recuperar cambios anteriores.",
+      "explicacion": "Git es un sistema de control de versiones distribuido que guarda el historial de cambios del código, facilita el trabajo en equipo con ramas y fusiones, y permite revertir a estados previos cuando es necesario.",
+      "explicacionesOpciones": {
+        "Para sustituir las pruebas de integración.": "Git gestiona el código fuente y su historial, pero no ejecuta ni sustituye la verificación funcional del sistema.",
+        "Para cifrar todo el tráfico HTTP.": "El cifrado del tráfico web corresponde a TLS en HTTPS, no a Git.",
+        "Para almacenar sesiones de usuario.": "Las sesiones se gestionan en el servidor, cookies o almacenes en memoria como Redis, nunca en un repositorio Git."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p32",
+      "unidadId": "unidad-1",
+      "subtema": "Evolución de la Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué caracterizó principalmente a la Web 1.0?",
+      "opciones": [
+        "Páginas predominantemente estáticas con HTML básico.",
+        "Aplicaciones SPA basadas en React.",
+        "Contratos inteligentes y dApps.",
+        "Interfaces de voz generalizadas."
+      ],
+      "respuestaCorrecta": "Páginas predominantemente estáticas con HTML básico.",
+      "explicacion": "La Web 1.0 era una web de solo lectura compuesta en su mayoría por documentos HTML estáticos publicados por autores, con interactividad muy limitada.",
+      "explicacionesOpciones": {
+        "Aplicaciones SPA basadas en React.": "Las aplicaciones de una sola página (SPA) con librerías modernas pertenecen a una etapa muy posterior del desarrollo web.",
+        "Contratos inteligentes y dApps.": "Son conceptos asociados a blockchain y a la Web 3.0.",
+        "Interfaces de voz generalizadas.": "Los asistentes e interfaces conversacionales de voz pertenecen a tendencias recientes vinculadas a la IA."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p33",
+      "unidadId": "unidad-1",
+      "subtema": "Evolución de la Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué innovación permitió AJAX en la Web 2.0?",
+      "opciones": [
+        "Eliminar JavaScript del navegador.",
+        "Sustituir DNS por direcciones IP.",
+        "Ejecutar exclusivamente aplicaciones offline.",
+        "Actualizar contenido sin recargar por completo la página."
+      ],
+      "respuestaCorrecta": "Actualizar contenido sin recargar por completo la página.",
+      "explicacion": "AJAX (Asynchronous JavaScript and XML) permitió realizar peticiones asíncronas en segundo plano al servidor y actualizar solo partes específicas del DOM sin refrescar toda la página, ofreciendo experiencias mucho más fluidas.",
+      "explicacionesOpciones": {
+        "Eliminar JavaScript del navegador.": "Al contrario: JavaScript es el componente central que impulsa las peticiones asíncronas en AJAX.",
+        "Sustituir DNS por direcciones IP.": "AJAX opera en la capa de aplicación del navegador y no modifica el sistema DNS.",
+        "Ejecutar exclusivamente aplicaciones offline.": "Su función principal es intercambiar datos de forma asíncrona con un servidor conectado, no trabajar únicamente sin conexión."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p34",
+      "unidadId": "unidad-1",
+      "subtema": "Tecnologías frontend",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes tecnologías es un framework progresivo para interfaces reactivas?",
+      "opciones": [
+        "SOAP.",
+        "Vue.js.",
+        "FTP.",
+        "HDFS."
+      ],
+      "respuestaCorrecta": "Vue.js.",
+      "explicacion": "Vue.js se define como un framework progresivo de JavaScript orientado a la construcción de interfaces de usuario reactivas y basadas en componentes, que puede adoptarse gradualmente.",
+      "explicacionesOpciones": {
+        "SOAP.": "SOAP es un protocolo de mensajería basado en XML para servicios web, no un framework de interfaz.",
+        "FTP.": "FTP es un protocolo de transferencia de archivos.",
+        "HDFS.": "HDFS (Hadoop Distributed File System) es un sistema de archivos distribuido para Big Data, no un framework frontend."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p35",
+      "unidadId": "unidad-1",
+      "subtema": "APIs y comunicación web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es una API?",
+      "opciones": [
+        "Una base de datos que almacena solo imágenes.",
+        "Un navegador web especializado.",
+        "Una interfaz de reglas y mecanismos para que diferentes aplicaciones se comuniquen.",
+        "Un sistema operativo para servidores."
+      ],
+      "respuestaCorrecta": "Una interfaz de reglas y mecanismos para que diferentes aplicaciones se comuniquen.",
+      "explicacion": "Una API (Application Programming Interface) define un conjunto de contratos, reglas y puntos de acceso que permiten a distintas aplicaciones o servicios intercambiar datos y funcionalidades de forma estructurada.",
+      "explicacionesOpciones": {
+        "Una base de datos que almacena solo imágenes.": "Una API no es una base de datos, aunque puede actuar como intermediaria para acceder a los datos de una.",
+        "Un navegador web especializado.": "Los navegadores consumen APIs, pero una API en sí misma es una interfaz de comunicación entre software.",
+        "Un sistema operativo para servidores.": "No administra hardware ni procesos del equipo como un sistema operativo."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p36",
+      "unidadId": "unidad-1",
+      "subtema": "APIs y comunicación web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Al consumir una API desde JavaScript (por ejemplo, una API del clima), ¿qué función se usa para realizar la petición HTTP?",
+      "opciones": [
+        "`fetch()`",
+        "`alert()`",
+        "`setTimeout()`",
+        "`parseInt()`"
+      ],
+      "respuestaCorrecta": "`fetch()`",
+      "explicacion": "La función nativa `fetch()` de JavaScript permite lanzar peticiones HTTP asíncronas a recursos o APIs externas y gestionar la respuesta mediante promesas.",
+      "explicacionesOpciones": {
+        "`alert()`": "Muestra un cuadro de diálogo emergente al usuario en el navegador; no realiza peticiones de red.",
+        "`setTimeout()`": "Programa la ejecución diferida de una función tras un tiempo indicado, pero no envía solicitudes HTTP.",
+        "`parseInt()`": "Convierte una cadena de texto en un número entero; no tiene relación con llamadas HTTP."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p37",
+      "unidadId": "unidad-1",
+      "subtema": "APIs y comunicación web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué describe el enfoque API-First?",
+      "opciones": [
+        "Diseñar primero la apariencia de todas las pantallas.",
+        "Evitar el uso de clientes móviles.",
+        "Reemplazar las APIs por páginas estáticas.",
+        "Priorizar el diseño de APIs reutilizables que puedan consumir diferentes clientes."
+      ],
+      "respuestaCorrecta": "Priorizar el diseño de APIs reutilizables que puedan consumir diferentes clientes.",
+      "explicacion": "En el enfoque API-First, la API se concibe y diseña desde el principio como un producto central y consistente, permitiendo que clientes web, aplicaciones móviles y terceros la consuman en paralelo.",
+      "explicacionesOpciones": {
+        "Diseñar primero la apariencia de todas las pantallas.": "API-First antepone el contrato de datos y operaciones de la API antes de acoplarse a una interfaz visual concreta.",
+        "Evitar el uso de clientes móviles.": "Al contrario: facilita que tanto clientes móviles como web y otros dispositivos reutilicen la misma API.",
+        "Reemplazar las APIs por páginas estáticas.": "Exactamente lo opuesto: convierte a las APIs en el núcleo de la arquitectura."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p38",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitectura web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es una característica del modelo cliente-servidor?",
+      "opciones": [
+        "El navegador ejecuta necesariamente la base de datos del servidor.",
+        "El cliente presenta la interfaz y el servidor procesa solicitudes y lógica de negocio.",
+        "Ambos componentes deben instalarse en la misma máquina.",
+        "El servidor únicamente dibuja botones."
+      ],
+      "respuestaCorrecta": "El cliente presenta la interfaz y el servidor procesa solicitudes y lógica de negocio.",
+      "explicacion": "El modelo cliente-servidor separa responsabilidades: el cliente (navegador o app) gestiona la presentación e interacción con el usuario, mientras el servidor atiende peticiones, ejecuta la lógica de negocio y accede a los datos.",
+      "explicacionesOpciones": {
+        "El navegador ejecuta necesariamente la base de datos del servidor.": "La base de datos central reside en el lado del servidor por seguridad, consistencia y escalabilidad.",
+        "Ambos componentes deben instalarse en la misma máquina.": "Normalmente cliente y servidor se ejecutan en equipos distintos comunicados a través de la red.",
+        "El servidor únicamente dibuja botones.": "El renderizado de elementos visuales en pantalla corresponde al cliente, no al servidor."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p39",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitectura en capas",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué responsabilidad corresponde a la capa de lógica de negocio?",
+      "opciones": [
+        "Definir colores y tipografías.",
+        "Guardar físicamente todos los discos del servidor.",
+        "Aplicar reglas como validación de stock y cálculo de descuentos.",
+        "Resolver nombres DNS."
+      ],
+      "respuestaCorrecta": "Aplicar reglas como validación de stock y cálculo de descuentos.",
+      "explicacion": "La capa de lógica de negocio (o dominio) encapsula las reglas, validaciones y procesos propios de la actividad de la aplicación, como comprobar disponibilidad de inventario o calcular precios y descuentos.",
+      "explicacionesOpciones": {
+        "Definir colores y tipografías.": "Eso pertenece a la capa de presentación (frontend y estilos CSS).",
+        "Guardar físicamente todos los discos del servidor.": "Se refiere a infraestructura física o almacenamiento, no a las reglas de negocio del software.",
+        "Resolver nombres DNS.": "Es una tarea de infraestructura de red independiente de la lógica de negocio de la aplicación."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p40",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos web y seguridad",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la diferencia principal entre HTTP y HTTPS?",
+      "opciones": [
+        "HTTPS protege la comunicación mediante TLS.",
+        "HTTP cifra siempre los datos y HTTPS no.",
+        "HTTPS no permite peticiones `GET`.",
+        "HTTP solo funciona en redes locales."
+      ],
+      "respuestaCorrecta": "HTTPS protege la comunicación mediante TLS.",
+      "explicacion": "HTTPS encapsula el tráfico HTTP sobre TLS (Transport Layer Security), proporcionando cifrado, autenticación del servidor e integridad de los mensajes transmitidos.",
+      "explicacionesOpciones": {
+        "HTTP cifra siempre los datos y HTTPS no.": "Es exactamente al revés: HTTP transmite en texto plano y HTTPS cifra el canal.",
+        "HTTPS no permite peticiones `GET`.": "HTTPS soporta exactamente los mismos métodos HTTP (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, etc.).",
+        "HTTP solo funciona en redes locales.": "HTTP funciona tanto en redes locales como en Internet, aunque sin cifrado supone un riesgo de seguridad."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p41",
+      "unidadId": "unidad-1",
+      "subtema": "Gestión de estado en la Web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Para qué sirven las cookies y sesiones en una aplicación web?",
+      "opciones": [
+        "Para aumentar automáticamente los núcleos de CPU.",
+        "Para convertir HTML en JSON.",
+        "Para sustituir el protocolo TCP.",
+        "Para asociar solicitudes y conservar información de estado del usuario."
+      ],
+      "respuestaCorrecta": "Para asociar solicitudes y conservar información de estado del usuario.",
+      "explicacion": "Dado que HTTP es un protocolo sin estado (stateless), las cookies y las sesiones permiten identificar a un mismo usuario a lo largo de múltiples peticiones y mantener datos como su autenticación o carrito de compra.",
+      "explicacionesOpciones": {
+        "Para aumentar automáticamente los núcleos de CPU.": "No tienen relación con el escalado de hardware ni con la capacidad de cómputo.",
+        "Para convertir HTML en JSON.": "No son mecanismos de transformación ni serialización de formatos.",
+        "Para sustituir el protocolo TCP.": "Operan en la capa de aplicación sobre HTTP, sin reemplazar al protocolo de transporte TCP."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p42",
+      "unidadId": "unidad-1",
+      "subtema": "Escalabilidad",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué diferencia el escalado horizontal del vertical?",
+      "opciones": [
+        "Horizontal añade RAM a un solo servidor.",
+        "Horizontal añade servidores; vertical amplía recursos de uno existente.",
+        "Ambos significan eliminar la caché.",
+        "Vertical requiere obligatoriamente microservicios."
+      ],
+      "respuestaCorrecta": "Horizontal añade servidores; vertical amplía recursos de uno existente.",
+      "explicacion": "El escalado horizontal (scale out) incrementa la capacidad agregando más instancias o servidores en paralelo, mientras que el escalado vertical (scale up) potencia un servidor existente añadiendo más CPU, memoria RAM o disco.",
+      "explicacionesOpciones": {
+        "Horizontal añade RAM a un solo servidor.": "Añadir RAM o CPU a una misma máquina es la definición de escalado vertical, no horizontal.",
+        "Ambos significan eliminar la caché.": "La caché ayuda al rendimiento y suele complementarse con el escalado, no eliminarse.",
+        "Vertical requiere obligatoriamente microservicios.": "El escalado vertical se aplica con frecuencia precisamente a arquitecturas monolíticas sin necesidad de microservicios."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p43",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es una ventaja habitual de una arquitectura monolítica en proyectos pequeños?",
+      "opciones": [
+        "Necesita siempre un orquestador de contenedores.",
+        "Cada módulo debe tener un lenguaje diferente.",
+        "Desarrollo y despliegue iniciales relativamente sencillos.",
+        "Garantiza escalado independiente de cada función."
+      ],
+      "respuestaCorrecta": "Desarrollo y despliegue iniciales relativamente sencillos.",
+      "explicacion": "En proyectos pequeños o iniciales, mantener todo el código en un solo artefacto simplifica el desarrollo local, las pruebas y el despliegue sin la sobrecarga operativa de un sistema distribuido.",
+      "explicacionesOpciones": {
+        "Necesita siempre un orquestador de contenedores.": "Un monolito puede desplegarse de forma sencilla sin requerir orquestadores complejos como Kubernetes.",
+        "Cada módulo debe tener un lenguaje diferente.": "En un monolito los módulos suelen compartir el mismo lenguaje y entorno de ejecución; la heterogeneidad tecnológica es más propia de microservicios.",
+        "Garantiza escalado independiente de cada función.": "En un monolito se escala la aplicación completa en bloque, no cada función de manera aislada."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p44",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ventaja se atribuye a los microservicios?",
+      "opciones": [
+        "Permiten desplegar y escalar servicios individuales según la demanda.",
+        "Eliminan la latencia entre servicios.",
+        "No necesitan observabilidad ni coordinación.",
+        "Garantizan consistencia distribuida sin mecanismos adicionales."
+      ],
+      "respuestaCorrecta": "Permiten desplegar y escalar servicios individuales según la demanda.",
+      "explicacion": "Al estar desacoplados, cada microservicio puede actualizarse, desplegarse y escalarse por separado en función de su carga específica sin afectar al resto del sistema.",
+      "explicacionesOpciones": {
+        "Eliminan la latencia entre servicios.": "Al comunicarse por red en lugar de llamadas en memoria, los microservicios introducen latencia adicional en lugar de eliminarla.",
+        "No necesitan observabilidad ni coordinación.": "Al contrario: requieren trazabilidad distribuida, monitorización centralizada y coordinación de contratos.",
+        "Garantizan consistencia distribuida sin mecanismos adicionales.": "Mantener la consistencia de datos entre servicios independientes exige patrones específicos como sagas o consistencia eventual."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p45",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué describe mejor una arquitectura serverless?",
+      "opciones": [
+        "No utiliza servidores físicos en ningún lugar.",
+        "Exige servidores dedicados gestionados por cada desarrollador.",
+        "Solo admite páginas HTML estáticas.",
+        "Ejecuta funciones ante eventos en infraestructura administrada por un proveedor."
+      ],
+      "respuestaCorrecta": "Ejecuta funciones ante eventos en infraestructura administrada por un proveedor.",
+      "explicacion": "Aunque existen servidores físicos en los centros de datos del proveedor cloud, serverless libera al equipo de administrarlos y ejecuta funciones bajo demanda disparadas por eventos (peticiones HTTP, colas, cambios en almacenamiento, etc.).",
+      "explicacionesOpciones": {
+        "No utiliza servidores físicos en ningún lugar.": "Es una trampa clásica: sí hay servidores físicos ejecutando el código, pero su gestión es transparente para el desarrollador.",
+        "Exige servidores dedicados gestionados por cada desarrollador.": "Describe justo el modelo tradicional de infraestructura dedicada, opuesto a serverless.",
+        "Solo admite páginas HTML estáticas.": "Serverless ejecuta lógica dinámica de backend mediante funciones, no se limita a contenido estático."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p46",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función cumple DNS?",
+      "opciones": [
+        "Cifrar la comunicación HTTPS.",
+        "Relacionar nombres de dominio con información para localizar servicios, como direcciones IP.",
+        "Gestionar las ramas de Git.",
+        "Ejecutar funciones Lambda."
+      ],
+      "respuestaCorrecta": "Relacionar nombres de dominio con información para localizar servicios, como direcciones IP.",
+      "explicacion": "DNS actúa como el directorio distribuido de Internet, traduciendo nombres de dominio en registros que permiten ubicar servidores y servicios (por ejemplo, direcciones IP o servidores de correo).",
+      "explicacionesOpciones": {
+        "Cifrar la comunicación HTTPS.": "El cifrado de HTTPS lo realiza el protocolo TLS mediante certificados digitales.",
+        "Gestionar las ramas de Git.": "Las ramas se gestionan dentro del sistema de control de versiones Git, sin intervención de DNS.",
+        "Ejecutar funciones Lambda.": "AWS Lambda es un servicio de cómputo serverless, no una función del sistema de nombres de dominio."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p47",
+      "unidadId": "unidad-1",
+      "subtema": "APIs REST",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "En una API REST, ¿qué método HTTP se utiliza habitualmente para actualizar parcialmente un recurso?",
+      "opciones": [
+        "`GET`",
+        "`DELETE`",
+        "`PATCH`",
+        "`HEAD`"
+      ],
+      "respuestaCorrecta": "`PATCH`",
+      "explicacion": "En REST, `PATCH` se emplea para aplicar modificaciones parciales sobre un recurso existente (a diferencia de `PUT`, que suele reemplazar el recurso completo).",
+      "explicacionesOpciones": {
+        "`GET`": "Se utiliza únicamente para consultar o recuperar la representación de un recurso sin modificarlo.",
+        "`DELETE`": "Sirve para eliminar un recurso existente.",
+        "`HEAD`": "Solicita únicamente las cabeceras de la respuesta de un recurso, sin cuerpo ni modificación."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p48",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué significan las siglas JAM de JAMstack?",
+      "opciones": [
+        "JavaScript, APIs y Markup.",
+        "Java, Angular y MongoDB.",
+        "JSON, Authentication y Middleware.",
+        "JavaScript, Apache y MySQL."
+      ],
+      "respuestaCorrecta": "JavaScript, APIs y Markup.",
+      "explicacion": "JAMstack corresponde a JavaScript (interactividad en cliente), APIs (servicios reutilizables para operaciones dinámicas) y Markup (contenido prerrenderizado listo para servirse con gran velocidad).",
+      "explicacionesOpciones": {
+        "Java, Angular y MongoDB.": "No alude a ese stack específico de backend y base de datos.",
+        "JSON, Authentication y Middleware.": "Son conceptos habituales en desarrollo web, pero no corresponden a las siglas JAM.",
+        "JavaScript, Apache y MySQL.": "Apache y MySQL son tecnologías de servidor y base de datos tradicionales, ajenas a las siglas de JAMstack."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p49",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué característica distingue a las Progressive Web Apps (PWA)?",
+      "opciones": [
+        "Requieren obligatoriamente instalarse desde una tienda de aplicaciones.",
+        "No pueden usar almacenamiento local.",
+        "Solo funcionan en ordenadores de escritorio.",
+        "Pueden incorporar instalación y determinadas capacidades offline."
+      ],
+      "respuestaCorrecta": "Pueden incorporar instalación y determinadas capacidades offline.",
+      "explicacion": "Las PWA combinan el alcance de la web con funciones propias de apps nativas gracias a tecnologías como el Web App Manifest y los Service Workers, permitiendo su instalación directa desde el navegador y funcionamiento parcial o total sin conexión.",
+      "explicacionesOpciones": {
+        "Requieren obligatoriamente instalarse desde una tienda de aplicaciones.": "Una de sus principales ventajas es que se pueden instalar directamente desde el navegador sin depender de tiendas oficiales.",
+        "No pueden usar almacenamiento local.": "Por el contrario, aprovechan cachés y almacenamiento local del navegador para ofrecer rapidez y soporte sin conexión.",
+        "Solo funcionan en ordenadores de escritorio.": "Están diseñadas para adaptarse y funcionar tanto en dispositivos móviles como en escritorio."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p50",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué propone el enfoque Mobile-First?",
+      "opciones": [
+        "Diseñar primero para pantallas grandes.",
+        "Diseñar primero para dispositivos móviles y ampliar progresivamente.",
+        "Eliminar las hojas de estilo CSS.",
+        "Usar exclusivamente aplicaciones nativas."
+      ],
+      "respuestaCorrecta": "Diseñar primero para dispositivos móviles y ampliar progresivamente.",
+      "explicacion": "Mobile-First parte de las restricciones de las pantallas pequeñas (priorizando contenido esencial y rendimiento) y mejora o expande progresivamente el diseño para tabletas y escritorios.",
+      "explicacionesOpciones": {
+        "Diseñar primero para pantallas grandes.": "Eso corresponde al enfoque tradicional Desktop-First, opuesto a Mobile-First.",
+        "Eliminar las hojas de estilo CSS.": "Al contrario: CSS y sus media queries son fundamentales para adaptar el diseño de menor a mayor resolución.",
+        "Usar exclusivamente aplicaciones nativas.": "Mobile-First es una estrategia de diseño web responsivo, no la sustitución de la web por apps nativas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p51",
+      "unidadId": "unidad-1",
+      "subtema": "Rendimiento e infraestructura web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué objetivo tiene una CDN?",
+      "opciones": [
+        "Reemplazar las bases de datos relacionales.",
+        "Sustituir la autenticación de usuarios.",
+        "Distribuir contenido desde servidores geográficamente repartidos para mejorar la entrega.",
+        "Compilar código Java en el navegador."
+      ],
+      "respuestaCorrecta": "Distribuir contenido desde servidores geográficamente repartidos para mejorar la entrega.",
+      "explicacion": "Una CDN (Content Delivery Network) replica y sirve recursos estáticos o cacheados desde nodos cercanos geográficamente al usuario final, reduciendo la latencia y descargando al servidor de origen.",
+      "explicacionesOpciones": {
+        "Reemplazar las bases de datos relacionales.": "Una CDN cachea y entrega contenido en el borde de la red, pero no sustituye a un sistema gestor de bases de datos.",
+        "Sustituir la autenticación de usuarios.": "Aunque algunas CDN añaden capas de seguridad perimetral, su objetivo principal es acelerar y distribuir la entrega de contenido.",
+        "Compilar código Java en el navegador.": "Una CDN no es un compilador ni ejecuta Java en el cliente."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p52",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué diferencia la realidad aumentada de la realidad virtual?",
+      "opciones": [
+        "La aumentada superpone elementos digitales al entorno real; la virtual crea un entorno inmersivo.",
+        "La aumentada solo funciona sin conexión y la virtual solo con FTP.",
+        "La realidad virtual es una base de datos.",
+        "Ambas son idénticas."
+      ],
+      "respuestaCorrecta": "La aumentada superpone elementos digitales al entorno real; la virtual crea un entorno inmersivo.",
+      "explicacion": "La realidad aumentada (AR) enriquece la percepción del mundo físico añadiendo capas digitales sobre él, mientras que la realidad virtual (VR) sumerge por completo al usuario en un entorno digital simulado.",
+      "explicacionesOpciones": {
+        "La aumentada solo funciona sin conexión y la virtual solo con FTP.": "Ninguna de las dos depende de esas restricciones de conectividad ni del protocolo FTP.",
+        "La realidad virtual es una base de datos.": "Es una tecnología interactiva de simulación inmersiva, no un sistema de almacenamiento de datos.",
+        "Ambas son idénticas.": "Se diferencian claramente en el grado de sustitución del entorno físico del usuario."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p53",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ventaja se asocia a Edge Computing?",
+      "opciones": [
+        "Obliga a enviar todos los datos a un centro remoto.",
+        "Elimina todos los requisitos de seguridad.",
+        "Impide ejecutar aplicaciones IoT.",
+        "Reduce latencia al procesar cerca del origen o usuario."
+      ],
+      "respuestaCorrecta": "Reduce latencia al procesar cerca del origen o usuario.",
+      "explicacion": "Edge Computing desplaza el procesamiento y almacenamiento más cerca del dispositivo o del usuario (en el borde de la red), minimizando tiempos de respuesta y consumo de ancho de banda hacia centros de datos lejanos.",
+      "explicacionesOpciones": {
+        "Obliga a enviar todos los datos a un centro remoto.": "Hace justamente lo contrario: evita enviar todo el tráfico a un centro centralizado procesándolo localmente o en nodos cercanos.",
+        "Elimina todos los requisitos de seguridad.": "Distribuir el procesamiento en múltiples nodos de borde exige reforzar la seguridad, no la elimina.",
+        "Impide ejecutar aplicaciones IoT.": "Al contrario, es un habilitador clave para IoT porque permite responder casi en tiempo real a los datos generados por sensores."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p54",
+      "unidadId": "unidad-1",
+      "subtema": "Privacidad y seguridad web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué implica Privacy by Design?",
+      "opciones": [
+        "Recopilar todos los datos posibles antes de definir requisitos.",
+        "Integrar la privacidad desde el diseño, con medidas como minimización y pseudonimización.",
+        "Eliminar la necesidad de cumplir el RGPD.",
+        "Publicar los datos personales de los usuarios."
+      ],
+      "respuestaCorrecta": "Integrar la privacidad desde el diseño, con medidas como minimización y pseudonimización.",
+      "explicacion": "Privacy by Design consiste en incorporar la protección de datos desde las fases iniciales de concepción y arquitectura del sistema, limitando la recogida al mínimo necesario y aplicando salvaguardas técnicas como cifrado o pseudonimización.",
+      "explicacionesOpciones": {
+        "Recopilar todos los datos posibles antes de definir requisitos.": "Contradice directamente el principio de minimización de datos.",
+        "Eliminar la necesidad de cumplir el RGPD.": "Al contrario: la protección de datos desde el diseño es un principio promovido y exigido por el propio RGPD.",
+        "Publicar los datos personales de los usuarios.": "Exponer datos personales vulnera gravemente la privacidad y las normativas de protección de datos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p55",
+      "unidadId": "unidad-1",
+      "subtema": "Ciclo de vida del desarrollo web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué etapas conforman el ciclo de vida del desarrollo web?",
+      "opciones": [
+        "Solo diseño y despliegue.",
+        "Solo programación y marketing.",
+        "Planificación, análisis, diseño, implementación, pruebas, despliegue y mantenimiento.",
+        "Diseño, publicidad y eliminación del sistema."
+      ],
+      "respuestaCorrecta": "Planificación, análisis, diseño, implementación, pruebas, despliegue y mantenimiento.",
+      "explicacion": "El ciclo de vida completo de una aplicación web abarca desde la planificación y el análisis de requisitos hasta el diseño, la codificación, la verificación mediante pruebas, la puesta en producción y el mantenimiento evolutivo y correctivo.",
+      "explicacionesOpciones": {
+        "Solo diseño y despliegue.": "Omite etapas críticas como análisis, implementación, pruebas y mantenimiento.",
+        "Solo programación y marketing.": "El marketing no forma parte de las etapas técnicas del ciclo de vida de ingeniería y faltan planificación, análisis, diseño, pruebas y mantenimiento.",
+        "Diseño, publicidad y eliminación del sistema.": "Ignora las fases esenciales de análisis, desarrollo, pruebas, despliegue y mantenimiento operativo."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u1-p56",
+      "unidadId": "unidad-1",
+      "subtema": "Roles en Ingeniería Web",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En el ejemplo de una tienda online, ¿qué responsabilidad corresponde específicamente al ingeniero de software frente al diseñador web?",
+      "opciones": [
+        "Garantizar que los usuarios puedan añadir productos al carrito y realizar pagos de manera segura.",
+        "Enfocarse en que la tienda resulte visualmente atractiva y fácil de navegar.",
+        "Definir únicamente la presentación estética de los productos en portada.",
+        "Sustituir el trabajo de diseño web eliminando la experiencia de usuario."
+      ],
+      "respuestaCorrecta": "Garantizar que los usuarios puedan añadir productos al carrito y realizar pagos de manera segura.",
+      "explicacion": "En el ejemplo de una tienda online, el ingeniero de software se encarga de la programación y funcionalidad —como añadir productos al carrito y realizar pagos de manera segura—, mientras que el diseñador web se enfoca en que resulte atractiva y fácil de navegar.",
+      "explicacionesOpciones": {
+        "Enfocarse en que la tienda resulte visualmente atractiva y fácil de navegar.": "Esa es precisamente la responsabilidad del diseñador web en el ejemplo de la tienda online.",
+        "Definir únicamente la presentación estética de los productos en portada.": "La presentación visual corresponde al diseño web, no a la función técnica del ingeniero de software.",
+        "Sustituir el trabajo de diseño web eliminando la experiencia de usuario.": "La ingeniería web requiere colaboración multidisciplinar y equilibrio entre funcionalidad y experiencia de usuario."
+      }
+    },
+    {
+      "id": "iw-u1-p57",
+      "unidadId": "unidad-1",
+      "subtema": "Control de versiones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Quién diseñó el sistema de control de versiones `Git`, imprescindible en proyectos web colaborativos medianos y grandes?",
+      "opciones": [
+        "Linus Torvalds.",
+        "Tim Berners-Lee.",
+        "Leon Shklar.",
+        "Rich Rosen."
+      ],
+      "respuestaCorrecta": "Linus Torvalds.",
+      "explicacion": "`Git` es un sistema de control de versiones diseñado por Linus Torvalds que permite registrar los cambios en los archivos y volver a versiones anteriores si algo sale mal.",
+      "explicacionesOpciones": {
+        "Tim Berners-Lee.": "Tim Berners-Lee es el creador de la World Wide Web y autor de *Weaving the Web*, no el diseñador de `Git`.",
+        "Leon Shklar.": "Leon Shklar es coautor de *Web Application Architecture: Principles, Protocols and Practices*, no el creador de `Git`.",
+        "Rich Rosen.": "Rich Rosen es coautor de *Web Application Architecture: Principles, Protocols and Practices*, no el diseñador de `Git`."
+      }
+    },
+    {
+      "id": "iw-u1-p58",
+      "unidadId": "unidad-1",
+      "subtema": "APIs y comunicación web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En el ejemplo práctico de consumo de la API de OpenWeatherMap con JavaScript, ¿qué parámetros de consulta se incluyen en la URL de la petición `fetch`?",
+      "opciones": [
+        "`q` para indicar la ciudad y `appid` para enviar la clave de API (*API Key*).",
+        "`temp` para fijar la temperatura y `desc` para recibir la descripción del clima.",
+        "`user` para identificar el navegador y `pass` para activar el cifrado `HTTPS`.",
+        "`city` para el nombre de la ciudad y `json` para convertir la respuesta."
+      ],
+      "respuestaCorrecta": "`q` para indicar la ciudad y `appid` para enviar la clave de API (*API Key*).",
+      "explicacion": "En el ejemplo de OpenWeatherMap, la consulta a `https://api.openweathermap.org/data/2.5/weather` incluye el parámetro `q` con la ciudad y `appid` con la clave de API obtenida tras registrarse.",
+      "explicacionesOpciones": {
+        "`temp` para fijar la temperatura y `desc` para recibir la descripción del clima.": "La temperatura (`data.main.temp`) y la descripción (`data.weather[0].description`) se extraen de la respuesta JSON, no son parámetros de la URL.",
+        "`user` para identificar el navegador y `pass` para activar el cifrado `HTTPS`.": "El ejemplo no emplea `user` ni `pass`; la autenticación ante la API se realiza mediante `appid`.",
+        "`city` para el nombre de la ciudad y `json` para convertir la respuesta.": "Aunque en el código JavaScript la variable se llame `city`, en la URL el parámetro es `q`, y la conversión a JSON se hace con `.then(response => response.json())`."
+      }
+    },
+    {
+      "id": "iw-u1-p59",
+      "unidadId": "unidad-1",
+      "subtema": "Tecnologías frontend",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué framework de JavaScript fue desarrollado por Google para aplicaciones web complejas y escalables basándose en el patrón de diseño MVC (*Model-View-Controller*)?",
+      "opciones": [
+        "`Angular`",
+        "`React`",
+        "`Vue.js`",
+        "`TensorFlow.js`"
+      ],
+      "respuestaCorrecta": "`Angular`",
+      "explicacion": "`Angular` es un framework desarrollado por Google que ofrece un conjunto completo de herramientas para aplicaciones web complejas y escalables y se basa en el patrón de diseño MVC (*Model-View-Controller*).",
+      "explicacionesOpciones": {
+        "`React`": "`React` es una biblioteca desarrollada por Facebook para construir interfaces de usuario interactivas y dinámicas.",
+        "`Vue.js`": "`Vue.js` es un framework de código abierto para interfaces reactivas y progresivas destacado por su flexibilidad y facilidad de aprendizaje, no desarrollado por Google.",
+        "`TensorFlow.js`": "`TensorFlow.js` es una biblioteca que permite ejecutar modelos de Machine Learning directamente en el navegador."
+      }
+    },
+    {
+      "id": "iw-u1-p60",
+      "unidadId": "unidad-1",
+      "subtema": "Seguridad web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes grupos recoge tres ataques específicos que deben prevenir las medidas de seguridad en una arquitectura web?",
+      "opciones": [
+        "Inyección de SQL, falsificación de solicitudes entre sitios (`CSRF`) y *Cross-Site Scripting* (`XSS`).",
+        "Distribución de carga, servidores redundantes y sistemas de caché.",
+        "Pruebas unitarias, pruebas de integración y pruebas funcionales.",
+        "Compresión de recursos, minimización de solicitudes `HTTP` y optimización de imágenes."
+      ],
+      "respuestaCorrecta": "Inyección de SQL, falsificación de solicitudes entre sitios (`CSRF`) y *Cross-Site Scripting* (`XSS`).",
+      "explicacion": "La seguridad en la arquitectura web incorpora medidas para proteger los datos y prevenir ataques como la Inyección de SQL, la falsificación de solicitudes entre sitios (`CSRF`) y el *Cross-Site Scripting* (`XSS`).",
+      "explicacionesOpciones": {
+        "Distribución de carga, servidores redundantes y sistemas de caché.": "Estas son técnicas de escalabilidad para soportar el crecimiento de usuarios y tráfico, no ataques.",
+        "Pruebas unitarias, pruebas de integración y pruebas funcionales.": "Son tipos de pruebas empleadas en pruebas y depuración para verificar el correcto funcionamiento del software.",
+        "Compresión de recursos, minimización de solicitudes `HTTP` y optimización de imágenes.": "Son técnicas de rendimiento y optimización para acelerar la carga de la aplicación web."
+      }
+    },
+    {
+      "id": "iw-u1-p61",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos de Internet",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "Dentro de la suite `TCP/IP`, ¿qué función cumplen los protocolos `ICMP` y `ARP`, respectivamente?",
+      "opciones": [
+        "`ICMP` gestiona errores y `ARP` asocia direcciones `IP` con direcciones `MAC`.",
+        "`ICMP` traduce nombres de dominio a direcciones `IP` y `ARP` cifra el tráfico `HTTP`.",
+        "`ICMP` envía correos electrónicos y `ARP` recupera mensajes del servidor entrante.",
+        "`ICMP` transfiere archivos remotos y `ARP` abre canales bidireccionales en tiempo real."
+      ],
+      "respuestaCorrecta": "`ICMP` gestiona errores y `ARP` asocia direcciones `IP` con direcciones `MAC`.",
+      "explicacion": "En la suite `TCP/IP`, `TCP` asegura la transmisión confiable, `IP` enruta paquetes, `ICMP` se encarga de la gestión de errores y `ARP` asocia direcciones `IP` con direcciones `MAC`.",
+      "explicacionesOpciones": {
+        "`ICMP` traduce nombres de dominio a direcciones `IP` y `ARP` cifra el tráfico `HTTP`.": "Traducir dominios a direcciones `IP` es función de `DNS`, y cifrar el tráfico `HTTP` corresponde a `HTTPS`.",
+        "`ICMP` envía correos electrónicos y `ARP` recupera mensajes del servidor entrante.": "El envío de correo usa `SMTP` y la recuperación emplea `POP3` o `IMAP`.",
+        "`ICMP` transfiere archivos remotos y `ARP` abre canales bidireccionales en tiempo real.": "La transferencia de archivos corresponde a `FTP` y la comunicación bidireccional en tiempo real a `WebSocket`."
+      }
+    },
+    {
+      "id": "iw-u1-p62",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes es una desventaja propia de la arquitectura serverless?",
+      "opciones": [
+        "Las limitaciones de tiempo de ejecución, que resultan problemáticas para tareas prolongadas.",
+        "La obligación de administrar manualmente el sistema operativo de los servidores.",
+        "La ausencia de escalabilidad automática ante aumentos repentinos de eventos.",
+        "El pago fijo por servidores inactivos con independencia del tiempo de ejecución real."
+      ],
+      "respuestaCorrecta": "Las limitaciones de tiempo de ejecución, que resultan problemáticas para tareas prolongadas.",
+      "explicacion": "Entre las desventajas de la arquitectura serverless destacan las limitaciones de tiempo de ejecución (problemáticas para tareas prolongadas), la complejidad al gestionar muchas funciones en aplicaciones grandes y el cambio de mentalidad requerido.",
+      "explicacionesOpciones": {
+        "La obligación de administrar manualmente el sistema operativo de los servidores.": "Al contrario: una ventaja de serverless es precisamente no tener que administrar servidores ni el sistema operativo.",
+        "La ausencia de escalabilidad automática ante aumentos repentinos de eventos.": "La escalabilidad automática creando instancias temporales ante eventos es una de las principales ventajas de serverless.",
+        "El pago fijo por servidores inactivos con independencia del tiempo de ejecución real.": "En serverless los costes se basan estrictamente en el tiempo de ejecución real, lo que supone una ventaja frente a servidores dedicados."
+      }
+    },
+    {
+      "id": "iw-u1-p63",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué caracteriza a las aplicaciones web descentralizadas (`dApps`) dentro de las tendencias futuras de la Ingeniería Web?",
+      "opciones": [
+        "Se basan en tecnologías blockchain para ofrecer mayor descentralización y seguridad en ámbitos como las finanzas y la gestión de datos.",
+        "Son generadores de sitios estáticos como `Jekyll`, `Gatsby`, `Hugo` y `Next.js`.",
+        "Permiten compartir un único código base entre móvil y web mediante `React Native` y `Flutter`.",
+        "Sustituyen el cumplimiento de regulaciones de privacidad como el `RGPD`."
+      ],
+      "respuestaCorrecta": "Se basan en tecnologías blockchain para ofrecer mayor descentralización y seguridad en ámbitos como las finanzas y la gestión de datos.",
+      "explicacion": "Las `dApps` (aplicaciones web descentralizadas) se apoyan en blockchain para proporcionar mayor descentralización y seguridad en ámbitos como las finanzas y la gestión de datos.",
+      "explicacionesOpciones": {
+        "Son generadores de sitios estáticos como `Jekyll`, `Gatsby`, `Hugo` y `Next.js`.": "Esas herramientas son generadores de sitios estáticos propios del desarrollo `JAMstack`, no `dApps`.",
+        "Permiten compartir un único código base entre móvil y web mediante `React Native` y `Flutter`.": "Eso corresponde a la tendencia actual de desarrollo móvil y web en paralelo.",
+        "Sustituyen el cumplimiento de regulaciones de privacidad como el `RGPD`.": "La privacidad y el cumplimiento normativo como el `RGPD` siguen siendo una tendencia futura esencial que no queda sustituida por las `dApps`."
+      }
+    },
+    {
+      "id": "iw-u1-vf01",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos web",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "`REST` (*Representational State Transfer*) es un protocolo de red independiente de `HTTP` diseñado para reemplazar a `TCP/IP`.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. `REST` no es un protocolo en sí, sino una arquitectura que utiliza los métodos `HTTP` (`GET`, `POST`, `PUT`, `DELETE`) para acceder y manipular recursos web.",
+      "importante": true
+    },
+    {
+      "id": "iw-u1-vf02",
+      "unidadId": "unidad-1",
+      "subtema": "Gestión de estado en la Web",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "`HTTP` es un protocolo sin estado, por lo que las sesiones y las cookies permiten mantener el seguimiento del estado del usuario a través de múltiples solicitudes.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Cada solicitud `HTTP` se procesa de manera independiente, y las sesiones y cookies resuelven el mantenimiento del estado del usuario entre peticiones.",
+      "importante": true
+    },
+    {
+      "id": "iw-u1-vf03",
+      "unidadId": "unidad-1",
+      "subtema": "Protocolos de Internet",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "`POP3` permite leer y organizar los correos electrónicos directamente en el servidor sin eliminarlos, mientras que `IMAP` los descarga y los borra del servidor.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Es al revés: `POP3` descarga los mensajes al cliente y los elimina del servidor, mientras que `IMAP` es más moderno y versátil y permite leer y organizar correos en el servidor sin eliminarlos.",
+      "importante": true
+    },
+    {
+      "id": "iw-u1-vf04",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En una arquitectura de microservicios, la aplicación se divide en pequeños servicios independientes, cada uno con su propia lógica y base de datos, que se comunican mediante `APIs`.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Cada microservicio posee su propia lógica y base de datos, puede estar escrito en un lenguaje distinto y se comunica con el resto a través de `APIs`.",
+      "importante": true
+    },
+    {
+      "id": "iw-u1-vf05",
+      "unidadId": "unidad-1",
+      "subtema": "Arquitecturas de software",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Una arquitectura monolítica destaca por ofrecer una gran flexibilidad para actualizar componentes aislados sin afectar al resto y por su escalabilidad ilimitada.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Entre las desventajas de la arquitectura monolítica figuran su escalabilidad limitada (vertical y horizontal), la dificultad de mantenimiento al crecer y la menor flexibilidad al actualizar partes sin afectar al resto.",
+      "importante": true
+    },
+    {
+      "id": "iw-u1-vf06",
+      "unidadId": "unidad-1",
+      "subtema": "Evolución de la Web",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En la Web 2.0, `AJAX` (*Asynchronous JavaScript and XML*) permitió actualizar contenido sin recargar la página completa para ofrecer una experiencia más fluida y veloz.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. `AJAX` supuso un avance clave en la Web 2.0 (2000–2010) al hacer posible la actualización parcial y asíncrona de la página sin recargarla por completo.",
+      "importante": true
+    },
+    {
+      "id": "iw-u1-vf07",
+      "unidadId": "unidad-1",
+      "subtema": "Desafíos de las aplicaciones web",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Entre los desafíos y complejidades de las aplicaciones web se encuentran la heterogeneidad, la distribución, la seguridad y el rendimiento.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Frente a sus ventajas (accesibilidad, escalabilidad, interoperabilidad y facilidad de actualización), las aplicaciones web presentan los desafíos de heterogeneidad, distribución, seguridad y rendimiento."
+    },
+    {
+      "id": "iw-u1-vf08",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "El enfoque arquitectónico `JAMstack` requiere que el servidor web interactúe directamente con una base de datos y ejecute código en el servidor en cada solicitud.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. `JAMstack` (*JavaScript, APIs y Markup*) separa la interfaz, la lógica del servidor y los datos mediante `APIs` para crear sitios rápidos y seguros sin interactuar directamente con una base de datos ni ejecutar código en el servidor web."
+    },
+    {
+      "id": "iw-u1-vf09",
+      "unidadId": "unidad-1",
+      "subtema": "Rendimiento e infraestructura web",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Una `CDN` (*Content Delivery Network*) es una red de servidores ubicados en distintos lugares geográficos que almacenan copias en caché de recursos web para entregarlos de forma optimizada.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Las `CDN` almacenan en caché imágenes, vídeos, archivos `HTML` y otros recursos en servidores repartidos geográficamente para optimizar su distribución a los usuarios."
+    },
+    {
+      "id": "iw-u1-vf10",
+      "unidadId": "unidad-1",
+      "subtema": "Tecnologías frontend",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "`React` es un framework desarrollado por Google basado en el patrón de diseño MVC (*Model-View-Controller*).",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. `Angular` es el framework desarrollado por Google basado en el patrón MVC; `React` es una biblioteca desarrollada por Facebook para construir interfaces de usuario interactivas y dinámicas."
+    },
+    {
+      "id": "iw-u1-vf11",
+      "unidadId": "unidad-1",
+      "subtema": "Tendencias en Ingeniería Web",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Bibliotecas como `TensorFlow.js` permiten ejecutar modelos de Machine Learning directamente en el navegador web.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Dentro de la integración actual de IA y Machine Learning en la web, `TensorFlow.js` permite ejecutar modelos de ML directamente en el navegador."
+    },
+    {
+      "id": "iw-u1-vf12",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño web",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "El enfoque *Mobile-First* consiste en diseñar primero los sitios web para pantallas de escritorio y reducirlos después para dispositivos móviles.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. En *Mobile-First*, los sitios web se diseñan primero para dispositivos móviles y posteriormente se escalan a pantallas más grandes."
+    }
+  ]
+}

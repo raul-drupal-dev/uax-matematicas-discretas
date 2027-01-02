@@ -1,0 +1,1829 @@
+{
+  "unidadId": "unidad-2",
+  "preguntas": [
+    {
+      "id": "iw-u2-p01",
+      "unidadId": "unidad-2",
+      "subtema": "Fundamentos HTML y CSS",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función cumple principalmente HTML en una aplicación web?",
+      "opciones": [
+        "Define la estructura y el significado del contenido.",
+        "Administra las bases de datos.",
+        "Compila el código JavaScript.",
+        "Configura el sistema operativo."
+      ],
+      "respuestaCorrecta": "Define la estructura y el significado del contenido.",
+      "explicacion": "HTML (HyperText Markup Language) es el lenguaje de marcado que define la estructura jerárquica y la semántica de los elementos de una página web (encabezados, párrafos, enlaces, formularios, etc.).",
+      "explicacionesOpciones": {
+        "Administra las bases de datos.": "La gestión de bases de datos corresponde a sistemas gestores como MariaDB, MySQL o PostgreSQL en el servidor, no a HTML.",
+        "Compila el código JavaScript.": "El código JavaScript lo interpreta o compila JIT el motor del navegador (como V8), no HTML.",
+        "Configura el sistema operativo.": "HTML se ejecuta dentro del navegador web y no tiene capacidad para configurar el sistema operativo."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p02",
+      "unidadId": "unidad-2",
+      "subtema": "Fundamentos HTML y CSS",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el propósito principal de CSS?",
+      "opciones": [
+        "Procesar formularios en el servidor.",
+        "Gestionar el control de versiones.",
+        "Definir la presentación visual de la página.",
+        "Ejecutar consultas SQL."
+      ],
+      "respuestaCorrecta": "Definir la presentación visual de la página.",
+      "explicacion": "CSS (Cascading Style Sheets) separa la presentación del contenido HTML, controlando colores, tipografías, márgenes, maquetación y diseño adaptable.",
+      "explicacionesOpciones": {
+        "Procesar formularios en el servidor.": "El procesamiento en el servidor lo realizan lenguajes de backend como PHP, Node.js o Python.",
+        "Gestionar el control de versiones.": "El control de versiones se realiza con herramientas como Git.",
+        "Ejecutar consultas SQL.": "Las consultas SQL se ejecutan contra un sistema gestor de bases de datos relacionales, no mediante CSS."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p03",
+      "unidadId": "unidad-2",
+      "subtema": "Entorno de desarrollo y VS Code",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué característica distingue a Visual Studio Code?",
+      "opciones": [
+        "Solo permite editar HTML.",
+        "Integra extensiones, depuración y herramientas Git.",
+        "Sustituye por completo al navegador.",
+        "Es exclusivamente un gestor de bases de datos."
+      ],
+      "respuestaCorrecta": "Integra extensiones, depuración y herramientas Git.",
+      "explicacion": "Visual Studio Code es un editor de código extensible y multiplataforma que incorpora depuración integrada, soporte nativo para Git y un amplio ecosistema de extensiones.",
+      "explicacionesOpciones": {
+        "Solo permite editar HTML.": "VS Code soporta decenas de lenguajes (HTML, CSS, JavaScript, TypeScript, PHP, Python, etc.).",
+        "Sustituye por completo al navegador.": "El navegador sigue siendo necesario para renderizar, probar y depurar la aplicación web en condiciones reales.",
+        "Es exclusivamente un gestor de bases de datos.": "Es un editor de código fuente de propósito general, aunque pueda instalar extensiones para conectarse a bases de datos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p04",
+      "unidadId": "unidad-2",
+      "subtema": "Entorno de desarrollo y VS Code",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Para qué se utiliza la extensión Prettier?",
+      "opciones": [
+        "Comprimir imágenes.",
+        "Crear tablas SQL.",
+        "Registrar usuarios.",
+        "Aplicar un formato consistente al código."
+      ],
+      "respuestaCorrecta": "Aplicar un formato consistente al código.",
+      "explicacion": "Prettier es un formateador de código automático que unifica sangrías, comillas, saltos de línea y espaciado en archivos HTML, CSS, JavaScript y otros lenguajes.",
+      "explicacionesOpciones": {
+        "Comprimir imágenes.": "Prettier trabaja sobre archivos de texto con código fuente, no optimiza ni comprime ficheros gráficos.",
+        "Crear tablas SQL.": "La creación de tablas corresponde a sentencias DDL en SQL o herramientas de gestión de bases de datos.",
+        "Registrar usuarios.": "El registro de usuarios es una funcionalidad de autenticación de la aplicación, no de un formateador de código."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p05",
+      "unidadId": "unidad-2",
+      "subtema": "Entorno de desarrollo y VS Code",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué atajo abre la paleta de comandos en VS Code?",
+      "opciones": [
+        "`Ctrl+Shift+P`",
+        "`Ctrl+D`",
+        "`F12`",
+        "`Ctrl+/`"
+      ],
+      "respuestaCorrecta": "`Ctrl+Shift+P`",
+      "explicacion": "El atajo `Ctrl+Shift+P` (o `Cmd+Shift+P` en macOS) abre la paleta de comandos de VS Code, desde la que se puede ejecutar cualquier acción del editor o de sus extensiones.",
+      "explicacionesOpciones": {
+        "`Ctrl+D`": "Selecciona la siguiente coincidencia de la palabra o texto actual para edición con múltiples cursores.",
+        "`F12`": "En VS Code salta a la definición de un símbolo (Go to Definition), y en el navegador suele abrir DevTools.",
+        "`Ctrl+/`": "Alterna el comentario de línea en la línea actual o en el bloque seleccionado."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p06",
+      "unidadId": "unidad-2",
+      "subtema": "Servidor local y XAMPP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué componente de XAMPP atiende peticiones como servidor web?",
+      "opciones": [
+        "phpMyAdmin",
+        "Perl",
+        "Apache",
+        "MariaDB"
+      ],
+      "respuestaCorrecta": "Apache",
+      "explicacion": "Apache HTTP Server es el servidor web incluido en XAMPP (la letra A del acrónimo) encargado de recibir peticiones HTTP y servir recursos estáticos o pasar scripts a PHP.",
+      "explicacionesOpciones": {
+        "phpMyAdmin": "Es una aplicación web en PHP para administrar bases de datos, no el servidor HTTP.",
+        "Perl": "Es un lenguaje de programación de scripting incluido en el paquete (la segunda P de XAMPP), no un servidor web.",
+        "MariaDB": "Es el sistema gestor de bases de datos relacionales incluido en XAMPP (la letra M)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p07",
+      "unidadId": "unidad-2",
+      "subtema": "Servidor local y XAMPP",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la función principal de phpMyAdmin?",
+      "opciones": [
+        "Crear animaciones CSS.",
+        "Administrar bases de datos mediante una interfaz web.",
+        "Depurar JavaScript en Chrome.",
+        "Gestionar ramas de Git."
+      ],
+      "respuestaCorrecta": "Administrar bases de datos mediante una interfaz web.",
+      "explicacion": "phpMyAdmin ofrece una interfaz gráfica accesible desde el navegador para gestionar bases de datos MySQL/MariaDB, crear tablas, ejecutar consultas SQL e importar o exportar datos.",
+      "explicacionesOpciones": {
+        "Crear animaciones CSS.": "Las animaciones CSS se escriben con reglas como `@keyframes` y `transition` en hojas de estilo.",
+        "Depurar JavaScript en Chrome.": "La depuración de JavaScript en el navegador se realiza desde Chrome DevTools, en el panel `Sources`.",
+        "Gestionar ramas de Git.": "Las ramas se administran con comandos de Git o la vista de control de código fuente del editor."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p08",
+      "unidadId": "unidad-2",
+      "subtema": "Node.js y ecosistema NPM",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es Node.js?",
+      "opciones": [
+        "Un lenguaje de marcado.",
+        "Un navegador web.",
+        "Un framework de estilos.",
+        "Un entorno para ejecutar JavaScript fuera del navegador."
+      ],
+      "respuestaCorrecta": "Un entorno para ejecutar JavaScript fuera del navegador.",
+      "explicacion": "Node.js es un entorno de ejecución (runtime) multiplataforma que permite ejecutar código JavaScript en el servidor o en la línea de comandos, fuera del navegador.",
+      "explicacionesOpciones": {
+        "Un lenguaje de marcado.": "Los lenguajes de marcado estructuran documentos (como HTML o XML); Node.js ejecuta JavaScript.",
+        "Un navegador web.": "Un navegador renderiza páginas web para el usuario final; Node.js no incluye interfaz gráfica ni motor de renderizado visual.",
+        "Un framework de estilos.": "Los frameworks de estilos (como Bootstrap o Tailwind CSS) trabajan con CSS, mientras que Node.js es un runtime de JavaScript."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p09",
+      "unidadId": "unidad-2",
+      "subtema": "Node.js y ecosistema NPM",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué motor JavaScript utiliza Node.js?",
+      "opciones": [
+        "V8",
+        "WebKit CSS",
+        "Gecko SQL",
+        "JVM"
+      ],
+      "respuestaCorrecta": "V8",
+      "explicacion": "Node.js está construido sobre el motor JavaScript V8 de Google (el mismo que utiliza Chromium/Chrome), que compila JavaScript a código máquina nativo.",
+      "explicacionesOpciones": {
+        "WebKit CSS": "WebKit es un motor de renderizado de navegadores (usado en Safari), no el motor JavaScript de Node.js.",
+        "Gecko SQL": "Gecko es el motor de renderizado de Firefox (y no es un motor SQL); su motor JS es SpiderMonkey, no el de Node.js.",
+        "JVM": "La JVM (Java Virtual Machine) ejecuta bytecode de Java y lenguajes asociados, no es el motor de Node.js."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p10",
+      "unidadId": "unidad-2",
+      "subtema": "Node.js y ecosistema NPM",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ventaja ofrece la E/S no bloqueante de Node.js?",
+      "opciones": [
+        "Elimina la necesidad de servidores.",
+        "Convierte HTML en CSS.",
+        "Permite atender otros eventos mientras se esperan operaciones de E/S.",
+        "Garantiza que cualquier cálculo CPU sea instantáneo."
+      ],
+      "respuestaCorrecta": "Permite atender otros eventos mientras se esperan operaciones de E/S.",
+      "explicacion": "Gracias al modelo asíncrono orientado a eventos y al event loop, Node.js no detiene el hilo principal mientras espera lecturas de disco, red o base de datos, pudiendo seguir despachando otras peticiones.",
+      "explicacionesOpciones": {
+        "Elimina la necesidad de servidores.": "Node.js se utiliza precisamente para construir servidores y servicios backend, no para eliminarlos.",
+        "Convierte HTML en CSS.": "La E/S no bloqueante es un modelo de concurrencia y gestión de entrada/salida, sin relación con transformar HTML en CSS.",
+        "Garantiza que cualquier cálculo CPU sea instantáneo.": "Al contrario: las tareas intensivas de CPU pueden bloquear el hilo único del event loop si no se delegan."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p11",
+      "unidadId": "unidad-2",
+      "subtema": "Node.js y ecosistema NPM",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Para qué se utiliza NPM en el ecosistema Node.js?",
+      "opciones": [
+        "Para inspeccionar el DOM.",
+        "Para instalar y gestionar paquetes y dependencias.",
+        "Para reemplazar HTTP.",
+        "Para generar certificados físicos."
+      ],
+      "respuestaCorrecta": "Para instalar y gestionar paquetes y dependencias.",
+      "explicacion": "NPM (Node Package Manager) es el gestor de paquetes estándar de Node.js: permite instalar librerías, administrar versiones en `package.json` y ejecutar scripts del proyecto.",
+      "explicacionesOpciones": {
+        "Para inspeccionar el DOM.": "La inspección del DOM se realiza desde el panel `Elements` de las DevTools del navegador.",
+        "Para reemplazar HTTP.": "NPM descarga paquetes habitualmente sobre HTTPS, pero no sustituye al protocolo HTTP.",
+        "Para generar certificados físicos.": "NPM administra dependencias de software y no emite certificados físicos ni digitales."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p12",
+      "unidadId": "unidad-2",
+      "subtema": "DevTools y depuración",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué panel de DevTools permite inspeccionar el DOM y los estilos CSS?",
+      "opciones": [
+        "`Network`",
+        "`Sources`",
+        "`Application`",
+        "`Elements`"
+      ],
+      "respuestaCorrecta": "`Elements`",
+      "explicacion": "El panel `Elements` muestra el árbol DOM renderizado en tiempo real y permite examinar y editar en vivo las reglas CSS, estilos computados y el modelo de caja de cada nodo.",
+      "explicacionesOpciones": {
+        "`Network`": "Registra y analiza las peticiones de red (HTTP/HTTPS), códigos de estado, cabeceras y tiempos de carga.",
+        "`Sources`": "Permite explorar los archivos cargados por la página y depurar JavaScript con breakpoints.",
+        "`Application`": "Permite inspeccionar almacenamiento del navegador como Local Storage, Session Storage, cookies, IndexedDB y Cache Storage."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p13",
+      "unidadId": "unidad-2",
+      "subtema": "DevTools y depuración",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué método de consola permite mostrar datos en forma de tabla?",
+      "opciones": [
+        "`console.table()`",
+        "`console.error()`",
+        "`console.warn()`",
+        "`console.groupEnd()`"
+      ],
+      "respuestaCorrecta": "`console.table()`",
+      "explicacion": "`console.table()` formatea arrays u objetos en la consola de DevTools como una tabla con filas y columnas, facilitando la lectura de colecciones de datos.",
+      "explicacionesOpciones": {
+        "`console.error()`": "Imprime un mensaje de error resaltado en rojo junto con su traza de pila.",
+        "`console.warn()`": "Muestra un mensaje de advertencia resaltado en amarillo.",
+        "`console.groupEnd()`": "Cierra un grupo de mensajes abierto previamente con `console.group()` o `console.groupCollapsed()`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p14",
+      "unidadId": "unidad-2",
+      "subtema": "DevTools y depuración",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué información ofrece el panel `Network`?",
+      "opciones": [
+        "Solo el historial de Git.",
+        "Solo las variables locales de JavaScript.",
+        "Métodos HTTP, estados, cabeceras y tiempos de las peticiones.",
+        "Únicamente los estilos CSS."
+      ],
+      "respuestaCorrecta": "Métodos HTTP, estados, cabeceras y tiempos de las peticiones.",
+      "explicacion": "El panel `Network` monitoriza todo el tráfico de red de la página: método HTTP (`GET`, `POST`, etc.), código de respuesta, cabeceras, cuerpo y cascada temporal (waterfall).",
+      "explicacionesOpciones": {
+        "Solo el historial de Git.": "DevTools no muestra el historial del repositorio Git; ese historial se consulta en Git o VS Code.",
+        "Solo las variables locales de JavaScript.": "Las variables locales en ejecución se inspeccionan en el panel `Sources` durante una pausa de depuración.",
+        "Únicamente los estilos CSS.": "Los estilos CSS aplicados a los elementos se inspeccionan principalmente en el panel `Elements`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p15",
+      "unidadId": "unidad-2",
+      "subtema": "DevTools y depuración",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué significa un código de estado HTTP `404`?",
+      "opciones": [
+        "Solicitud completada correctamente.",
+        "Recurso no encontrado.",
+        "Redirección permanente.",
+        "Error de sintaxis CSS."
+      ],
+      "respuestaCorrecta": "Recurso no encontrado.",
+      "explicacion": "El código `404 Not Found` pertenece a la familia `4xx` (errores de cliente) e indica que el servidor no ha encontrado el recurso solicitado en la URL indicada.",
+      "explicacionesOpciones": {
+        "Solicitud completada correctamente.": "Una solicitud exitosa corresponde a códigos `2xx`, normalmente `200 OK`.",
+        "Redirección permanente.": "Las redirecciones permanentes corresponden a códigos `3xx` como `301` o `308`.",
+        "Error de sintaxis CSS.": "Los errores de sintaxis CSS los ignora el motor de estilos del navegador y no generan códigos HTTP `404`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p16",
+      "unidadId": "unidad-2",
+      "subtema": "DevTools y depuración",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué permite un breakpoint en el depurador?",
+      "opciones": [
+        "Eliminar una cookie automáticamente.",
+        "Instalar dependencias.",
+        "Crear una base de datos.",
+        "Pausar la ejecución en una línea para inspeccionar el estado."
+      ],
+      "respuestaCorrecta": "Pausar la ejecución en una línea para inspeccionar el estado.",
+      "explicacion": "Un breakpoint (punto de interrupción) detiene la ejecución del script al llegar a una línea concreta para examinar variables, la pila de llamadas (call stack) y avanzar paso a paso.",
+      "explicacionesOpciones": {
+        "Eliminar una cookie automáticamente.": "Las cookies se inspeccionan o borran en el panel `Application`, no mediante breakpoints.",
+        "Instalar dependencias.": "La instalación de dependencias se realiza con gestores como NPM.",
+        "Crear una base de datos.": "Los breakpoints son una herramienta de depuración de código y no crean bases de datos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p17",
+      "unidadId": "unidad-2",
+      "subtema": "DevTools y depuración",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué operación del depurador permite entrar dentro de una función?",
+      "opciones": [
+        "`Step Into`",
+        "`Step Out`",
+        "`Clear Cache`",
+        "`Reload CSS`"
+      ],
+      "respuestaCorrecta": "`Step Into`",
+      "explicacion": "`Step Into` avanza a la siguiente instrucción entrando en el interior de la función invocada en la línea actual para depurarla paso a paso.",
+      "explicacionesOpciones": {
+        "`Step Out`": "Hace lo contrario: termina de ejecutar el resto de la función actual y devuelve el control a la función llamadora.",
+        "`Clear Cache`": "Vacía la caché del navegador; no es un control de paso del depurador.",
+        "`Reload CSS`": "No es una operación de control de flujo del depurador de JavaScript."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p18",
+      "unidadId": "unidad-2",
+      "subtema": "DevTools y depuración",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué panel permite analizar tareas largas, layout y painting?",
+      "opciones": [
+        "`Elements`",
+        "`Application`",
+        "`Performance`",
+        "`Sources` exclusivamente"
+      ],
+      "respuestaCorrecta": "`Performance`",
+      "explicacion": "El panel `Performance` graba perfiles de rendimiento en tiempo de ejecución, mostrando flame charts, tareas largas en el hilo principal y fases de renderizado como layout y painting.",
+      "explicacionesOpciones": {
+        "`Elements`": "Se centra en inspeccionar y modificar el DOM y los estilos CSS, no en perfilar tiempos de renderizado.",
+        "`Application`": "Está orientado a almacenamiento local, service workers y manifiestos web.",
+        "`Sources` exclusivamente": "`Sources` sirve para ver archivos fuente y depurar con breakpoints, no para perfilar layout y painting."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p19",
+      "unidadId": "unidad-2",
+      "subtema": "Almacenamiento en el navegador",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué mecanismo almacena preferencias persistentes en pares clave-valor del navegador?",
+      "opciones": [
+        "Session Storage exclusivamente",
+        "Local Storage",
+        "HTTP `GET`",
+        "DNS"
+      ],
+      "respuestaCorrecta": "Local Storage",
+      "explicacion": "Local Storage (`window.localStorage`) guarda datos en pares clave-valor de texto asociados a un origen y persiste incluso después de cerrar la pestaña o reiniciar el navegador.",
+      "explicacionesOpciones": {
+        "Session Storage exclusivamente": "Session Storage también usa pares clave-valor, pero sus datos se eliminan al cerrar la pestaña o sesión del navegador, por lo que no es persistente.",
+        "HTTP `GET`": "Es un método de petición HTTP para recuperar recursos del servidor, no un mecanismo de almacenamiento local.",
+        "DNS": "Es el sistema de resolución de nombres de dominio a direcciones IP."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p20",
+      "unidadId": "unidad-2",
+      "subtema": "Almacenamiento en el navegador",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué mecanismo permite almacenar registros estructurados localmente en el navegador?",
+      "opciones": [
+        "Cookies únicamente",
+        "Viewport",
+        "CSS Grid",
+        "IndexedDB"
+      ],
+      "respuestaCorrecta": "IndexedDB",
+      "explicacion": "IndexedDB es una base de datos transaccional orientada a objetos integrada en el navegador, diseñada para guardar grandes volúmenes de datos estructurados con índices y consultas.",
+      "explicacionesOpciones": {
+        "Cookies únicamente": "Las cookies tienen un tamaño muy limitado (unos pocos KB), se envían en cabeceras HTTP y no están pensadas para bases de datos estructuradas.",
+        "Viewport": "Es el área visible de la ventana del navegador donde se renderiza la página, no un sistema de almacenamiento.",
+        "CSS Grid": "Es un sistema de maquetación bidimensional en CSS."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p21",
+      "unidadId": "unidad-2",
+      "subtema": "Almacenamiento en el navegador",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué almacenamiento se orienta a conservar solicitudes y respuestas para uso offline?",
+      "opciones": [
+        "Cache Storage",
+        "Session Storage",
+        "Variables CSS",
+        "Metadatos HTML"
+      ],
+      "respuestaCorrecta": "Cache Storage",
+      "explicacion": "Cache Storage (junto con Service Workers) almacena pares de objetos `Request` y `Response` HTTP para servir recursos en caché y habilitar el funcionamiento sin conexión (offline).",
+      "explicacionesOpciones": {
+        "Session Storage": "Guarda solo cadenas clave-valor durante la vida de una pestaña y no almacena respuestas HTTP para uso offline.",
+        "Variables CSS": "Son propiedades personalizadas de estilo (`--nombre`) usadas durante el renderizado visual, no almacenamiento persistente.",
+        "Metadatos HTML": "Son etiquetas informativas dentro de `<head>` (como `<meta>`) y no conservan respuestas de red."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p22",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función cumple la declaración `DOCTYPE` al inicio de HTML?",
+      "opciones": [
+        "Define la contraseña del sitio.",
+        "Abre una conexión WebSocket.",
+        "Indica al navegador el modo estándar de interpretación HTML.",
+        "Configura el motor V8."
+      ],
+      "respuestaCorrecta": "Indica al navegador el modo estándar de interpretación HTML.",
+      "explicacion": "La declaración `<!DOCTYPE html>` al principio del documento le indica al navegador que debe interpretar y renderizar la página en modo estándar (standards mode) conforme a HTML5, evitando el modo quirks.",
+      "explicacionesOpciones": {
+        "Define la contraseña del sitio.": "La declaración `DOCTYPE` no gestiona autenticación ni contraseñas.",
+        "Abre una conexión WebSocket.": "Las conexiones WebSocket se abren mediante código JavaScript (`new WebSocket(...)`), no mediante `DOCTYPE`.",
+        "Configura el motor V8.": "Afecta al modo de renderizado HTML/CSS del navegador, no a la configuración del motor JavaScript V8."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p23",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué contenido se coloca habitualmente dentro de `<head>`?",
+      "opciones": [
+        "Todo el contenido principal visible.",
+        "Metadatos, título y referencias a recursos.",
+        "Únicamente tablas de datos.",
+        "Exclusivamente formularios."
+      ],
+      "respuestaCorrecta": "Metadatos, título y referencias a recursos.",
+      "explicacion": "El elemento `<head>` contiene información no visible directamente en el cuerpo del documento: codificación (`<meta charset>`), viewport, `<title>`, hojas de estilo (`<link>`) y scripts.",
+      "explicacionesOpciones": {
+        "Todo el contenido principal visible.": "El contenido visible de la página se coloca dentro del elemento `<body>`, no en `<head>`.",
+        "Únicamente tablas de datos.": "Las tablas de datos (`<table>`) son contenido visible y van dentro de `<body>`.",
+        "Exclusivamente formularios.": "Los formularios (`<form>`) también forman parte del contenido interactivo visible dentro de `<body>`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p24",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué elemento semántico representa el contenido principal de la página?",
+      "opciones": [
+        "`<aside>`",
+        "`<footer>`",
+        "`<nav>`",
+        "`<main>`"
+      ],
+      "respuestaCorrecta": "`<main>`",
+      "explicacion": "La etiqueta `<main>` delimita el contenido dominante y único del `<body>` de un documento, ayudando a lectores de pantalla y motores de búsqueda a localizarlo directamente.",
+      "explicacionesOpciones": {
+        "`<aside>`": "Representa contenido complementario o tangencial (como barras laterales o notas relacionadas), no el contenido principal.",
+        "`<footer>`": "Representa el pie de página o de una sección (autoría, enlaces legales, copyright).",
+        "`<nav>`": "Agrupa enlaces de navegación, no el contenido principal de la página."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p25",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué etiqueta se utiliza para una región principal de navegación?",
+      "opciones": [
+        "`<nav>`",
+        "`<mark>`",
+        "`<pre>`",
+        "`<sub>`"
+      ],
+      "respuestaCorrecta": "`<nav>`",
+      "explicacion": "El elemento semántico `<nav>` identifica una sección destinada a bloques principales de enlaces de navegación dentro del sitio o del propio documento.",
+      "explicacionesOpciones": {
+        "`<mark>`": "Sirve para resaltar texto relevante en un contexto, como resultados de búsqueda.",
+        "`<pre>`": "Muestra texto preformateado conservando espacios y saltos de línea.",
+        "`<sub>`": "Representa texto en subíndice (por ejemplo, en fórmulas químicas como H₂O)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p26",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué etiqueta representa contenido autónomo como una noticia?",
+      "opciones": [
+        "`<section>` exclusivamente",
+        "`<span>`",
+        "`<article>`",
+        "`<br>`"
+      ],
+      "respuestaCorrecta": "`<article>`",
+      "explicacion": "`<article>` envuelve una composición autocontenida e independiente que tendría sentido por sí misma si se distribuyera o sindicara por separado, como una noticia, entrada de blog o comentario.",
+      "explicacionesOpciones": {
+        "`<section>` exclusivamente": "`<section>` agrupa contenido temático dentro de un documento, pero no implica necesariamente autonomía independiente como `<article>`.",
+        "`<span>`": "Es un contenedor genérico en línea sin carga semántica.",
+        "`<br>`": "Inserta únicamente un salto de línea."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p27",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el propósito semántico de `<strong>`?",
+      "opciones": [
+        "Aplicar necesariamente un color rojo.",
+        "Indicar importancia fuerte del contenido.",
+        "Crear un enlace.",
+        "Insertar una imagen."
+      ],
+      "respuestaCorrecta": "Indicar importancia fuerte del contenido.",
+      "explicacion": "La etiqueta `<strong>` comunica importancia, gravedad o urgencia en el contenido (semántica); aunque los navegadores suelen mostrarla en negrita por defecto, su finalidad es semántica y no meramente estética.",
+      "explicacionesOpciones": {
+        "Aplicar necesariamente un color rojo.": "No asigna color rojo; los estilos de color se definen mediante CSS.",
+        "Crear un enlace.": "Los enlaces se crean con la etiqueta `<a>` y el atributo `href`.",
+        "Insertar una imagen.": "Las imágenes se insertan con la etiqueta `<img>`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p28",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué elemento HTML se utiliza para una lista ordenada?",
+      "opciones": [
+        "`<ul>`",
+        "`<dl>`",
+        "`<div>`",
+        "`<ol>`"
+      ],
+      "respuestaCorrecta": "`<ol>`",
+      "explicacion": "`<ol>` (ordered list) define una lista cuyos elementos (`<li>`) siguen un orden secuencial significativo, habitualmente numerado.",
+      "explicacionesOpciones": {
+        "`<ul>`": "Define una lista desordenada (unordered list) con viñetas donde el orden no altera el significado.",
+        "`<dl>`": "Define una lista de descripciones (description list) compuesta por pares `<dt>` y `<dd>`.",
+        "`<div>`": "Es un contenedor genérico de bloque sin semántica de lista."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p29",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué atributo de un enlace indica su destino?",
+      "opciones": [
+        "`href`",
+        "`alt`",
+        "`srcset`",
+        "`charset`"
+      ],
+      "respuestaCorrecta": "`href`",
+      "explicacion": "El atributo `href` (Hypertext Reference) en la etiqueta `<a>` especifica la URL, ruta o ancla interna hacia la que apunta el enlace.",
+      "explicacionesOpciones": {
+        "`alt`": "Define el texto alternativo de una imagen en `<img>`, no el destino de un enlace.",
+        "`srcset`": "Proporciona un conjunto de fuentes de imagen responsivas con distintas resoluciones o tamaños.",
+        "`charset`": "Indica la codificación de caracteres del documento en `<meta charset=\"UTF-8\">`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p30",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué función cumple el atributo `alt` en una imagen?",
+      "opciones": [
+        "Obliga a descargarla primero.",
+        "Cambia su formato a PNG.",
+        "Proporciona una alternativa textual útil para accesibilidad.",
+        "Define la ruta del servidor."
+      ],
+      "respuestaCorrecta": "Proporciona una alternativa textual útil para accesibilidad.",
+      "explicacion": "El atributo `alt` aporta una descripción textual de la imagen que leen los lectores de pantalla para usuarios con discapacidad visual y se muestra si la imagen no logra cargarse.",
+      "explicacionesOpciones": {
+        "Obliga a descargarla primero.": "La prioridad o carga diferida se controla con atributos como `loading` o `fetchpriority`, no con `alt`.",
+        "Cambia su formato a PNG.": "No modifica el formato gráfico del archivo de imagen.",
+        "Define la ruta del servidor.": "La ruta o URL de la imagen se especifica en el atributo `src`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p31",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué permite la etiqueta `<form>` en HTML?",
+      "opciones": [
+        "Definir animaciones",
+        "Recoger y enviar información del usuario",
+        "Crear una cuadrícula CSS",
+        "Declarar variables JavaScript"
+      ],
+      "respuestaCorrecta": "Recoger y enviar información del usuario",
+      "explicacion": "La etiqueta `<form>` agrupa controles interactivos (campos de texto, casillas, botones) para recoger datos del usuario y enviarlos a un destino mediante los atributos `action` y `method`.",
+      "explicacionesOpciones": {
+        "Definir animaciones": "Las animaciones se definen mediante CSS (`@keyframes`, `transition`) o JavaScript.",
+        "Crear una cuadrícula CSS": "Las cuadrículas se crean con CSS Grid (`display: grid`), no con `<form>`.",
+        "Declarar variables JavaScript": "Las variables de JavaScript se declaran dentro de código JS con `let`, `const` o `var`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p32",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué elemento relaciona una descripción con un campo de formulario?",
+      "opciones": [
+        "`<label>`",
+        "`<footer>`",
+        "`<table>`",
+        "`<script>`"
+      ],
+      "respuestaCorrecta": "`<label>`",
+      "explicacion": "`<label>` asocia explícitamente (mediante `for` coincidiendo con el `id` del control) o implícitamente (envolviendo el control) una etiqueta descriptiva a un campo, mejorando usabilidad y accesibilidad.",
+      "explicacionesOpciones": {
+        "`<footer>`": "Define el pie de una página o sección, no la etiqueta de un campo de formulario.",
+        "`<table>`": "Representa datos tabulares en filas y columnas.",
+        "`<script>`": "Sirve para incrustar o enlazar código ejecutable como JavaScript."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p33",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué etiqueta permite agrupar campos relacionados en un formulario?",
+      "opciones": [
+        "`<article>`",
+        "`<span>`",
+        "`<fieldset>`",
+        "`<img>`"
+      ],
+      "respuestaCorrecta": "`<fieldset>`",
+      "explicacion": "`<fieldset>` agrupa controles y etiquetas relacionadas dentro de un formulario (habitualmente acompañada de `<legend>` para nombrar el grupo), aportando estructura semántica y accesibilidad.",
+      "explicacionesOpciones": {
+        "`<article>`": "Representa un bloque de contenido autónomo e independiente, no una agrupación de campos de formulario.",
+        "`<span>`": "Es un contenedor genérico en línea sin valor semántico para formularios.",
+        "`<img>`": "Inserta una imagen en el documento."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p34",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tipo de `input` está diseñado para direcciones de correo electrónico?",
+      "opciones": [
+        "`text`",
+        "`email`",
+        "`tel`",
+        "`range`"
+      ],
+      "respuestaCorrecta": "`email`",
+      "explicacion": "`input type=\"email\"` activa validación nativa de formato de correo electrónico en el navegador y muestra teclados adaptados con `@` en dispositivos móviles.",
+      "explicacionesOpciones": {
+        "`text`": "Acepta texto genérico de una línea sin validar formato de correo electrónico.",
+        "`tel`": "Está pensado para números de teléfono, no para direcciones de correo.",
+        "`range`": "Muestra un control deslizante para elegir un valor numérico dentro de un rango."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p35",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué afirmación sobre `input type=\"password\"` es correcta?",
+      "opciones": [
+        "Cifra automáticamente la contraseña",
+        "Envía los datos solo por HTTPS",
+        "Oculta visualmente los caracteres, pero no los cifra",
+        "Genera un hash en el navegador"
+      ],
+      "respuestaCorrecta": "Oculta visualmente los caracteres, pero no los cifra",
+      "explicacion": "`input type=\"password\"` únicamente enmascara los caracteres en pantalla (con puntos o asteriscos) para evitar miradas cercanas; la protección en tránsito requiere HTTPS y el almacenamiento seguro requiere hashing en el servidor.",
+      "explicacionesOpciones": {
+        "Cifra automáticamente la contraseña": "HTML no cifra el contenido del campo; sin HTTPS el valor viajaría en texto plano.",
+        "Envía los datos solo por HTTPS": "El tipo `password` no obliga por sí solo al uso de HTTPS, aunque los navegadores advierten si se usa sobre HTTP.",
+        "Genera un hash en el navegador": "El navegador envía el valor introducido tal cual; el hashing seguro con sal se realiza en el servidor."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p36",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tipo de `input` permite seleccionar una opción exclusiva dentro de un grupo con el mismo `name`?",
+      "opciones": [
+        "`checkbox`",
+        "`file`",
+        "`color`",
+        "`radio`"
+      ],
+      "respuestaCorrecta": "`radio`",
+      "explicacion": "Los botones `input type=\"radio\"` que comparten el mismo atributo `name` forman un grupo mutuamente excluyente en el que solo puede estar marcada una opción a la vez.",
+      "explicacionesOpciones": {
+        "`checkbox`": "Permite marcar cero, una o varias opciones de forma independiente, aunque compartan `name`.",
+        "`file`": "Permite al usuario adjuntar uno o varios archivos desde su dispositivo.",
+        "`color`": "Abre un selector de color para elegir un valor hexadecimal."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p37",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué atributo HTML indica que un campo es obligatorio?",
+      "opciones": [
+        "`required`",
+        "`pattern`",
+        "`step`",
+        "`multiple`"
+      ],
+      "respuestaCorrecta": "`required`",
+      "explicacion": "El atributo booleano `required` impide el envío estándar del formulario si el usuario deja el campo vacío o sin seleccionar.",
+      "explicacionesOpciones": {
+        "`pattern`": "Valida el formato del texto introducido frente a una expresión regular, pero por sí solo no hace obligatorio rellenar un campo vacío.",
+        "`step`": "Especifica el incremento permitido en campos numéricos, de rango o de fecha/hora.",
+        "`multiple`": "Permite introducir o seleccionar múltiples valores (por ejemplo, varios archivos o correos)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p38",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué atributo establece un patrón mediante expresión regular?",
+      "opciones": [
+        "`maxlength`",
+        "`pattern`",
+        "`scope`",
+        "`alt`"
+      ],
+      "respuestaCorrecta": "`pattern`",
+      "explicacion": "El atributo `pattern` recibe una expresión regular que el valor del campo de texto debe cumplir para superar la validación nativa de HTML5.",
+      "explicacionesOpciones": {
+        "`maxlength`": "Limita únicamente el número máximo de caracteres permitidos, sin comprobar expresiones regulares.",
+        "`scope`": "Se usa en celdas de encabezado de tabla (`<th>`) para indicar si encabezan fila o columna.",
+        "`alt`": "Proporciona texto alternativo a imágenes (`<img>`)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p39",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué combinación limita la longitud de un campo de texto?",
+      "opciones": [
+        "`min` y `max`",
+        "`colspan` y `rowspan`",
+        "`minlength` y `maxlength`",
+        "`width` y `height`"
+      ],
+      "respuestaCorrecta": "`minlength` y `maxlength`",
+      "explicacion": "`minlength` exige un número mínimo de caracteres y `maxlength` restringe el número máximo de caracteres que puede contener un campo de texto.",
+      "explicacionesOpciones": {
+        "`min` y `max`": "Limitan valores numéricos o de fecha/hora (como en `type=\"number\"` o `type=\"date\"`), no la cantidad de caracteres de texto.",
+        "`colspan` y `rowspan`": "Indican cuántas columnas o filas abarca una celda dentro de una tabla HTML.",
+        "`width` y `height`": "Definen dimensiones visuales en píxeles de elementos como imágenes o canvas, no la longitud de una cadena."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p40",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Por qué la validación del navegador no sustituye a la del servidor?",
+      "opciones": [
+        "Porque HTML no admite formularios",
+        "Porque solo funciona con CSS",
+        "Porque todos los datos son numéricos",
+        "Porque las peticiones pueden manipularse o evitar las validaciones del cliente"
+      ],
+      "respuestaCorrecta": "Porque las peticiones pueden manipularse o evitar las validaciones del cliente",
+      "explicacion": "La validación en el cliente mejora la experiencia de usuario, pero un atacante puede modificar el HTML en DevTools, desactivar JavaScript o enviar peticiones HTTP directas con herramientas como `curl`; por eso el servidor debe validar siempre todos los datos recibidos.",
+      "explicacionesOpciones": {
+        "Porque HTML no admite formularios": "HTML soporta formularios nativos con `<form>` y atributos de validación desde hace años.",
+        "Porque solo funciona con CSS": "La validación nativa se basa en atributos HTML5 y la API de validación de restricciones, no depende de CSS.",
+        "Porque todos los datos son numéricos": "Los formularios manejan múltiples tipos de datos (texto, correos, fechas, archivos), no solo números."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p41",
+      "unidadId": "unidad-2",
+      "subtema": "Tablas HTML y validación W3C",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué etiqueta agrupa los encabezados de una tabla?",
+      "opciones": [
+        "`<thead>`",
+        "`<tbody>`",
+        "`<tfoot>`",
+        "`<caption>`"
+      ],
+      "respuestaCorrecta": "`<thead>`",
+      "explicacion": "`<thead>` agrupa las filas de cabecera de una tabla HTML, facilitando el estilo diferenciado, la accesibilidad y la repetición de cabeceras al imprimir.",
+      "explicacionesOpciones": {
+        "`<tbody>`": "Agrupa las filas del cuerpo principal de datos de la tabla.",
+        "`<tfoot>`": "Agrupa las filas de pie o resumen de la tabla (por ejemplo, totales).",
+        "`<caption>`": "Proporciona un título o leyenda descriptiva general para toda la tabla, no agrupa las filas de encabezados."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p42",
+      "unidadId": "unidad-2",
+      "subtema": "Tablas HTML y validación W3C",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué atributo de `<th>` ayuda a indicar si es encabezado de fila o columna?",
+      "opciones": [
+        "`href`",
+        "`scope`",
+        "`type`",
+        "`target`"
+      ],
+      "respuestaCorrecta": "`scope`",
+      "explicacion": "El atributo `scope` (con valores como `col`, `row`, `colgroup` o `rowgroup`) asocia explícitamente cada celda `<th>` con las celdas de datos correspondientes, mejorando la lectura por tecnologías asistivas.",
+      "explicacionesOpciones": {
+        "`href`": "Define la URL de destino en enlaces (`<a>`) o recursos (`<link>`).",
+        "`type`": "Especifica el tipo de control en `<input>` o `<button>`, o el tipo MIME en otros elementos.",
+        "`target`": "Indica dónde abrir un enlace o respuesta de formulario (por ejemplo, `_blank`)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p43",
+      "unidadId": "unidad-2",
+      "subtema": "Tablas HTML y validación W3C",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Para qué deben utilizarse principalmente las tablas HTML?",
+      "opciones": [
+        "Para crear el layout general",
+        "Para animar botones",
+        "Para representar datos tabulares",
+        "Para gestionar sesiones"
+      ],
+      "respuestaCorrecta": "Para representar datos tabulares",
+      "explicacion": "Las tablas HTML (`<table>`) deben reservarse para estructurar datos organizados en filas y columnas con relación tabular, evitando su uso obsoleto para maquetar el diseño general de la página.",
+      "explicacionesOpciones": {
+        "Para crear el layout general": "La maquetación general se realiza con CSS (Flexbox y CSS Grid); usar tablas para layout perjudica la accesibilidad y el diseño responsive.",
+        "Para animar botones": "Las animaciones de botones se implementan con CSS o JavaScript.",
+        "Para gestionar sesiones": "Las sesiones se administran con cookies, tokens o almacenamiento del servidor."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p44",
+      "unidadId": "unidad-2",
+      "subtema": "Tablas HTML y validación W3C",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué servicio oficial se utiliza para validar código HTML?",
+      "opciones": [
+        "`npmjs.com`",
+        "`github.com`",
+        "`caniuse.com`",
+        "`validator.w3.org`"
+      ],
+      "respuestaCorrecta": "`validator.w3.org`",
+      "explicacion": "El W3C Markup Validation Service (`validator.w3.org`) comprueba que un documento HTML cumpla las especificaciones estándar, detectando etiquetas mal cerradas, anidamientos inválidos o atributos obsoletos.",
+      "explicacionesOpciones": {
+        "`npmjs.com`": "Es el registro oficial de paquetes JavaScript/Node.js gestionados con NPM.",
+        "`github.com`": "Es una plataforma de alojamiento de repositorios Git y colaboración en código.",
+        "`caniuse.com`": "Sirve para consultar tablas de compatibilidad de características HTML, CSS y JS entre navegadores, no para validar documentos HTML."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p45",
+      "unidadId": "unidad-2",
+      "subtema": "Selectores y especificidad CSS",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la función principal de CSS?",
+      "opciones": [
+        "Controlar la presentación visual",
+        "Almacenar datos en el servidor",
+        "Definir la estructura semántica",
+        "Gestionar las peticiones HTTP"
+      ],
+      "respuestaCorrecta": "Controlar la presentación visual",
+      "explicacion": "CSS define cómo se presentan visualmente los documentos HTML en distintos dispositivos y medios: diseño, colores, tipografía, espaciados y animaciones.",
+      "explicacionesOpciones": {
+        "Almacenar datos en el servidor": "El almacenamiento persistente en el servidor corresponde a bases de datos y servicios de backend.",
+        "Definir la estructura semántica": "La estructura y el significado semántico del documento son responsabilidad de HTML.",
+        "Gestionar las peticiones HTTP": "Las peticiones HTTP las gestionan el navegador, APIs como `fetch()` y los servidores web."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p46",
+      "unidadId": "unidad-2",
+      "subtema": "Selectores y especificidad CSS",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué selector CSS identifica una clase?",
+      "opciones": [
+        "`#destacado`",
+        "`.destacado`",
+        "`destacado`",
+        "`*destacado`"
+      ],
+      "respuestaCorrecta": "`.destacado`",
+      "explicacion": "En CSS, los selectores de clase comienzan con un punto (`.`) seguido del nombre de la clase, seleccionando todos los elementos que contengan ese valor en su atributo `class`.",
+      "explicacionesOpciones": {
+        "`#destacado`": "El prefijo `#` corresponde a un selector de identificador (`id`), no de clase.",
+        "`destacado`": "Sin prefijo es un selector de tipo de etiqueta HTML (buscaría una etiqueta `<destacado>`).",
+        "`*destacado`": "No es una sintaxis válida de selector de clase; `*` es el selector universal."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p47",
+      "unidadId": "unidad-2",
+      "subtema": "Selectores y especificidad CSS",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué selector CSS identifica un ID?",
+      "opciones": [
+        "`.encabezado`",
+        "`encabezado`",
+        "`#encabezado`",
+        "`@encabezado`"
+      ],
+      "respuestaCorrecta": "`#encabezado`",
+      "explicacion": "El selector de ID utiliza el símbolo almohadilla (`#`) seguido del valor único del atributo `id` del elemento HTML.",
+      "explicacionesOpciones": {
+        "`.encabezado`": "El punto (`.`) selecciona elementos por su atributo `class`, no por `id`.",
+        "`encabezado`": "Sin prefijo actúa como selector de tipo de elemento HTML.",
+        "`@encabezado`": "El prefijo `@` se reserva en CSS para reglas-at como `@media`, `@import` o `@keyframes`, no para selectores de ID."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p48",
+      "unidadId": "unidad-2",
+      "subtema": "Selectores y especificidad CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Según la jerarquía simplificada de especificidad CSS, ¿qué selector tiene mayor especificidad?",
+      "opciones": [
+        "Tipo",
+        "Universal",
+        "Clase",
+        "ID"
+      ],
+      "respuestaCorrecta": "ID",
+      "explicacion": "En la jerarquía estándar de especificidad CSS (sin contar estilos en línea ni `!important`), el orden de mayor a menor peso es: ID (`#id`) > Clase / atributo / pseudoclase (`.clase`) > Tipo / pseudoelemento (`div`) > Universal (`*`).",
+      "explicacionesOpciones": {
+        "Tipo": "Un selector de tipo (como `p` o `div`) tiene menor especificidad que una clase y que un ID.",
+        "Universal": "El selector universal (`*`) tiene especificidad cero (`0,0,0`), la más baja de todas.",
+        "Clase": "Un selector de clase tiene mayor especificidad que el de tipo, pero menor que un selector de ID."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p49",
+      "unidadId": "unidad-2",
+      "subtema": "Selectores y especificidad CSS",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué selecciona `div > p`?",
+      "opciones": [
+        "Párrafos hijos directos de un `div`",
+        "Todos los párrafos de la página",
+        "Cualquier descendiente de `div`, sin importar nivel",
+        "Párrafos hermanos posteriores de `div`"
+      ],
+      "respuestaCorrecta": "Párrafos hijos directos de un `div`",
+      "explicacion": "El combinador `>` es el selector de hijo directo: `div > p` coincide únicamente con los elementos `<p>` cuyo padre inmediato es un `<div>`.",
+      "explicacionesOpciones": {
+        "Todos los párrafos de la página": "Para seleccionar todos los párrafos de la página bastaría con el selector de tipo `p`.",
+        "Cualquier descendiente de `div`, sin importar nivel": "Eso lo selecciona el combinador de descendiente (un espacio): `div p`.",
+        "Párrafos hermanos posteriores de `div`": "Eso corresponde a los combinadores de hermanos `div ~ p` (todos los posteriores) o `div + p` (solo el inmediatamente siguiente)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p50",
+      "unidadId": "unidad-2",
+      "subtema": "Selectores y especificidad CSS",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué pseudoclase se utiliza para estilizar un elemento que recibe el foco?",
+      "opciones": [
+        "`hover`",
+        "`focus`",
+        "`first-child`",
+        "`nth-child`"
+      ],
+      "respuestaCorrecta": "`focus`",
+      "explicacion": "La pseudoclase `:focus` aplica estilos cuando un elemento interactivo (como un `<input>`, `<button>` o `<a>`) recibe el foco mediante teclado (`Tab`) o clic, siendo clave para la accesibilidad.",
+      "explicacionesOpciones": {
+        "`hover`": "`:hover` se activa únicamente cuando el puntero del ratón pasa sobre el elemento, no al enfocarlo con teclado.",
+        "`first-child`": "`:first-child` selecciona un elemento si es el primer hijo de su padre, independientemente del foco.",
+        "`nth-child`": "`:nth-child(...)` selecciona elementos según su posición numérica entre sus hermanos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p51",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué parte del box model representa el espacio entre contenido y borde?",
+      "opciones": [
+        "Margin",
+        "Border",
+        "Padding",
+        "Content"
+      ],
+      "respuestaCorrecta": "Padding",
+      "explicacion": "En el modelo de caja CSS (de dentro hacia fuera: `content` -> `padding` -> `border` -> `margin`), el `padding` es el relleno interior situado entre el área de contenido y el borde.",
+      "explicacionesOpciones": {
+        "Margin": "Es el espacio exterior situado por fuera del borde, que separa la caja de otros elementos.",
+        "Border": "Es la línea o marco que rodea al `padding` y al contenido.",
+        "Content": "Es el área interior donde se muestran el texto, imágenes u otros elementos hijos."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p52",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué implica `box-sizing: border-box`?",
+      "opciones": [
+        "Que el margen se incluye en el ancho",
+        "Que no se aplica `padding`",
+        "Que todos los bordes desaparecen",
+        "Que el ancho declarado incluye `padding` y borde"
+      ],
+      "respuestaCorrecta": "Que el ancho declarado incluye `padding` y borde",
+      "explicacion": "Con `box-sizing: border-box`, los valores de `width` y `height` abarcan el contenido, el `padding` y el `border`, evitando que añadir relleno o borde aumente el tamaño total de la caja (a diferencia del valor por defecto `content-box`).",
+      "explicacionesOpciones": {
+        "Que el margen se incluye en el ancho": "El `margin` nunca forma parte del `width` declarado, ni siquiera con `border-box`.",
+        "Que no se aplica `padding`": "El `padding` se sigue aplicando normalmente, pero se descuenta hacia el interior del ancho total.",
+        "Que todos los bordes desaparecen": "Los bordes se renderizan con normalidad dentro de las dimensiones totales declaradas."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p53",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué propiedad establece la familia tipográfica?",
+      "opciones": [
+        "`font-family`",
+        "`font-weight`",
+        "`line-height`",
+        "`text-transform`"
+      ],
+      "respuestaCorrecta": "`font-family`",
+      "explicacion": "`font-family` define una lista priorizada de fuentes tipográficas (y normalmente una familia genérica de respaldo como `sans-serif` o `serif`) para el texto de un elemento.",
+      "explicacionesOpciones": {
+        "`font-weight`": "Controla el grosor del trazo de la fuente (por ejemplo, `400`, `700` o `bold`).",
+        "`line-height`": "Define la altura de línea o interlineado entre renglones de texto.",
+        "`text-transform`": "Controla la capitalización del texto (`uppercase`, `lowercase`, `capitalize`)."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p54",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué valor de `background-size` cubre el contenedor aunque pueda recortar la imagen?",
+      "opciones": [
+        "`contain`",
+        "`cover`",
+        "`repeat`",
+        "`center`"
+      ],
+      "respuestaCorrecta": "`cover`",
+      "explicacion": "`background-size: cover` escala la imagen manteniendo su relación de aspecto hasta cubrir por completo el contenedor, recortando los bordes sobrantes si las proporciones no coinciden.",
+      "explicacionesOpciones": {
+        "`contain`": "Escala la imagen para que se vea completa dentro del contenedor sin recortarla, pudiendo dejar espacios vacíos.",
+        "`repeat`": "Es un valor de la propiedad `background-repeat`, no de `background-size`.",
+        "`center`": "Es un valor de la propiedad `background-position`, no de `background-size`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p55",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué valor de `position` fija un elemento respecto al viewport durante el scroll?",
+      "opciones": [
+        "`relative`",
+        "`absolute`",
+        "`fixed`",
+        "`static`"
+      ],
+      "respuestaCorrecta": "`fixed`",
+      "explicacion": "`position: fixed` saca al elemento del flujo normal y lo ancla respecto al viewport (ventana visible), de modo que permanece en el mismo lugar aunque el usuario haga scroll.",
+      "explicacionesOpciones": {
+        "`relative`": "Desplaza el elemento respecto a su posición original en el flujo normal y sí se mueve con el scroll.",
+        "`absolute`": "Posiciona el elemento respecto a su ancestro posicionado más cercano (no respecto al viewport de forma fija al hacer scroll).",
+        "`static`": "Es el valor por defecto: el elemento sigue el flujo normal del documento y no admite `top`, `left`, `right` ni `bottom`."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p56",
+      "unidadId": "unidad-2",
+      "subtema": "Maquetación CSS (Flexbox y Grid)",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tecnología CSS está orientada principalmente a organizar elementos en un eje?",
+      "opciones": [
+        "CSS Grid",
+        "Media queries",
+        "BEM",
+        "Flexbox"
+      ],
+      "respuestaCorrecta": "Flexbox",
+      "explicacion": "Flexbox (Flexible Box Layout) es un modelo de maquetación unidimensional pensado para alinear y distribuir espacio entre elementos a lo largo de un eje principal (fila o columna).",
+      "explicacionesOpciones": {
+        "CSS Grid": "Está diseñado como un sistema bidimensional para controlar filas y columnas al mismo tiempo.",
+        "Media queries": "Permiten aplicar reglas CSS de forma condicional según características del dispositivo (como el ancho de pantalla), pero no son un modelo de distribución en ejes.",
+        "BEM": "Es una metodología de nomenclatura de clases CSS, no un motor de maquetación."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p57",
+      "unidadId": "unidad-2",
+      "subtema": "Maquetación CSS (Flexbox y Grid)",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tecnología permite definir simultáneamente filas y columnas?",
+      "opciones": [
+        "CSS Grid",
+        "Flexbox",
+        "Sass",
+        "HTML `table` para layout"
+      ],
+      "respuestaCorrecta": "CSS Grid",
+      "explicacion": "CSS Grid Layout es un sistema de diseño bidimensional que permite definir explícitamente pistas de filas (`grid-template-rows`) y columnas (`grid-template-columns`) de forma simultánea.",
+      "explicacionesOpciones": {
+        "Flexbox": "Está orientado a una sola dimensión (un eje principal a la vez: fila o columna).",
+        "Sass": "Es un preprocesador CSS (añade variables, anidamiento y mixins), no un sistema nativo de rejilla.",
+        "HTML `table` para layout": "Usar tablas HTML para maquetar layouts es una mala práctica obsoleta que rompe la semántica y la accesibilidad."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p58",
+      "unidadId": "unidad-2",
+      "subtema": "Diseño responsive y metodología BEM",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué enfoque diseña primero para móvil y añade reglas para pantallas mayores?",
+      "opciones": [
+        "Desktop-only",
+        "Mobile-first",
+        "Pixel-perfect fijo",
+        "Server-first"
+      ],
+      "respuestaCorrecta": "Mobile-first",
+      "explicacion": "El enfoque mobile-first escribe los estilos base para pantallas pequeñas y luego amplía o adapta el diseño para resoluciones mayores mediante media queries con `min-width`.",
+      "explicacionesOpciones": {
+        "Desktop-only": "Diseña exclusivamente para escritorio sin contemplar la adaptación a dispositivos móviles.",
+        "Pixel-perfect fijo": "Utiliza medidas rígidas que no se adaptan de forma fluida a distintos tamaños de pantalla.",
+        "Server-first": "No es un enfoque de diseño responsive en CSS."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p59",
+      "unidadId": "unidad-2",
+      "subtema": "Diseño responsive y metodología BEM",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En BEM, ¿qué representa la clase `.tarjeta__titulo`?",
+      "opciones": [
+        "Un modificador del bloque",
+        "Una etiqueta HTML",
+        "Un elemento perteneciente al bloque `tarjeta`",
+        "Una variable CSS"
+      ],
+      "respuestaCorrecta": "Un elemento perteneciente al bloque `tarjeta`",
+      "explicacion": "En la convención BEM (Block, Element, Modifier), el doble guion bajo (`__`) separa el nombre del bloque (`tarjeta`) de un elemento interno suyo (`titulo`) que no tiene sentido independiente fuera del bloque.",
+      "explicacionesOpciones": {
+        "Un modificador del bloque": "Los modificadores en BEM se indican con doble guion medio (`--`), como `.tarjeta--destacada`.",
+        "Una etiqueta HTML": "`.tarjeta__titulo` es un selector de clase CSS, no una etiqueta HTML.",
+        "Una variable CSS": "Las variables CSS (custom properties) comienzan con doble guion (`--color-primario`), no con un punto."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p60",
+      "unidadId": "unidad-2",
+      "subtema": "Diseño responsive y metodología BEM",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En BEM, ¿qué representa `.tarjeta--destacada`?",
+      "opciones": [
+        "Un selector universal",
+        "Un elemento hijo",
+        "Un ID de tarjeta",
+        "Un modificador del bloque `tarjeta`"
+      ],
+      "respuestaCorrecta": "Un modificador del bloque `tarjeta`",
+      "explicacion": "En BEM, el doble guion medio (`--`) denota un modificador que altera la apariencia, estado o comportamiento de un bloque (`.tarjeta--destacada`) o de un elemento.",
+      "explicacionesOpciones": {
+        "Un selector universal": "El selector universal en CSS es `*`, no una clase con doble guion medio.",
+        "Un elemento hijo": "Los elementos internos del bloque en BEM se separan con doble guion bajo (`__`), no con `--`.",
+        "Un ID de tarjeta": "Los selectores de ID comienzan por `#`, mientras que `.tarjeta--destacada` es una clase CSS."
+      },
+      "importante": true
+    },
+    {
+      "id": "iw-u2-p61",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué valor de `position` hace que un elemento actúe como `relative` hasta alcanzar un umbral de scroll y entonces permanezca pegado?",
+      "opciones": [
+        "`static`",
+        "`absolute`",
+        "`sticky`",
+        "`fixed`"
+      ],
+      "respuestaCorrecta": "`sticky`",
+      "explicacion": "`position: sticky` combina el comportamiento de `relative` y `fixed`: el elemento sigue el flujo normal hasta llegar al umbral de scroll indicado y, a partir de ahí, se queda pegado dentro de su contenedor.",
+      "explicacionesOpciones": {
+        "`static`": "Es el valor por defecto; el elemento sigue siempre el flujo normal y no responde a `top`, `left` ni a umbrales de scroll.",
+        "`absolute`": "Saca al elemento del flujo normal y lo posiciona respecto a su ancestro posicionado más cercano, sin quedarse pegado al hacer scroll.",
+        "`fixed`": "Lo fija desde el inicio respecto al viewport durante todo el scroll, sin comportarse inicialmente como `relative`."
+      }
+    },
+    {
+      "id": "iw-u2-p62",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo se posiciona un elemento con `position: absolute` en CSS?",
+      "opciones": [
+        "Conserva su hueco en el flujo normal y se desplaza desde su posición original.",
+        "Sale del flujo normal y se posiciona respecto al ancestro posicionado más cercano.",
+        "Permanece fijo siempre respecto al viewport al hacer scroll.",
+        "Ignora propiedades como `top` y `left` siguiendo el flujo normal."
+      ],
+      "respuestaCorrecta": "Sale del flujo normal y se posiciona respecto al ancestro posicionado más cercano.",
+      "explicacion": "Un elemento con `position: absolute` se extrae del flujo normal del documento (no reserva su hueco) y toma como referencia al ancestro posicionado más cercano.",
+      "explicacionesOpciones": {
+        "Conserva su hueco en el flujo normal y se desplaza desde su posición original.": "Ese comportamiento corresponde a `position: relative`, no a `absolute`.",
+        "Permanece fijo siempre respecto al viewport al hacer scroll.": "Ese comportamiento corresponde a `position: fixed`.",
+        "Ignora propiedades como `top` y `left` siguiendo el flujo normal.": "Ese es el comportamiento por defecto de `position: static`."
+      }
+    },
+    {
+      "id": "iw-u2-p63",
+      "unidadId": "unidad-2",
+      "subtema": "Maquetación CSS (Flexbox y Grid)",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En un contenedor Flexbox (`display: flex`), ¿qué propiedad controla la alineación de los elementos en el eje transversal?",
+      "opciones": [
+        "`justify-content`",
+        "`flex-direction`",
+        "`align-items`",
+        "`order`"
+      ],
+      "respuestaCorrecta": "`align-items`",
+      "explicacion": "En Flexbox, `align-items` alinea los elementos hijos a lo largo del eje transversal (perpendicular al eje principal definido por `flex-direction`).",
+      "explicacionesOpciones": {
+        "`justify-content`": "Controla la distribución y alineación a lo largo del eje principal, no del eje transversal.",
+        "`flex-direction`": "Define la orientación del eje principal (`row` o `column`), pero no alinea los elementos en el eje transversal.",
+        "`order`": "Se aplica a los hijos para alterar su orden visual, no para alinearlos en el eje transversal."
+      }
+    },
+    {
+      "id": "iw-u2-p64",
+      "unidadId": "unidad-2",
+      "subtema": "Maquetación CSS (Flexbox y Grid)",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En los elementos hijos de un contenedor Flexbox, ¿qué tres propiedades agrupa el atajo `flex`?",
+      "opciones": [
+        "`flex-direction`, `flex-wrap` y `gap`",
+        "`flex-grow`, `flex-shrink` y `flex-basis`",
+        "`justify-content`, `align-items` y `align-self`",
+        "`order`, `align-self` y `flex-wrap`"
+      ],
+      "respuestaCorrecta": "`flex-grow`, `flex-shrink` y `flex-basis`",
+      "explicacion": "La propiedad abreviada `flex` en los ítems hijos resume `flex-grow` (crecimiento), `flex-shrink` (encogimiento) y `flex-basis` (tamaño base).",
+      "explicacionesOpciones": {
+        "`flex-direction`, `flex-wrap` y `gap`": "Son propiedades del contenedor flex, no de los elementos hijos ni del atajo `flex`.",
+        "`justify-content`, `align-items` y `align-self`": "`justify-content` y `align-items` pertenecen al contenedor, y ninguna forma parte del atajo `flex`.",
+        "`order`, `align-self` y `flex-wrap`": "`order` y `align-self` son propiedades independientes de los hijos, y `flex-wrap` es del contenedor."
+      }
+    },
+    {
+      "id": "iw-u2-p65",
+      "unidadId": "unidad-2",
+      "subtema": "Maquetación CSS (Flexbox y Grid)",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En CSS Grid, si un contenedor declara `grid-template-columns: 1fr 2fr;`, ¿cómo se reparte el espacio disponible entre las dos columnas?",
+      "opciones": [
+        "Ambas columnas tienen exactamente el mismo ancho fijo.",
+        "La primera columna mide el doble que la segunda.",
+        "La segunda columna ocupa el doble de espacio disponible que la primera.",
+        "La unidad `fr` indica píxeles absolutos de pantalla."
+      ],
+      "respuestaCorrecta": "La segunda columna ocupa el doble de espacio disponible que la primera.",
+      "explicacion": "En CSS Grid, la unidad `fr` reparte el espacio disponible de forma proporcional; con `1fr 2fr`, la segunda columna recibe el doble de fracción que la primera.",
+      "explicacionesOpciones": {
+        "Ambas columnas tienen exactamente el mismo ancho fijo.": "Eso ocurriría con `1fr 1fr` o medidas iguales en `px`, no con `1fr 2fr`.",
+        "La primera columna mide el doble que la segunda.": "Es al revés: `1fr` corresponde a la primera columna y `2fr` a la segunda.",
+        "La unidad `fr` indica píxeles absolutos de pantalla.": "`fr` es una unidad fraccional proporcional al espacio libre del contenedor, no una medida absoluta en píxeles."
+      }
+    },
+    {
+      "id": "iw-u2-p66",
+      "unidadId": "unidad-2",
+      "subtema": "Maquetación CSS (Flexbox y Grid)",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué propiedad de CSS Grid permite definir regiones con nombre en el contenedor para asignar después elementos mediante `grid-area`?",
+      "opciones": [
+        "`grid-template-areas`",
+        "`flex-direction`",
+        "`background-position`",
+        "`box-sizing`"
+      ],
+      "respuestaCorrecta": "`grid-template-areas`",
+      "explicacion": "`grid-template-areas` dibuja en el contenedor Grid un mapa de áreas con nombre, al que luego se vinculan los elementos hijos mediante `grid-area`.",
+      "explicacionesOpciones": {
+        "`flex-direction`": "Es una propiedad de Flexbox para definir el eje principal, no de CSS Grid.",
+        "`background-position`": "Controla la posición de una imagen de fondo dentro de un elemento.",
+        "`box-sizing`": "Define cómo se calculan el ancho y el alto en el modelo de caja (`content-box` o `border-box`)."
+      }
+    },
+    {
+      "id": "iw-u2-p67",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo se comporta `background-size: contain` frente a `background-size: cover`?",
+      "opciones": [
+        "`contain` recorta la imagen para llenar todo el contenedor, mientras `cover` deja huecos.",
+        "`contain` muestra la imagen completa dentro del contenedor pudiendo dejar huecos, mientras `cover` cubre todo el contenedor pudiendo recortarla.",
+        "Ambos valores estiran la imagen deformando su relación de aspecto.",
+        "`contain` solo funciona con colores sólidos y no con imágenes."
+      ],
+      "respuestaCorrecta": "`contain` muestra la imagen completa dentro del contenedor pudiendo dejar huecos, mientras `cover` cubre todo el contenedor pudiendo recortarla.",
+      "explicacion": "`background-size: contain` garantiza que toda la imagen sea visible dentro del contenedor (aunque queden espacios vacíos), mientras que `cover` cubre toda el área pudiendo recortar partes de la imagen.",
+      "explicacionesOpciones": {
+        "`contain` recorta la imagen para llenar todo el contenedor, mientras `cover` deja huecos.": "Invierte el comportamiento real de ambos valores.",
+        "Ambos valores estiran la imagen deformando su relación de aspecto.": "Tanto `contain` como `cover` preservan la relación de aspecto original de la imagen.",
+        "`contain` solo funciona con colores sólidos y no con imágenes.": "`background-size` se aplica precisamente a imágenes de fondo (`background-image`)."
+      }
+    },
+    {
+      "id": "iw-u2-p68",
+      "unidadId": "unidad-2",
+      "subtema": "Animaciones y variables CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En una animación CSS definida con `@keyframes` y `animation`, ¿qué efecto produce la palabra clave `forwards`?",
+      "opciones": [
+        "Repite la animación de forma infinita sin detenerse.",
+        "Mantiene el estado final de la animación una vez finalizada.",
+        "Aplica la transición automáticamente a `all` las propiedades.",
+        "Invierte el orden de las media queries."
+      ],
+      "respuestaCorrecta": "Mantiene el estado final de la animación una vez finalizada.",
+      "explicacion": "En `animation`, `forwards` conserva los valores de estilo del último fotograma clave al terminar la animación, en lugar de revertir al estado inicial.",
+      "explicacionesOpciones": {
+        "Repite la animación de forma infinita sin detenerse.": "La repetición sin fin se consigue con la palabra clave `infinite`, no con `forwards`.",
+        "Aplica la transición automáticamente a `all` las propiedades.": "En `transition` se recomienda especificar propiedades concretas en lugar de `all`, y no depende de `forwards`.",
+        "Invierte el orden de las media queries.": "`forwards` controla el modo de relleno de una animación CSS y no afecta a las media queries."
+      }
+    },
+    {
+      "id": "iw-u2-p69",
+      "unidadId": "unidad-2",
+      "subtema": "Animaciones y variables CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ventaja clave tienen las variables CSS (`--color-primario` en `:root` leídas con `var()`) frente a las variables de preprocesadores como Sass (`$color-primario`)?",
+      "opciones": [
+        "Solo pueden usarse dentro de etiquetas `<script>`.",
+        "Son dinámicas en tiempo de ejecución, responden a media queries y permiten cambiar de tema con atributos como `[data-theme=\"dark\"]`.",
+        "Requieren compilarse obligatoriamente con Webpack antes de abrirse en el navegador.",
+        "Eliminan la necesidad de usar selectores CSS."
+      ],
+      "respuestaCorrecta": "Son dinámicas en tiempo de ejecución, responden a media queries y permiten cambiar de tema con atributos como `[data-theme=\"dark\"]`.",
+      "explicacion": "Las *custom properties* de CSS se evalúan en el navegador en tiempo de ejecución, por lo que pueden redefinirse en media queries o bajo selectores como `[data-theme=\"dark\"]` sin recompilar la hoja de estilos.",
+      "explicacionesOpciones": {
+        "Solo pueden usarse dentro de etiquetas `<script>`.": "Se declaran y utilizan directamente en CSS mediante `:root` y `var(--nombre)`.",
+        "Requieren compilarse obligatoriamente con Webpack antes de abrirse en el navegador.": "Son nativas del navegador y funcionan sin ningún paso de compilación ni empaquetador.",
+        "Eliminan la necesidad de usar selectores CSS.": "Las variables CSS se declaran y aplican dentro de reglas CSS normales basadas en selectores."
+      }
+    },
+    {
+      "id": "iw-u2-p70",
+      "unidadId": "unidad-2",
+      "subtema": "Accesibilidad y buenas prácticas CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Según los criterios de accesibilidad WCAG AA, ¿qué relación de contraste mínima se exige para texto normal y texto grande?",
+      "opciones": [
+        "`2:1` en texto normal y `1.5:1` en texto grande",
+        "`4.5:1` en texto normal y `3:1` en texto grande",
+        "`7:1` en texto normal y `5:1` en texto grande",
+        "`3:1` en texto normal y `4.5:1` en texto grande"
+      ],
+      "respuestaCorrecta": "`4.5:1` en texto normal y `3:1` en texto grande",
+      "explicacion": "El nivel WCAG AA exige una relación de contraste mínima de `4.5:1` para texto normal y de `3:1` para texto grande, además de foco visible y no depender únicamente del color.",
+      "explicacionesOpciones": {
+        "`2:1` en texto normal y `1.5:1` en texto grande": "Esos valores son insuficientes y dificultan la lectura para personas con baja visión.",
+        "`7:1` en texto normal y `5:1` en texto grande": "No corresponden a los umbrales mínimos definidos para el nivel WCAG AA.",
+        "`3:1` en texto normal y `4.5:1` en texto grande": "Invierte los requisitos: el texto normal, al ser más pequeño, exige mayor contraste (`4.5:1`) que el texto grande (`3:1`)."
+      }
+    },
+    {
+      "id": "iw-u2-p71",
+      "unidadId": "unidad-2",
+      "subtema": "Ecosistema CSS y herramientas",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué afirma correctamente sobre los preprocesadores CSS como `Sass`/`SCSS` y `Less`?",
+      "opciones": [
+        "El navegador ejecuta directamente archivos `.scss` sin necesidad de compilarlos.",
+        "Aportan variables, anidamiento y mixins (`@mixin`/`@include`) y se compilan a CSS estándar; además, todo CSS válido es SCSS válido.",
+        "Sustituyen por completo a HTML5 en la definición del DOM.",
+        "Impiden utilizar Flexbox y CSS Grid."
+      ],
+      "respuestaCorrecta": "Aportan variables, anidamiento y mixins (`@mixin`/`@include`) y se compilan a CSS estándar; además, todo CSS válido es SCSS válido.",
+      "explicacion": "Los preprocesadores como `Sass`/`SCSS` y `Less` amplían CSS con variables, anidamiento, mixins y operaciones, generando CSS estándar al compilar; en particular, `SCSS` es un superconjunto de CSS.",
+      "explicacionesOpciones": {
+        "El navegador ejecuta directamente archivos `.scss` sin necesidad de compilarlos.": "Los navegadores solo interpretan CSS estándar, por lo que el código de preprocesador debe compilarse previamente.",
+        "Sustituyen por completo a HTML5 en la definición del DOM.": "Son herramientas para escribir hojas de estilo, no lenguajes de marcado para el DOM.",
+        "Impiden utilizar Flexbox y CSS Grid.": "Al compilarse a CSS estándar, son totalmente compatibles con Flexbox, Grid y cualquier propiedad CSS."
+      }
+    },
+    {
+      "id": "iw-u2-p72",
+      "unidadId": "unidad-2",
+      "subtema": "Ecosistema CSS y herramientas",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la principal diferencia de enfoque entre `Bootstrap` y `Tailwind CSS`?",
+      "opciones": [
+        "Bootstrap es un lenguaje de servidor y Tailwind CSS es un navegador.",
+        "Bootstrap ofrece componentes prediseñados y grid responsive, mientras que Tailwind CSS sigue un enfoque *utility-first* con clases de bajo nivel.",
+        "Tailwind CSS solo sirve para tablas HTML y Bootstrap solo para animaciones.",
+        "Bootstrap impide el diseño responsive y Tailwind CSS solo funciona en escritorio."
+      ],
+      "respuestaCorrecta": "Bootstrap ofrece componentes prediseñados y grid responsive, mientras que Tailwind CSS sigue un enfoque *utility-first* con clases de bajo nivel.",
+      "explicacion": "Bootstrap proporciona componentes listos para usar (rapidez y consistencia, aunque con riesgo de diseños genéricos), mientras que Tailwind CSS aporta clases utilitarias de bajo nivel para construir diseños personalizados con gran flexibilidad.",
+      "explicacionesOpciones": {
+        "Bootstrap es un lenguaje de servidor y Tailwind CSS es un navegador.": "Ambos son frameworks CSS para el desarrollo frontend.",
+        "Tailwind CSS solo sirve para tablas HTML y Bootstrap solo para animaciones.": "Ambos cubren la maquetación y el estilizado completo de interfaces web.",
+        "Bootstrap impide el diseño responsive y Tailwind CSS solo funciona en escritorio.": "Los dos están diseñados específicamente para facilitar el diseño responsive."
+      }
+    },
+    {
+      "id": "iw-u2-p73",
+      "unidadId": "unidad-2",
+      "subtema": "Ecosistema CSS y herramientas",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Dentro de las herramientas de build y empaquetado web (`Webpack`, `Vite`), ¿por qué destaca especialmente `Vite`?",
+      "opciones": [
+        "Por sustituir a Git en el control de versiones.",
+        "Por su rapidez en desarrollo gracias a la recarga de módulos en caliente (`HMR`).",
+        "Por ser una base de datos NoSQL integrada en el navegador.",
+        "Por validar etiquetas HTML según las normas del W3C."
+      ],
+      "respuestaCorrecta": "Por su rapidez en desarrollo gracias a la recarga de módulos en caliente (`HMR`).",
+      "explicacion": "`Vite` y `Webpack` son herramientas de build/empaquetado del ecosistema frontend, y `Vite` destaca por su gran velocidad durante el desarrollo gracias a `HMR` (*Hot Module Replacement*).",
+      "explicacionesOpciones": {
+        "Por sustituir a Git en el control de versiones.": "El control de versiones se gestiona con `Git` y plataformas como `GitHub`, no con `Vite`.",
+        "Por ser una base de datos NoSQL integrada en el navegador.": "Esa descripción corresponde a `IndexedDB`, no a `Vite`.",
+        "Por validar etiquetas HTML según las normas del W3C.": "La validación oficial de marcado HTML la realiza `validator.w3.org`."
+      }
+    },
+    {
+      "id": "iw-u2-p74",
+      "unidadId": "unidad-2",
+      "subtema": "Ecosistema CSS y herramientas",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la función principal de `Babel` en el ecosistema de desarrollo web?",
+      "opciones": [
+        "Transpilar código JavaScript moderno para mejorar la compatibilidad con navegadores.",
+        "Administrar bases de datos MySQL desde una interfaz web.",
+        "Formatear automáticamente sangrías y comillas en CSS.",
+        "Medir el contraste de colores según WCAG AA."
+      ],
+      "respuestaCorrecta": "Transpilar código JavaScript moderno para mejorar la compatibilidad con navegadores.",
+      "explicacion": "`Babel` es un transpilador que transforma sintaxis moderna de JavaScript en código equivalente soportado por navegadores más antiguos.",
+      "explicacionesOpciones": {
+        "Administrar bases de datos MySQL desde una interfaz web.": "Esa es la función de `phpMyAdmin`, no de `Babel`.",
+        "Formatear automáticamente sangrías y comillas en CSS.": "El formateo automático de código corresponde a `Prettier`.",
+        "Medir el contraste de colores según WCAG AA.": "Las auditorías de accesibilidad en Chrome se realizan con herramientas como `Lighthouse` o DevTools."
+      }
+    },
+    {
+      "id": "iw-u2-p75",
+      "unidadId": "unidad-2",
+      "subtema": "Ecosistema CSS y herramientas",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Para qué se utiliza `Lighthouse` en Chrome?",
+      "opciones": [
+        "Para empaquetar módulos JavaScript en producción.",
+        "Para auditar rendimiento, accesibilidad, PWA y SEO de una página web.",
+        "Para instalar paquetes de NPM en el proyecto.",
+        "Para ejecutar servidores Apache y MariaDB en local."
+      ],
+      "respuestaCorrecta": "Para auditar rendimiento, accesibilidad, PWA y SEO de una página web.",
+      "explicacion": "`Lighthouse` es la herramienta de auditoría integrada en Chrome que analiza rendimiento, accesibilidad, buenas prácticas, PWA y SEO, proponiendo mejoras concretas.",
+      "explicacionesOpciones": {
+        "Para empaquetar módulos JavaScript en producción.": "El empaquetado de módulos corresponde a herramientas como `Webpack` o `Vite`.",
+        "Para instalar paquetes de NPM en el proyecto.": "Las dependencias se instalan con gestores de paquetes como `NPM` o `Yarn`.",
+        "Para ejecutar servidores Apache y MariaDB en local.": "Ese es el propósito de paquetes de servidor local como `XAMPP`."
+      }
+    },
+    {
+      "id": "iw-u2-p76",
+      "unidadId": "unidad-2",
+      "subtema": "Accesibilidad y buenas prácticas CSS",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué utilidad aportan `Autoprefixer` y `Can I Use` al trabajar con CSS?",
+      "opciones": [
+        "Reemplazan el uso de media queries en diseño mobile-first.",
+        "Ayudan a gestionar la compatibilidad entre navegadores consultando soporte y añadiendo prefijos cuando son necesarios.",
+        "Generan automáticamente la estructura semántica de HTML5.",
+        "Sustituyen a `ESLint` en el análisis estático de JavaScript."
+      ],
+      "respuestaCorrecta": "Ayudan a gestionar la compatibilidad entre navegadores consultando soporte y añadiendo prefijos cuando son necesarios.",
+      "explicacion": "Para garantizar compatibilidad entre navegadores en CSS, se consulta el soporte de propiedades en `Can I Use` y se automatiza la adición de prefijos de proveedor con `Autoprefixer`.",
+      "explicacionesOpciones": {
+        "Reemplazan el uso de media queries en diseño mobile-first.": "Las media queries siguen siendo necesarias para adaptar el diseño a distintos tamaños de pantalla.",
+        "Generan automáticamente la estructura semántica de HTML5.": "Son herramientas centradas en compatibilidad web y prefijos CSS, no generadores de HTML.",
+        "Sustituyen a `ESLint` en el análisis estático de JavaScript.": "`ESLint` analiza errores y estilo en JavaScript, una función distinta a la compatibilidad CSS."
+      }
+    },
+    {
+      "id": "iw-u2-p77",
+      "unidadId": "unidad-2",
+      "subtema": "Entorno de desarrollo y VS Code",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué extensión de Visual Studio Code levanta un servidor local con recarga automática en vivo al guardar cambios?",
+      "opciones": [
+        "`ESLint`",
+        "`GitLens`",
+        "`Live Server`",
+        "`Path Intellisense`"
+      ],
+      "respuestaCorrecta": "`Live Server`",
+      "explicacion": "`Live Server` lanza un servidor local de desarrollo y recarga automáticamente el navegador cada vez que se guardan cambios en el proyecto.",
+      "explicacionesOpciones": {
+        "`ESLint`": "Realiza análisis estático de código `JavaScript` para detectar errores y problemas de estilo.",
+        "`GitLens`": "Muestra el historial y las anotaciones de `Git` directamente dentro del editor.",
+        "`Path Intellisense`": "Proporciona autocompletado de rutas de archivos al escribir importaciones o enlaces."
+      }
+    },
+    {
+      "id": "iw-u2-p78",
+      "unidadId": "unidad-2",
+      "subtema": "Proyecto práctico: landing page",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En el flujo de 6 pasos para construir una landing page responsive, ¿qué acciones forman parte del paso final de optimización y validación?",
+      "opciones": [
+        "Definir el propósito, la audiencia y dibujar los wireframes iniciales.",
+        "Pasar el validador del W3C, optimizar imágenes, auditar con `Lighthouse` y dejar el código comentado.",
+        "Instalar `XAMPP` y crear tablas SQL en `phpMyAdmin`.",
+        "Sustituir las etiquetas semánticas por `<div>` y tablas de layout."
+      ],
+      "respuestaCorrecta": "Pasar el validador del W3C, optimizar imágenes, auditar con `Lighthouse` y dejar el código comentado.",
+      "explicacion": "El sexto y último paso del proyecto de landing page responsive consiste en validar el HTML con el validador del W3C, optimizar imágenes, pasar una auditoría con `Lighthouse` y dejar el código comentado.",
+      "explicacionesOpciones": {
+        "Definir el propósito, la audiencia y dibujar los wireframes iniciales.": "Esas tareas corresponden al paso 1 (planificación), no al paso final.",
+        "Instalar `XAMPP` y crear tablas SQL en `phpMyAdmin`.": "El proyecto de landing page responsive se centra en HTML semántico, CSS mobile-first, interactividad y validación, sin bases de datos SQL.",
+        "Sustituir las etiquetas semánticas por `<div>` y tablas de layout.": "Contradice directamente el paso 2 (`HTML` semántico) y las buenas prácticas de accesibilidad y SEO."
+      }
+    },
+    {
+      "id": "iw-u2-vf01",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "El campo `input type=\"password\"` cifra automáticamente la contraseña antes de enviarla al servidor.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. `input type=\"password\"` solo oculta visualmente los caracteres en pantalla, pero no los cifra; el cifrado en tránsito corresponde a `HTTPS`.",
+      "importante": true
+    },
+    {
+      "id": "iw-u2-vf02",
+      "unidadId": "unidad-2",
+      "subtema": "Formularios HTML y validación",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si un formulario incluye validación HTML5 con atributos como `required` y `pattern`, ya no es necesario validar los datos en el servidor.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. La validación en el cliente mejora la experiencia de usuario, pero nunca sustituye a la validación en el servidor, ya que un usuario puede desactivar `JavaScript` o manipular directamente las peticiones `HTTP`.",
+      "importante": true
+    },
+    {
+      "id": "iw-u2-vf03",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Con `box-sizing: border-box`, un elemento con `width: 200px`, `padding: 20px` y `border: 5px` mantiene un ancho total de `200px`.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Con `box-sizing: border-box`, el `padding` y el `border` quedan incluidos dentro de los `200px` declarados, mientras que con `content-box` sumarían `250px` totales.",
+      "importante": true
+    },
+    {
+      "id": "iw-u2-vf04",
+      "unidadId": "unidad-2",
+      "subtema": "Tablas HTML y validación W3C",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Las tablas HTML (`<table>`) deben emplearse para maquetar el layout general de una página web moderna.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Las tablas HTML están reservadas solo para datos tabulares; para maquetar el layout se utilizan `CSS Grid` y `Flexbox`.",
+      "importante": true
+    },
+    {
+      "id": "iw-u2-vf05",
+      "unidadId": "unidad-2",
+      "subtema": "Estructura y semántica HTML",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "HTML es un lenguaje declarativo de marcado que define la estructura y el contenido de los documentos web, y no un lenguaje de programación.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. HTML define la estructura y el significado del contenido mediante etiquetas, pero no dispone de variables, condicionales ni bucles propios de un lenguaje de programación.",
+      "importante": true
+    },
+    {
+      "id": "iw-u2-vf06",
+      "unidadId": "unidad-2",
+      "subtema": "Almacenamiento en el navegador",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Las cookies tienen una capacidad aproximada de `4 KB` y viajan automáticamente en cada petición `HTTP`.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. A diferencia de `Local Storage` o `Session Storage`, las cookies ocupan como máximo alrededor de `4 KB` y se envían automáticamente en cada petición `HTTP`.",
+      "importante": true
+    },
+    {
+      "id": "iw-u2-vf07",
+      "unidadId": "unidad-2",
+      "subtema": "DevTools y depuración",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En el panel `Performance` de DevTools, las tareas de más de `50 ms` en el hilo principal provocan tirones (*jank*) en la interfaz.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. El panel `Performance` permite detectar *long tasks* de más de `50 ms` y problemas de *layout thrashing* que generan *jank* en la experiencia visual."
+    },
+    {
+      "id": "iw-u2-vf08",
+      "unidadId": "unidad-2",
+      "subtema": "Almacenamiento en el navegador",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Los datos almacenados en `Session Storage` persisten de forma permanente incluso después de cerrar la pestaña del navegador.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. `Session Storage` se borra al cerrar la pestaña; el almacén clave-valor persistente de unos `5–10 MB` es `Local Storage`."
+    },
+    {
+      "id": "iw-u2-vf09",
+      "unidadId": "unidad-2",
+      "subtema": "Modelo de caja y propiedades CSS",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Cuando un elemento tiene `position: static`, las propiedades `top` y `left` no tienen efecto sobre su posición.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. `static` es el valor por defecto de `position`: el elemento sigue el flujo normal del documento y no se desplaza con `top` ni `left`."
+    },
+    {
+      "id": "iw-u2-vf10",
+      "unidadId": "unidad-2",
+      "subtema": "Animaciones y variables CSS",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Las variables CSS declaradas en `:root` solo se resuelven en tiempo de compilación y no pueden cambiar dinámicamente en el navegador.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. A diferencia de las variables de Sass (como `$color-primario`), las variables CSS (*custom properties*) son dinámicas en tiempo de ejecución, responden a media queries y permiten cambiar de tema con atributos como `[data-theme=\"dark\"]`."
+    },
+    {
+      "id": "iw-u2-vf11",
+      "unidadId": "unidad-2",
+      "subtema": "Entorno de desarrollo y VS Code",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En Visual Studio Code, el atajo `Ctrl+D` permite seleccionar la siguiente ocurrencia de un texto para editar varias coincidencias a la vez.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. `Ctrl+D` selecciona la siguiente ocurrencia, mientras que `Alt+Clic` permite añadir varios cursores en las posiciones elegidas."
+    },
+    {
+      "id": "iw-u2-vf12",
+      "unidadId": "unidad-2",
+      "subtema": "Accesibilidad y buenas prácticas CSS",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Como buena práctica de nomenclatura CSS, es preferible nombrar las clases por su apariencia visual (`.boton-azul`) en lugar de por su propósito (`.boton-primario`).",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Se recomienda nombrar las clases por su propósito funcional (`.boton-primario`) y no por su color o aspecto concreto (`.boton-azul`), para facilitar el mantenimiento y los cambios de tema."
+    }
+  ]
+}
