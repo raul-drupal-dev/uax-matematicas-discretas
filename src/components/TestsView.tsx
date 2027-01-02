@@ -119,6 +119,13 @@ export const TestsView: React.FC<TestsViewProps> = ({
   onGuardarSimulacro,
 }) => {
   const { temario, ejerciciosPorUnidad, unidadesDisponibles, obtenerPreguntas } = useSubject();
+  const totalTestSimulacro = temario.configExamen.preguntasTest;
+  const totalEjerciciosSimulacro = temario.configExamen.ejerciciosPracticos;
+  const duracionSimulacro = temario.configExamen.duracionMinutos;
+  const tienePartePractica = totalEjerciciosSimulacro > 0;
+  const etiquetaSimulacro = tienePartePractica
+    ? `${totalTestSimulacro} + ${totalEjerciciosSimulacro}`
+    : `${totalTestSimulacro} test`;
   const [modo, setModo] = useState<ModoTests>('personalizado');
 
   // --- Configuración Test Personalizado ---
@@ -126,6 +133,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
   const [dificultad, setDificultad] = useState<'todas' | DificultadPregunta>('todas');
   const [cantidad, setCantidad] = useState<'5' | '10' | '20' | 'todas'>('10');
   const [soloFalladas, setSoloFalladas] = useState(false);
+  const [soloImportantes, setSoloImportantes] = useState(false);
   const [flujoTest, setFlujoTest] = useState<FlujoCorreccionTest>('instante');
   const [timerActivoTest, setTimerActivoTest] = useState(false);
   const [minutosTest, setMinutosTest] = useState(15);
@@ -192,16 +200,22 @@ export const TestsView: React.FC<TestsViewProps> = ({
     [preguntasUnidadesSel, progreso.preguntasEstado]
   );
 
+  const totalImportantesUnidadesSel = useMemo(
+    () => preguntasUnidadesSel.filter((p) => Boolean(p.importante)).length,
+    [preguntasUnidadesSel]
+  );
+
   const poolCandidatas = useMemo(() => {
     return preguntasUnidadesSel.filter((p) => {
       if (dificultad !== 'todas' && p.dificultad !== dificultad) return false;
+      if (soloImportantes && !p.importante) return false;
       if (soloFalladas) {
         const st = progreso.preguntasEstado[p.id];
         if (!st || st.dominada || st.totalFallos === 0) return false;
       }
       return true;
     });
-  }, [preguntasUnidadesSel, dificultad, soloFalladas, progreso.preguntasEstado]);
+  }, [preguntasUnidadesSel, dificultad, soloImportantes, soloFalladas, progreso.preguntasEstado]);
 
   const totalPool = todasLasPreguntasGlobal.length;
   const totalDominadas = useMemo(() => {
@@ -366,7 +380,8 @@ export const TestsView: React.FC<TestsViewProps> = ({
             .filter((ej) => ej.apartados.length > 0)
         )
     );
-    const cuatroEjercicios = todosEjs.slice(0, temario.configExamen.ejerciciosPracticos);
+    const cuatroEjercicios =
+      totalEjerciciosSimulacro > 0 ? todosEjs.slice(0, totalEjerciciosSimulacro) : [];
 
     setSimPreguntas(docePreguntas);
     setSimEjercicios(cuatroEjercicios);
@@ -742,7 +757,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            Simulacro Oficial (12 + 4)
+            Simulacro Oficial ({etiquetaSimulacro})
           </button>
           <button
             type="button"
@@ -966,6 +981,26 @@ export const TestsView: React.FC<TestsViewProps> = ({
 
                 {/* Opciones pedagógicas */}
                 <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+                  {(totalImportantesUnidadesSel > 0 || soloImportantes) && (
+                    <label className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={soloImportantes}
+                        onChange={(e) => setSoloImportantes(e.target.checked)}
+                        className="rounded border-amber-400 text-amber-600 focus:ring-amber-500"
+                      />
+                      <span className="inline-flex items-center gap-1.5">
+                        <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-600 dark:fill-amber-400 dark:text-amber-400 shrink-0" />
+                        <span>
+                          Sólo preguntas importantes del profesor{' '}
+                          <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                            ({totalImportantesUnidadesSel})
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                  )}
+
                   <label className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1161,32 +1196,53 @@ export const TestsView: React.FC<TestsViewProps> = ({
                 <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
                   Simulacro Oficial de Examen (UAX)
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-                  Replica la estructura oficial de la asignatura:{' '}
-                  <strong>12 preguntas tipo test</strong> (repartidas entre las unidades activas)
-                  seguidas de <strong>4 ejercicios prácticos</strong> extraídos directamente de la
-                  hoja de «Ejercicios para hacer en clase», con respuestas ocultas para
-                  autocorrección.
-                </p>
+                {tienePartePractica ? (
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                    Replica la estructura oficial de la asignatura:{' '}
+                    <strong>{totalTestSimulacro} preguntas tipo test</strong> (repartidas entre las
+                    unidades activas) seguidas de{' '}
+                    <strong>{totalEjerciciosSimulacro} ejercicios prácticos</strong> extraídos
+                    directamente de la hoja de «Ejercicios para hacer en clase», con respuestas
+                    ocultas para autocorrección.
+                  </p>
+                ) : (
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                    Replica la estructura oficial del examen tipo test de la asignatura:{' '}
+                    <strong>{totalTestSimulacro} preguntas de opción múltiple</strong> (4 opciones,
+                    una única respuesta correcta), repartidas de forma equilibrada entre todas las
+                    unidades activas del temario.
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Parte 1 · Test</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {tienePartePractica ? 'Parte 1 · Test' : 'Examen tipo test'}
+                  </p>
                   <p className="font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
-                    12 preguntas
+                    {totalTestSimulacro} preguntas
                   </p>
                 </div>
-                <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Parte 2 · Práctica</p>
-                  <p className="font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
-                    4 ejercicios
-                  </p>
-                </div>
+                {tienePartePractica ? (
+                  <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Parte 2 · Práctica</p>
+                    <p className="font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
+                      {totalEjerciciosSimulacro} ejercicios
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Distribución</p>
+                    <p className="font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
+                      {temario.configExamen.preguntasPorUnidad} por unidad
+                    </p>
+                  </div>
+                )}
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
                   <p className="text-xs text-slate-500 dark:text-slate-400">Duración oficial</p>
                   <p className="font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
-                    120 min (opcional)
+                    {duracionSimulacro} min (opcional)
                   </p>
                 </div>
               </div>
@@ -1198,7 +1254,9 @@ export const TestsView: React.FC<TestsViewProps> = ({
                   onChange={(e) => setTimerSimulacroActivo(e.target.checked)}
                   className="rounded border-slate-300 text-sky-600 focus:ring-sky-500"
                 />
-                <span>Activar cronómetro de 120 minutos (desactivado por defecto)</span>
+                <span>
+                  Activar cronómetro de {duracionSimulacro} minutos (desactivado por defecto)
+                </span>
               </label>
 
               <div className="flex justify-end">
@@ -1207,7 +1265,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
                   onClick={iniciarSimulacro}
                   className="px-6 py-2.5 text-sm font-medium rounded-lg bg-slate-900 dark:bg-sky-600 text-white hover:bg-slate-800 dark:hover:bg-sky-500 cursor-pointer"
                 >
-                  Iniciar simulacro 12 + 4
+                  Iniciar simulacro ({etiquetaSimulacro})
                 </button>
               </div>
             </div>
@@ -1219,11 +1277,16 @@ export const TestsView: React.FC<TestsViewProps> = ({
                   Test:{' '}
                   <strong className="font-mono">
                     {Object.keys(simRespuestas).length}/{simPreguntas.length}
-                  </strong>{' '}
-                  · Práctica autoevaluada:{' '}
-                  <strong className="font-mono">
-                    {Object.keys(simAutoEval).length}/{simEjercicios.length}
                   </strong>
+                  {simEjercicios.length > 0 && (
+                    <>
+                      {' '}
+                      · Práctica autoevaluada:{' '}
+                      <strong className="font-mono">
+                        {Object.keys(simAutoEval).length}/{simEjercicios.length}
+                      </strong>
+                    </>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-3">
@@ -1251,27 +1314,34 @@ export const TestsView: React.FC<TestsViewProps> = ({
                       Resumen del simulacro guardado en tu historial
                     </p>
                     <p className="text-sm text-slate-700 dark:text-slate-300 tabular-nums">
-                      Parte Test:{' '}
+                      {simEjercicios.length > 0 ? 'Parte Test: ' : 'Resultado Test: '}
                       <strong>
                         {resumenSimulacroActivo.nota.toFixed(1)}/10 (
                         {resumenSimulacroActivo.aciertos}/{resumenSimulacroActivo.total})
-                      </strong>{' '}
-                      · Parte Práctica:{' '}
-                      <strong>
-                        {simEjercicios.filter((e) => simAutoEval[e.id] === 'bien').length}/
-                        {simEjercicios.length}
-                      </strong>{' '}
-                      ejercicios resueltos correctamente.
+                      </strong>
+                      {simEjercicios.length > 0 && (
+                        <>
+                          {' '}
+                          · Parte Práctica:{' '}
+                          <strong>
+                            {simEjercicios.filter((e) => simAutoEval[e.id] === 'bien').length}/
+                            {simEjercicios.length}
+                          </strong>{' '}
+                          ejercicios resueltos correctamente.
+                        </>
+                      )}
                     </p>
                   </div>
                   {renderDesgloseUnidades(resumenSimulacroActivo.desglose)}
                 </div>
               )}
 
-              {/* Parte 1: 12 preguntas tipo test */}
+              {/* Parte 1: preguntas tipo test */}
               <section className="space-y-4">
                 <h2 className="font-serif text-2xl font-semibold text-slate-900 dark:text-slate-100">
-                  Parte 1: 12 Preguntas tipo test
+                  {simEjercicios.length > 0
+                    ? `Parte 1: ${simPreguntas.length} Preguntas tipo test`
+                    : `${simPreguntas.length} Preguntas tipo test`}
                 </h2>
                 <div className="space-y-4">
                   {simPreguntas.map((p, idx) =>
@@ -1280,17 +1350,18 @@ export const TestsView: React.FC<TestsViewProps> = ({
                 </div>
               </section>
 
-              {/* Parte 2: 4 ejercicios prácticos */}
-              <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <div className="space-y-1">
-                  <h2 className="font-serif text-2xl font-semibold text-slate-900 dark:text-slate-100">
-                    Parte 2: 4 Ejercicios prácticos de clase
-                  </h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">
-                    Resuélvelos en papel como en el examen real y despliega las soluciones paso a
-                    paso al terminar para autoevaluarte.
-                  </p>
-                </div>
+              {/* Parte 2: ejercicios prácticos (solo si la asignatura incluye parte práctica) */}
+              {simEjercicios.length > 0 && (
+                <section className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+                  <div className="space-y-1">
+                    <h2 className="font-serif text-2xl font-semibold text-slate-900 dark:text-slate-100">
+                      Parte 2: {simEjercicios.length} Ejercicios prácticos de clase
+                    </h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                      Resuélvelos en papel como en el examen real y despliega las soluciones paso a
+                      paso al terminar para autoevaluarte.
+                    </p>
+                  </div>
 
                 <div className="space-y-5">
                   {simEjercicios.map((ej, idx) => {
@@ -1507,6 +1578,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
                   })}
                 </div>
               </section>
+              )}
 
               {!simEntregado && (
                 <div className="flex justify-end">

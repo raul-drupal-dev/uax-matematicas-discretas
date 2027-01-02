@@ -44,7 +44,6 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
 }) => {
   const {
     temario,
-    teoriaPorUnidad,
     ejerciciosPorUnidad,
     juegos,
     unidadesDisponibles,
@@ -359,16 +358,18 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
     setVolteada(false);
   }, [flashcardsBase]);
 
-  const tieneTeoria = unidadesActivas.some((u) => Boolean(teoriaPorUnidad[u]));
-
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Cabecera */}
       <div className="space-y-4 pb-6 border-b border-slate-200 dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span>Práctica lúdica sin cronómetro</span>
-          <span aria-hidden="true">·</span>
-          <span className="tabular-nums">Mejor racha V/F: {progreso.mejorRachaVF}</span>
+          {preguntasVF.length > 0 && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">Mejor racha V/F: {progreso.mejorRachaVF}</span>
+            </>
+          )}
           {demostracionesTotales.length > 0 && (
             <>
               <span aria-hidden="true">·</span>
@@ -439,7 +440,7 @@ export const JuegosView: React.FC<JuegosViewProps> = ({
       </div>
 
       {/* ================= 1. FLASHCARDS ================= */}
-      {juegoActivo === 'flashcards' && tieneTeoria && cardActual && (
+      {juegoActivo === 'flashcards' && cardActual && (
         <FlashcardDeck
           cards={cards}
           cardIdx={cardIdx}

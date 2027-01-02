@@ -84,7 +84,31 @@ function cargarResumenUnidad(asignaturaId: string, unidadId: string): string {
     'unidades',
     `${unidadId}-teoria.json`
   );
-  if (!fs.existsSync(filePath)) return unidadId;
+  if (!fs.existsSync(filePath)) {
+    const poolPath = path.resolve(
+      __dirname,
+      'src',
+      'data',
+      'asignaturas',
+      asignaturaId,
+      'pools',
+      `${unidadId}-pool.json`
+    );
+    if (!fs.existsSync(poolPath)) return unidadId;
+    try {
+      const poolRaw = JSON.parse(fs.readFileSync(poolPath, 'utf-8')) as {
+        preguntas?: Array<{ subtema?: string }>;
+      };
+      const subtemas = Array.from(
+        new Set((poolRaw.preguntas ?? []).map((p) => p.subtema).filter(Boolean))
+      );
+      const texto = `### ${unidadId}\n- Subtemas oficiales del banco de examen: ${subtemas.join('; ')}`;
+      resumenTemarioCache.set(cacheKey, texto);
+      return texto;
+    } catch {
+      return unidadId;
+    }
+  }
 
   try {
     const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as TeoriaUnidadRaw;

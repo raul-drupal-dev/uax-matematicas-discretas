@@ -12,14 +12,24 @@ interface MathTextProps {
 }
 
 interface Segment {
-  type: 'text' | 'bold' | 'inline-math' | 'display-math';
+  type: 'text' | 'bold' | 'inline-code' | 'inline-math' | 'display-math';
   content: string;
 }
 
 function findClosingBold(input: string, from: number): number {
   let i = from;
   let inMath = false;
+  let inCode = false;
   while (i < input.length) {
+    if (!inMath && input[i] === '`') {
+      inCode = !inCode;
+      i += 1;
+      continue;
+    }
+    if (inCode) {
+      i += 1;
+      continue;
+    }
     if (input[i] === '$' && input[i + 1] === '$') {
       return -1; // No cruzar bloques display-math
     }
@@ -49,6 +59,18 @@ function parseMathSegments(input: string, allowBold = true): Segment[] {
   };
 
   while (i < input.length) {
+    if (input[i] === '`') {
+      const end = input.indexOf('`', i + 1);
+      if (end !== -1 && end > i + 1) {
+        flushText();
+        segments.push({
+          type: 'inline-code',
+          content: input.slice(i + 1, end),
+        });
+        i = end + 1;
+        continue;
+      }
+    }
     if (input[i] === '$' && input[i + 1] === '$') {
       const end = input.indexOf('$$', i + 2);
       if (end !== -1) {
@@ -248,6 +270,16 @@ export const MathText: React.FC<MathTextProps> = ({
   return (
     <Wrapper className={className}>
       {segments.map((seg, idx) => {
+        if (seg.type === 'inline-code') {
+          return (
+            <code
+              key={idx}
+              className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 font-mono text-[0.875em] text-slate-900 dark:text-slate-100 break-words"
+            >
+              {seg.content}
+            </code>
+          );
+        }
         if (seg.type === 'display-math') {
           return <MathFormula key={idx} formula={seg.content} display />;
         }
@@ -259,7 +291,14 @@ export const MathText: React.FC<MathTextProps> = ({
           return (
             <strong key={idx} className="font-semibold text-slate-900 dark:text-slate-50">
               {innerSegments.map((inner, innerIdx) =>
-                inner.type === 'inline-math' ? (
+                inner.type === 'inline-code' ? (
+                  <code
+                    key={innerIdx}
+                    className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 font-mono text-[0.875em] font-medium text-slate-900 dark:text-slate-100 break-words"
+                  >
+                    {inner.content}
+                  </code>
+                ) : inner.type === 'inline-math' ? (
                   <MathFormula key={innerIdx} formula={inner.content} />
                 ) : (
                   <React.Fragment key={innerIdx}>

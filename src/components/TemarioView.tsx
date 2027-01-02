@@ -66,7 +66,7 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
   onIrAEjercicios,
   bloqueDestacadoId,
 }) => {
-  const { temario, teoriaPorUnidad } = useSubject();
+  const { temario, teoriaPorUnidad, poolPorUnidad } = useSubject();
   const [busqueda, setBusqueda] = useState('');
   const [solucionesVisibles, setSolucionesVisibles] = useState<Record<string, boolean>>({});
 
@@ -146,6 +146,17 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
           <div className="space-y-1">
             {temario.unidades.map((u) => {
               const activa = u.id === unidadSeleccionada;
+              const tieneTeoriaUnidad = Boolean(teoriaPorUnidad[u.id]);
+              const numPreguntasUnidad = poolPorUnidad[u.id]?.preguntas.length ?? 0;
+              const subtituloEstado = !u.disponible
+                ? u.estado
+                : !tieneTeoriaUnidad
+                  ? numPreguntasUnidad > 0
+                    ? `${numPreguntasUnidad} tests · Teoría pendiente`
+                    : 'Teoría pendiente'
+                  : (u.totalEjercicios ?? 0) > 0
+                    ? `${u.totalEjercicios} ejercicios · Teoría completa`
+                    : 'Teoría completa';
               return (
                 <button
                   key={u.id}
@@ -171,7 +182,7 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
                           : 'text-slate-400 dark:text-slate-500'
                       }`}
                     >
-                      {u.disponible ? `${u.totalEjercicios ?? 0} ejercicios · Teoría completa` : u.estado}
+                      {subtituloEstado}
                     </div>
                   </div>
                   {!u.disponible && <Lock className="w-3.5 h-3.5 shrink-0 opacity-70" />}
@@ -588,10 +599,35 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
             )}
           </>
         ) : (
-          <div className="py-16 text-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-            <p className="text-base font-medium text-slate-700 dark:text-slate-300">
-              Esta unidad está pendiente de material oficial.
-            </p>
+          <div className="py-16 px-6 text-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+            <div className="space-y-1.5">
+              <p className="font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
+                {temario.unidades.find((u) => u.id === unidadSeleccionada)?.titulo ?? 'Unidad'}
+              </p>
+              <p className="text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto leading-relaxed">
+                Los apuntes de teoría de esta unidad aún están pendientes de incorporar.
+                {(poolPorUnidad[unidadSeleccionada]?.preguntas.length ?? 0) > 0 && (
+                  <>
+                    {' '}
+                    Sin embargo, ya tienes{' '}
+                    <strong className="font-mono text-slate-900 dark:text-slate-100">
+                      {poolPorUnidad[unidadSeleccionada]?.preguntas.length}
+                    </strong>{' '}
+                    preguntas oficiales de examen disponibles para practicar.
+                  </>
+                )}
+              </p>
+            </div>
+            {(poolPorUnidad[unidadSeleccionada]?.preguntas.length ?? 0) > 0 && (
+              <button
+                type="button"
+                onClick={onIrAEjercicios}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 dark:bg-sky-600 text-white hover:bg-slate-800 dark:hover:bg-sky-500 transition-colors cursor-pointer"
+              >
+                <span>Practicar tests de esta unidad</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         )}
       </div>
