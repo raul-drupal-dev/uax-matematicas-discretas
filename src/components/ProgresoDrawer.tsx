@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { X, Sun, Moon, Download, Upload, Trash2, CheckCircle2, RotateCcw } from 'lucide-react';
 import { ProgresoUsuario } from '../types';
-import { obtenerTodasLasPreguntas, obtenerTodosLosApartados } from '../data';
+import { useSubject } from '../context/SubjectContext';
 import { exportarProgresoJSON, validarProgresoImportado } from '../utils/storage';
 import { obtenerEstadoColorUnidad } from '../utils/testScheduler';
 
@@ -28,14 +28,16 @@ export const ProgresoDrawer: React.FC<ProgresoDrawerProps> = ({
   onReiniciarTests,
   onReiniciarProgreso,
 }) => {
+  const { asignatura, obtenerPreguntas, obtenerApartados } = useSubject();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [mensaje, setMensaje] = useState<string | null>(null);
+  const [errorMensaje, setErrorMensaje] = useState<string | null>(null);
   const [resetObjetivo, setResetObjetivo] = useState<ResetObjetivo>(null);
 
   if (!abierto) return null;
 
-  const todasPreguntas = obtenerTodasLasPreguntas(undefined, progreso.preguntasGeneradas);
-  const todosApartados = obtenerTodosLosApartados();
+  const todasPreguntas = obtenerPreguntas(undefined, progreso.preguntasGeneradas);
+  const todosApartados = obtenerApartados();
 
   const poolDominadas = todasPreguntas.filter(
     (p) => progreso.preguntasEstado[p.id]?.dominada
@@ -59,15 +61,21 @@ export const ProgresoDrawer: React.FC<ProgresoDrawerProps> = ({
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        const validado = validarProgresoImportado(parsed);
+        const { progreso: validado, error } = validarProgresoImportado(
+          parsed,
+          asignatura.meta.id
+        );
         if (!validado) {
-          setMensaje('El archivo no tiene un formato válido de progreso.json.');
+          setMensaje(null);
+          setErrorMensaje(error ?? 'El archivo no tiene un formato válido de progreso.json.');
           return;
         }
         onImportarProgreso(validado);
+        setErrorMensaje(null);
         setMensaje('Progreso importado correctamente.');
       } catch {
-        setMensaje('No se pudo leer el archivo JSON seleccionado.');
+        setMensaje(null);
+        setErrorMensaje('No se pudo leer el archivo JSON seleccionado.');
       }
     };
     reader.readAsText(file);
@@ -85,9 +93,14 @@ export const ProgresoDrawer: React.FC<ProgresoDrawerProps> = ({
       >
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-            <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
-              Mi progreso y ajustes
-            </h2>
+            <div>
+              <h2 className="font-serif text-xl font-semibold text-slate-900 dark:text-slate-100">
+                Mi progreso y ajustes
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                {asignatura.meta.nombre} · Progreso independiente
+              </p>
+            </div>
             <button
               type="button"
               onClick={onCerrar}
@@ -144,22 +157,24 @@ export const ProgresoDrawer: React.FC<ProgresoDrawerProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="text-slate-700 dark:text-slate-300">
-                    Ejercicios de clase dominados
-                  </span>
-                  <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
-                    {ejDominados}/{todosApartados.length} ({pctEj}%)
-                  </span>
+              {todosApartados.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="flex justify-between text-xs">
+                    <span className="text-slate-700 dark:text-slate-300">
+                      Ejercicios de clase dominados
+                    </span>
+                    <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                      {ejDominados}/{todosApartados.length} ({pctEj}%)
+                    </span>
+                  </div>
+                  <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div
+                      className="h-full bg-emerald-600 transition-all"
+                      style={{ width: `${pctEj}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                  <div
-                    className="h-full bg-emerald-600 transition-all"
-                    style={{ width: `${pctEj}%` }}
-                  />
-                </div>
-              </div>
+              )}
 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800">
@@ -289,8 +304,9 @@ export const ProgresoDrawer: React.FC<ProgresoDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  exportarProgresoJSON(progreso);
-                  setMensaje('Archivo progreso.json descargado.');
+                  exportarProgresoJSON(progreso, asignatura.meta.id);
+                  setErrorMensaje(null);
+                  setMensaje(`Archivo progreso-${asignatura.meta.id}.json descargado.`);
                 }}
                 className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
@@ -318,6 +334,11 @@ export const ProgresoDrawer: React.FC<ProgresoDrawerProps> = ({
               <p className="text-xs text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>{mensaje}</span>
+              </p>
+            )}
+            {errorMensaje && (
+              <p className="text-xs text-rose-700 dark:text-rose-400">
+                {errorMensaje}
               </p>
             )}
           </div>

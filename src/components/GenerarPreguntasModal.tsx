@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   Play,
 } from 'lucide-react';
-import { TEMARIO, obtenerUnidadesDisponibles } from '../data';
+import { useSubject } from '../context/SubjectContext';
 import {
   DificultadPregunta,
   PreguntaPool,
@@ -62,8 +62,9 @@ export const GenerarPreguntasModal: React.FC<GenerarPreguntasModalProps> = ({
   onPreguntasGeneradas,
   onIniciarTestConPreguntas,
 }) => {
+  const { asignatura, temario, unidadesDisponibles } = useSubject();
   const [unidades, setUnidades] = useState<string[]>(() =>
-    unidadesIniciales.length > 0 ? unidadesIniciales : obtenerUnidadesDisponibles()
+    unidadesIniciales.length > 0 ? unidadesIniciales : unidadesDisponibles
   );
   const [dificultades, setDificultades] = useState<DificultadPregunta[]>(() =>
     dificultadInicial === 'todas' ? ['basico', 'medio', 'trampa'] : [dificultadInicial]
@@ -82,14 +83,14 @@ export const GenerarPreguntasModal: React.FC<GenerarPreguntasModalProps> = ({
   // Sincronizar valores iniciales cada vez que se abre el modal
   useEffect(() => {
     if (!abierto) return;
-    setUnidades(unidadesIniciales.length > 0 ? unidadesIniciales : obtenerUnidadesDisponibles());
+    setUnidades(unidadesIniciales.length > 0 ? unidadesIniciales : unidadesDisponibles);
     setDificultades(
       dificultadInicial === 'todas' ? ['basico', 'medio', 'trampa'] : [dificultadInicial]
     );
     setCantidad(cantidadInicial);
     setErrorMsg(null);
     setGeneradasRecientes(null);
-  }, [abierto, unidadesIniciales, dificultadInicial, cantidadInicial]);
+  }, [abierto, unidadesIniciales, dificultadInicial, cantidadInicial, unidadesDisponibles]);
 
   // Cerrar con Escape si no está cargando
   useEffect(() => {
@@ -157,7 +158,7 @@ export const GenerarPreguntasModal: React.FC<GenerarPreguntasModalProps> = ({
 
   if (!abierto) return null;
 
-  const todasUnidadesDisponibles = obtenerUnidadesDisponibles();
+  const todasUnidadesDisponibles = unidadesDisponibles;
   const todasSeleccionadas = unidades.length === todasUnidadesDisponibles.length;
 
   const toggleUnidad = (id: string) => {
@@ -204,6 +205,7 @@ export const GenerarPreguntasModal: React.FC<GenerarPreguntasModalProps> = ({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          asignaturaId: asignatura.meta.id,
           unidades,
           dificultades,
           cantidad,
@@ -244,7 +246,7 @@ export const GenerarPreguntasModal: React.FC<GenerarPreguntasModalProps> = ({
   };
 
   const resumenPorUnidadGeneradas = generadasRecientes
-    ? TEMARIO.unidades
+    ? temario.unidades
         .map((u) => ({
           numero: u.numero,
           cantidad: generadasRecientes.filter((p) => p.unidadId === u.id).length,
@@ -321,7 +323,7 @@ export const GenerarPreguntasModal: React.FC<GenerarPreguntasModalProps> = ({
               </p>
               <ul className="divide-y divide-slate-200 dark:divide-slate-800 rounded-lg border border-slate-200 dark:border-slate-800 max-h-56 overflow-y-auto">
                 {generadasRecientes.map((p, idx) => {
-                  const uInfo = TEMARIO.unidades.find((u) => u.id === p.unidadId);
+                  const uInfo = temario.unidades.find((u) => u.id === p.unidadId);
                   return (
                     <li
                       key={p.id}
@@ -399,7 +401,7 @@ export const GenerarPreguntasModal: React.FC<GenerarPreguntasModalProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {TEMARIO.unidades.map((u) => {
+                {temario.unidades.map((u) => {
                   const activa = unidades.includes(u.id);
                   return (
                     <button

@@ -1,4 +1,70 @@
+import type { FlashcardVisualId } from './components/FlashcardVisual';
+
 export type ModuloActivo = 'temario' | 'ejercicios' | 'juegos' | 'tests' | 'glosario';
+
+export type CursoNumero = 1 | 2 | 3 | 4;
+
+export interface CursoInfo {
+  numero: CursoNumero;
+  nombre: string;
+  etiquetaCorta: string;
+  descripcion: string;
+}
+
+export interface FlashcardItem {
+  id: string;
+  unidadId: string;
+  categoria: string;
+  frente: string;
+  reverso: string;
+  ejemplo?: string;
+  visual?: FlashcardVisualId;
+}
+
+export interface ParEmparejar {
+  id: string;
+  izquierda: string;
+  derecha: string;
+}
+
+export interface TableroEmparejar {
+  id: string;
+  unidadId: string;
+  label: string;
+  pares: ParEmparejar[];
+}
+
+export interface JuegosAsignaturaData {
+  flashcards: FlashcardItem[];
+  tablerosEmparejar: TableroEmparejar[];
+}
+
+export type AcentoAsignatura = 'sky' | 'emerald' | 'indigo' | 'amber' | 'rose' | 'violet';
+
+export interface AsignaturaMeta {
+  id: string;
+  curso: CursoNumero;
+  cuatrimestre?: 1 | 2;
+  nombre: string;
+  nombreMarca: string;
+  descripcion: string;
+  grado: string;
+  universidad: string;
+  profesor: string;
+  storageKey: string;
+  acento: AcentoAsignatura;
+  modulosActivos: ModuloActivo[];
+}
+
+export interface AsignaturaData {
+  meta: AsignaturaMeta;
+  temario: TemarioData;
+  glosario: GlosarioData;
+  teoriaPorUnidad: Record<string, UnidadTeoriaData>;
+  ejerciciosPorUnidad: Record<string, UnidadEjerciciosData>;
+  poolPorUnidad: Record<string, UnidadPoolData>;
+  juegos: JuegosAsignaturaData;
+}
 
 export interface ConfigExamen {
   duracionMinutos: number;
@@ -319,6 +385,7 @@ export interface HistorialSimulacro {
 
 export interface ProgresoUsuario {
   version: number;
+  asignaturaId?: string;
   tema: 'claro' | 'oscuro';
   ejerciciosEstado: Record<string, EstadoApartado>;
   ejerciciosExamenHistorial: Record<string, HistorialApartadoExamen>;

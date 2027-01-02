@@ -14,7 +14,7 @@ import {
   RotateCcw,
   Star,
 } from 'lucide-react';
-import { TEMARIO, EJERCICIOS_POR_UNIDAD } from '../data';
+import { useSubject } from '../context/SubjectContext';
 import { EstadoApartado, ProgresoUsuario } from '../types';
 import { MathText } from './MathText';
 import { DatosEnunciadoPanel } from './DatosEnunciadoPanel';
@@ -52,6 +52,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
   onGuardarSesionExamenEjercicios,
   onReiniciarEjercicios,
 }) => {
+  const { temario, ejerciciosPorUnidad } = useSubject();
   const [modoEjercicios, setModoEjercicios] = useState<ModoEjercicios>('estudio');
   const [unidadFiltro, setUnidadFiltro] = useState<string>(unidadInicial || 'todas');
   const [filtro, setFiltro] = useState<FiltroEjercicio>('todos');
@@ -64,11 +65,11 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
   const ejerciciosPorFiltroUnidad = useMemo<EjercicioConUnidad[]>(() => {
     const unidadesObjetivo =
       unidadFiltro === 'todas'
-        ? TEMARIO.unidades.filter((u) => u.disponible)
-        : TEMARIO.unidades.filter((u) => u.id === unidadFiltro && u.disponible);
+        ? temario.unidades.filter((u) => u.disponible)
+        : temario.unidades.filter((u) => u.id === unidadFiltro && u.disponible);
 
     return unidadesObjetivo.flatMap((u) => {
-      const bloqueUnidad = EJERCICIOS_POR_UNIDAD[u.id];
+      const bloqueUnidad = ejerciciosPorUnidad[u.id];
       if (!bloqueUnidad) return [];
       return bloqueUnidad.ejercicios.map((ej) => ({
         ...ej,
@@ -77,7 +78,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
         unidadTitulo: u.titulo,
       }));
     });
-  }, [unidadFiltro]);
+  }, [unidadFiltro, temario.unidades, ejerciciosPorUnidad]);
 
   const ejerciciosEvaluablesParaExamen = useMemo<EjercicioConUnidad[]>(() => {
     return ejerciciosPorFiltroUnidad
@@ -133,7 +134,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
   const unidadActivaInfo =
     unidadFiltro === 'todas'
       ? null
-      : TEMARIO.unidades.find((u) => u.id === unidadFiltro) ?? null;
+      : temario.unidades.find((u) => u.id === unidadFiltro) ?? null;
 
   const unidadLabel = unidadActivaInfo
     ? `Unidad ${unidadActivaInfo.numero}`
@@ -259,7 +260,7 @@ export const EjerciciosView: React.FC<EjerciciosViewProps> = ({
           >
             Todas las unidades
           </button>
-          {TEMARIO.unidades.map((u) => {
+          {temario.unidades.map((u) => {
             const activa = unidadFiltro === u.id;
             return (
               <button

@@ -9,7 +9,7 @@ import {
   EyeOff,
   Ban,
 } from 'lucide-react';
-import { TEMARIO, TEORIA_POR_UNIDAD } from '../data';
+import { useSubject } from '../context/SubjectContext';
 import { BloqueTeoria } from '../types';
 import { MathText, MathFormula } from './MathText';
 import {
@@ -66,6 +66,7 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
   onIrAEjercicios,
   bloqueDestacadoId,
 }) => {
+  const { temario, teoriaPorUnidad } = useSubject();
   const [busqueda, setBusqueda] = useState('');
   const [solucionesVisibles, setSolucionesVisibles] = useState<Record<string, boolean>>({});
 
@@ -81,7 +82,7 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
     return () => window.clearTimeout(timer);
   }, [bloqueDestacadoId]);
 
-  const teoria = TEORIA_POR_UNIDAD[unidadSeleccionada];
+  const teoria = teoriaPorUnidad[unidadSeleccionada];
 
   const toggleSubSolucion = (key: string) => {
     setSolucionesVisibles((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -143,7 +144,7 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
             Unidades del curso
           </p>
           <div className="space-y-1">
-            {TEMARIO.unidades.map((u) => {
+            {temario.unidades.map((u) => {
               const activa = u.id === unidadSeleccionada;
               return (
                 <button
@@ -207,9 +208,9 @@ export const TemarioView: React.FC<TemarioViewProps> = ({
             {/* Cabecera y buscador interno */}
             <div className="space-y-4 pb-6 border-b border-slate-200 dark:border-slate-800">
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span>{TEMARIO.universidad}</span>
+                <span>{temario.universidad}</span>
                 <span aria-hidden="true">·</span>
-                <span>Prof. {TEMARIO.profesor}</span>
+                <span>Prof. {temario.profesor}</span>
                 <span aria-hidden="true">·</span>
                 <span>Temario oficial</span>
               </div>

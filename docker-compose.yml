@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: matematicas-discretas
+    container_name: uax-estudio
     restart: unless-stopped
     ports:
       - "${APP_PORT:-3000}:80"

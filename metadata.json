@@ -1,6 +1,6 @@
 {
-  "name": "matematicas discretas",
-  "description": "Plataforma interactiva de estudio, ejercicios de clase, juegos y simulacros de examen de Matemáticas Discretas (UAX).",
+  "name": "uax-estudio",
+  "description": "Plataforma interactiva multi-asignatura de estudio, ejercicios, juegos y simulacros de examen (UAX).",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

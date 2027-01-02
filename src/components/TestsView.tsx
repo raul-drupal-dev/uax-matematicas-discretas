@@ -14,12 +14,7 @@ import {
   Send,
   Star,
 } from 'lucide-react';
-import {
-  TEMARIO,
-  EJERCICIOS_POR_UNIDAD,
-  obtenerTodasLasPreguntas,
-  obtenerUnidadesDisponibles,
-} from '../data';
+import { useSubject } from '../context/SubjectContext';
 import {
   DesgloseUnidadTest,
   DificultadPregunta,
@@ -123,10 +118,11 @@ export const TestsView: React.FC<TestsViewProps> = ({
   onReiniciarTests,
   onGuardarSimulacro,
 }) => {
+  const { temario, ejerciciosPorUnidad, unidadesDisponibles, obtenerPreguntas } = useSubject();
   const [modo, setModo] = useState<ModoTests>('personalizado');
 
   // --- Configuración Test Personalizado ---
-  const [unidadesSel, setUnidadesSel] = useState<string[]>(() => obtenerUnidadesDisponibles());
+  const [unidadesSel, setUnidadesSel] = useState<string[]>(() => unidadesDisponibles);
   const [dificultad, setDificultad] = useState<'todas' | DificultadPregunta>('todas');
   const [cantidad, setCantidad] = useState<'5' | '10' | '20' | 'todas'>('10');
   const [soloFalladas, setSoloFalladas] = useState(false);
@@ -182,13 +178,13 @@ export const TestsView: React.FC<TestsViewProps> = ({
   }, [simPreguntas, simEntregado, simSegundosRestantes]);
 
   const todasLasPreguntasGlobal = useMemo(
-    () => obtenerTodasLasPreguntas(undefined, progreso.preguntasGeneradas),
-    [progreso.preguntasGeneradas]
+    () => obtenerPreguntas(undefined, progreso.preguntasGeneradas),
+    [obtenerPreguntas, progreso.preguntasGeneradas]
   );
 
   const preguntasUnidadesSel = useMemo(
-    () => obtenerTodasLasPreguntas(unidadesSel, progreso.preguntasGeneradas),
-    [unidadesSel, progreso.preguntasGeneradas]
+    () => obtenerPreguntas(unidadesSel, progreso.preguntasGeneradas),
+    [obtenerPreguntas, unidadesSel, progreso.preguntasGeneradas]
   );
 
   const coberturaUnidadesSel = useMemo(
@@ -278,8 +274,10 @@ export const TestsView: React.FC<TestsViewProps> = ({
   ) => {
     const aciertos = preguntas.filter((p) => evaluarPregunta(p, respuestasFinales[p.id])).length;
     const total = preguntas.length;
-    const desgloseUnidades = calcularDesgloseUnidades(preguntas, (p) =>
-      evaluarPregunta(p, respuestasFinales[p.id])
+    const desgloseUnidades = calcularDesgloseUnidades(
+      preguntas,
+      (p) => evaluarPregunta(p, respuestasFinales[p.id]),
+      temario.unidades
     );
     onGuardarHistorialTest({
       tipo,
@@ -335,13 +333,13 @@ export const TestsView: React.FC<TestsViewProps> = ({
   };
 
   const iniciarSimulacro = () => {
-    const disponibles = TEMARIO.unidades.filter((u) => u.disponible).map((u) => u.id);
+    const disponibles = temario.unidades.filter((u) => u.disponible).map((u) => u.id);
     const porUnidad = Math.ceil(
-      TEMARIO.configExamen.preguntasTest / Math.max(1, disponibles.length)
+      temario.configExamen.preguntasTest / Math.max(1, disponibles.length)
     );
     const seleccionTest: PreguntaPool[] = [];
     disponibles.forEach((uId) => {
-      const preguntasU = obtenerTodasLasPreguntas([uId], progreso.preguntasGeneradas);
+      const preguntasU = obtenerPreguntas([uId], progreso.preguntasGeneradas);
       const elegidas = seleccionarPreguntasAdaptativas(
         preguntasU,
         progreso.preguntasEstado,
@@ -351,14 +349,14 @@ export const TestsView: React.FC<TestsViewProps> = ({
       seleccionTest.push(...elegidas);
     });
     const docePreguntas = barajar(seleccionTest)
-      .slice(0, TEMARIO.configExamen.preguntasTest)
+      .slice(0, temario.configExamen.preguntasTest)
       .map(barajarOpcionesPregunta);
 
     const todosEjs = barajar(
-      TEMARIO.unidades
+      temario.unidades
         .filter((u) => u.disponible)
         .flatMap((u) =>
-          (EJERCICIOS_POR_UNIDAD[u.id]?.ejercicios ?? [])
+          (ejerciciosPorUnidad[u.id]?.ejercicios ?? [])
             .filter((ej) => !ej.noHacer)
             .map((ej) => ({
               ...ej,
@@ -368,7 +366,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
             .filter((ej) => ej.apartados.length > 0)
         )
     );
-    const cuatroEjercicios = todosEjs.slice(0, TEMARIO.configExamen.ejerciciosPracticos);
+    const cuatroEjercicios = todosEjs.slice(0, temario.configExamen.ejerciciosPracticos);
 
     setSimPreguntas(docePreguntas);
     setSimEjercicios(cuatroEjercicios);
@@ -378,7 +376,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
     setSimPistasVisibles({});
     setSimEntregado(false);
     setSimSegundosRestantes(
-      timerSimulacroActivo ? TEMARIO.configExamen.duracionMinutos * 60 : null
+      timerSimulacroActivo ? temario.configExamen.duracionMinutos * 60 : null
     );
   };
 
@@ -393,7 +391,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
     const ejBien = simEjercicios.filter((e) => simAutoEval[e.id] === 'bien').length;
     const tiempoUsado =
       simSegundosRestantes !== null
-        ? TEMARIO.configExamen.duracionMinutos * 60 - simSegundosRestantes
+        ? temario.configExamen.duracionMinutos * 60 - simSegundosRestantes
         : null;
     onGuardarSimulacro(aciertos, simPreguntas.length, ejBien, simEjercicios.length, tiempoUsado);
     guardarResultadoTestEnHistorial(simPreguntas, simRespuestas, 'simulacro');
@@ -431,7 +429,7 @@ export const TestsView: React.FC<TestsViewProps> = ({
     const resp = respuestas[p.id];
     const esCorrecta = estaCorregida ? evaluarPregunta(p, resp) : null;
     const progP = progreso.preguntasEstado[p.id];
-    const unidadInfo = TEMARIO.unidades.find((u) => u.id === p.unidadId);
+    const unidadInfo = temario.unidades.find((u) => u.id === p.unidadId);
 
     const handleElegirOpcion = (valor: string | boolean) => {
       if (estaCorregida) return;
@@ -678,22 +676,26 @@ export const TestsView: React.FC<TestsViewProps> = ({
     const aciertos = testPreguntas.filter((p) => evaluarPregunta(p, testRespuestas[p.id])).length;
     const total = testPreguntas.length;
     const nota = formatearNota(aciertos, total);
-    const desglose = calcularDesgloseUnidades(testPreguntas, (p) =>
-      evaluarPregunta(p, testRespuestas[p.id])
+    const desglose = calcularDesgloseUnidades(
+      testPreguntas,
+      (p) => evaluarPregunta(p, testRespuestas[p.id]),
+      temario.unidades
     );
     return { aciertos, total, nota, desglose };
-  }, [testPreguntas, testEntregado, testRespuestas]);
+  }, [testPreguntas, testEntregado, testRespuestas, temario.unidades]);
 
   const resumenSimulacroActivo = useMemo(() => {
     if (!simPreguntas || !simEntregado) return null;
     const aciertos = simPreguntas.filter((p) => evaluarPregunta(p, simRespuestas[p.id])).length;
     const total = simPreguntas.length;
     const nota = formatearNota(aciertos, total);
-    const desglose = calcularDesgloseUnidades(simPreguntas, (p) =>
-      evaluarPregunta(p, simRespuestas[p.id])
+    const desglose = calcularDesgloseUnidades(
+      simPreguntas,
+      (p) => evaluarPregunta(p, simRespuestas[p.id]),
+      temario.unidades
     );
     return { aciertos, total, nota, desglose };
-  }, [simPreguntas, simEntregado, simRespuestas]);
+  }, [simPreguntas, simEntregado, simRespuestas, temario.unidades]);
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
@@ -840,14 +842,14 @@ export const TestsView: React.FC<TestsViewProps> = ({
                     </p>
                     <button
                       type="button"
-                      onClick={() => setUnidadesSel(obtenerUnidadesDisponibles())}
+                      onClick={() => setUnidadesSel(unidadesDisponibles)}
                       className="text-xs text-sky-700 dark:text-sky-400 hover:underline cursor-pointer"
                     >
                       Seleccionar todas
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {TEMARIO.unidades.map((u) => {
+                    {temario.unidades.map((u) => {
                       const sel = unidadesSel.includes(u.id);
                       return (
                         <button

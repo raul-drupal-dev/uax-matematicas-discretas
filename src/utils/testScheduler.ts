@@ -1,5 +1,4 @@
-import { DesgloseUnidadTest, PreguntaPool, ProgresoPregunta } from '../types';
-import { TEMARIO } from '../data';
+import { DesgloseUnidadTest, PreguntaPool, ProgresoPregunta, UnidadIndice } from '../types';
 
 export function barajar<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -176,7 +175,8 @@ export function barajarOpcionesPregunta(p: PreguntaPool): PreguntaPool {
 
 export function calcularDesgloseUnidades(
   preguntas: PreguntaPool[],
-  evaluar: (p: PreguntaPool) => boolean
+  evaluar: (p: PreguntaPool) => boolean,
+  unidades: UnidadIndice[]
 ): DesgloseUnidadTest[] {
   const mapa = new Map<string, { aciertos: number; total: number }>();
 
@@ -189,7 +189,7 @@ export function calcularDesgloseUnidades(
 
   return Array.from(mapa.entries())
     .map(([unidadId, stats]) => {
-      const info = TEMARIO.unidades.find((u) => u.id === unidadId);
+      const info = unidades.find((u) => u.id === unidadId);
       return {
         unidadId,
         unidadNumero: info?.numero ?? 0,

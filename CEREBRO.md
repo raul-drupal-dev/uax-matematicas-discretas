@@ -25,13 +25,17 @@ Documento maestro de arquitectura, reglas de contenido y decisiones pedagógicas
 - **Almacenamiento sin BD:** Guardar todo el progreso en `localStorage` + botones de **Exportar / Importar `progreso.json`** (para copia de seguridad).
 - **Despliegue en servidor (Docker + Makefile):** `Dockerfile` multi-stage (Node 22 + Nginx Alpine), `docker-compose.yml` y `Makefile` donde **todo comando limpia automáticamente primero los archivos temporales de macOS** (`._*`, `.DS_Store`, `.AppleDouble`, `.LSOverride`, `__MACOSX`).
 
-## 4. Arquitectura de Datos en JSON (`src/data/`)
-- `temario.json`: Índice de las 6 unidades y configuración del examen.
-- `unidades/unidad-X-teoria.json`: Secciones -> bloques (`definicion`, `ejemplo`, `nota`, `tabla`, `leyes`, `diagrama`).
-- `unidades/unidad-X-ejercicios.json`: 100% de ejercicios y apartados (`enunciadoGeneral`, `datosEnunciado` opcional para presentar los datos dados de forma limpia y separada, `enunciado`, `pista`, `solucionPasos`, `tablaSolucion` opcional, `resultadoFinal`, `notaErrata` si aplica, `examenMeta`, y `evaluacion` para el Modo Examen: `booleano`, `numero`, `numeros_multiples`, `conjunto_finito`, `tuplas`, `expresion`, `tabla_verdad`, `propiedades_multiples` o `autoevaluacion`).
-- `pools/unidad-X-pool.json`: Gran pool de preguntas sin límite artificial cubriendo cada definición, símbolo, ejemplo, variante y trampa del temario.
-  - Etiquetas obligatorias: `unidadId`, `subtema`, `dificultad` (`"basico"` | `"medio"` | `"trampa"`), `tipo` (`"multiple"` | `"verdadero_falso"` | `"respuesta_corta"`), `explicacion`.
-- `glosario.json`: Glosario final unificado de todas las unidades cargadas. Cada entrada incluye `id`, `numero` (correlativo según orden de aparición en los apuntes), `unidadId`, `unidadTitulo`, `temaId`, `temaTitulo`, `diapositiva`, `seccionId`, `bloqueId` (enlace directo al punto exacto del Temario), `termino`, `aliases` (formas lingüísticas para detección de citas), `definicion` y `ejemploCorto` (opcional, sólo cuando aporta claridad).
+## 4. Arquitectura Multi-Asignatura y Datos en JSON (`src/data/`)
+- **Separación total por asignatura y curso:** Cada asignatura vive aislada en `src/data/asignaturas/<id>/` y se registra en `src/data/index.ts` indicando su `curso` (`1` = Primero, `2` = Segundo, ...), sus `modulosActivos` y su propia clave de `localStorage` (`storageKey`, manteniendo `matematicas_discretas_uax_progreso_v1` para Matemáticas Discretas).
+- Dentro de `src/data/asignaturas/<id>/`:
+  - `index.ts`: Metadatos (`AsignaturaMeta`) y ensamblado del objeto `AsignaturaData`.
+  - `temario.json`: Índice de unidades y configuración del examen.
+  - `unidades/unidad-X-teoria.json`: Secciones -> bloques (`definicion`, `ejemplo`, `nota`, `tabla`, `leyes`, `diagrama`).
+  - `unidades/unidad-X-ejercicios.json`: 100% de ejercicios y apartados (`enunciadoGeneral`, `datosEnunciado` opcional para presentar los datos dados de forma limpia y separada, `enunciado`, `pista`, `solucionPasos`, `tablaSolucion` opcional, `resultadoFinal`, `notaErrata` si aplica, `examenMeta`, y `evaluacion` para el Modo Examen: `booleano`, `numero`, `numeros_multiples`, `conjunto_finito`, `tuplas`, `expresion`, `tabla_verdad`, `propiedades_multiples` o `autoevaluacion`).
+  - `pools/unidad-X-pool.json`: Gran pool de preguntas sin límite artificial cubriendo cada definición, símbolo, ejemplo, variante y trampa del temario.
+    - Etiquetas obligatorias: `unidadId`, `subtema`, `dificultad` (`"basico"` | `"medio"` | `"trampa"`), `tipo` (`"multiple"` | `"verdadero_falso"` | `"respuesta_corta"`), `explicacion`.
+  - `juegos.ts`: Flashcards y tableros de Emparejar específicos de la asignatura.
+  - `glosario.json`: Glosario final unificado de todas las unidades cargadas. Cada entrada incluye `id`, `numero` (correlativo según orden de aparición en los apuntes), `unidadId`, `unidadTitulo`, `temaId`, `temaTitulo`, `diapositiva`, `seccionId`, `bloqueId` (enlace directo al punto exacto del Temario), `termino`, `aliases` (formas lingüísticas para detección de citas), `definicion` y `ejemploCorto` (opcional, sólo cuando aporta claridad).
 
 ## 5. Módulos y Pedagogía (Sin presión de tiempo por defecto)
 1. **Temario:** Navegación lateral por unidades, buscador interno, tarjetas diferenciadas para definiciones/notas/leyes/ejemplos y diagramas SVG.

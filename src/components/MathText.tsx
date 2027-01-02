@@ -1,8 +1,7 @@
 import React, { useMemo } from 'react';
 import katex from 'katex';
-import { GLOSARIO } from '../data';
-import { EntradaGlosario } from '../types';
 import { useGlossaryNavigation } from '../context/GlossaryContext';
+import { GlossaryIndex, useOptionalSubject } from '../context/SubjectContext';
 
 interface MathTextProps {
   text: string;
@@ -16,38 +15,6 @@ interface Segment {
   type: 'text' | 'bold' | 'inline-math' | 'display-math';
   content: string;
 }
-
-interface AliasEntry {
-  alias: string;
-  entrada: EntradaGlosario;
-}
-
-const ALIAS_MAP: Map<string, EntradaGlosario> = new Map();
-const SORTED_ALIASES: AliasEntry[] = [];
-
-for (const entrada of GLOSARIO.entradas) {
-  for (const alias of entrada.aliases) {
-    const key = alias.toLowerCase();
-    if (!ALIAS_MAP.has(key)) {
-      ALIAS_MAP.set(key, entrada);
-      SORTED_ALIASES.push({ alias: key, entrada });
-    }
-  }
-}
-
-SORTED_ALIASES.sort((a, b) => b.alias.length - a.alias.length);
-
-function escapeRegex(str: string): string {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-const GLOSSARY_REGEX =
-  SORTED_ALIASES.length > 0
-    ? new RegExp(
-        `(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])(${SORTED_ALIASES.map((a) => escapeRegex(a.alias)).join('|')})(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])`,
-        'gi'
-      )
-    : null;
 
 function findClosingBold(input: string, from: number): number {
   let i = from;
@@ -131,21 +98,22 @@ function annotateProseWithGlossary(
   keyPrefix: string,
   seenIds: Set<string>,
   irAGlosario: ((id: string) => void) | null,
+  glossaryIndex: GlossaryIndex | null,
   excludeGlossaryId?: string
 ): React.ReactNode[] {
-  if (!irAGlosario || !GLOSSARY_REGEX) {
+  if (!irAGlosario || !glossaryIndex?.regexSource) {
     return [<React.Fragment key={keyPrefix}>{plain}</React.Fragment>];
   }
 
+  const glossaryRegex = new RegExp(glossaryIndex.regexSource, 'gi');
   const out: React.ReactNode[] = [];
   let lastIndex = 0;
-  GLOSSARY_REGEX.lastIndex = 0;
 
   let match: RegExpExecArray | null;
-  while ((match = GLOSSARY_REGEX.exec(plain)) !== null) {
+  while ((match = glossaryRegex.exec(plain)) !== null) {
     const matchedText = match[0];
     const start = match.index;
-    const entrada = ALIAS_MAP.get(matchedText.toLowerCase());
+    const entrada = glossaryIndex.aliasMap.get(matchedText.toLowerCase());
 
     if (!entrada || entrada.id === excludeGlossaryId || seenIds.has(entrada.id)) {
       continue;
@@ -197,6 +165,7 @@ function renderBoldAndGlossaryProse(
   segIdx: number,
   seenIds: Set<string>,
   irAGlosario: ((id: string) => void) | null,
+  glossaryIndex: GlossaryIndex | null,
   excludeGlossaryId?: string
 ): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
@@ -210,6 +179,7 @@ function renderBoldAndGlossaryProse(
             `${segIdx}-bi-${idx}`,
             seenIds,
             irAGlosario,
+            glossaryIndex,
             excludeGlossaryId
           )}
         </strong>
@@ -222,6 +192,7 @@ function renderBoldAndGlossaryProse(
           `${segIdx}-pi-${idx}`,
           seenIds,
           irAGlosario,
+          glossaryIndex,
           excludeGlossaryId
         )}
       </React.Fragment>
@@ -266,6 +237,8 @@ export const MathText: React.FC<MathTextProps> = ({
   excludeGlossaryId,
 }) => {
   const glossaryNav = useGlossaryNavigation();
+  const subject = useOptionalSubject();
+  const glossaryIndex = subject?.glossaryIndex ?? null;
   const segments = useMemo(() => parseMathSegments(text), [text]);
   const irAGlosario = disableGlossaryRefs ? null : glossaryNav?.irAGlosario ?? null;
 
@@ -295,6 +268,7 @@ export const MathText: React.FC<MathTextProps> = ({
                       `${idx}-bi-${innerIdx}`,
                       seenIds,
                       irAGlosario,
+                      glossaryIndex,
                       excludeGlossaryId
                     )}
                   </React.Fragment>
@@ -305,7 +279,14 @@ export const MathText: React.FC<MathTextProps> = ({
         }
         return (
           <React.Fragment key={idx}>
-            {renderBoldAndGlossaryProse(seg.content, idx, seenIds, irAGlosario, excludeGlossaryId)}
+            {renderBoldAndGlossaryProse(
+              seg.content,
+              idx,
+              seenIds,
+              irAGlosario,
+              glossaryIndex,
+              excludeGlossaryId
+            )}
           </React.Fragment>
         );
       })}

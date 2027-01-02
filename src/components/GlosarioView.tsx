@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Ban, Lock, Search } from 'lucide-react';
-import { GLOSARIO, TEMARIO } from '../data';
+import { useSubject } from '../context/SubjectContext';
 import { EntradaGlosario, ModuloActivo } from '../types';
 import { MathText } from './MathText';
 
@@ -25,6 +25,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
   onVolverOrigen,
   onIrATemarioBloque,
 }) => {
+  const { glosario, temario } = useSubject();
   const [unidadFiltro, setUnidadFiltro] = useState<string>('todas');
   const [temaFiltro, setTemaFiltro] = useState<string>('todos');
   const [busqueda, setBusqueda] = useState('');
@@ -49,14 +50,14 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
   // Temas disponibles según la unidad seleccionada (preservando orden oficial)
   const temasDisponibles = useMemo(() => {
     const mapa = new Map<string, string>();
-    for (const e of GLOSARIO.entradas) {
+    for (const e of glosario.entradas) {
       if (unidadFiltro !== 'todas' && e.unidadId !== unidadFiltro) continue;
       if (!mapa.has(e.temaId)) {
         mapa.set(e.temaId, e.temaTitulo);
       }
     }
     return Array.from(mapa.entries()).map(([id, titulo]) => ({ id, titulo }));
-  }, [unidadFiltro]);
+  }, [unidadFiltro, glosario.entradas]);
 
   // Si cambia la unidad y el tema ya no existe en ella, resetear temaFiltro
   useEffect(() => {
@@ -67,7 +68,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
 
   const entradasFiltradas = useMemo(() => {
     const q = busqueda.trim().toLowerCase();
-    return GLOSARIO.entradas.filter((e) => {
+    return glosario.entradas.filter((e) => {
       if (unidadFiltro !== 'todas' && e.unidadId !== unidadFiltro) return false;
       if (temaFiltro !== 'todos' && e.temaId !== temaFiltro) return false;
       if (!q) return true;
@@ -84,7 +85,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
         .toLowerCase();
       return texto.includes(q);
     });
-  }, [unidadFiltro, temaFiltro, busqueda]);
+  }, [unidadFiltro, temaFiltro, busqueda, glosario.entradas]);
 
   // Agrupación jerárquica preservando orden exacto: Unidad -> Tema -> Entradas ordenadas por número
   const agrupado = useMemo(() => {
@@ -144,7 +145,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span>Referencia unificada</span>
           <span aria-hidden="true">·</span>
-          <span className="tabular-nums">{GLOSARIO.entradas.length} definiciones oficiales</span>
+          <span className="tabular-nums">{glosario.entradas.length} definiciones oficiales</span>
           <span aria-hidden="true">·</span>
           <span>Orden exacto de los apuntes</span>
         </div>
@@ -171,7 +172,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
             >
               Todas las unidades
             </button>
-            {TEMARIO.unidades.map((u) => {
+            {temario.unidades.map((u) => {
               const activa = unidadFiltro === u.id;
               return (
                 <button
@@ -229,7 +230,7 @@ export const GlosarioView: React.FC<GlosarioViewProps> = ({
           {(unidadFiltro !== 'todas' || temaFiltro !== 'todos' || busqueda.trim()) && (
             <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span className="tabular-nums">
-                Mostrando {entradasFiltradas.length} de {GLOSARIO.entradas.length} definiciones
+                Mostrando {entradasFiltradas.length} de {glosario.entradas.length} definiciones
               </span>
               <button
                 type="button"

@@ -9,17 +9,20 @@ import type { DificultadPregunta, PreguntaPool, TipoPregunta } from './src/types
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const UNIDADES_VALIDAS = [
-  'unidad-1',
-  'unidad-2',
-  'unidad-3',
-  'unidad-4',
-  'unidad-5',
-  'unidad-6',
-] as const;
-
 const DIFICULTADES_VALIDAS: DificultadPregunta[] = ['basico', 'medio', 'trampa'];
 const TIPOS_VALIDOS: TipoPregunta[] = ['multiple', 'verdadero_falso', 'respuesta_corta'];
+const ASIGNATURA_ID_REGEX = /^[a-z0-9-]+$/;
+
+interface TemarioServidorRaw {
+  asignatura: string;
+  grado: string;
+  universidad: string;
+  profesor: string;
+  unidades: Array<{
+    id: string;
+    disponible: boolean;
+  }>;
+}
 
 interface TeoriaBloqueRaw {
   titulo?: string;
@@ -40,13 +43,47 @@ interface TeoriaUnidadRaw {
   secciones?: TeoriaSeccionRaw[];
 }
 
+const temarioServidorCache = new Map<string, TemarioServidorRaw>();
 const resumenTemarioCache = new Map<string, string>();
 
-function cargarResumenUnidad(unidadId: string): string {
-  const cached = resumenTemarioCache.get(unidadId);
+function cargarTemarioAsignatura(asignaturaId: string): TemarioServidorRaw | null {
+  if (!ASIGNATURA_ID_REGEX.test(asignaturaId)) return null;
+  const cached = temarioServidorCache.get(asignaturaId);
   if (cached) return cached;
 
-  const filePath = path.resolve(__dirname, 'src', 'data', 'unidades', `${unidadId}-teoria.json`);
+  const filePath = path.resolve(
+    __dirname,
+    'src',
+    'data',
+    'asignaturas',
+    asignaturaId,
+    'temario.json'
+  );
+  if (!fs.existsSync(filePath)) return null;
+
+  try {
+    const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as TemarioServidorRaw;
+    temarioServidorCache.set(asignaturaId, raw);
+    return raw;
+  } catch {
+    return null;
+  }
+}
+
+function cargarResumenUnidad(asignaturaId: string, unidadId: string): string {
+  const cacheKey = `${asignaturaId}:${unidadId}`;
+  const cached = resumenTemarioCache.get(cacheKey);
+  if (cached) return cached;
+
+  const filePath = path.resolve(
+    __dirname,
+    'src',
+    'data',
+    'asignaturas',
+    asignaturaId,
+    'unidades',
+    `${unidadId}-teoria.json`
+  );
   if (!fs.existsSync(filePath)) return unidadId;
 
   try {
@@ -63,7 +100,7 @@ function cargarResumenUnidad(unidadId: string): string {
       }
     }
     const texto = lineas.join('\n');
-    resumenTemarioCache.set(unidadId, texto);
+    resumenTemarioCache.set(cacheKey, texto);
     return texto;
   } catch {
     return unidadId;
@@ -355,6 +392,7 @@ async function startServer() {
     }
 
     const body = (req.body ?? {}) as {
+      asignaturaId?: unknown;
       unidades?: unknown;
       dificultades?: unknown;
       cantidad?: unknown;
@@ -363,12 +401,23 @@ async function startServer() {
       enunciadosExistentes?: unknown;
     };
 
+    const asignaturaId =
+      typeof body.asignaturaId === 'string' && body.asignaturaId.trim()
+        ? body.asignaturaId.trim()
+        : 'matematicas-discretas';
+
+    const temarioAsignatura = cargarTemarioAsignatura(asignaturaId);
+    if (!temarioAsignatura) {
+      res.status(400).json({ error: 'Asignatura no válida o sin temario configurado.' });
+      return;
+    }
+
+    const unidadesValidas = new Set(
+      (temarioAsignatura.unidades ?? []).filter((u) => u.disponible).map((u) => u.id)
+    );
+
     const unidades = Array.isArray(body.unidades)
-      ? body.unidades.filter(
-          (u): u is string =>
-            typeof u === 'string' &&
-            (UNIDADES_VALIDAS as readonly string[]).includes(u)
-        )
+      ? body.unidades.filter((u): u is string => typeof u === 'string' && unidadesValidas.has(u))
       : [];
 
     if (unidades.length === 0) {
@@ -410,29 +459,29 @@ async function startServer() {
           .slice(0, 35)
       : [];
 
-    const contextoTemario = unidades.map(cargarResumenUnidad).join('\n\n');
+    const contextoTemario = unidades.map((u) => cargarResumenUnidad(asignaturaId, u)).join('\n\n');
 
-    const systemInstruction = `Eres profesor universitario de Matemáticas Discretas (Grado en Inteligencia Artificial y Computación, UAX, apuntes de Robert Monjo).
-Tu tarea es redactar preguntas de examen rigurosas, originales y 100% verificadas matemáticamente en español.
+    const systemInstruction = `Eres profesor universitario de ${temarioAsignatura.asignatura} (${temarioAsignatura.grado}, ${temarioAsignatura.universidad}, apuntes de ${temarioAsignatura.profesor}).
+Tu tarea es redactar preguntas de examen rigurosas, originales y 100% verificadas en español.
 
 REGLAS ESTRICTAS:
-1. Ciñete exclusivamente a los contenidos del temario proporcionado. No introduzcas conceptos fuera de programa (por ejemplo: nunca árboles de expansión mínima, algoritmos de Dijkstra/Kruskal/Prim, teorema de Kuratowski avanzado ni probabilidad continua).
+1. Ciñete exclusivamente a los contenidos del temario proporcionado. No introduzcas conceptos fuera de programa ni contenido externo.
 2. Nunca menciones números de diapositivas, páginas ni referencias internas.
-3. Verifica dos veces cada cálculo numérico, tabla de verdad, conteo combinatorio o propiedad de grafos/relaciones antes de fijar la respuesta correcta.
-4. Usa sintaxis LaTeX estándar delimitada por signos de dólar simples ($...$) para expresiones matemáticas, escapando correctamente las barras invertidas en JSON.
+3. Verifica dos veces cada afirmación, definición o cálculo antes de fijar la respuesta correcta.
+4. Si la pregunta incluye expresiones matemáticas, usa sintaxis LaTeX estándar delimitada por signos de dólar simples ($...$), escapando correctamente las barras invertidas en JSON.
 5. Para preguntas de tipo "multiple":
    - Incluye exactamente 4 opciones distintas, con exactamente 1 opción con "esCorrecta": true y 3 con "esCorrecta": false.
    - Si las opciones son conceptuales, fórmulas o expresiones (no simples números sueltos), rellena obligatoriamente "explicacionSiIncorrecta" en las 3 opciones falsas explicando en 1 frase clara por qué esa opción concreta es errónea.
    - Si las 4 opciones son únicamente números sueltos (ej. "12", "24", "36", "48"), deja "explicacionSiIncorrecta" como "" y pon el cálculo completo en "explicacion".
-6. Para preguntas de tipo "respuesta_corta", el enunciado debe pedir una respuesta breve e inequívoca (por ejemplo un número entero), indicando entre paréntesis "(Escribe sólo el número)" si procede.
+6. Para preguntas de tipo "respuesta_corta", el enunciado debe pedir una respuesta breve e inequívoca, indicando el formato esperado entre paréntesis si procede.
 7. Nivel de dificultad:
    - "basico": definición directa o aplicación inmediata en 1 paso.
    - "medio": aplicación en 2-3 pasos o clasificación con detalle.
-   - "trampa": matices típicos de examen donde es fácil equivocarse (ej. pertenencia vs inclusión, "sólo si" vs "si", recíproca vs contrarrecíproco, orden parcial vs total, repetición vs sin repetición, grado par vs 2 impares).
+   - "trampa": matices típicos de examen donde es fácil equivocarse.
 8. Reparte las preguntas de forma equilibrada entre las unidades seleccionadas y respeta estrictamente las dificultades, tipos y el prompt personalizado del estudiante.`;
 
     const userInput = [
-      `Genera exactamente ${cantidad} preguntas nuevas de Matemáticas Discretas.`,
+      `Genera exactamente ${cantidad} preguntas nuevas de ${temarioAsignatura.asignatura}.`,
       `Unidades permitidas (usa exactamente estos IDs en unidadId): ${unidades.join(', ')}.`,
       `Dificultades permitidas: ${dificultadesFinales.join(', ')}.`,
       `Tipos de pregunta permitidos: ${tiposFinales.join(', ')}.`,

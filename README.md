@@ -1,14 +1,20 @@
-# Matemáticas Discretas — Aplicación de Estudio (UAX)
+# UAX Estudio — Plataforma Multi-Asignatura
 
-Aplicación web interactiva para estudiar y practicar **Matemáticas Discretas** (Grado en Inteligencia Artificial y Computación, Universidad Alfonso X el Sabio). Incluye las **6 unidades completas**, diagramas SVG propios, fórmulas renderizadas con KaTeX, modo claro/oscuro y guardado local del progreso sin necesidad de base de datos ni claves externas.
+Aplicación web interactiva multi-asignatura para estudiar y practicar asignaturas del **Grado en Inteligencia Artificial y Computación** (Universidad Alfonso X el Sabio), organizadas por curso (**Primero**, **Segundo**, etc.) con datos y progreso 100% separados en un único contenedor Docker, sin necesidad de base de datos ni claves externas.
 
-## Contenido incluido
+## Asignaturas incluidas
 
-- **Temario oficial (Unidades 1 a 6):** Teoría de Conjuntos, Lógica, Demostraciones, Secuencias y Relaciones, Combinatoria y Teoría de Grafos (con avisos de contenidos fuera de examen).
-- **Ejercicios de clase:** Modo Estudio (*Active Recall* con pistas y soluciones paso a paso) y Modo Examen (corrección automática, tablas de verdad interactivas, calculadora combinatoria y autocorrección guiada).
-- **Juegos de repaso:** Flashcards, Racha V/F, Emparejar y Constructor de Demostraciones.
-- **Tests y Simulacro Oficial:** Tests personalizables por unidad/dificultad y simulacro de 12 preguntas tipo test + 4 ejercicios prácticos.
-- **Glosario unificado:** Todas las definiciones con referencias cruzadas directas al temario.
+### 1º Curso (Primero)
+- **Matemáticas Discretas (Unidades 1 a 6):** Teoría de Conjuntos, Lógica, Demostraciones, Secuencias y Relaciones, Combinatoria y Teoría de Grafos (con diagramas SVG propios, fórmulas KaTeX, ejercicios en Modo Estudio/Examen, juegos, tests, simulacro oficial y glosario unificado).
+
+### 2º Curso (Segundo)
+- Espacio preparado en `src/data/asignaturas/` para añadir asignaturas de segundo curso completamente independientes.
+
+## Arquitectura multi-asignatura
+
+Cada asignatura vive aislada en `src/data/asignaturas/<id>/`:
+- `temario.json`, `glosario.json`, `unidades/`, `pools/`, `juegos.ts` e `index.ts`.
+- Se registra en `src/data/index.ts` indicando su `curso` (`1`, `2`, ...), módulos activos y `storageKey` propio en `localStorage` (así el progreso, los tests y las copias `progreso-<id>.json` nunca se mezclan).
 
 ---
 

@@ -8,12 +8,40 @@ import {
   PreguntaPool,
 } from '../types';
 
-export const STORAGE_KEY = 'matematicas_discretas_uax_progreso_v1';
+export const LEGACY_MATES_STORAGE_KEY = 'matematicas_discretas_uax_progreso_v1';
+export const THEME_STORAGE_KEY = 'uax_estudio_tema_v1';
 
-export function crearProgresoInicial(): ProgresoUsuario {
+export function cargarTemaGlobal(): 'claro' | 'oscuro' {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'oscuro' || saved === 'claro') return saved;
+    const legacyRaw = localStorage.getItem(LEGACY_MATES_STORAGE_KEY);
+    if (legacyRaw) {
+      const parsed = JSON.parse(legacyRaw) as Partial<ProgresoUsuario>;
+      if (parsed.tema === 'oscuro' || parsed.tema === 'claro') return parsed.tema;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return 'claro';
+}
+
+export function guardarTemaGlobal(tema: 'claro' | 'oscuro'): void {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, tema);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function crearProgresoInicial(
+  asignaturaId?: string,
+  tema: 'claro' | 'oscuro' = cargarTemaGlobal()
+): ProgresoUsuario {
   return {
     version: 1,
-    tema: 'claro',
+    ...(asignaturaId ? { asignaturaId } : {}),
+    tema,
     ejerciciosEstado: {},
     ejerciciosExamenHistorial: {},
     historialExamenesEjercicios: [],
@@ -30,14 +58,17 @@ export function crearProgresoInicial(): ProgresoUsuario {
   };
 }
 
-export function cargarProgreso(): ProgresoUsuario {
+export function cargarProgreso(storageKey: string, asignaturaId?: string): ProgresoUsuario {
+  const temaGlobal = cargarTemaGlobal();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return crearProgresoInicial();
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return crearProgresoInicial(asignaturaId, temaGlobal);
     const parsed = JSON.parse(raw) as Partial<ProgresoUsuario>;
     return {
-      ...crearProgresoInicial(),
+      ...crearProgresoInicial(asignaturaId, temaGlobal),
       ...parsed,
+      ...(asignaturaId ? { asignaturaId } : {}),
+      tema: temaGlobal,
       ejerciciosEstado: parsed.ejerciciosEstado ?? {},
       ejerciciosExamenHistorial: parsed.ejerciciosExamenHistorial ?? {},
       historialExamenesEjercicios: Array.isArray(parsed.historialExamenesEjercicios)
@@ -48,23 +79,31 @@ export function cargarProgreso(): ProgresoUsuario {
       preguntasGeneradas: Array.isArray(parsed.preguntasGeneradas)
         ? parsed.preguntasGeneradas
         : [],
-      flashcardsRevisadas: Array.isArray(parsed.flashcardsRevisadas) ? parsed.flashcardsRevisadas : [],
-      demostracionesCompletadas: Array.isArray(parsed.demostracionesCompletadas) ? parsed.demostracionesCompletadas : [],
-      emparejarCompletados: Array.isArray(parsed.emparejarCompletados) ? parsed.emparejarCompletados : [],
-      historialSimulacros: Array.isArray(parsed.historialSimulacros) ? parsed.historialSimulacros : [],
+      flashcardsRevisadas: Array.isArray(parsed.flashcardsRevisadas)
+        ? parsed.flashcardsRevisadas
+        : [],
+      demostracionesCompletadas: Array.isArray(parsed.demostracionesCompletadas)
+        ? parsed.demostracionesCompletadas
+        : [],
+      emparejarCompletados: Array.isArray(parsed.emparejarCompletados)
+        ? parsed.emparejarCompletados
+        : [],
+      historialSimulacros: Array.isArray(parsed.historialSimulacros)
+        ? parsed.historialSimulacros
+        : [],
     };
   } catch {
-    return crearProgresoInicial();
+    return crearProgresoInicial(asignaturaId, temaGlobal);
   }
 }
 
-export function guardarProgreso(progreso: ProgresoUsuario): void {
+export function guardarProgreso(storageKey: string, progreso: ProgresoUsuario): void {
   try {
     const actualizado: ProgresoUsuario = {
       ...progreso,
       actualizadoEn: new Date().toISOString(),
     };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(actualizado));
+    localStorage.setItem(storageKey, JSON.stringify(actualizado));
   } catch {
     // Ignore storage quota errors gracefully
   }
@@ -250,50 +289,81 @@ export function guardarSesionExamenEjercicios(
   };
 }
 
-export function exportarProgresoJSON(progreso: ProgresoUsuario): void {
-  const blob = new Blob([JSON.stringify(progreso, null, 2)], {
+export function exportarProgresoJSON(progreso: ProgresoUsuario, asignaturaId?: string): void {
+  const payload: ProgresoUsuario = {
+    ...progreso,
+    ...(asignaturaId ? { asignaturaId } : {}),
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {
     type: 'application/json',
   });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'progreso.json';
+  a.download = asignaturaId ? `progreso-${asignaturaId}.json` : 'progreso.json';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
 
-export function validarProgresoImportado(data: unknown): ProgresoUsuario | null {
-  if (!data || typeof data !== 'object') return null;
+export interface ResultadoValidacionImportacion {
+  progreso: ProgresoUsuario | null;
+  error?: string;
+}
+
+export function validarProgresoImportado(
+  data: unknown,
+  asignaturaEsperadaId?: string
+): ResultadoValidacionImportacion {
+  if (!data || typeof data !== 'object') {
+    return { progreso: null, error: 'El archivo no tiene un formato válido de progreso JSON.' };
+  }
   const obj = data as Partial<ProgresoUsuario>;
-  if (typeof obj.version !== 'number') return null;
+  if (typeof obj.version !== 'number') {
+    return { progreso: null, error: 'El archivo no tiene un formato válido de progreso JSON.' };
+  }
+  if (
+    asignaturaEsperadaId &&
+    typeof obj.asignaturaId === 'string' &&
+    obj.asignaturaId !== asignaturaEsperadaId
+  ) {
+    return {
+      progreso: null,
+      error: `Este archivo pertenece a otra asignatura («${obj.asignaturaId}»). Cada asignatura mantiene su progreso separado.`,
+    };
+  }
   return {
-    ...crearProgresoInicial(),
-    ...obj,
-    ejerciciosEstado:
-      obj.ejerciciosEstado && typeof obj.ejerciciosEstado === 'object'
-        ? obj.ejerciciosEstado
-        : {},
-    ejerciciosExamenHistorial:
-      obj.ejerciciosExamenHistorial && typeof obj.ejerciciosExamenHistorial === 'object'
-        ? obj.ejerciciosExamenHistorial
-        : {},
-    historialExamenesEjercicios: Array.isArray(obj.historialExamenesEjercicios)
-      ? obj.historialExamenesEjercicios
-      : [],
-    preguntasEstado:
-      obj.preguntasEstado && typeof obj.preguntasEstado === 'object'
-        ? obj.preguntasEstado
-        : {},
-    historialTests: Array.isArray(obj.historialTests) ? obj.historialTests : [],
-    preguntasGeneradas: Array.isArray(obj.preguntasGeneradas) ? obj.preguntasGeneradas : [],
-    flashcardsRevisadas: Array.isArray(obj.flashcardsRevisadas) ? obj.flashcardsRevisadas : [],
-    demostracionesCompletadas: Array.isArray(obj.demostracionesCompletadas)
-      ? obj.demostracionesCompletadas
-      : [],
-    emparejarCompletados: Array.isArray(obj.emparejarCompletados) ? obj.emparejarCompletados : [],
-    historialSimulacros: Array.isArray(obj.historialSimulacros) ? obj.historialSimulacros : [],
-    actualizadoEn: new Date().toISOString(),
+    progreso: {
+      ...crearProgresoInicial(asignaturaEsperadaId),
+      ...obj,
+      ...(asignaturaEsperadaId ? { asignaturaId: asignaturaEsperadaId } : {}),
+      ejerciciosEstado:
+        obj.ejerciciosEstado && typeof obj.ejerciciosEstado === 'object'
+          ? obj.ejerciciosEstado
+          : {},
+      ejerciciosExamenHistorial:
+        obj.ejerciciosExamenHistorial && typeof obj.ejerciciosExamenHistorial === 'object'
+          ? obj.ejerciciosExamenHistorial
+          : {},
+      historialExamenesEjercicios: Array.isArray(obj.historialExamenesEjercicios)
+        ? obj.historialExamenesEjercicios
+        : [],
+      preguntasEstado:
+        obj.preguntasEstado && typeof obj.preguntasEstado === 'object'
+          ? obj.preguntasEstado
+          : {},
+      historialTests: Array.isArray(obj.historialTests) ? obj.historialTests : [],
+      preguntasGeneradas: Array.isArray(obj.preguntasGeneradas) ? obj.preguntasGeneradas : [],
+      flashcardsRevisadas: Array.isArray(obj.flashcardsRevisadas) ? obj.flashcardsRevisadas : [],
+      demostracionesCompletadas: Array.isArray(obj.demostracionesCompletadas)
+        ? obj.demostracionesCompletadas
+        : [],
+      emparejarCompletados: Array.isArray(obj.emparejarCompletados)
+        ? obj.emparejarCompletados
+        : [],
+      historialSimulacros: Array.isArray(obj.historialSimulacros) ? obj.historialSimulacros : [],
+      actualizadoEn: new Date().toISOString(),
+    },
   };
 }

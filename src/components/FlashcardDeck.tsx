@@ -7,17 +7,10 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { MathText } from './MathText';
-import { FlashcardVisual, FlashcardVisualId } from './FlashcardVisual';
+import { FlashcardVisual } from './FlashcardVisual';
+import type { FlashcardItem } from '../types';
 
-export interface FlashcardItem {
-  id: string;
-  unidadId: string;
-  categoria: string;
-  frente: string;
-  reverso: string;
-  ejemplo?: string;
-  visual?: FlashcardVisualId;
-}
+export type { FlashcardItem };
 
 interface FlashcardDeckProps {
   cards: FlashcardItem[];
@@ -30,14 +23,32 @@ interface FlashcardDeckProps {
   onShuffle: () => void;
 }
 
+const UNIDAD_BADGE_PALETTE = [
+  'bg-sky-100/90 text-sky-800 border-sky-200/80 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800/70',
+  'bg-indigo-100/90 text-indigo-800 border-indigo-200/80 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800/70',
+  'bg-amber-100/90 text-amber-800 border-amber-200/80 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800/70',
+  'bg-emerald-100/90 text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/70',
+  'bg-rose-100/90 text-rose-800 border-rose-200/80 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800/70',
+  'bg-violet-100/90 text-violet-800 border-violet-200/80 dark:bg-violet-950/70 dark:text-violet-300 dark:border-violet-800/70',
+];
+
 const UNIDAD_BADGE_STYLES: Record<string, string> = {
-  'unidad-1': 'bg-sky-100/90 text-sky-800 border-sky-200/80 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800/70',
-  'unidad-2': 'bg-indigo-100/90 text-indigo-800 border-indigo-200/80 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800/70',
-  'unidad-3': 'bg-amber-100/90 text-amber-800 border-amber-200/80 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800/70',
-  'unidad-4': 'bg-emerald-100/90 text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/70',
-  'unidad-5': 'bg-rose-100/90 text-rose-800 border-rose-200/80 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800/70',
-  'unidad-6': 'bg-violet-100/90 text-violet-800 border-violet-200/80 dark:bg-violet-950/70 dark:text-violet-300 dark:border-violet-800/70',
+  'unidad-1': UNIDAD_BADGE_PALETTE[0],
+  'unidad-2': UNIDAD_BADGE_PALETTE[1],
+  'unidad-3': UNIDAD_BADGE_PALETTE[2],
+  'unidad-4': UNIDAD_BADGE_PALETTE[3],
+  'unidad-5': UNIDAD_BADGE_PALETTE[4],
+  'unidad-6': UNIDAD_BADGE_PALETTE[5],
 };
+
+function getUnidadBadgeStyle(unidadId: string): string {
+  if (UNIDAD_BADGE_STYLES[unidadId]) return UNIDAD_BADGE_STYLES[unidadId];
+  const parsed = Number.parseInt(unidadId.replace(/\D+/g, ''), 10);
+  if (Number.isFinite(parsed) && parsed > 0) {
+    return UNIDAD_BADGE_PALETTE[(parsed - 1) % UNIDAD_BADGE_PALETTE.length];
+  }
+  return UNIDAD_BADGE_PALETTE[0];
+}
 
 function getUnidadLabel(unidadId: string): string {
   const num = unidadId.replace('unidad-', '');
@@ -208,9 +219,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
   const revisada = revisadas.includes(cardActual.id);
   const revisadasEnMazo = cards.filter((c) => revisadas.includes(c.id)).length;
   const unidadLabel = getUnidadLabel(cardActual.unidadId);
-  const unidadBadgeClass =
-    UNIDAD_BADGE_STYLES[cardActual.unidadId] ??
-    'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+  const unidadBadgeClass = getUnidadBadgeStyle(cardActual.unidadId);
 
   const cardNumberPadded = String(cardIdx + 1).padStart(2, '0');
   const totalPadded = String(cards.length).padStart(2, '0');
