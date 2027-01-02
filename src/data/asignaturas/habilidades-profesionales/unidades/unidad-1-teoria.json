@@ -1,0 +1,606 @@
+{
+  "unidadId": "unidad-1",
+  "titulo": "Unidad 1: Habilidades Comunicativas",
+  "profesor": "Equipo Docente UAX",
+  "fecha": "Curso 2026/2027",
+  "totalDiapositivas": 128,
+  "secciones": [
+    {
+      "id": "fundamentos-presentacion",
+      "titulo": "1. Fundamentos de una Presentación Eficaz",
+      "diapositivas": "Diapositivas 1–7",
+      "resumen": "Una presentación eficaz se apoya en tres pilares —storytelling, diseño y lenguaje no verbal—, sitúa siempre a la persona que expone en el centro y adapta el mensaje a cada tipo de audiencia.",
+      "bloques": [
+        {
+          "id": "hp-u1-pilares-presentacion",
+          "tipo": "tabla",
+          "diapositiva": 2,
+          "titulo": "Los tres elementos de una presentación",
+          "contenido": "Toda presentación profesional se articula en torno a **tres dimensiones complementarias** que responden a qué contamos, con qué soporte lo mostramos y cómo lo transmitimos.",
+          "tabla": {
+            "encabezados": ["Elemento", "Pregunta clave"],
+            "filas": [
+              {
+                "celdas": [
+                  "**1. Storytelling**",
+                  "¿Qué historia queremos contar?"
+                ]
+              },
+              {
+                "celdas": [
+                  "**2. Diseño de la presentación**",
+                  "Formato y características del material de apoyo"
+                ]
+              },
+              {
+                "celdas": [
+                  "**3. Lenguaje no verbal**",
+                  "¿Cómo lo transmitimos a la audiencia?"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u1-protagonista-presentador",
+          "tipo": "definicion",
+          "diapositiva": 4,
+          "titulo": "El presentador es siempre lo más importante",
+          "contenido": "En cualquier ponencia, exposición o presentación, **la persona que presenta es siempre el elemento más importante**.",
+          "lista": [
+            "El material visual —ya sean diapositivas, vídeos o cualquier otro soporte— es **solamente una ayuda**.",
+            "**Error habitual**: pensar que la presentación o el soporte visual es más importante que el propio presentador."
+          ]
+        },
+        {
+          "id": "hp-u1-tipos-audiencia",
+          "tipo": "tabla",
+          "diapositiva": 5,
+          "titulo": "Tipos de presentaciones y adaptación a la audiencia",
+          "contenido": "No todas las presentaciones ni todas las audiencias son iguales. La regla fundamental es **adaptar la comunicación a la tipología de la audiencia**.",
+          "tabla": {
+            "encabezados": ["Tipo de presentación", "Audiencia habitual"],
+            "filas": [
+              {
+                "celdas": [
+                  "Charla inspiracional",
+                  "Audiencia masiva y desconocida"
+                ]
+              },
+              {
+                "celdas": [
+                  "Presentación comercial",
+                  "Clientes / Partners"
+                ]
+              },
+              {
+                "celdas": [
+                  "Resumen ejecutivo",
+                  "Jefes"
+                ]
+              },
+              {
+                "celdas": [
+                  "Presentación de resultados",
+                  "Clientes / Compañeros de trabajo"
+                ]
+              },
+              {
+                "celdas": [
+                  "Seguimiento de proyecto",
+                  "Clientes / Compañeros de trabajo"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "storytelling",
+      "titulo": "2. Bloque 1: Storytelling",
+      "diapositivas": "Diapositivas 8–29",
+      "resumen": "El storytelling es el arte de contar historias con un propósito para conectar emocional y cognitivamente con la audiencia mediante una estructura de apertura, desarrollo y cierre.",
+      "bloques": [
+        {
+          "id": "hp-u1-definicion-storytelling",
+          "tipo": "definicion",
+          "diapositiva": 9,
+          "titulo": "¿Qué es el Storytelling y dónde se aplica?",
+          "contenido": "El **storytelling** es **el arte de contar historias con un propósito**. Su eficacia radica en que las historias se recuerdan mejor que los datos aislados porque *las historias se viven*.",
+          "lista": [
+            "Posee una **base emocional y cognitiva** que genera empatía y conexión con quien escucha.",
+            "Marca la diferencia entre *explicar un proyecto* y *contar la historia de un proyecto*.",
+            "**Ámbitos de aplicación**: entrevistas laborales, presentaciones empresariales y comunicación con clientes."
+          ]
+        },
+        {
+          "id": "hp-u1-tradicional-vs-storytelling",
+          "tipo": "tabla",
+          "diapositiva": 10,
+          "titulo": "Estilo tradicional frente a Storytelling",
+          "contenido": "Aplicar storytelling transforma una exposición centrada en datos fríos en una narración memorable orientada a la acción.",
+          "tabla": {
+            "encabezados": ["Estilo tradicional", "Con storytelling"],
+            "filas": [
+              {
+                "celdas": [
+                  "Transmite información y datos",
+                  "Transmite emoción y propósito"
+                ]
+              },
+              {
+                "celdas": [
+                  "Frío, impersonal",
+                  "Cercano, humano"
+                ]
+              },
+              {
+                "celdas": [
+                  "Centrado en datos",
+                  "Centrado en personas y conflicto"
+                ]
+              },
+              {
+                "celdas": [
+                  "Se olvida pronto",
+                  "Se recuerda y genera acción"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u1-ejemplos-storytelling",
+          "tipo": "ejemplo",
+          "diapositiva": 11,
+          "titulo": "Ejemplos comparativos: tradicional vs. storytelling",
+          "contenido": "Un mismo mensaje gana fuerza cuando se construye alrededor de personas reales, una motivación concreta y un conflicto reconocible:",
+          "lista": [
+            "**Entrevista de trabajo (tradicional)**: resumir titulación, interés en innovación y prácticas en energías renovables de forma descriptiva.",
+            "**Entrevista de trabajo (storytelling)**: relatar la curiosidad desde niño en el taller del abuelo desmontando máquinas y cómo las prácticas en renovables revelaron que lo importante es cómo las máquinas mejoran la vida de las personas.",
+            "**Presentación de una idea (tradicional)**: explicar que una app permite compartir coche en trayectos diarios reduciendo costes y emisiones.",
+            "**Presentación de una idea (storytelling)**: presentar a Laura conduciendo sola cada mañana mientras otros coches la adelantan con un único pasajero y lanzar la pregunta *«¿Y si todos ellos pudieran viajar juntos?»* antes de introducir la app."
+          ]
+        },
+        {
+          "id": "hp-u1-intereses-audiencia",
+          "tipo": "nota",
+          "diapositiva": 17,
+          "titulo": "¿Qué le interesa realmente a la audiencia?",
+          "contenido": "Cuando se presenta un producto a un potencial cliente, la **estructura habitual** (presentarnos, presentar la compañía, describir el producto, explicar su uso y dar el precio) suele desconectar al público porque se centra en el emisor. A la audiencia le interesan tres grandes palancas:",
+          "lista": [
+            "**Las personas**",
+            "**La incertidumbre**",
+            "**Las historias**"
+          ]
+        },
+        {
+          "id": "hp-u1-orden-errores-storytelling",
+          "tipo": "definicion",
+          "diapositiva": 21,
+          "titulo": "Estructura, planificación previa y errores comunes",
+          "contenido": "El storytelling se organiza en tres fases —**Introducción / Apertura**, **Desarrollo** y **Cierre y conclusiones**— y exige responder varias preguntas clave antes de abrir el programa de presentaciones.",
+          "lista": [
+            "**Pasos de planificación**: definir a quién nos dirigimos, identificar los mensajes clave, decidir qué queremos resaltar, ajustar el discurso al tiempo disponible y, solo entonces, elaborar los materiales.",
+            "**Errores comunes**: crear primero el material visual y luego los mensajes; poner el foco en lo no importante; elaborar las diapositivas de forma estrictamente secuencial."
+          ]
+        },
+        {
+          "id": "hp-u1-apertura-gancho",
+          "tipo": "definicion",
+          "diapositiva": 23,
+          "titulo": "Cómo empezar: captar la atención en los primeros segundos",
+          "contenido": "Según un estudio sobre capacidad cerebral realizado por **Microsoft**, el promedio de captación de atención es de apenas **8,25 segundos**. El arranque varía según conozcamos o no al público y debe incorporar un gancho potente.",
+          "lista": [
+            "**Audiencia desconocida**: nombre, empresa / cargo / puesto y de qué voy a hablar.",
+            "**Audiencia conocida**: ir directamente a de qué voy a hablar.",
+            "**Recursos de apertura para atraer la atención**: presentar un conflicto o problema relevante, resultados impactantes, una pregunta retórica a la audiencia, una anécdota relacionada con el tema, una cita célebre o una foto con gancho."
+          ]
+        },
+        {
+          "id": "hp-u1-desarrollo-cierre-titulo",
+          "tipo": "definicion",
+          "diapositiva": 25,
+          "titulo": "Desarrollo, cierre de impacto y elección del título",
+          "contenido": "El **desarrollo** mantiene el interés haciendo evolucionar la historia desde el problema hacia la solución; el **cierre** deja una conclusión inspiradora y clara; y el **título** se redacta siempre al final.",
+          "lista": [
+            "**Desarrollo**: introducir cambios de ritmo y de registro, apoyarse en recursos gráficos (fotos y vídeos), no perder tiempo en lo no importante y huir de la secuencialidad.",
+            "**Cierre**: incluir un giro argumental o sorpresa en las conclusiones, impactar con los resultados y terminar con una **llamada a la acción** clara.",
+            "**Título**: elegirlo **siempre al final**; debe ser inspirador, con gancho y generar curiosidad y urgencia (por ejemplo, preferir *«Cómo mejorar las ventas mediante el análisis de datos»* frente a *«Resultados del análisis de la cartera de clientes»*)."
+          ]
+        },
+        {
+          "id": "hp-u1-ejemplo-estructura-comercial",
+          "tipo": "ejemplo",
+          "diapositiva": 29,
+          "titulo": "Enfoque orientado al cliente y claves finales del storytelling",
+          "contenido": "Para presentar un producto a un cliente que no nos conoce, conviene invertir el orden tradicional y empezar por el valor que obtiene: **cuánto dinero le va a ahorrar**, **principales características**, **beneficios del producto** y **qué se va a perder si no lo compra**.",
+          "lista": [
+            "Generar interés durante los **30 primeros segundos**.",
+            "Identificar los **mensajes clave** antes de escribir nada y definir la estructura.",
+            "Personalizar la historia para que la audiencia se sienta identificada e incluir alguna nota de **humor o ironía**.",
+            "Huir de una narrativa secuencial e introducir cambios de ritmo y de registro durante el desarrollo.",
+            "Cerrar con un **giro argumental** o sorpresa final y dejar el **título para lo último**."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diseno-principios-estructura",
+      "titulo": "3. Bloque 2: Diseño de Presentaciones — Principios y Estructura",
+      "diapositivas": "Diapositivas 33–47",
+      "resumen": "Un buen diseño visual aporta claridad, coherencia e impacto mediante los cuatro principios CRAP y la elección de la estructura de contenido más adecuada para cada mensaje.",
+      "bloques": [
+        {
+          "id": "hp-u1-importancia-diseno",
+          "tipo": "definicion",
+          "diapositiva": 35,
+          "titulo": "¿Por qué importa el diseño en una presentación?",
+          "contenido": "Las malas presentaciones no solo aburren, también **destruyen buenas ideas**. En comunicación visual no recordamos el contenido exacto, sino cómo nos lo mostraron. Según una fuente de **Harvard**, el **79 % de las presentaciones corporativas** no logran transmitir su mensaje principal.",
+          "lista": [
+            "**1. Claridad**: se entiende rápido.",
+            "**2. Coherencia visual**: todo sigue una lógica.",
+            "**3. Impacto**: genera atención y recuerdo."
+          ]
+        },
+        {
+          "id": "hp-u1-errores-frecuentes-diseno",
+          "tipo": "nota",
+          "diapositiva": 43,
+          "titulo": "Errores habituales de diseño y lecciones de las redes sociales",
+          "contenido": "Analizar malas presentaciones y el contenido que nos atrae en redes sociales revela qué funciona y qué debemos evitar.",
+          "lista": [
+            "**Errores típicos que arruinan el diseño**: ausencia de estructura, exceso de texto, texto superpuesto a imágenes sin contraste, mensajes sin destacar, gama cromática inconsistente, uso de subrayado, diseño sobrecargado, imágenes o iconos irrelevantes con estilos mezclados y tipografías poco claras.",
+            "**Factores de éxito inspirados en redes sociales**: imágenes y vídeos impactantes, mensajes potentes y directos, poco texto, consumo ágil en poco tiempo e interacción."
+          ]
+        },
+        {
+          "id": "hp-u1-principios-crap",
+          "tipo": "tabla",
+          "diapositiva": 45,
+          "titulo": "Principios del diseño visual: modelo CRAP",
+          "contenido": "El diseño visual efectivo se sustenta en cuatro principios básicos recogidos en el acrónimo **CRAP**: Contraste, Repetición, Alineación y Proximidad.",
+          "tabla": {
+            "encabezados": ["Principio", "Función", "Ejemplos correctos", "Errores a evitar"],
+            "filas": [
+              {
+                "celdas": [
+                  "**C – Contraste**",
+                  "Resaltar lo importante mediante diferencia visual",
+                  "Diferentes tamaños de fuente, cambiar color en una palabra clave, usar formas o iconos para destacar una idea",
+                  "Colores con poco contraste; no marcar visualmente los puntos clave"
+                ]
+              },
+              {
+                "celdas": [
+                  "**R – Repetición**",
+                  "Crear coherencia e identidad visual",
+                  "Mismo patrón de colores, consistencia de fuentes y tamaños, mismo estilo de imágenes e iconos",
+                  "Cambiar colores y tipografías constantemente; mezclar estilos visuales (foto real vs. dibujo)"
+                ]
+              },
+              {
+                "celdas": [
+                  "**A – Alineación**",
+                  "Establecer un orden visual",
+                  "Alinear elementos a un mismo eje (izquierda, derecha o centro); alinear imágenes y textos",
+                  "Mezclar alineaciones; usar márgenes de diferentes dimensiones"
+                ]
+              },
+              {
+                "celdas": [
+                  "**P – Proximidad**",
+                  "Agrupar visualmente elementos relacionados y separar el resto",
+                  "Agrupar texto e iconos de la misma idea; usar separadores para diferenciar secciones",
+                  "Separar elementos relacionados; títulos desvinculados de su texto"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u1-seis-estructuras",
+          "tipo": "tabla",
+          "diapositiva": 47,
+          "titulo": "Las 6 estructuras básicas de contenido",
+          "contenido": "Antes de diseñar cada pantalla, conviene elegir entre los cuatro elementos clave (**estructura de contenido**, **uso de imágenes**, **gráficos** y **texto**) y seleccionar una de las **6 estructuras básicas** según el tipo de información.",
+          "tabla": {
+            "encabezados": ["Estructura", "Aplicaciones habituales"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Secuencial o cronológica**",
+                  "Fases de un proyecto, pasos de un proceso"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Espacial**",
+                  "Organigrama, composiciones"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Problema / Solución**",
+                  "Resolución de problemas, alternativas en la toma de decisiones"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Jerárquica**",
+                  "Agrupación de ideas o temas de forma lógica"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Comparación / Contraste**",
+                  "Relaciones de semejanza o diferencia entre conceptos, toma de decisiones"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Enumerativa**",
+                  "Enumeración de conceptos, temas o entidades"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "diseno-elementos-visuales",
+      "titulo": "4. Bloque 2: Imágenes, Gráficos, Tablas, Vídeo y Texto",
+      "diapositivas": "Diapositivas 48–88",
+      "resumen": "Criterios prácticos para seleccionar imágenes, elegir el gráfico correcto, diseñar tablas limpias, integrar vídeos sin fallos y aplicar economía de texto con coherencia visual.",
+      "bloques": [
+        {
+          "id": "hp-u1-uso-imagenes",
+          "tipo": "definicion",
+          "diapositiva": 48,
+          "titulo": "Uso estratégico de imágenes y fuentes de obtención",
+          "contenido": "**Las imágenes se deben utilizar como herramienta, nunca como adorno.** Bien aplicadas (incluso aprovechando principios de atención visual y neuromarketing, como dirigir la mirada del sujeto hacia el mensaje clave), evocan emociones y guían la narrativa.",
+          "lista": [
+            "Deben ser **relevantes para el contexto** (no relleno), **de alta calidad** (sin pixelación), evitando imágenes genéricas y cuidando los **derechos de autor**.",
+            "Conviene combinarlas con **textos breves**, mantener estilo y tono coherentes y evitar la complejidad excesiva que impide comprender el mensaje de un vistazo.",
+            "**Bancos de imágenes**: Depositphotos, Free Images, Pixabay, Open Photo, Flickr, Free Digital Pictures, Dreamstime y Freepik.",
+            "**Generación mediante IA**: DALL-E 3, ChatGPT, MidJourney, Grok o Nano Banana a partir de prompts descriptivos."
+          ]
+        },
+        {
+          "id": "hp-u1-graficos-seleccion",
+          "tipo": "tabla",
+          "diapositiva": 73,
+          "titulo": "Gráficos: finalidad, selección y reglas de diseño",
+          "contenido": "Los gráficos resumen grandes cantidades de datos, comparan categorías, resaltan puntos clave, muestran proporciones o relaciones y apoyan la toma de decisiones. Además, conviene recordar que **las diapositivas tienen coste cero**: es preferible dividir información compleja antes que saturar una sola vista.",
+          "tabla": {
+            "encabezados": ["Tipo de gráfico / Necesidad", "Uso recomendado"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Gráfico de barras** (Comparación)",
+                  "Comparación relativa de valores entre categorías, ya que se aprecian mejor las diferencias"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Gráfico de líneas** (Comparación temporal)",
+                  "Evolución de un mismo concepto a lo largo del tiempo"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Gráfico de tarta** (Composición)",
+                  "Mostrar partes de un todo (porcentajes que suman 100 %); no usar con demasiados valores"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Gráfico de dispersión / burbujas** (Relación)",
+                  "Mostrar relación entre variables (dispersión o burbujas para visualizar relaciones entre 2 o 3 variables)"
+                ]
+              }
+            ]
+          },
+          "lista": [
+            "**6 consideraciones de diseño de gráficos**: 1) correcta selección del tipo de gráfico, 2) título breve y descriptivo, 3) diseño sencillo y claro, 4) orden y jerarquía en las categorías, 5) leyenda informativa y 6) atención a la gama de colores."
+          ]
+        },
+        {
+          "id": "hp-u1-diseno-tablas-video",
+          "tipo": "definicion",
+          "diapositiva": 79,
+          "titulo": "Consideraciones en el diseño de tablas e inserción de vídeos",
+          "contenido": "Tanto las tablas como los vídeos deben simplificar la comprensión sin sobrecargar ni interrumpir el ritmo de la exposición.",
+          "lista": [
+            "**7 reglas para tablas**: 1) título o leyenda explicativa, 2) encabezado en cada columna, 3) decimales solo si son estrictamente necesarios, 4) incluir separador de miles, 5) diseño sencillo y claro, 6) alineamiento correcto de texto y datos, y 7) sustituir o alternar por gráfico cuando sea posible.",
+            "**Pautas para vídeos**: garantizar relevancia y calidad de imagen, mantenerlos breves sin alargar la presentación, limitar su número y **insertar el vídeo dentro de la presentación** para no depender de la conexión a Internet."
+          ]
+        },
+        {
+          "id": "hp-u1-texto-y-componentes",
+          "tipo": "definicion",
+          "diapositiva": 81,
+          "titulo": "Texto, tipografía y distribución espacial de componentes",
+          "contenido": "El tratamiento del texto y del espacio determina si la audiencia puede seguir el discurso sin esfuerzo visual.",
+          "lista": [
+            "**Economía de texto**: minimizar la cantidad de palabras y centrarse en los mensajes clave.",
+            "**Tipografía**: emplear fuentes fáciles de leer **evitando el uso de serifas**, mantener consistencia usando **como máximo 2 o 3 fuentes** y elegir un tamaño adecuado.",
+            "**Énfasis y estructura**: limitar las MAYÚSCULAS, usar negritas y cursivas de forma restringida para resaltar ideas clave y apoyarse en viñetas y listas.",
+            "**Maquetación y limpieza**: alinear componentes vertical y horizontalmente, cuidar la separación espacial, limitar el número de componentes por vista, mantener una gama cromática consistente evitando contrastes demasiado fuertes y **revisar siempre la ortografía**."
+          ]
+        },
+        {
+          "id": "hp-u1-decalogo-diseno",
+          "tipo": "nota",
+          "diapositiva": 88,
+          "titulo": "Decálogo de principios del diseño de presentaciones",
+          "contenido": "Resumen de los **10 puntos clave** que deben guiar cualquier presentación profesional:",
+          "lista": [
+            "1. **Menos es más**: prescindir de todo lo no útil; si algo no aporta, no se incluye.",
+            "2. **Evitar distracciones**: eliminar contenido innecesario.",
+            "3. **Economía de texto**: *si la audiencia lee, no escucha*.",
+            "4. **Texto legible y jerárquico**: usar negrita y tamaños distintos según importancia.",
+            "5. **Apoyo en imágenes y contenido multimedia**.",
+            "6. **Uso de gráficos y datos visuales**.",
+            "7. **Restringir el uso de animaciones y transiciones** a las que aporten comprensión.",
+            "8. **Sobrio, pero no simple**.",
+            "9. **Diseño, colores y fuentes consistentes** para construir un estilo visual.",
+            "10. **La presentación es un apoyo a nuestro discurso**, no un guion completo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lenguaje-no-verbal",
+      "titulo": "5. Bloque 3: Lenguaje No Verbal, Gestos y Voz",
+      "diapositivas": "Diapositivas 92–125",
+      "resumen": "El lenguaje no verbal y paraverbal (expresión facial, mirada, postura, manos, movimiento en el escenario y cualidades de la voz) refuerza la credibilidad del mensaje y ayuda a superar el pánico escénico.",
+      "bloques": [
+        {
+          "id": "hp-u1-definicion-lnv",
+          "tipo": "definicion",
+          "diapositiva": 94,
+          "titulo": "Definición y factores del lenguaje no verbal",
+          "contenido": "El **lenguaje no verbal** es la comunicación no basada en palabras —incluye gestos, posturas, expresiones faciales y contacto visual— y desempeña un papel crucial en la transmisión de emociones y mensajes.",
+          "lista": [
+            "**Cuatro grandes factores que influyen**: **Cara**, **Postura corporal**, **Voz y entonación** (lenguaje paraverbal) y **Movimiento y emociones**.",
+            "La audiencia interpreta nuestros gestos de forma inconsciente (como ilustra el célebre caso de *Hans el listo*): esos gestos ayudan a mejorar o empeorar el mensaje que transmitimos."
+          ]
+        },
+        {
+          "id": "hp-u1-regla-mehrabian",
+          "tipo": "definicion",
+          "diapositiva": 95,
+          "titulo": "La regla 55-38-7 de Albert Mehrabian y sus matices",
+          "contenido": "La conocida **regla 55-38-7** de **Albert Mehrabian** asigna un peso del **93 %** a los componentes no verbales y paraverbales frente al **7 %** de las palabras:",
+          "lista": [
+            "**55 %**: lenguaje corporal.",
+            "**38 %**: lenguaje paraverbal (tono de voz).",
+            "**7 %**: palabras (comunicación verbal).",
+            "**Matices imprescindibles**: procede de un estudio de laboratorio referido a la **comunicación emocional** (no a información objetiva o técnica); señala que, ante **mensajes contradictorios o ambiguos** entre palabras y lenguaje no verbal, los oyentes dan mayor veracidad a lo no verbal. En comunicaciones de contenido técnico, la comunicación verbal adquiere mucho más peso."
+          ]
+        },
+        {
+          "id": "hp-u1-expresion-facial-mirada",
+          "tipo": "definicion",
+          "diapositiva": 102,
+          "titulo": "Expresión facial, emociones básicas de Paul Ekman y mirada",
+          "contenido": "El rostro refleja de forma inmediata nuestras emociones. Según **Paul Ekman** (microgestos y emociones básicas), interpretamos **siete emociones básicas** en la cara:",
+          "lista": [
+            "**Felicidad**, **Miedo**, **Sorpresa**, **Tristeza**, **Desprecio**, **Asco** y **Enfado**.",
+            "Durante una exposición debemos mantener una **expresión acorde con el mensaje**, sostener siempre el **contacto visual** con toda la audiencia y **sonreír** como señal no verbal positiva."
+          ]
+        },
+        {
+          "id": "hp-u1-gestos-manos-postura",
+          "tipo": "tabla",
+          "diapositiva": 116,
+          "titulo": "Postura, lectura de gestos y qué hacer con las manos",
+          "contenido": "Uno de los mayores retos al hablar en público es qué hacer con las manos y cómo evitar posturas defensivas o de nerviosismo.",
+          "tabla": {
+            "encabezados": ["Qué NO hacer con las manos", "Qué SÍ hacer con las manos"],
+            "filas": [
+              {
+                "celdas": [
+                  "Meterlas en los bolsillos",
+                  "Mantenerlas en peso muerto al inicio hasta coger confianza"
+                ]
+              },
+              {
+                "celdas": [
+                  "Cruzar los brazos (posición defensiva)",
+                  "Utilizarlas de forma natural (enumerar, señalar datos, reforzar el mensaje)"
+                ]
+              },
+              {
+                "celdas": [
+                  "Jugar con objetos (bolígrafos, gafas...)",
+                  "Llevarlas abiertas hacia el público"
+                ]
+              },
+              {
+                "celdas": [
+                  "Apretarlas o entrelazarlas; tocarse cara, pelo o nariz",
+                  "Mostrar siempre las **palmas abiertas** (indica apertura y disposición a comunicarse)"
+                ]
+              },
+              {
+                "celdas": [
+                  "Retocar o ajustarse la ropa constantemente (signo de nerviosismo); señalar a la audiencia",
+                  "Mantener una postura abierta sin cruzar brazos ni piernas"
+                ]
+              }
+            ]
+          },
+          "lista": [
+            "**Lectura habitual de gestos**: cruzar los brazos transmite posición defensiva; ajustarse la ropa varias veces refleja nerviosismo; las palmas abiertas muestran apertura y confianza; otros gestos posturales pueden comunicar seguridad y autoridad, reflexión, desesperación, cansancio, timidez o inseguridad."
+          ]
+        },
+        {
+          "id": "hp-u1-puesta-en-escena",
+          "tipo": "nota",
+          "diapositiva": 119,
+          "titulo": "Puesta en escena y manejo del espacio",
+          "contenido": "El movimiento del presentador en el escenario y la relación con el espacio físico refuerzan la cercanía y el control de la exposición:",
+          "lista": [
+            "**No dar la espalda** a la audiencia ni **refugiarse detrás de la mesa**.",
+            "**Romper el espacio** y asegurarse de **hablar para todos** los asistentes.",
+            "**No es una carrera**: hablar pausado y utilizando pausas estratégicas.",
+            "Utilizar **objetos** puntuales solo cuando sirvan para dar peso al discurso (nunca para jugar con ellos).",
+            "Lanzar **preguntas a la audiencia**, vestir **ropa adecuada** y **sonreír**."
+          ]
+        },
+        {
+          "id": "hp-u1-cualidades-voz",
+          "tipo": "tabla",
+          "diapositiva": 121,
+          "titulo": "Las 4 cualidades de la voz para proyectar credibilidad",
+          "contenido": "El lenguaje paraverbal —especialmente la velocidad y el tono de voz— resulta decisivo para resultar creíble, atractivo y persuasivo.",
+          "tabla": {
+            "encabezados": ["Cualidad vocal", "Pautas para parecer creíble"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Intensidad (volumen)**",
+                  "Intensidad alta y moderada, **sin gritar**, evitando brusquedades"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Tono (grave o agudo)**",
+                  "El **tono grave** resulta más atractivo y persuasivo; evitar la monotonía; comenzar en agudo y acabar en grave"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Timbre (amplitud)**",
+                  "Amplitud abierta frente a cerrada: **abrir bien la boca** al articular en lugar de hablar con la boca cerrada"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Duración (rápido o lento)**",
+                  "Velocidad tendente a rápida para proyectar credibilidad, pero **variando el ritmo**: lo más importante se dice más lento"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u1-panico-escenico",
+          "tipo": "nota",
+          "diapositiva": 125,
+          "titulo": "Cómo combatir el pánico escénico",
+          "contenido": "La preparación tanto teórica (*qué voy a contar*) como práctica (*cómo lo voy a contar*) es la mejor herramienta frente al miedo escénico, apoyada en tres pilares:",
+          "lista": [
+            "**Experiencia**: exponerse progresivamente a hablar en público para ganar soltura.",
+            "**Ensaya**: practicar la presentación en voz alta antes de exponerla.",
+            "**No te excedas**: evitar sobrecargar el ensayo o la duración para mantener la naturalidad y el control."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1081 @@
+{
+  "entradas": [
+    {
+      "id": "hp-g-u1-01",
+      "numero": 1,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "fundamentos-presentacion",
+      "temaTitulo": "1. Fundamentos de una Presentación Eficaz",
+      "diapositiva": 4,
+      "seccionId": "fundamentos-presentacion",
+      "bloqueId": "hp-u1-protagonista-presentador",
+      "termino": "Presentador como protagonista",
+      "aliases": [
+        "Protagonismo del presentador",
+        "Soporte de apoyo"
+      ],
+      "definicion": "Principio fundamental según el cual la persona que expone es siempre lo más importante en una presentación, mientras que las diapositivas, vídeos u otros materiales son únicamente un apoyo.",
+      "ejemploCorto": "Mantener el foco en el discurso propio en lugar de leer un soporte sobrecargado."
+    },
+    {
+      "id": "hp-g-u1-02",
+      "numero": 2,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "fundamentos-presentacion",
+      "temaTitulo": "1. Fundamentos de una Presentación Eficaz",
+      "diapositiva": 5,
+      "seccionId": "fundamentos-presentacion",
+      "bloqueId": "hp-u1-tipos-audiencia",
+      "termino": "Adaptación a la audiencia",
+      "aliases": [
+        "Tipología de audiencia"
+      ],
+      "definicion": "Criterio comunicativo que consiste en ajustar el enfoque, el tono y el contenido de una presentación según el perfil del público (jefes, clientes, partners, compañeros o audiencia masiva desconocida)."
+    },
+    {
+      "id": "hp-g-u1-03",
+      "numero": 3,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "storytelling",
+      "temaTitulo": "2. Bloque 1: Storytelling",
+      "diapositiva": 9,
+      "seccionId": "storytelling",
+      "bloqueId": "hp-u1-definicion-storytelling",
+      "termino": "Storytelling",
+      "aliases": [
+        "Narrativa con propósito",
+        "Contar historias"
+      ],
+      "definicion": "Arte de contar historias con un propósito, apoyado en una base emocional y cognitiva que genera empatía, conexión, recuerdo y acción frente a la simple exposición de datos.",
+      "ejemploCorto": "Presentar una app de coche compartido a través de la rutina diaria de una conductora."
+    },
+    {
+      "id": "hp-g-u1-04",
+      "numero": 4,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "storytelling",
+      "temaTitulo": "2. Bloque 1: Storytelling",
+      "diapositiva": 23,
+      "seccionId": "storytelling",
+      "bloqueId": "hp-u1-apertura-gancho",
+      "termino": "Gancho de apertura",
+      "aliases": [
+        "Apertura impactante",
+        "Captación inicial"
+      ],
+      "definicion": "Recurso empleado al inicio de una presentación para captar la atención en los primeros segundos (promedio de 8,25 segundos según Microsoft), como un conflicto relevante, resultados impactantes, pregunta retórica, anécdota, cita célebre o foto con gancho."
+    },
+    {
+      "id": "hp-g-u1-05",
+      "numero": 5,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "storytelling",
+      "temaTitulo": "2. Bloque 1: Storytelling",
+      "diapositiva": 25,
+      "seccionId": "storytelling",
+      "bloqueId": "hp-u1-desarrollo-cierre-titulo",
+      "termino": "Giro argumental",
+      "aliases": [
+        "Sorpresa final"
+      ],
+      "definicion": "Elemento de sorpresa introducido en las conclusiones o resultados finales de una presentación para maximizar el impacto y el recuerdo del mensaje."
+    },
+    {
+      "id": "hp-g-u1-06",
+      "numero": 6,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "storytelling",
+      "temaTitulo": "2. Bloque 1: Storytelling",
+      "diapositiva": 25,
+      "seccionId": "storytelling",
+      "bloqueId": "hp-u1-desarrollo-cierre-titulo",
+      "termino": "Llamada a la acción",
+      "aliases": [
+        "Call to action",
+        "CTA"
+      ],
+      "definicion": "Cierre directo que invita a la audiencia a reflexionar, decidir o actuar a partir de la historia y los resultados presentados.",
+      "ejemploCorto": "«¿Quieres seguir vendiendo como hace 30 años o utilizar IA para ser más eficaz?»"
+    },
+    {
+      "id": "hp-g-u1-07",
+      "numero": 7,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-principios-estructura",
+      "temaTitulo": "3. Bloque 2: Diseño de Presentaciones — Principios y Estructura",
+      "diapositiva": 45,
+      "seccionId": "diseno-principios-estructura",
+      "bloqueId": "hp-u1-principios-crap",
+      "termino": "Principios CRAP",
+      "aliases": [
+        "Modelo CRAP",
+        "Contraste Repetición Alineación Proximidad"
+      ],
+      "definicion": "Conjunto de cuatro principios fundamentales del diseño visual: Contraste (resaltar lo importante), Repetición (coherencia visual), Alineación (orden visual) y Proximidad (agrupar lo relacionado)."
+    },
+    {
+      "id": "hp-g-u1-08",
+      "numero": 8,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-principios-estructura",
+      "temaTitulo": "3. Bloque 2: Diseño de Presentaciones — Principios y Estructura",
+      "diapositiva": 45,
+      "seccionId": "diseno-principios-estructura",
+      "bloqueId": "hp-u1-principios-crap",
+      "termino": "Contraste",
+      "aliases": [
+        "Principio de contraste"
+      ],
+      "definicion": "Principio de diseño visual orientado a resaltar lo importante mediante diferencias claras de tamaño de fuente, color, formas o iconos."
+    },
+    {
+      "id": "hp-g-u1-09",
+      "numero": 9,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-principios-estructura",
+      "temaTitulo": "3. Bloque 2: Diseño de Presentaciones — Principios y Estructura",
+      "diapositiva": 45,
+      "seccionId": "diseno-principios-estructura",
+      "bloqueId": "hp-u1-principios-crap",
+      "termino": "Repetición",
+      "aliases": [
+        "Coherencia visual",
+        "Identidad visual"
+      ],
+      "definicion": "Principio de diseño que consiste en mantener de forma consistente el mismo patrón de colores, fuentes, tamaños y estilo de imágenes e iconos para facilitar la comprensión y el seguimiento."
+    },
+    {
+      "id": "hp-g-u1-10",
+      "numero": 10,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-principios-estructura",
+      "temaTitulo": "3. Bloque 2: Diseño de Presentaciones — Principios y Estructura",
+      "diapositiva": 45,
+      "seccionId": "diseno-principios-estructura",
+      "bloqueId": "hp-u1-principios-crap",
+      "termino": "Alineación",
+      "aliases": [
+        "Orden visual"
+      ],
+      "definicion": "Principio de diseño que establece orden visual alineando textos, imágenes y componentes respecto a ejes y márgenes consistentes."
+    },
+    {
+      "id": "hp-g-u1-11",
+      "numero": 11,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-principios-estructura",
+      "temaTitulo": "3. Bloque 2: Diseño de Presentaciones — Principios y Estructura",
+      "diapositiva": 45,
+      "seccionId": "diseno-principios-estructura",
+      "bloqueId": "hp-u1-principios-crap",
+      "termino": "Proximidad",
+      "aliases": [
+        "Agrupación visual"
+      ],
+      "definicion": "Principio de diseño que agrupa visualmente los elementos relacionados entre sí (como un icono, título y texto de la misma idea) y separa aquellos que pertenecen a conceptos distintos."
+    },
+    {
+      "id": "hp-g-u1-12",
+      "numero": 12,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-principios-estructura",
+      "temaTitulo": "3. Bloque 2: Diseño de Presentaciones — Principios y Estructura",
+      "diapositiva": 47,
+      "seccionId": "diseno-principios-estructura",
+      "bloqueId": "hp-u1-seis-estructuras",
+      "termino": "Estructuras básicas de contenido",
+      "aliases": [
+        "6 estructuras de contenido"
+      ],
+      "definicion": "Los seis esquemas fundamentales para organizar información visual: secuencial o cronológica, espacial, problema/solución, jerárquica, comparación/contraste y enumerativa."
+    },
+    {
+      "id": "hp-g-u1-13",
+      "numero": 13,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-elementos-visuales",
+      "temaTitulo": "4. Bloque 2: Imágenes, Gráficos, Tablas, Vídeo y Texto",
+      "diapositiva": 81,
+      "seccionId": "diseno-elementos-visuales",
+      "bloqueId": "hp-u1-texto-y-componentes",
+      "termino": "Economía de texto",
+      "aliases": [
+        "Menos es más",
+        "Minimizar texto"
+      ],
+      "definicion": "Principio de diseño basado en minimizar la cantidad de palabras para focalizar en los mensajes clave, bajo la premisa de que si la audiencia lee, deja de escuchar."
+    },
+    {
+      "id": "hp-g-u1-14",
+      "numero": 14,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-elementos-visuales",
+      "temaTitulo": "4. Bloque 2: Imágenes, Gráficos, Tablas, Vídeo y Texto",
+      "diapositiva": 81,
+      "seccionId": "diseno-elementos-visuales",
+      "bloqueId": "hp-u1-texto-y-componentes",
+      "termino": "Tipografía sin serifas",
+      "aliases": [
+        "Fuentes sans-serif",
+        "Evitar serifas"
+      ],
+      "definicion": "Tipo de letra limpia y sin remates en los extremos, recomendada en presentaciones por su mayor legibilidad en pantalla, manteniendo un máximo de 2 o 3 fuentes consistentes."
+    },
+    {
+      "id": "hp-g-u1-15",
+      "numero": 15,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "diseno-elementos-visuales",
+      "temaTitulo": "4. Bloque 2: Imágenes, Gráficos, Tablas, Vídeo y Texto",
+      "diapositiva": 73,
+      "seccionId": "diseno-elementos-visuales",
+      "bloqueId": "hp-u1-graficos-seleccion",
+      "termino": "Gráfico de burbujas",
+      "aliases": [
+        "Bubble chart",
+        "Gráfico de relación"
+      ],
+      "definicion": "Representación visual utilizada para mostrar la relación entre variables, frente a los gráficos de barras (comparación), líneas (evolución temporal) o tarta (composición porcentual)."
+    },
+    {
+      "id": "hp-g-u1-16",
+      "numero": 16,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "lenguaje-no-verbal",
+      "temaTitulo": "5. Bloque 3: Lenguaje No Verbal, Gestos y Voz",
+      "diapositiva": 94,
+      "seccionId": "lenguaje-no-verbal",
+      "bloqueId": "hp-u1-definicion-lnv",
+      "termino": "Lenguaje no verbal",
+      "aliases": [
+        "Comunicación no verbal"
+      ],
+      "definicion": "Comunicación no basada en palabras que abarca gestos, posturas corporales, expresiones faciales, contacto visual y movimientos en el escenario, clave en la transmisión de emociones y mensajes."
+    },
+    {
+      "id": "hp-g-u1-17",
+      "numero": 17,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "lenguaje-no-verbal",
+      "temaTitulo": "5. Bloque 3: Lenguaje No Verbal, Gestos y Voz",
+      "diapositiva": 95,
+      "seccionId": "lenguaje-no-verbal",
+      "bloqueId": "hp-u1-regla-mehrabian",
+      "termino": "Regla 55-38-7 de Mehrabian",
+      "aliases": [
+        "Regla de Mehrabian",
+        "Regla del 93 %"
+      ],
+      "definicion": "Resultado de un estudio de laboratorio de Albert Mehrabian sobre comunicación emocional que atribuye el 55 % del impacto al lenguaje corporal, el 38 % al paraverbal (tono de voz) y el 7 % a las palabras cuando existe contradicción o ambigüedad; en contenido técnico las palabras tienen mucho mayor peso."
+    },
+    {
+      "id": "hp-g-u1-18",
+      "numero": 18,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "lenguaje-no-verbal",
+      "temaTitulo": "5. Bloque 3: Lenguaje No Verbal, Gestos y Voz",
+      "diapositiva": 95,
+      "seccionId": "lenguaje-no-verbal",
+      "bloqueId": "hp-u1-regla-mehrabian",
+      "termino": "Lenguaje paraverbal",
+      "aliases": [
+        "Paralingüística",
+        "Voz y entonación"
+      ],
+      "definicion": "Conjunto de elementos vocales que acompañan al discurso hablado —velocidad, tono, intensidad (volumen) y timbre— y condicionan la credibilidad y persuasión del mensaje."
+    },
+    {
+      "id": "hp-g-u1-19",
+      "numero": 19,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "lenguaje-no-verbal",
+      "temaTitulo": "5. Bloque 3: Lenguaje No Verbal, Gestos y Voz",
+      "diapositiva": 102,
+      "seccionId": "lenguaje-no-verbal",
+      "bloqueId": "hp-u1-expresion-facial-mirada",
+      "termino": "Emociones básicas de Paul Ekman",
+      "aliases": [
+        "Microgestos",
+        "7 emociones básicas"
+      ],
+      "definicion": "Las siete emociones universales reflejadas en la expresión facial según Paul Ekman: felicidad, miedo, sorpresa, tristeza, desprecio, asco y enfado."
+    },
+    {
+      "id": "hp-g-u1-20",
+      "numero": 20,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "lenguaje-no-verbal",
+      "temaTitulo": "5. Bloque 3: Lenguaje No Verbal, Gestos y Voz",
+      "diapositiva": 116,
+      "seccionId": "lenguaje-no-verbal",
+      "bloqueId": "hp-u1-gestos-manos-postura",
+      "termino": "Palmas abiertas",
+      "aliases": [
+        "Manos abiertas"
+      ],
+      "definicion": "Gesto de comunicación no verbal consistente en orientar las manos abiertas mostrando las palmas hacia la audiencia, asociado a apertura, confianza y disposición a comunicarse."
+    },
+    {
+      "id": "hp-g-u1-21",
+      "numero": 21,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "lenguaje-no-verbal",
+      "temaTitulo": "5. Bloque 3: Lenguaje No Verbal, Gestos y Voz",
+      "diapositiva": 121,
+      "seccionId": "lenguaje-no-verbal",
+      "bloqueId": "hp-u1-cualidades-voz",
+      "termino": "Cualidades de la voz",
+      "aliases": [
+        "Intensidad tono timbre duración"
+      ],
+      "definicion": "Cuatro parámetros vocales que debemos controlar para resultar creíbles: intensidad (volumen alto sin gritar), tono (grave más persuasivo y sin monotonía), timbre (amplitud abierta) y duración (velocidad tendente a rápida, ralentizando lo clave)."
+    },
+    {
+      "id": "hp-g-u1-22",
+      "numero": 22,
+      "unidadId": "unidad-1",
+      "unidadTitulo": "Unidad 1: Habilidades Comunicativas",
+      "temaId": "lenguaje-no-verbal",
+      "temaTitulo": "5. Bloque 3: Lenguaje No Verbal, Gestos y Voz",
+      "diapositiva": 125,
+      "seccionId": "lenguaje-no-verbal",
+      "bloqueId": "hp-u1-panico-escenico",
+      "termino": "Pánico escénico",
+      "aliases": [
+        "Miedo escénico"
+      ],
+      "definicion": "Nerviosismo o bloqueo al hablar en público que se combate preparando la presentación teórica y prácticamente sobre tres pilares: experiencia, ensayo y no excederse."
+    },
+    {
+      "id": "hp-g-u2-01",
+      "numero": 23,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "analisis-resolucion-conflictos",
+      "temaTitulo": "1. Análisis y resolución de conflictos",
+      "diapositiva": 10,
+      "seccionId": "analisis-resolucion-conflictos",
+      "bloqueId": "hp-u2-b04",
+      "termino": "Cambio de contexto",
+      "aliases": [
+        "Cambio del contexto"
+      ],
+      "definicion": "Vía efectiva de resolución de conflictos que consiste en modificar la comunicación y la percepción que se tiene sobre la otra persona, en lugar de romper el vínculo o enquistarse en el problema."
+    },
+    {
+      "id": "hp-g-u2-02",
+      "numero": 24,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "analisis-resolucion-conflictos",
+      "temaTitulo": "1. Análisis y resolución de conflictos",
+      "diapositiva": 12,
+      "seccionId": "analisis-resolucion-conflictos",
+      "bloqueId": "hp-u2-b05",
+      "termino": "Asertividad",
+      "aliases": [
+        "Comunicación asertiva"
+      ],
+      "definicion": "Estilo de comunicación en el que las necesidades e intereses propios importan lo mismo que los de la otra persona; se basa en hablar y escuchar para abrir el diálogo."
+    },
+    {
+      "id": "hp-g-u2-03",
+      "numero": 25,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "analisis-resolucion-conflictos",
+      "temaTitulo": "1. Análisis y resolución de conflictos",
+      "diapositiva": 18,
+      "seccionId": "analisis-resolucion-conflictos",
+      "bloqueId": "hp-u2-b07",
+      "termino": "Re-etiquetado",
+      "aliases": [
+        "Cambio de percepción"
+      ],
+      "definicion": "Proceso en cuatro pasos (Percepción, Analizar, Identificar, Re-etiquetar) para sustituir una opinión negativa sobre otra persona por una nueva etiqueta basada en comportamientos observables y empatía."
+    },
+    {
+      "id": "hp-g-u2-04",
+      "numero": 26,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "conflictos-laborales-mediacion",
+      "temaTitulo": "2. Conflictos laborales y mediación",
+      "diapositiva": 21,
+      "seccionId": "conflictos-laborales-mediacion",
+      "bloqueId": "hp-u2-b08",
+      "termino": "Conflicto intergrupal",
+      "aliases": [
+        "Conflictos intergrupales"
+      ],
+      "definicion": "Conflicto laboral que surge entre dos departamentos o grupos de trabajo distintos dentro de la organización.",
+      "ejemploCorto": "Discrepancia entre Marketing e IT sobre la fecha de lanzamiento de un producto."
+    },
+    {
+      "id": "hp-g-u2-05",
+      "numero": 27,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "conflictos-laborales-mediacion",
+      "temaTitulo": "2. Conflictos laborales y mediación",
+      "diapositiva": 24,
+      "seccionId": "conflictos-laborales-mediacion",
+      "bloqueId": "hp-u2-b11",
+      "termino": "Círculo del conflicto de Moore",
+      "aliases": [
+        "Modelo de Moore"
+      ],
+      "definicion": "Metodología que clasifica los conflictos organizativos en cinco tipos (relación, información, intereses, estructurales y valores) y los vincula con las causas concretas que los originan."
+    },
+    {
+      "id": "hp-g-u2-06",
+      "numero": 28,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "conflictos-laborales-mediacion",
+      "temaTitulo": "2. Conflictos laborales y mediación",
+      "diapositiva": 25,
+      "seccionId": "conflictos-laborales-mediacion",
+      "bloqueId": "hp-u2-b12",
+      "termino": "Mediación",
+      "aliases": [
+        "Mediador"
+      ],
+      "definicion": "Herramienta de resolución de conflictos en la que interviene un tercero imparcial para crear un marco comunicativo, reabrir una relación rota, aumentar el respeto y facilitar un acuerdo sin regateo."
+    },
+    {
+      "id": "hp-g-u2-07",
+      "numero": 29,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "gestion-del-cambio",
+      "temaTitulo": "3. La gestión del cambio en las organizaciones",
+      "diapositiva": 27,
+      "seccionId": "gestion-del-cambio",
+      "bloqueId": "hp-u2-b14",
+      "termino": "Gestión del cambio",
+      "aliases": [
+        "Change management"
+      ],
+      "definicion": "Mecanismo mediante el cual los empleados se adaptan a nuevas circunstancias laborales (reformas estructurales, adquisiciones, promociones o nuevos responsables) con el acompañamiento de la organización."
+    },
+    {
+      "id": "hp-g-u2-08",
+      "numero": 30,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fundamentos-negociacion",
+      "temaTitulo": "4. Fundamentos, estilos y tipos de negociación",
+      "diapositiva": 33,
+      "seccionId": "fundamentos-negociacion",
+      "bloqueId": "hp-u2-b17",
+      "termino": "Negociación",
+      "aliases": [
+        "Proceso de negociación"
+      ],
+      "definicion": "Proceso de comunicación en el que dos o más partes buscan alcanzar un acuerdo mutuamente aceptable para resolver diferencias, satisfacer intereses o tomar decisiones laborales."
+    },
+    {
+      "id": "hp-g-u2-09",
+      "numero": 31,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fundamentos-negociacion",
+      "temaTitulo": "4. Fundamentos, estilos y tipos de negociación",
+      "diapositiva": 38,
+      "seccionId": "fundamentos-negociacion",
+      "bloqueId": "hp-u2-b19",
+      "termino": "Negociación progresiva",
+      "aliases": [
+        "Estilo progresivo"
+      ],
+      "definicion": "Estilo de negociación en el que se construye gradualmente una relación personal y de confianza pensada para acuerdos a largo plazo.",
+      "ejemploCorto": "Relación estable entre cliente y proveedor."
+    },
+    {
+      "id": "hp-g-u2-10",
+      "numero": 32,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fundamentos-negociacion",
+      "temaTitulo": "4. Fundamentos, estilos y tipos de negociación",
+      "diapositiva": 39,
+      "seccionId": "fundamentos-negociacion",
+      "bloqueId": "hp-u2-b20",
+      "termino": "Estrategia colaborativa",
+      "aliases": [
+        "Negociación colaborativa"
+      ],
+      "definicion": "Estrategia de negociación orientada a lograr un acuerdo que beneficie a todas las partes compartiendo abiertamente información, intereses y objetivos."
+    },
+    {
+      "id": "hp-g-u2-11",
+      "numero": 33,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fundamentos-negociacion",
+      "temaTitulo": "4. Fundamentos, estilos y tipos de negociación",
+      "diapositiva": 39,
+      "seccionId": "fundamentos-negociacion",
+      "bloqueId": "hp-u2-b20",
+      "termino": "Estrategia acomodativa",
+      "aliases": [
+        "Negociación acomodativa"
+      ],
+      "definicion": "Estrategia en la que una parte asume una pérdida total o parcial en el acuerdo actual con el objetivo de conseguir metas más importantes a medio o largo plazo."
+    },
+    {
+      "id": "hp-g-u2-12",
+      "numero": 34,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fundamentos-negociacion",
+      "temaTitulo": "4. Fundamentos, estilos y tipos de negociación",
+      "diapositiva": 40,
+      "seccionId": "fundamentos-negociacion",
+      "bloqueId": "hp-u2-b21",
+      "termino": "Negociador inteligente",
+      "aliases": [
+        "Perfil inteligente"
+      ],
+      "definicion": "Perfil de negociador que busca beneficios mutuos, se apoya en criterios objetivos por encima de la voluntad de las partes y demuestra flexibilidad para resolver conflictos."
+    },
+    {
+      "id": "hp-g-u2-13",
+      "numero": 35,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fase-preparacion",
+      "temaTitulo": "5. Fase de preparación de la negociación",
+      "diapositiva": 46,
+      "seccionId": "fase-preparacion",
+      "bloqueId": "hp-u2-b24",
+      "termino": "Resultado mínimo aceptable",
+      "aliases": [
+        "Línea roja"
+      ],
+      "definicion": "Límite mínimo fijado en la preparación por debajo del cual una parte decide no cerrar el acuerdo y abandonar la negociación."
+    },
+    {
+      "id": "hp-g-u2-14",
+      "numero": 36,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fase-preparacion",
+      "temaTitulo": "5. Fase de preparación de la negociación",
+      "diapositiva": 51,
+      "seccionId": "fase-preparacion",
+      "bloqueId": "hp-u2-b27",
+      "termino": "Variables mágicas",
+      "aliases": [
+        "Variable mágica"
+      ],
+      "definicion": "Variables de negociación cuyo coste es muy bajo para la parte que las ofrece, pero cuyo valor percibido es muy alto para la otra parte, facilitando acuerdos mutuamente beneficiosos."
+    },
+    {
+      "id": "hp-g-u2-15",
+      "numero": 37,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fase-preparacion",
+      "temaTitulo": "5. Fase de preparación de la negociación",
+      "diapositiva": 60,
+      "seccionId": "fase-preparacion",
+      "bloqueId": "hp-u2-b29",
+      "termino": "Criterios objetivos",
+      "aliases": [
+        "Criterio objetivo"
+      ],
+      "definicion": "Referencias externas, verificables e independientes de la voluntad de las partes (como salario medio del sector, rendimiento o compromisos contractuales) que respaldan una propuesta."
+    },
+    {
+      "id": "hp-g-u2-16",
+      "numero": 38,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fase-preparacion",
+      "temaTitulo": "5. Fase de preparación de la negociación",
+      "diapositiva": 61,
+      "seccionId": "fase-preparacion",
+      "bloqueId": "hp-u2-b30",
+      "termino": "Soporte",
+      "aliases": [
+        "Posición de partida"
+      ],
+      "definicion": "Situación de partida definida en la preparación que otorga margen de maniobra para realizar concesiones sin entrar en pérdidas, manteniendo credibilidad y sin dejarse condicionar por el inicio del otro."
+    },
+    {
+      "id": "hp-g-u2-17",
+      "numero": 39,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fase-preparacion",
+      "temaTitulo": "5. Fase de preparación de la negociación",
+      "diapositiva": 62,
+      "seccionId": "fase-preparacion",
+      "bloqueId": "hp-u2-b31",
+      "termino": "Guerra psicológica",
+      "aliases": [
+        "Presión psicológica"
+      ],
+      "definicion": "Conjunto de tácticas negociadoras habitualmente equivocadas basadas en crear incomodidad, ataques personales, «socio bueno y socio malo», amenazas o ultimátums."
+    },
+    {
+      "id": "hp-g-u2-18",
+      "numero": 40,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fase-intercambio-comunicacion",
+      "temaTitulo": "6. Fase de intercambio, comunicación e influencia",
+      "diapositiva": 68,
+      "seccionId": "fase-intercambio-comunicacion",
+      "bloqueId": "hp-u2-b33",
+      "termino": "Escucha activa",
+      "aliases": [
+        "Escuchar activamente"
+      ],
+      "definicion": "Habilidad comunicativa clave para descubrir intereses que consiste en escuchar sin prejuicios ni preparar la respuesta en paralelo, tomar notas, parafrasear y priorizar preguntar sobre afirmar."
+    },
+    {
+      "id": "hp-g-u2-19",
+      "numero": 41,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "fase-intercambio-comunicacion",
+      "temaTitulo": "6. Fase de intercambio, comunicación e influencia",
+      "diapositiva": 71,
+      "seccionId": "fase-intercambio-comunicacion",
+      "bloqueId": "hp-u2-b35",
+      "termino": "Leyes de la influencia",
+      "aliases": [
+        "Principios de influencia"
+      ],
+      "definicion": "Siete mecanismos psicológicos (reciprocidad, contraste, consistencia/compromiso, consenso/prueba social, asociación, autoridad y escasez) que inciden en las decisiones automatizadas durante el intercambio."
+    },
+    {
+      "id": "hp-g-u2-20",
+      "numero": 42,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "propuesta-concesiones-cierre",
+      "temaTitulo": "7. Propuesta, concesiones, cierre y gestión del miedo",
+      "diapositiva": 74,
+      "seccionId": "propuesta-concesiones-cierre",
+      "bloqueId": "hp-u2-b37",
+      "termino": "Concesión",
+      "aliases": [
+        "Cesión"
+      ],
+      "definicion": "Ajuste cuantificado que realiza una parte para avanzar hacia un acuerdo; debe ir acompañado de algo a cambio y evolucionar de más a menos para transmitir sensación de cierre."
+    },
+    {
+      "id": "hp-g-u2-21",
+      "numero": 43,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "propuesta-concesiones-cierre",
+      "temaTitulo": "7. Propuesta, concesiones, cierre y gestión del miedo",
+      "diapositiva": 77,
+      "seccionId": "propuesta-concesiones-cierre",
+      "bloqueId": "hp-u2-b38",
+      "termino": "Peticiones de última hora",
+      "aliases": [
+        "Demandas de última hora"
+      ],
+      "definicion": "Exigencias no tratadas previamente que surgen cuando el acuerdo está casi cerrado; aceptarlas gratis suele desencadenar nuevas peticiones e impedir el cierre."
+    },
+    {
+      "id": "hp-g-u2-22",
+      "numero": 44,
+      "unidadId": "unidad-2",
+      "unidadTitulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "temaId": "propuesta-concesiones-cierre",
+      "temaTitulo": "7. Propuesta, concesiones, cierre y gestión del miedo",
+      "diapositiva": 82,
+      "seccionId": "propuesta-concesiones-cierre",
+      "bloqueId": "hp-u2-b39",
+      "termino": "Gestión del miedo en la negociación",
+      "aliases": [
+        "Miedo en la negociación"
+      ],
+      "definicion": "Manejo constructivo del temor durante un proceso negociador apoyándose en tres pilares: preparación, detección del miedo en la otra parte para usarlo a favor propio y experiencia."
+    },
+    {
+      "id": "hp-g-u3-01",
+      "numero": 45,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "planificacion-gestion-tiempo",
+      "temaTitulo": "1. Planificación de tareas y gestión del tiempo",
+      "diapositiva": 10,
+      "seccionId": "planificacion-gestion-tiempo",
+      "bloqueId": "hp-u3-plan-errores",
+      "termino": "Planificación por objetivos",
+      "aliases": [
+        "Gestión por objetivos"
+      ],
+      "definicion": "Enfoque de gestión del tiempo que parte de tener claros los objetivos laborales a medio y largo plazo para identificar qué tareas del día a día son realmente importantes."
+    },
+    {
+      "id": "hp-g-u3-02",
+      "numero": 46,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "planificacion-gestion-tiempo",
+      "temaTitulo": "1. Planificación de tareas y gestión del tiempo",
+      "diapositiva": 12,
+      "seccionId": "planificacion-gestion-tiempo",
+      "bloqueId": "hp-u3-eisenhower",
+      "termino": "Matriz de Eisenhower",
+      "aliases": [
+        "Triaje de tareas",
+        "Urgente vs Importante"
+      ],
+      "definicion": "Herramienta de priorización que divide las tareas en cuatro cuadrantes según su urgencia e importancia: Hacer, Programar, Delegar y Eliminar.",
+      "ejemploCorto": "Programar la formación continua por ser importante pero no urgente."
+    },
+    {
+      "id": "hp-g-u3-03",
+      "numero": 47,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "planificacion-gestion-tiempo",
+      "temaTitulo": "1. Planificación de tareas y gestión del tiempo",
+      "diapositiva": 16,
+      "seccionId": "planificacion-gestion-tiempo",
+      "bloqueId": "hp-u3-zeigarnik",
+      "termino": "Efecto Zeigarnik",
+      "aliases": [
+        "Tareas incompletas"
+      ],
+      "definicion": "Fenómeno por el cual las tareas inacabadas o interrumpidas se recuerdan más que las terminadas, ocupando la atención y generando estrés e incertidumbre.",
+      "ejemploCorto": "Se mitiga dividiendo macrotareas en microtareas con objetivos diarios."
+    },
+    {
+      "id": "hp-g-u3-04",
+      "numero": 48,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "planificacion-gestion-tiempo",
+      "temaTitulo": "1. Planificación de tareas y gestión del tiempo",
+      "diapositiva": 9,
+      "seccionId": "planificacion-gestion-tiempo",
+      "bloqueId": "hp-u3-plan-errores",
+      "termino": "Multitarea",
+      "aliases": [
+        "Multitasking"
+      ],
+      "definicion": "Error común en la gestión del tiempo que consiste en intentar realizar varias tareas simultáneamente sin concluir ninguna de forma eficaz."
+    },
+    {
+      "id": "hp-g-u3-05",
+      "numero": 49,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "planificacion-gestion-tiempo",
+      "temaTitulo": "1. Planificación de tareas y gestión del tiempo",
+      "diapositiva": 20,
+      "seccionId": "planificacion-gestion-tiempo",
+      "bloqueId": "hp-u3-foco-calendario",
+      "termino": "Microhuecos",
+      "aliases": [
+        "Fragmentación del calendario"
+      ],
+      "definicion": "Pequeños intervalos aislados entre reuniones que dificultan concentrarse en tareas profundas y que conviene evitar al gestionar el calendario."
+    },
+    {
+      "id": "hp-g-u3-06",
+      "numero": 50,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-equipos-feedback",
+      "temaTitulo": "2. Gestión de equipos y feedback profesional",
+      "diapositiva": 27,
+      "seccionId": "gestion-equipos-feedback",
+      "bloqueId": "hp-u3-feedback-concepto",
+      "termino": "Feedback",
+      "aliases": [
+        "Retroalimentación"
+      ],
+      "definicion": "Proceso de comunicación en el que un empleado recibe un análisis y valoración de sus actitudes, habilidades, virtudes y puntos de mejora, orientado al desarrollo y no al juicio."
+    },
+    {
+      "id": "hp-g-u3-07",
+      "numero": 51,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-equipos-feedback",
+      "temaTitulo": "2. Gestión de equipos y feedback profesional",
+      "diapositiva": 28,
+      "seccionId": "gestion-equipos-feedback",
+      "bloqueId": "hp-u3-feedback-reglas",
+      "termino": "Feedback constructivo",
+      "aliases": [
+        "Retroalimentación constructiva"
+      ],
+      "definicion": "Tipo de feedback orientado a identificar áreas de mejora y acordar acciones concretas; debe darse siempre en privado, sin juicios personales y evitando hacerlo en caliente."
+    },
+    {
+      "id": "hp-g-u3-08",
+      "numero": 52,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-equipos-feedback",
+      "temaTitulo": "2. Gestión de equipos y feedback profesional",
+      "diapositiva": 39,
+      "seccionId": "gestion-equipos-feedback",
+      "bloqueId": "hp-u3-modelos-feedback",
+      "termino": "Modelo SBI",
+      "aliases": [
+        "Situation Behavior Impact"
+      ],
+      "definicion": "Método sencillo para dar feedback claro y objetivo mediante tres pasos: Situación (cuándo y dónde), Comportamiento (observable) e Impacto (consecuencia)."
+    },
+    {
+      "id": "hp-g-u3-09",
+      "numero": 53,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-equipos-feedback",
+      "temaTitulo": "2. Gestión de equipos y feedback profesional",
+      "diapositiva": 40,
+      "seccionId": "gestion-equipos-feedback",
+      "bloqueId": "hp-u3-modelos-feedback",
+      "termino": "Modelo COIN",
+      "aliases": [
+        "Context Observation Impact Next Step"
+      ],
+      "definicion": "Modelo de feedback más profundo y orientado a la acción que estructura la conversación en Contexto, Observación, Impacto y Next Step (próximos pasos esperados)."
+    },
+    {
+      "id": "hp-g-u3-10",
+      "numero": 54,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-equipos-feedback",
+      "temaTitulo": "2. Gestión de equipos y feedback profesional",
+      "diapositiva": 41,
+      "seccionId": "gestion-equipos-feedback",
+      "bloqueId": "hp-u3-modelos-feedback",
+      "termino": "Feedforward",
+      "aliases": [
+        "Modelo feedforward"
+      ],
+      "definicion": "Enfoque de retroalimentación que mira hacia el futuro en lugar de revisar errores pasados, reduciendo la defensividad y manteniendo la conversación en positivo."
+    },
+    {
+      "id": "hp-g-u3-11",
+      "numero": 55,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-reuniones",
+      "temaTitulo": "3. Gestión eficaz de reuniones laborales",
+      "diapositiva": 46,
+      "seccionId": "gestion-reuniones",
+      "bloqueId": "hp-u3-reuniones-concepto",
+      "termino": "Reunión laboral",
+      "aliases": [
+        "Reuniones internas y externas"
+      ],
+      "definicion": "Proceso de comunicación en el que dos o más partes intervienen para compartir información, tomar decisiones, coordinar acciones o resolver problemas en el ámbito profesional."
+    },
+    {
+      "id": "hp-g-u3-12",
+      "numero": 56,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-reuniones",
+      "temaTitulo": "3. Gestión eficaz de reuniones laborales",
+      "diapositiva": 51,
+      "seccionId": "gestion-reuniones",
+      "bloqueId": "hp-u3-reuniones-preparacion",
+      "termino": "Pre-work",
+      "aliases": [
+        "Trabajo previo"
+      ],
+      "definicion": "Preparación anterior a una reunión que incluye la lectura de la documentación compartida, la preparación de la intervención y la anticipación de dudas u objeciones."
+    },
+    {
+      "id": "hp-g-u3-13",
+      "numero": 57,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-reuniones",
+      "temaTitulo": "3. Gestión eficaz de reuniones laborales",
+      "diapositiva": 51,
+      "seccionId": "gestion-reuniones",
+      "bloqueId": "hp-u3-reuniones-preparacion",
+      "termino": "Orden del día",
+      "aliases": [
+        "Agenda de reunión"
+      ],
+      "definicion": "Relación estructurada de los puntos que se van a tratar en una reunión, compartida previamente para mantener el foco y controlar los tiempos."
+    },
+    {
+      "id": "hp-g-u3-14",
+      "numero": 58,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-reuniones",
+      "temaTitulo": "3. Gestión eficaz de reuniones laborales",
+      "diapositiva": 60,
+      "seccionId": "gestion-reuniones",
+      "bloqueId": "hp-u3-reuniones-acta",
+      "termino": "Acta de reunión",
+      "aliases": [
+        "Minuta"
+      ],
+      "definicion": "Documento posterior a la reunión que resume de forma clara y concisa lo discutido, las decisiones tomadas y las acciones asignadas, dividido en encabezado, cuerpo, conclusión y anexos."
+    },
+    {
+      "id": "hp-g-u3-15",
+      "numero": 59,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "gestion-reuniones",
+      "temaTitulo": "3. Gestión eficaz de reuniones laborales",
+      "diapositiva": 62,
+      "seccionId": "gestion-reuniones",
+      "bloqueId": "hp-u3-reuniones-ia",
+      "termino": "Asistente de moderación IA",
+      "aliases": [
+        "IA en reuniones"
+      ],
+      "definicion": "Herramienta de inteligencia artificial que apoya durante la reunión mediante control de tiempos, transcripción automática y extracción de tareas, siempre con consentimiento de todos los asistentes."
+    },
+    {
+      "id": "hp-g-u3-16",
+      "numero": 60,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "reuniones-presenciales-online",
+      "temaTitulo": "4. Protocolo en reuniones presenciales, online y mixtas",
+      "diapositiva": 74,
+      "seccionId": "reuniones-presenciales-online",
+      "bloqueId": "hp-u3-mixtas-herramientas",
+      "termino": "Reunión mixta",
+      "aliases": [
+        "Reunión híbrida"
+      ],
+      "definicion": "Sesión que combina asistentes presenciales y remotos; no es recomendable porque suele minimizar la participación remota, por lo que exige moderación activa si no puede evitarse."
+    },
+    {
+      "id": "hp-g-u3-17",
+      "numero": 61,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "reuniones-presenciales-online",
+      "temaTitulo": "4. Protocolo en reuniones presenciales, online y mixtas",
+      "diapositiva": 71,
+      "seccionId": "reuniones-presenciales-online",
+      "bloqueId": "hp-u3-online-convocatoria",
+      "termino": "Minutos de cortesía",
+      "aliases": [
+        "Margen de cierre online"
+      ],
+      "definicion": "Margen recomendable de 5 minutos al final de las convocatorias de reuniones online para facilitar cierres ordenados y transiciones entre sesiones."
+    },
+    {
+      "id": "hp-g-u3-18",
+      "numero": 62,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "carta-presentacion-cv",
+      "temaTitulo": "5. Mundo laboral: Carta de presentación y Currículum Vitae",
+      "diapositiva": 79,
+      "seccionId": "carta-presentacion-cv",
+      "bloqueId": "hp-u3-carta-presentacion",
+      "termino": "Carta de presentación",
+      "aliases": [
+        "Cover letter"
+      ],
+      "definicion": "Documento de entre media página y una página (4–5 párrafos) que acompaña al CV para explicar el interés por el puesto, destacar el encaje del candidato y cerrar con una llamada a la acción sin repetir el CV."
+    },
+    {
+      "id": "hp-g-u3-19",
+      "numero": 63,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "carta-presentacion-cv",
+      "temaTitulo": "5. Mundo laboral: Carta de presentación y Currículum Vitae",
+      "diapositiva": 81,
+      "seccionId": "carta-presentacion-cv",
+      "bloqueId": "hp-u3-carta-presentacion",
+      "termino": "Call-to-action",
+      "aliases": [
+        "Call2action",
+        "Llamada a la acción"
+      ],
+      "definicion": "Cierre de la carta de presentación que invita explícitamente al siguiente paso del proceso de selección, como concertar una entrevista."
+    },
+    {
+      "id": "hp-g-u3-20",
+      "numero": 64,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "carta-presentacion-cv",
+      "temaTitulo": "5. Mundo laboral: Carta de presentación y Currículum Vitae",
+      "diapositiva": 89,
+      "seccionId": "carta-presentacion-cv",
+      "bloqueId": "hp-u3-cv-estructura",
+      "termino": "Orden cronológico inverso",
+      "aliases": [
+        "CV cronológico inverso"
+      ],
+      "definicion": "Forma recomendada de listar la experiencia laboral en el CV empezando por los empleos más recientes y relevantes para la vacante."
+    },
+    {
+      "id": "hp-g-u3-21",
+      "numero": 65,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "entrevista-trabajo",
+      "temaTitulo": "6. La entrevista de trabajo y seguimiento",
+      "diapositiva": 97,
+      "seccionId": "entrevista-trabajo",
+      "bloqueId": "hp-u3-entrevista-objetivos-prep",
+      "termino": "Entrevista de trabajo",
+      "aliases": [
+        "Entrevista de selección"
+      ],
+      "definicion": "Fase del proceso de selección en la que el reclutador evalúa el encaje de aptitudes profesionales, las motivaciones y personalidad respecto a la cultura de la empresa y la veracidad del CV."
+    },
+    {
+      "id": "hp-g-u3-22",
+      "numero": 66,
+      "unidadId": "unidad-3",
+      "unidadTitulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "temaId": "entrevista-trabajo",
+      "temaTitulo": "6. La entrevista de trabajo y seguimiento",
+      "diapositiva": 113,
+      "seccionId": "entrevista-trabajo",
+      "bloqueId": "hp-u3-entrevista-practicas-cierre",
+      "termino": "Email de seguimiento",
+      "aliases": [
+        "Seguimiento post-entrevista"
+      ],
+      "definicion": "Mensaje enviado tras la entrevista de trabajo, junto con la conexión en LinkedIn y la definición de próximos pasos, para agradecer el tiempo y reforzar el interés por el puesto."
+    }
+  ]
+}

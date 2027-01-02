@@ -1,0 +1,985 @@
+{
+  "unidadId": "unidad-3",
+  "preguntas": [
+    {
+      "id": "hp-u3-p01",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Según la Matriz de Eisenhower, una tarea que es importante pero no urgente debe ser:",
+      "opciones": [
+        "Eliminada del plan de trabajo.",
+        "Delegada a otro miembro del equipo.",
+        "Programada para realizarla en un momento específico.",
+        "Completada inmediatamente antes de cualquier otra tarea."
+      ],
+      "respuestaCorrecta": "Programada para realizarla en un momento específico.",
+      "explicacion": "En la Matriz de Eisenhower, las tareas importantes pero no urgentes corresponden al cuadrante de Programar, pues contribuyen al éxito y a la consecución de objetivos a largo plazo.",
+      "explicacionesOpciones": {
+        "Eliminada del plan de trabajo.": "Eliminar corresponde a las tareas que no son ni urgentes ni importantes.",
+        "Delegada a otro miembro del equipo.": "Delegar corresponde a las tareas urgentes pero no importantes.",
+        "Completada inmediatamente antes de cualquier otra tarea.": "Hacer de inmediato corresponde a las tareas urgentes e importantes."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Planificación y gestión de equipos"
+    },
+    {
+      "id": "hp-u3-p02",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes fomenta la motivación en un equipo?",
+      "opciones": [
+        "Asignar tareas sin consultar al equipo.",
+        "Proveer retroalimentación constructiva.",
+        "Ignorar los logros individuales para enfocarse en los grupales.",
+        "Hacer todo lo posible para cumplir los plazos."
+      ],
+      "respuestaCorrecta": "Proveer retroalimentación constructiva.",
+      "explicacion": "Ofrecer retroalimentación constructiva, objetiva y orientada al desarrollo impulsa la motivación, el aprendizaje y el rendimiento del equipo.",
+      "explicacionesOpciones": {
+        "Asignar tareas sin consultar al equipo.": "Imponer tareas sin diálogo ni estimación compartida reduce el compromiso y genera conflictos.",
+        "Ignorar los logros individuales para enfocarse en los grupales.": "El reconocimiento de logros y el feedback positivo son esenciales para mantener motivado a cada miembro.",
+        "Hacer todo lo posible para cumplir los plazos.": "Cumplir plazos a cualquier coste no constituye en sí un mecanismo de motivación del equipo."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Planificación y gestión de equipos"
+    },
+    {
+      "id": "hp-u3-p03",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es importante considerar cuando se asignan las tareas en un equipo?",
+      "opciones": [
+        "La cercanía personal.",
+        "La jerarquía organizacional.",
+        "El interés del líder por mantener el control.",
+        "Las habilidades y disponibilidad de cada miembro."
+      ],
+      "respuestaCorrecta": "Las habilidades y disponibilidad de cada miembro.",
+      "explicacion": "Para asignar tareas de forma eficiente y maximizar la productividad del equipo es fundamental tener en cuenta las habilidades, funciones y disponibilidad real de cada persona.",
+      "explicacionesOpciones": {
+        "La cercanía personal.": "Asignar tareas por afinidad personal es subjetivo y perjudica la equidad y la confianza del equipo.",
+        "La jerarquía organizacional.": "La jerarquía por sí sola no determina quién es la persona más idónea ni quién tiene capacidad operativa.",
+        "El interés del líder por mantener el control.": "Un exceso de control frena la confianza y la autonomía necesarias en un equipo productivo."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Planificación y gestión de equipos"
+    },
+    {
+      "id": "hp-u3-p04",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el beneficio principal de planificar las tareas en el trabajo?",
+      "opciones": [
+        "Reducir la cantidad de reuniones necesarias.",
+        "Minimizar el esfuerzo al trabajar sin pausas.",
+        "Mejorar la eficiencia y evitar el desperdicio de tiempo.",
+        "Tener una rutina estricta para evitar sorpresas."
+      ],
+      "respuestaCorrecta": "Mejorar la eficiencia y evitar el desperdicio de tiempo.",
+      "explicacion": "Planificar el día a día laboral persigue ser más productivos aprovechando mejor el tiempo efectivo, reducir riesgos, evitar incertidumbre y alcanzar objetivos.",
+      "explicacionesOpciones": {
+        "Reducir la cantidad de reuniones necesarias.": "Aunque una buena organización ayuda, el beneficio principal de planificar es aprovechar mejor el tiempo efectivo y ser más eficientes.",
+        "Minimizar el esfuerzo al trabajar sin pausas.": "Al contrario: el descanso es necesario y también debe planificarse.",
+        "Tener una rutina estricta para evitar sorpresas.": "La planificación busca priorizar y reducir riesgos, no imponer rigidez inflexible."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Planificación y gestión de equipos"
+    },
+    {
+      "id": "hp-u3-p05",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es importante incluir al dar feedback a un miembro del equipo?",
+      "opciones": [
+        "Lista detallada de errores",
+        "Lista detallada de logros",
+        "La definición de las acciones concretas para mejorar",
+        "Todas son correctas"
+      ],
+      "respuestaCorrecta": "La definición de las acciones concretas para mejorar",
+      "explicacion": "El feedback eficaz no se limita a enumerar fallos o logros, sino que debe finalizar con un acuerdo de próximos pasos y acciones concretas para mejorar.",
+      "explicacionesOpciones": {
+        "Lista detallada de errores": "Detectar errores es sencillo, pero sin soluciones ni próximos pasos el feedback no genera mejora real.",
+        "Lista detallada de logros": "Aunque el feedback positivo es útil, lo imprescindible en una sesión de mejora es acordar acciones concretas.",
+        "Todas son correctas": "El foco no es hacer listas exhaustivas de errores o detalles menores, sino definir acciones concretas de mejora."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Planificación y gestión de equipos"
+    },
+    {
+      "id": "hp-u3-p06",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la mejor manera de dar feedback a un miembro del equipo?",
+      "opciones": [
+        "Establecer una comparación con otros miembros del equipo",
+        "Poner foco en los errores para su corrección",
+        "Evitar los temas controvertidos para no caer en confrontamientos",
+        "Retroalimentación positiva y foco en acciones de mejora"
+      ],
+      "respuestaCorrecta": "Retroalimentación positiva y foco en acciones de mejora",
+      "explicacion": "El mejor enfoque combina un tono constructivo y positivo con la definición de acciones claras orientadas al desarrollo y la mejora futura.",
+      "explicacionesOpciones": {
+        "Establecer una comparación con otros miembros del equipo": "El feedback debe ser objetivo sobre las acciones de la persona, sin comparaciones que dañen el clima o los egos.",
+        "Poner foco en los errores para su corrección": "Centrarse únicamente en los errores genera defensividad en lugar de desarrollo.",
+        "Evitar los temas controvertidos para no caer en confrontamientos": "Evitar o suavizar en exceso el feedback lo vuelve inútil y perpetúa los problemas."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Planificación y gestión de equipos"
+    },
+    {
+      "id": "hp-u3-p07",
+      "unidadId": "unidad-3",
+      "subtema": "Entrevista de trabajo",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Durante una entrevista, ¿cómo puedes demostrar que estás interesado en el puesto?",
+      "opciones": [
+        "Evitando hacer preguntas comprometidas",
+        "Hacer preguntas sobre el salario y beneficios",
+        "Hacer preguntas sobre las responsabilidades y el equipo",
+        "Todas son correctas"
+      ],
+      "respuestaCorrecta": "Hacer preguntas sobre las responsabilidades y el equipo",
+      "explicacion": "Preguntar por cómo es el equipo, las responsabilidades, las mayores dificultades o cómo sería un día normal demuestra interés genuino y preparación.",
+      "explicacionesOpciones": {
+        "Evitando hacer preguntas comprometidas": "No hacer preguntas no demuestra interés; conviene llevar preguntas preparadas sobre el puesto y la empresa.",
+        "Hacer preguntas sobre el salario y beneficios": "El salario, las vacaciones o las promociones deben evitarse como preguntas en la primera entrevista.",
+        "Todas son correctas": "Preguntar por el salario en la primera entrevista no es recomendable."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Entrevistas, CV y Carta de presentación"
+    },
+    {
+      "id": "hp-u3-p08",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué se recomienda incluir en una carta de presentación?",
+      "opciones": [
+        "Resumen de por qué te interesa el puesto",
+        "Resumen de las experiencias previas",
+        "Resumen de la formación y capacitación",
+        "Todas son correctas"
+      ],
+      "respuestaCorrecta": "Resumen de por qué te interesa el puesto",
+      "explicacion": "La carta de presentación debe explicar por qué te interesa el puesto y por qué eres el candidato adecuado, evitando repetir la información de experiencia y formación que ya figura en el CV.",
+      "explicacionesOpciones": {
+        "Resumen de las experiencias previas": "Repetir en la carta de presentación la información que ya está detallada en el CV es un error común.",
+        "Resumen de la formación y capacitación": "La formación ya tiene su propia sección en el CV; la carta debe aportar motivación y encaje.",
+        "Todas son correctas": "No se recomienda duplicar el contenido del CV dentro de la carta de presentación."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Entrevistas, CV y Carta de presentación"
+    },
+    {
+      "id": "hp-u3-p09",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes secciones es esencial en un currículum vitae?",
+      "opciones": [
+        "Información sobre aficiones y pasatiempos",
+        "Datos personales (nombre, contacto, dirección)",
+        "Opiniones de antiguos empleadores",
+        "Foto actualizada"
+      ],
+      "respuestaCorrecta": "Datos personales (nombre, contacto, dirección)",
+      "explicacion": "Los datos básicos de contacto (nombre completo, ciudad/país de residencia, teléfono y correo electrónico) son imprescindibles; de hecho, la falta de contacto es motivo habitual de descarte.",
+      "explicacionesOpciones": {
+        "Información sobre aficiones y pasatiempos": "Los hobbies no son recomendables salvo que se pidan explícitamente porque saturan el CV.",
+        "Opiniones de antiguos empleadores": "No forman parte de las secciones esenciales de la estructura básica de un CV.",
+        "Foto actualizada": "Si se incluye debe ser profesional y reciente, pero la sección esencial e imprescindible son los datos personales y de contacto."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Entrevistas, CV y Carta de presentación"
+    },
+    {
+      "id": "hp-u3-p10",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué se recomienda hacer al describir tu experiencia laboral en un CV?",
+      "opciones": [
+        "Incluir todas las experiencias laborales",
+        "Mencionar los empleos más recientes y relevantes",
+        "Usar un lenguaje técnico para resaltar los conocimientos",
+        "Ninguna es correcta"
+      ],
+      "respuestaCorrecta": "Mencionar los empleos más recientes y relevantes",
+      "explicacion": "La experiencia laboral debe ordenarse en orden cronológico inverso e incluir únicamente los empleos más relevantes para la posición, evitando experiencias no relacionadas.",
+      "explicacionesOpciones": {
+        "Incluir todas las experiencias laborales": "Incluir experiencias no relacionadas genera exceso de información irrelevante.",
+        "Usar un lenguaje técnico para resaltar los conocimientos": "Lo clave es la relevancia y claridad de responsabilidades y logros, no recargar el texto con tecnicismos innecesarios.",
+        "Ninguna es correcta": "Mencionar los empleos más recientes y relevantes sí es la recomendación correcta."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Entrevistas, CV y Carta de presentación"
+    },
+    {
+      "id": "hp-u3-p11",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo debería estructurarse la sección de habilidades en un CV?",
+      "opciones": [
+        "Hacer foco en las habilidades técnicas que posees",
+        "Incluir habilidades blandas, como \"trabajo en equipo\" o \"comunicación\"",
+        "Enfocar las habilidades en relación con los requisitos del trabajo",
+        "Incluir descripción de todas las habilidades que posees"
+      ],
+      "respuestaCorrecta": "Enfocar las habilidades en relación con los requisitos del trabajo",
+      "explicacion": "La sección de competencias debe personalizarse y orientarse a los requisitos concretos del puesto al que se aplica, indicando el nivel de dominio en herramientas y competencias relevantes.",
+      "explicacionesOpciones": {
+        "Hacer foco en las habilidades técnicas que posees": "No basta con listar todas las habilidades técnicas sin alinearlas con lo que pide la oferta.",
+        "Incluir habilidades blandas, como \"trabajo en equipo\" o \"comunicación\"": "Las habilidades genéricas no siempre aportan valor y dependen del tipo de puesto.",
+        "Incluir descripción de todas las habilidades que posees": "Listar todas las habilidades sin filtro satura el CV con información no relevante."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Entrevistas, CV y Carta de presentación"
+    },
+    {
+      "id": "hp-u3-p12",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo debe ser la longitud de una carta de presentación?",
+      "opciones": [
+        "Más de una página",
+        "Entre media página y una página",
+        "Dos párrafos como mucho",
+        "No es importante"
+      ],
+      "respuestaCorrecta": "Entre media página y una página",
+      "explicacion": "Una carta de presentación debe ser concisa y bien estructurada, ocupando entre media página y una página (no más de 4 o 5 párrafos).",
+      "explicacionesOpciones": {
+        "Más de una página": "Extenderse demasiado es uno de los errores más frecuentes en la carta de presentación.",
+        "Dos párrafos como mucho": "Resulta insuficiente para cubrir saludo, propuesta de valor, interés por el puesto y despedida con llamada a la acción.",
+        "No es importante": "La extensión sí importa porque el reclutador busca claridad y capacidad de síntesis."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Entrevistas, CV y Carta de presentación"
+    },
+    {
+      "id": "hp-u3-p13",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué explica el efecto Zeigarnik en la gestión del tiempo laboral?",
+      "opciones": [
+        "Las tareas complejas siempre consumen el doble del tiempo estimado inicialmente.",
+        "Las tareas inacabadas o interrumpidas se recuerdan más que las acabadas y ocupan la atención generando estrés.",
+        "Trabajar en varias tareas a la vez aumenta la retención de información.",
+        "Las reuniones largas reducen la capacidad de memoria a corto plazo."
+      ],
+      "respuestaCorrecta": "Las tareas inacabadas o interrumpidas se recuerdan más que las acabadas y ocupan la atención generando estrés.",
+      "explicacion": "El efecto Zeigarnik señala que las tareas incompletas permanecen activas en nuestra mente, generando estrés, incertidumbre y malestar; para mitigarlo conviene dividir macrotareas en microtareas con objetivos diarios.",
+      "explicacionesOpciones": {
+        "Las tareas complejas siempre consumen el doble del tiempo estimado inicialmente.": "Eso no describe el efecto Zeigarnik, que trata sobre la interferencia mental de las tareas incompletas.",
+        "Trabajar en varias tareas a la vez aumenta la retención de información.": "Al contrario, la multitarea es un error común que impide terminar las tareas.",
+        "Las reuniones largas reducen la capacidad de memoria a corto plazo.": "El efecto Zeigarnik se refiere específicamente a las tareas inacabadas o interrumpidas."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p14",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la estrategia recomendada para evitar el impacto negativo del efecto Zeigarnik en el día a día?",
+      "opciones": [
+        "Alternar cada diez minutos entre distintas tareas abiertas.",
+        "Posponer las tareas más difíciles hasta el final de la semana.",
+        "Dividir las macrotareas en microtareas y marcar objetivos diarios para ellas.",
+        "Aceptar todas las solicitudes urgentes antes de cerrar proyectos propios."
+      ],
+      "respuestaCorrecta": "Dividir las macrotareas en microtareas y marcar objetivos diarios para ellas.",
+      "explicacion": "Dividir una macrotarea en microtareas con metas diarias permite ir cerrando bloques concretos y reducir la carga mental de tareas abiertas.",
+      "explicacionesOpciones": {
+        "Alternar cada diez minutos entre distintas tareas abiertas.": "La multitarea genera más tareas interrumpidas y empeora el problema.",
+        "Posponer las tareas más difíciles hasta el final de la semana.": "Atrasar tareas desagradables mantiene la tarea inacabada ocupando atención.",
+        "Aceptar todas las solicitudes urgentes antes de cerrar proyectos propios.": "Genera sobrecarga y desvía el foco de lo importante."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p15",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la planificación y seguimiento de tareas dentro de un equipo, ¿quién debe realizar la estimación inicial de duración?",
+      "opciones": [
+        "El responsable del proyecto, imponiendo la fecha límite sin consulta.",
+        "El ejecutor de la tarea, acordando luego un equilibrio con el responsable basado en criterios objetivos.",
+        "El cliente final, mediante un regateo sobre las horas.",
+        "Cualquier compañero disponible de forma aleatoria."
+      ],
+      "respuestaCorrecta": "El ejecutor de la tarea, acordando luego un equilibrio con el responsable basado en criterios objetivos.",
+      "explicacion": "Nunca debe imponerse la duración de una tarea: el ejecutor propone la estimación y el responsable negocia un acuerdo razonable basado en variables objetivas (complejidad, necesidades, tecnología), nunca un regateo.",
+      "explicacionesOpciones": {
+        "El responsable del proyecto, imponiendo la fecha límite sin consulta.": "Imponer duraciones unilateralmente va contra una planificación realista.",
+        "El cliente final, mediante un regateo sobre las horas.": "La estimación es una negociación técnica con criterios objetivos, no un regateo.",
+        "Cualquier compañero disponible de forma aleatoria.": "Debe estimar quien ejecuta la tarea porque conoce su trabajo y capacidad."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p16",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "Según la Matriz de Eisenhower, ¿qué resultado suele producirse cuando el día a día está dominado por tareas urgentes y no importantes?",
+      "opciones": [
+        "Mejora continua y consecución de objetivos a largo plazo.",
+        "Objetivos y planes sin sentido.",
+        "Estrés, cansancio y fatiga por crisis constantes.",
+        "Irresponsabilidad y pérdida total de tiempo."
+      ],
+      "respuestaCorrecta": "Objetivos y planes sin sentido.",
+      "explicacion": "El cuadrante Urgente y No Importante (emails, llamadas, prioridades de otros) lleva a objetivos y planes sin sentido, mientras que Urgente e Importante genera estrés/fatiga y No Urgente y No Importante lleva a irresponsabilidad y pérdida de tiempo.",
+      "explicacionesOpciones": {
+        "Mejora continua y consecución de objetivos a largo plazo.": "Ese es el resultado del cuadrante No Urgente e Importante (Programar).",
+        "Estrés, cansancio y fatiga por crisis constantes.": "Ese es el resultado típico del cuadrante Urgente e Importante (Hacer).",
+        "Irresponsabilidad y pérdida total de tiempo.": "Ese es el resultado del cuadrante No Urgente y No Importante (Eliminar)."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p17",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes prácticas es recomendable para gestionar correctamente el calendario laboral?",
+      "opciones": [
+        "Reservar bloques únicamente para reuniones y dejar las tareas para los huecos libres.",
+        "Generar pequeños microhuecos entre reuniones para contestar correos.",
+        "Reservar tiempo para tareas, preparación de reuniones, comidas y proteger las horas más productivas.",
+        "Mantener activas todas las notificaciones de correo y chat para responder al instante."
+      ],
+      "respuestaCorrecta": "Reservar tiempo para tareas, preparación de reuniones, comidas y proteger las horas más productivas.",
+      "explicacion": "Una buena gestión del calendario reserva tiempo para tareas, preparación de reuniones y comidas, evita microhuecos y protege las franjas más productivas.",
+      "explicacionesOpciones": {
+        "Reservar bloques únicamente para reuniones y dejar las tareas para los huecos libres.": "Si no se bloquea tiempo para las tareas, las reuniones acaban ocupando toda la jornada.",
+        "Generar pequeños microhuecos entre reuniones para contestar correos.": "Conviene evitar generar microhuecos en el calendario porque fragmentan la concentración.",
+        "Mantener activas todas las notificaciones de correo y chat para responder al instante.": "Se recomienda desactivar notificaciones y revisar correo y chat periódicamente (por ejemplo, cada dos horas)."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p18",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué regla debe respetarse al elegir el lugar para dar feedback a un miembro del equipo?",
+      "opciones": [
+        "Tanto el feedback positivo como el constructivo deben darse siempre en público para fomentar la transparencia.",
+        "El feedback constructivo debe darse siempre en privado, y el positivo puede darse en público cuidando los egos y basándolo en hechos objetivos.",
+        "El feedback positivo debe evitarse en público en cualquier circunstancia.",
+        "El lugar no influye siempre que el mensaje sea directo."
+      ],
+      "respuestaCorrecta": "El feedback constructivo debe darse siempre en privado, y el positivo puede darse en público cuidando los egos y basándolo en hechos objetivos.",
+      "explicacion": "El feedback constructivo requiere privacidad para proteger a la persona y evitar posturas defensivas; el positivo puede reconocerse en público si se respalda con métricas y hechos objetivos.",
+      "explicacionesOpciones": {
+        "Tanto el feedback positivo como el constructivo deben darse siempre en público para fomentar la transparencia.": "Dar feedback constructivo en público daña la confianza y genera incomodidad.",
+        "El feedback positivo debe evitarse en público en cualquier circunstancia.": "El feedback positivo sí puede darse en público si se cuidan los egos y se apoya en datos objetivos.",
+        "El lugar no influye siempre que el mensaje sea directo.": "Elegir el lugar adecuado es uno de los principios clave del feedback eficaz."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p19",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué significa la sigla del modelo SBI de feedback?",
+      "opciones": [
+        "Strategy, Balance, Improvement.",
+        "Situation, Behavior, Impact.",
+        "Support, Briefing, Implementation.",
+        "Solution, Benefit, Integration."
+      ],
+      "respuestaCorrecta": "Situation, Behavior, Impact.",
+      "explicacion": "El modelo SBI estructura el feedback rápido y puntual en tres elementos objetivos: Situation (contexto específico), Behavior (comportamiento observable) e Impact (consecuencia generada).",
+      "explicacionesOpciones": {
+        "Strategy, Balance, Improvement.": "No corresponde a los componentes del modelo SBI.",
+        "Support, Briefing, Implementation.": "No corresponde a los componentes del modelo SBI.",
+        "Solution, Benefit, Integration.": "No corresponde a los componentes del modelo SBI."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p20",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ventaja diferencial añade el modelo COIN respecto al modelo SBI?",
+      "opciones": [
+        "Elimina la necesidad de describir el contexto o escenario.",
+        "Evita mencionar el impacto para no incomodar al interlocutor.",
+        "Incluye explícitamente el «Next Step» (próximos pasos) orientado a la acción.",
+        "Sustituye la observación por juicios generales sobre la actitud."
+      ],
+      "respuestaCorrecta": "Incluye explícitamente el «Next Step» (próximos pasos) orientado a la acción.",
+      "explicacion": "COIN (Context, Observation, Impact, Next Step) va un paso más allá que SBI al incorporar explícitamente qué se espera a partir de ahora, siendo ideal para feedback profundo y orientado a la acción.",
+      "explicacionesOpciones": {
+        "Elimina la necesidad de describir el contexto o escenario.": "La «C» de COIN es precisamente Context (situación o escenario).",
+        "Evita mencionar el impacto para no incomodar al interlocutor.": "La «I» de COIN mantiene el Impact (efecto concreto).",
+        "Sustituye la observación por juicios generales sobre la actitud.": "La «O» es Observation (lo visto u oído de forma objetiva), nunca juicios de valor."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p21",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la característica principal del modelo Feedforward?",
+      "opciones": [
+        "Analiza en profundidad los errores del pasado para asignar responsabilidades.",
+        "Mira hacia adelante centrándose en cómo mejorar en el futuro, lo que reduce la defensividad.",
+        "Se limita a evaluar métricas salariales anuales.",
+        "Requiere un informe escrito previo firmado por todo el equipo."
+      ],
+      "respuestaCorrecta": "Mira hacia adelante centrándose en cómo mejorar en el futuro, lo que reduce la defensividad.",
+      "explicacion": "El modelo Feedforward no revisa fallos pasados ni focaliza la culpa, sino que propone mejoras concretas hacia el futuro manteniendo la conversación en positivo.",
+      "explicacionesOpciones": {
+        "Analiza en profundidad los errores del pasado para asignar responsabilidades.": "Precisamente el Feedforward evita revisar el error pasado.",
+        "Se limita a evaluar métricas salariales anuales.": "Es un modelo de conversación para motivar y mejorar sin juicio en el día a día.",
+        "Requiere un informe escrito previo firmado por todo el equipo.": "Es un enfoque ágil de sugerencias futuras, no un trámite burocrático."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p22",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de reuniones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes reuniones se clasifica como una reunión externa?",
+      "opciones": [
+        "Reunión de seguimiento de un proyecto interno del equipo.",
+        "Sesión formativa para empleados del departamento.",
+        "Reunión de feedback anual con el responsable.",
+        "Presentación de empresa o reunión de negociación comercial."
+      ],
+      "respuestaCorrecta": "Presentación de empresa o reunión de negociación comercial.",
+      "explicacion": "Las reuniones externas implican a agentes fuera de la organización (presentación de empresa, venta, negociación, presentación de resultados a clientes), mientras que seguimiento interno, formación y feedback son internas.",
+      "explicacionesOpciones": {
+        "Reunión de seguimiento de un proyecto interno del equipo.": "Es un ejemplo de reunión interna.",
+        "Sesión formativa para empleados del departamento.": "Es un ejemplo de reunión interna.",
+        "Reunión de feedback anual con el responsable.": "Es un ejemplo de reunión interna."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p23",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de reuniones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "A la hora de elegir el momento para convocar una reunión laboral, ¿qué recomendación es correcta?",
+      "opciones": [
+        "Convocarlas preferiblemente los viernes por la tarde para cerrar la semana.",
+        "Aprovechar la hora de comer para no interrumpir la jornada.",
+        "Programarlas mejor a principio de semana para tener margen de cumplir compromisos, evitando el viernes.",
+        "Convocarlas siempre a última hora para aumentar el sentido de urgencia."
+      ],
+      "respuestaCorrecta": "Programarlas mejor a principio de semana para tener margen de cumplir compromisos, evitando el viernes.",
+      "explicacion": "Conviene huir de reuniones de última hora, evitar franjas muy tempranas, muy tardías o la hora de comer, y priorizar el principio de semana porque el viernes es el peor día.",
+      "explicacionesOpciones": {
+        "Convocarlas preferiblemente los viernes por la tarde para cerrar la semana.": "El viernes se considera el peor día para convocar reuniones.",
+        "Aprovechar la hora de comer para no interrumpir la jornada.": "Se recomienda evitar expresamente la hora de comer.",
+        "Convocarlas siempre a última hora para aumentar el sentido de urgencia.": "Las reuniones de última hora son uno de los 10 errores más comunes."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p24",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de reuniones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si durante el desarrollo de una reunión surge un tema adicional importante que no figura en el orden del día, ¿cómo debe actuarse?",
+      "opciones": [
+        "Alargar la reunión todo lo necesario hasta resolverlo por completo.",
+        "Abandonar la agenda original y dedicar el resto del tiempo al nuevo tema.",
+        "Ceñirse a la agenda actual y convocar una reunión específica para ese tema adicional.",
+        "Ignorarlo definitivamente sin registrarlo en ningún sitio."
+      ],
+      "respuestaCorrecta": "Ceñirse a la agenda actual y convocar una reunión específica para ese tema adicional.",
+      "explicacion": "Para evitar desvíos y respetar los tiempos previstos, hay que reconducir la sesión hacia el orden del día y programar una reunión específica para temas nuevos.",
+      "explicacionesOpciones": {
+        "Alargar la reunión todo lo necesario hasta resolverlo por completo.": "No respetar el tiempo planificado genera reuniones maratón e ineficiencia.",
+        "Abandonar la agenda original y dedicar el resto del tiempo al nuevo tema.": "Desviarse de la agenda impide cumplir el objetivo original de la convocatoria.",
+        "Ignorarlo definitivamente sin registrarlo en ningún sitio.": "Si es relevante, no se ignora: se pospone a una reunión específica."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p25",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de reuniones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué elementos deben figurar en el apartado de Conclusión de un acta de reunión?",
+      "opciones": [
+        "Lugar, fecha y listado de asistentes con sus cargos.",
+        "Resultados, tareas y responsables, decisiones pendientes y próximos pasos.",
+        "Únicamente el enlace a la presentación utilizada.",
+        "La transcripción literal palabra por palabra de toda la sesión."
+      ],
+      "respuestaCorrecta": "Resultados, tareas y responsables, decisiones pendientes y próximos pasos.",
+      "explicacion": "El acta se divide en Encabezado (lugar, fecha, asistentes, tema), Cuerpo (resumen por tema y quién plantea cada argumento), Conclusión (resultados, tareas/responsables, pendientes y próximos pasos) y Anexos (materiales).",
+      "explicacionesOpciones": {
+        "Lugar, fecha y listado de asistentes con sus cargos.": "Esos datos pertenecen al Encabezado del acta.",
+        "Únicamente el enlace a la presentación utilizada.": "El material utilizado o referenciado corresponde al apartado de Anexos.",
+        "La transcripción literal palabra por palabra de toda la sesión.": "El acta debe resumir de manera clara y concisa, no transcribir literalmente todo."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p26",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de reuniones",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué requisito ético y operativo es imprescindible para utilizar herramientas de inteligencia artificial en una reunión laboral?",
+      "opciones": [
+        "Que solo el organizador conozca que la herramienta está activa.",
+        "Contar con el consentimiento de todos los asistentes.",
+        "Utilizar únicamente versiones de pago de la herramienta.",
+        "Que la reunión sea exclusivamente interna y online."
+      ],
+      "respuestaCorrecta": "Contar con el consentimiento de todos los asistentes.",
+      "explicacion": "Aunque la IA aporta gran valor antes, durante y después de las reuniones (agendas, transcripción, actas, extracción de tareas), su empleo requiere obligatoriamente el consentimiento de todos los asistentes.",
+      "explicacionesOpciones": {
+        "Que solo el organizador conozca que la herramienta está activa.": "Grabar o procesar una reunión con IA sin aviso vulnera la transparencia y el consentimiento.",
+        "Utilizar únicamente versiones de pago de la herramienta.": "El requisito imprescindible no es el tipo de licencia, sino el consentimiento de todos los participantes.",
+        "Que la reunión sea exclusivamente interna y online.": "La IA puede apoyar distintos formatos, pero siempre con consentimiento de todos los asistentes."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p27",
+      "unidadId": "unidad-3",
+      "subtema": "Reuniones presenciales y online",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al acudir a una reunión presencial en las oficinas de un cliente, ¿cuál es el comportamiento adecuado mientras esperas dentro de la sala de reuniones?",
+      "opciones": [
+        "Sentarse de inmediato en la cabecera de la mesa y desplegar el portátil y la mochila.",
+        "Esperar de pie, sin ocupar asientos y sin soltar el material sobre la mesa.",
+        "Consultar el móvil sobre la mesa para aprovechar el tiempo de espera.",
+        "Elegir el asiento más alejado de la puerta y colocar el abrigo sobre la silla contigua."
+      ],
+      "respuestaCorrecta": "Esperar de pie, sin ocupar asientos y sin soltar el material sobre la mesa.",
+      "explicacion": "En una sala de reuniones de un cliente conviene esperar de pie, no ocupar asientos hasta que llegue el anfitrión y respetar las jerarquías, sin soltar mochilas ni libretas sobre la mesa.",
+      "explicacionesOpciones": {
+        "Sentarse de inmediato en la cabecera de la mesa y desplegar el portátil y la mochila.": "Hay que esperar al anfitrión y a la persona de mayor jerarquía antes de sentarse.",
+        "Consultar el móvil sobre la mesa para aprovechar el tiempo de espera.": "Nunca se debe consultar el móvil ni colocarlo sobre la mesa.",
+        "Elegir el asiento más alejado de la puerta y colocar el abrigo sobre la silla contigua.": "Los objetos personales deben quedar fuera del espacio de la reunión y no debemos sentarnos antes que el anfitrión."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p28",
+      "unidadId": "unidad-3",
+      "subtema": "Reuniones presenciales y online",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Por qué no son recomendables las reuniones mixtas (parte presencial y parte online) siempre que puedan evitarse?",
+      "opciones": [
+        "Porque las plataformas de videollamada no permiten compartir pantalla en formato mixto.",
+        "Porque normalmente se tiende a despreciar y minimizar las intervenciones de las personas en remoto.",
+        "Porque impiden enviar actas posteriores a los participantes.",
+        "Porque siempre duran menos de lo necesario."
+      ],
+      "respuestaCorrecta": "Porque normalmente se tiende a despreciar y minimizar las intervenciones de las personas en remoto.",
+      "explicacion": "En las reuniones mixtas suele producirse un desequilibrio en detrimento de quienes se conectan en remoto; si son inevitables, hay que asegurarse activamente de que todos puedan intervenir.",
+      "explicacionesOpciones": {
+        "Porque las plataformas de videollamada no permiten compartir pantalla en formato mixto.": "Las plataformas sí permiten compartir pantalla sin problema.",
+        "Porque impiden enviar actas posteriores a los participantes.": "El acta puede redactarse y enviarse igualmente tras cualquier formato.",
+        "Porque siempre duran menos de lo necesario.": "El problema principal es la desigualdad en la participación de quienes están en remoto."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p29",
+      "unidadId": "unidad-3",
+      "subtema": "Reuniones presenciales y online",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Al enviar la convocatoria de una reunión online, ¿qué detalle de cortesía se recomienda incluir en la planificación del horario?",
+      "opciones": [
+        "Empezar 10 minutos tarde para esperar a todos.",
+        "Dejar 5 minutos de cortesía al final de la reunión.",
+        "No incluir el enlace hasta cinco minutos antes del inicio.",
+        "Omitir el objetivo en el asunto para generar curiosidad."
+      ],
+      "respuestaCorrecta": "Dejar 5 minutos de cortesía al final de la reunión.",
+      "explicacion": "En las convocatorias online conviene incluir el objetivo en el asunto, resumir los puntos en el cuerpo, comprobar disponibilidad, añadir el enlace y dejar 5 minutos de cortesía al final.",
+      "explicacionesOpciones": {
+        "Empezar 10 minutos tarde para esperar a todos.": "La puntualidad es esencial y la impuntualidad es uno de los errores más comunes.",
+        "No incluir el enlace hasta cinco minutos antes del inicio.": "El enlace debe incluirse directamente en la convocatoria.",
+        "Omitir el objetivo en el asunto para generar curiosidad.": "El asunto debe indicar claramente el objetivo de la reunión."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p30",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Según la encuesta de TopResume sobre reclutadores, ¿qué porcentaje descartaría un CV que contenga faltas de ortografía?",
+      "opciones": [
+        "Un 35 %.",
+        "Un 60 %.",
+        "Un 71 %.",
+        "Un 79 %."
+      ],
+      "respuestaCorrecta": "Un 79 %.",
+      "explicacion": "Según los datos de TopResume, el 79 % de los reclutadores descartaría un CV con faltas de ortografía, el 71 % descartaría uno sin email de contacto y el 60 % no lee CVs de más de dos páginas.",
+      "explicacionesOpciones": {
+        "Un 35 %.": "El porcentaje real de descarte por faltas de ortografía es mucho mayor (79 %).",
+        "Un 60 %.": "El 60 % corresponde a los reclutadores que no leen CVs de más de dos páginas.",
+        "Un 71 %.": "El 71 % corresponde a los reclutadores que descartarían un CV sin correo electrónico de contacto."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p31",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes datos debe EVITARSE en el apartado de datos de contacto de un currículum vitae?",
+      "opciones": [
+        "Ciudad y país de residencia.",
+        "Correo electrónico profesional y teléfono.",
+        "Perfil de LinkedIn.",
+        "DNI, estado civil y fecha de nacimiento."
+      ],
+      "respuestaCorrecta": "DNI, estado civil y fecha de nacimiento.",
+      "explicacion": "Un CV no es una ficha policial: debe incluir nombre completo, ciudad y país, email profesional, teléfono y LinkedIn, evitando datos innecesarios como DNI, estado civil o fecha de nacimiento.",
+      "explicacionesOpciones": {
+        "Ciudad y país de residencia.": "Sí se recomienda incluir la ciudad y el país (sin necesidad de dirección postal completa).",
+        "Correo electrónico profesional y teléfono.": "Son datos de contacto imprescindibles para que el reclutador pueda comunicarse.",
+        "Perfil de LinkedIn.": "Es recomendable incluirlo si se dispone de un perfil profesional."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p32",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué estrategia se recomienda para adaptar un CV cuando se trata de un perfil sin experiencia laboral previa?",
+      "opciones": [
+        "Detallar cualquier trabajo temporal no relacionado para llenar la página.",
+        "Destacar distinciones académicas, formación complementaria, competencias, proyectos académicos o personales e idiomas.",
+        "Añadir una extensa sección de aficiones personales y una foto de graduación.",
+        "Extender el CV a tres páginas describiendo cada asignatura cursada."
+      ],
+      "respuestaCorrecta": "Destacar distinciones académicas, formación complementaria, competencias, proyectos académicos o personales e idiomas.",
+      "explicacion": "En perfiles sin experiencia se recomienda resaltar logros académicos, cursos/certificaciones, habilidades, proyectos académicos o personales e idiomas, evitando rellenar con experiencia laboral no relacionada.",
+      "explicacionesOpciones": {
+        "Detallar cualquier trabajo temporal no relacionado para llenar la página.": "No debe detallarse experiencia laboral que no guarde relación con el puesto.",
+        "Añadir una extensa sección de aficiones personales y una foto de graduación.": "Deben descartarse las fotos de orla/graduación y no se recomienda saturar el CV con hobbies.",
+        "Extender el CV a tres páginas describiendo cada asignatura cursada.": "El diseño recomendable no debe superar una página."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p33",
+      "unidadId": "unidad-3",
+      "subtema": "Entrevista de trabajo",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuáles son los tres objetivos principales que persiguen los reclutadores en una entrevista de trabajo?",
+      "opciones": [
+        "Negociar el salario, fijar vacaciones y confirmar la fecha de inicio.",
+        "Comprobar el encaje de aptitudes profesionales, conocer motivaciones y personalidad para evaluar el ajuste cultural, y verificar que el CV es verdadero.",
+        "Evaluar únicamente el expediente académico, las aficiones y la red de contactos.",
+        "Descartar a candidatos que participen en otros procesos de selección."
+      ],
+      "respuestaCorrecta": "Comprobar el encaje de aptitudes profesionales, conocer motivaciones y personalidad para evaluar el ajuste cultural, y verificar que el CV es verdadero.",
+      "explicacion": "El reclutador busca validar las aptitudes técnicas/profesionales, el encaje personal y motivacional con la cultura de la empresa y la veracidad de todo lo reflejado en el CV.",
+      "explicacionesOpciones": {
+        "Negociar el salario, fijar vacaciones y confirmar la fecha de inicio.": "Esos aspectos corresponden a fases posteriores y no son los tres objetivos principales de la entrevista inicial.",
+        "Evaluar únicamente el expediente académico, las aficiones y la red de contactos.": "La entrevista evalúa aptitudes profesionales, encaje cultural/motivacional y veracidad del CV.",
+        "Descartar a candidatos que participen en otros procesos de selección.": "Estar en otros procesos no es negativo; incluso puede hacer percibir un perfil más valorado."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p34",
+      "unidadId": "unidad-3",
+      "subtema": "Entrevista de trabajo",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "Ante la pregunta sobre defectos o puntos débiles en una entrevista, ¿cuál de las siguientes respuestas debe EVITARSE?",
+      "opciones": [
+        "«Me cuesta hablar en público, pero me he apuntado a sesiones de exposición para mejorar y ya noto más soltura».",
+        "«No tengo mucha experiencia en esa herramienta concreta, aunque estoy completando un curso práctico».",
+        "«Soy demasiado perfeccionista» o «No tengo puntos débiles».",
+        "«Me cuesta delegar, pero estoy practicando definir hitos claros con mi equipo»."
+      ],
+      "respuestaCorrecta": "«Soy demasiado perfeccionista» o «No tengo puntos débiles».",
+      "explicacion": "Respuestas cliché o poco creíbles como «soy demasiado perfeccionista», «soy adicto al trabajo», «no tengo puntos débiles» o mencionar «impuntualidad» deben evitarse. Lo adecuado es exponer una debilidad real no crítica para el puesto, explicar cómo se trabaja y qué resultados se obtienen.",
+      "explicacionesOpciones": {
+        "«Me cuesta hablar en público, pero me he apuntado a sesiones de exposición para mejorar y ya noto más soltura».": "Es un ejemplo adecuado porque muestra un defecto real acompañado de acciones de mejora y resultados.",
+        "«No tengo mucha experiencia en esa herramienta concreta, aunque estoy completando un curso práctico».": "Es una respuesta honesta y orientada a la mejora.",
+        "«Me cuesta delegar, pero estoy practicando definir hitos claros con mi equipo».": "Es una debilidad válida acompañada de una acción concreta de mejora."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p35",
+      "unidadId": "unidad-3",
+      "subtema": "Entrevista de trabajo",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la forma más adecuada de responder si en una entrevista te preguntan por tu rango salarial sin haber detallado aún todas las funciones?",
+      "opciones": [
+        "Indicar una cifra arbitraria muy por debajo del mercado para asegurar el puesto.",
+        "Negarse rotundamente a hablar de dinero en cualquier fase del proceso.",
+        "Responder que el salario debería ajustarse a las tareas y experiencia, y que podrás concretarlo mejor cuando conozcas en detalle las funciones.",
+        "Preguntar cuánto cobra el entrevistador antes de contestar."
+      ],
+      "respuestaCorrecta": "Responder que el salario debería ajustarse a las tareas y experiencia, y que podrás concretarlo mejor cuando conozcas en detalle las funciones.",
+      "explicacion": "Se recomienda vincular la expectativa salarial a la experiencia y responsabilidades del puesto, y señalar que se podrá dar una cifra más precisa al conocer en detalle las funciones.",
+      "explicacionesOpciones": {
+        "Indicar una cifra arbitraria muy por debajo del mercado para asegurar el puesto.": "Infravalorarse sin conocer el alcance del puesto no es una estrategia adecuada.",
+        "Negarse rotundamente a hablar de dinero en cualquier fase del proceso.": "Una negativa rígida transmite poca disposición a negociar; es mejor pedir más detalle de funciones.",
+        "Preguntar cuánto cobra el entrevistador antes de contestar.": "Resulta inapropiado y poco profesional."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p36",
+      "unidadId": "unidad-3",
+      "subtema": "Entrevista de trabajo",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tres acciones se recomiendan justo antes de despedirse y después de terminar una entrevista de trabajo?",
+      "opciones": [
+        "Preguntar cómo ha ido la entrevista, pedir el salario por escrito y esperar sin contactar.",
+        "Definir los próximos pasos, conectar por LinkedIn y enviar un email de seguimiento.",
+        "Enviar de nuevo el CV sin cambios y llamar por teléfono cada día.",
+        "Añadir al entrevistador a redes sociales personales y solicitar vacaciones."
+      ],
+      "respuestaCorrecta": "Definir los próximos pasos, conectar por LinkedIn y enviar un email de seguimiento.",
+      "explicacion": "El cierre y seguimiento profesional consisten en clarificar los próximos pasos antes de irse, conectar en LinkedIn y remitir un correo de seguimiento.",
+      "explicacionesOpciones": {
+        "Preguntar cómo ha ido la entrevista, pedir el salario por escrito y esperar sin contactar.": "Preguntar cómo ha ido la propia entrevista es algo a evitar en la primera entrevista.",
+        "Enviar de nuevo el CV sin cambios y llamar por teléfono cada día.": "Insistir a diario sin aportar valor resulta contraproducente.",
+        "Añadir al entrevistador a redes sociales personales y solicitar vacaciones.": "Debe mantenerse el plano profesional (LinkedIn) y evitar hablar de vacaciones al inicio."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p37",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "La multitarea es uno de los errores más comunes en la gestión del tiempo porque lleva a realizar varias cosas a la vez sin acabar ninguna.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. La multitarea fragmenta el foco e impide cerrar tareas, por lo que debe evitarse para ser más productivos.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p38",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "En la gestión del calendario laboral, solo conviene reservar franjas para las reuniones, dejando la preparación de las mismas y las comidas sin planificar.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Hay que reservar tiempo también para las tareas, la preparación de reuniones y las comidas, evitando microhuecos y protegiendo las horas más productivas.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p39",
+      "unidadId": "unidad-3",
+      "subtema": "Planificación y gestión del tiempo",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Al estimar la duración de una tarea, el responsable debe imponer el plazo y luego regatear con el ejecutor hasta reducirlo al mínimo.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Nunca se debe imponer la duración de una tarea: el ejecutor realiza la estimación y se acuerda una duración razonable mediante negociación basada en criterios objetivos, no mediante un regateo.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p40",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "El feedback constructivo debe evitar darse «en caliente», pero tampoco conviene dejar transcurrir demasiado tiempo porque se reduce su impacto.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Primero conviene procesar la información y las emociones para no reaccionar en caliente, pero actuando con la prontitud suficiente para que la retroalimentación siga siendo relevante.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p41",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Suavizar demasiado el feedback por miedo a ofender mejora la relación laboral y garantiza cambios inmediatos en el desempeño.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Suavizar demasiado el mensaje produce un feedback difuso e inútil que genera malentendidos y no produce una mejora real.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p42",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de equipos y feedback",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En el feedback profesional se valoran las acciones observables y su impacto, nunca a la persona ni mediante juicios de valor.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. El feedback no es personal: debe ser auditable, transparente y objetivo, centrado en comportamientos observables y orientado al desarrollo.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p43",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de reuniones",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si en una reunión se han tratado todos los puntos del orden del día antes de la hora prevista, conviene rellenar el tiempo restante para no finalizar antes.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. No pasa nada por acabar antes de lo previsto siempre que se hayan revisado todos los puntos planificados en el orden del día.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p44",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de reuniones",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Por norma general, quien convoca la reunión es quien la inicia, da la bienvenida, contextualiza la situación y refresca la agenda.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Quien convoca asume el arranque de la sesión para asegurar que el punto de partida y los objetivos queden claros desde el principio.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p45",
+      "unidadId": "unidad-3",
+      "subtema": "Gestión de reuniones",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "El uso de asistentes de inteligencia artificial para transcribir y resumir una reunión puede activarse libremente sin necesidad de informar ni pedir permiso a los asistentes.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. El empleo de herramientas de IA en una reunión requiere el consentimiento de todos los asistentes.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p46",
+      "unidadId": "unidad-3",
+      "subtema": "Reuniones presenciales y online",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En una reunión presencial, si se utiliza el portátil durante la sesión debe ser únicamente para tomar notas de la propia reunión.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Para evitar distracciones y mostrar respeto, el móvil no debe consultarse ni ponerse sobre la mesa, y el portátil solo debe usarse para tomar notas de esa reunión.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p47",
+      "unidadId": "unidad-3",
+      "subtema": "Reuniones presenciales y online",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "En una reunión online, apagar la cámara es la opción preferible para preservar la privacidad del hogar aunque sustituya a una reunión presencial.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Dado que la reunión online sustituye la presencialidad, no hay excusa para no encender la cámara; existen fondos virtuales para preservar la intimidad manteniendo una apariencia profesional.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p48",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "La carta de presentación resulta útil para aclarar posibles dudas o carencias del CV, como empleos de corta duración, periodos sin trabajar o poca experiencia.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Además de cuando se exige en la oferta o en autocandidaturas, la carta permite contextualizar irregularidades o destacar en puestos con alta demanda.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p49",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "En la fotografía del currículum vitae se recomienda utilizar la foto de orla o graduación porque proyecta una imagen académica formal.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Se recomienda descartar fotos de orla o graduación, así como fotos de cuerpo entero, en actitud no profesional o recortadas de otra imagen; debe ser una foto reciente, de buena resolución y con fondo neutro.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p50",
+      "unidadId": "unidad-3",
+      "subtema": "Carta de presentación y CV",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En un currículum vitae es recomendable situar primero la experiencia laboral y después la formación, ordenando las experiencias en orden cronológico inverso.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Salvo perfiles sin experiencia que necesiten destacar su formación y proyectos, la recomendación general es presentar primero la experiencia más reciente y relevante y después la formación.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p51",
+      "unidadId": "unidad-3",
+      "subtema": "Entrevista de trabajo",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Reconocer honestamente en una entrevista que estás participando en otros procesos de selección siempre perjudica tu candidatura.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. No es negativo y conviene ser honesto: puede hacer percibir un perfil más valorado en el mercado e incluso agilizar la incorporación.",
+      "importante": false
+    },
+    {
+      "id": "hp-u3-p52",
+      "unidadId": "unidad-3",
+      "subtema": "Entrevista de trabajo",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Cuando en una entrevista preguntan qué te gustó menos de tu empresa anterior, debes evitar criticar y centrarte en el aprendizaje obtenido.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Hablar mal de empleadores anteriores o entrar en el ámbito personal da mala imagen; conviene enfocarse en lo aprendido y mantener un tono constructivo.",
+      "importante": false
+    }
+  ]
+}

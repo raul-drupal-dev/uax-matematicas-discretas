@@ -1,0 +1,963 @@
+{
+  "unidadId": "unidad-2",
+  "titulo": "Unidad 2: Negociación y Gestión de Conflictos",
+  "profesor": "Equipo Docente UAX",
+  "fecha": "Curso 2026/2027",
+  "totalDiapositivas": 86,
+  "secciones": [
+    {
+      "id": "analisis-resolucion-conflictos",
+      "titulo": "1. Análisis y resolución de conflictos",
+      "diapositivas": "Diapositivas 4–19",
+      "resumen": "Identificación de las situaciones que generan conflictos laborales, los tres elementos que componen todo conflicto y cómo resolverlos cambiando el contexto mediante comunicación asertiva y re-etiquetado de la percepción.",
+      "bloques": [
+        {
+          "id": "hp-u2-b01",
+          "tipo": "nota",
+          "diapositiva": 6,
+          "titulo": "Situaciones habituales que provocan conflictos en el ámbito laboral",
+          "contenido": "En el entorno profesional existen múltiples factores cotidianos que desencadenan fricciones entre compañeros o con la organización:",
+          "lista": [
+            "**Diferencia de criterios ante una tipología de trabajo:** enfoques distintos para un mismo desarrollo o solución.",
+            "**Competitividad:** por ejemplo, cuando solo existe un puesto disponible para promocionar.",
+            "**Percepción de salario reducido:** sentir que la remuneración es inferior a la de otros compañeros del equipo.",
+            "**Percepción de jornada laboral demasiado larga.**",
+            "**Relaciones personales entre empleados.**",
+            "**Desigualdad:** por ejemplo, salario diferente ante el mismo trabajo y distinto género.",
+            "**Trabajo en equipo:** percepción de desigualdad en la carga de trabajo dentro del mismo equipo.",
+            "**Roles y tareas confusos o poco claros:** no tener bien definidas las funciones propias.",
+            "**Favoritismos:** percepción de que ciertos compañeros reciben trato preferente por parte de los jefes.",
+            "**Impuntualidad** y **comparación entre compañeros**."
+          ]
+        },
+        {
+          "id": "hp-u2-b02",
+          "tipo": "nota",
+          "diapositiva": 7,
+          "titulo": "Formas erróneas de afrontar los conflictos",
+          "contenido": "Ante un conflicto laboral suelen aparecer cinco reacciones contraproducentes que impiden solucionarlo y agravan la situación:",
+          "lista": [
+            "**Ignorar el problema.**",
+            "**Posponer el enfrentamiento.**",
+            "**Actitud defensiva.**",
+            "**Agresividad.**",
+            "**Hablar y no escuchar.**"
+          ]
+        },
+        {
+          "id": "hp-u2-b03",
+          "tipo": "tabla",
+          "diapositiva": 8,
+          "titulo": "Los tres elementos que componen un conflicto",
+          "contenido": "Para comprender cualquier conflicto es necesario analizar sus tres componentes básicos: el **vínculo**, el **problema** y el **contexto**.",
+          "tabla": {
+            "encabezados": ["Elemento", "Descripción", "Claves de análisis"],
+            "filas": [
+              {
+                "celdas": [
+                  "Relación / Vínculo",
+                  "Tipo de lazo que une a las partes (familia, trabajo, comunidad de vecinos, asociación cultural, equipo deportivo).",
+                  "¿Qué tipo de relación tengo con la otra persona? ¿Es una relación fuerte o débil?"
+                ]
+              },
+              {
+                "celdas": [
+                  "Problema",
+                  "Es la causa del conflicto. No es tangible y está sujeto a distintas interpretaciones según el aprendizaje y la experiencia.",
+                  "Cada parte tiene una concepción diferente y puntos de vista subjetivos sobre lo ocurrido."
+                ]
+              },
+              {
+                "celdas": [
+                  "Contexto / Comunicación",
+                  "Cómo afronto la comunicación con la otra persona.",
+                  "Está condicionado por el histórico de relación mantenido previamente con esa persona."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b04",
+          "tipo": "definicion",
+          "diapositiva": 10,
+          "titulo": "Formas de resolver un conflicto",
+          "contenido": "No todas las vías para abordar un conflicto resultan eficaces. Como **no somos seres lógicos, sino seres psicológicos**, la solución pasa por actuar sobre el contexto:",
+          "lista": [
+            "**Romper el vínculo:** genera dolor, hay vínculos que no se pueden romper fácilmente y **no resuelve el problema**.",
+            "**Foco en el problema:** al estar sujeto a interpretación subjetiva, **perpetúa el conflicto**.",
+            "**Cambio del contexto (vía efectiva):** consiste en modificar dos factores clave: el **cambio de comunicación** y el **cambio de percepción** que tenemos de la otra persona."
+          ]
+        },
+        {
+          "id": "hp-u2-b05",
+          "tipo": "tabla",
+          "diapositiva": 12,
+          "titulo": "Tipos de comunicación en la resolución de conflictos",
+          "contenido": "Existen tres estilos comunicativos principales frente a un conflicto: **pasividad**, **agresividad** y **asertividad**.",
+          "tabla": {
+            "encabezados": ["Estilo", "Actitud", "Evolución en el tiempo"],
+            "filas": [
+              {
+                "celdas": [
+                  "Pasividad",
+                  "Se evita hacer frente a la situación. Las necesidades e intereses del otro prevalecen sobre los propios.",
+                  "El conflicto no se resolverá, sino que aumentará casi con total seguridad, haciéndose mayor."
+                ]
+              },
+              {
+                "celdas": [
+                  "Agresividad",
+                  "Las necesidades e intereses propios prevalecen sobre los del otro con una actitud agresiva e impositiva.",
+                  "El conflicto no se habrá resuelto, la brecha será mayor y resultará muy difícil reabrir la comunicación."
+                ]
+              },
+              {
+                "celdas": [
+                  "Asertividad",
+                  "Las necesidades e intereses propios importan lo mismo que los de la otra persona. Se basa en hablar y escuchar.",
+                  "No asegura la resolución por sí sola, pero permite abrir la comunicación si ambas partes lo desean."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b06",
+          "tipo": "nota",
+          "diapositiva": 17,
+          "titulo": "Las 5 claves de la comunicación asertiva",
+          "contenido": "Para aplicar la asertividad de manera efectiva en la resolución de conflictos se siguen cinco pasos:",
+          "lista": [
+            "1. **Identificar** la forma habitual en la que uno mismo se comunica.",
+            "2. Mostrar **empatía** con la otra persona para entender sus razones.",
+            "3. **Hablar y escuchar** a la otra parte.",
+            "4. **Proponer alternativas** con beneficios para ambas partes.",
+            "5. **Identificar la reacción** y responder correctamente."
+          ]
+        },
+        {
+          "id": "hp-u2-b07",
+          "tipo": "definicion",
+          "diapositiva": 18,
+          "titulo": "Cambio de percepción: el proceso de re-etiquetado",
+          "contenido": "El segundo pilar del cambio de contexto es el **re-etiquetado de la percepción propia** sobre la otra persona, que sigue cuatro pasos secuenciales:",
+          "lista": [
+            "**1. Percepción:** identificar la etiqueta actual (¿qué se opina de la otra persona?).",
+            "**2. Analizar:** describir comportamientos observables, no interpretaciones.",
+            "**3. Identificar:** ponerse en sus zapatos para detectar su intención positiva (**empatía**).",
+            "**4. Re-etiquetar:** definir una nueva etiqueta más justa y constructiva."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflictos-laborales-mediacion",
+      "titulo": "2. Conflictos laborales y mediación",
+      "diapositivas": "Diapositivas 20–26",
+      "resumen": "Clasificación de los conflictos según las partes implicadas, herramientas preventivas de la empresa, las cinco causas del círculo del conflicto de Moore y la mediación como mecanismo estructurado de resolución.",
+      "bloques": [
+        {
+          "id": "hp-u2-b08",
+          "tipo": "tabla",
+          "diapositiva": 21,
+          "titulo": "Tipos de conflicto laboral según las partes intervinientes",
+          "contenido": "Los conflictos en el entorno de trabajo se clasifican en cuatro niveles según quiénes participan en ellos:",
+          "tabla": {
+            "encabezados": ["Tipo", "Ámbito", "Ejemplo"],
+            "filas": [
+              {
+                "celdas": [
+                  "Intrapersonal",
+                  "Con uno mismo.",
+                  "Decidir si aceptar o no una promoción que exige mayor dedicación y responsabilidad."
+                ]
+              },
+              {
+                "celdas": [
+                  "Interpersonal",
+                  "Entre dos o más personas.",
+                  "Dos trabajadores que optan a un único puesto de promoción interna."
+                ]
+              },
+              {
+                "celdas": [
+                  "Intragrupal",
+                  "En el seno de un equipo de trabajo.",
+                  "Diferentes puntos de vista sobre cómo abordar un proyecto dentro del mismo equipo."
+                ]
+              },
+              {
+                "celdas": [
+                  "Intergrupal",
+                  "Entre dos departamentos o grupos de trabajo.",
+                  "Conflicto entre Marketing e IT sobre las fechas de lanzamiento de un producto."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b09",
+          "tipo": "nota",
+          "diapositiva": 22,
+          "titulo": "Herramientas de la empresa para prevenir conflictos",
+          "contenido": "Las organizaciones disponen de tres mecanismos fundamentales para prevenir y encauzar los conflictos laborales:",
+          "lista": [
+            "**Políticas de empresa:** definen los comportamientos y valores aceptables dentro de la compañía.",
+            "**Definición de responsabilidades:** establecen con claridad las funciones y el alcance de cada persona, grupo y departamento.",
+            "**Recursos Humanos (RRHH):** actúan como mediadores o decisores en la resolución de conflictos."
+          ]
+        },
+        {
+          "id": "hp-u2-b10",
+          "tipo": "tabla",
+          "diapositiva": 23,
+          "titulo": "Las 5 causas de conflictos en el ámbito laboral",
+          "contenido": "Para identificar las fuentes potenciales de conflicto en las organizaciones se distinguen cinco grandes orígenes:",
+          "tabla": {
+            "encabezados": ["Tipo de conflicto", "Origen", "Ejemplo"],
+            "filas": [
+              {
+                "celdas": [
+                  "Conflicto de Información",
+                  "Falta de información, información incorrecta o interpretaciones diferentes de los datos.",
+                  "Dos departamentos discrepan porque utilizan métricas diferentes para medir el mismo resultado."
+                ]
+              },
+              {
+                "celdas": [
+                  "Conflicto de Relación",
+                  "Emociones negativas, mala comunicación, desconfianza o historial de interacciones conflictivas.",
+                  "Dos compañeros de trabajo no colaboran debido a un enfrentamiento previo."
+                ]
+              },
+              {
+                "celdas": [
+                  "Conflicto de Intereses",
+                  "Las necesidades, deseos o preocupaciones de las partes no coinciden o parecen incompatibles.",
+                  "Un empleado quiere un aumento salarial mientras la empresa está reduciendo gastos."
+                ]
+              },
+              {
+                "celdas": [
+                  "Conflictos estructurales",
+                  "Situaciones externas o condiciones organizativas como desigualdades de poder, recursos limitados o normas mal definidas.",
+                  "Un equipo tiene problemas porque un miembro tiene más autoridad que otros sin razones claras."
+                ]
+              },
+              {
+                "celdas": [
+                  "Conflictos de valores",
+                  "Las partes tienen sistemas de valores o creencias fundamentales opuestos.",
+                  "Una disputa entre empleados por temas éticos relacionados con una decisión de la empresa."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b11",
+          "tipo": "tabla",
+          "diapositiva": 24,
+          "titulo": "El círculo del conflicto de Moore",
+          "contenido": "Es una metodología diseñada para comprender los distintos tipos de conflicto y vincularlos con las causas o motivos concretos que los provocan:",
+          "tabla": {
+            "encabezados": ["Potencial causa", "Tipos de conflicto asociados en el modelo de Moore"],
+            "filas": [
+              { "celdas": ["Distintas maneras de trabajar", "Relación (desacuerdo sobre algo)"] },
+              { "celdas": ["Diferentes percepciones", "Relación · Información (mentira o engaño)"] },
+              { "celdas": ["Poca comunicación", "Información · Estructurales (inherentes a las características)"] },
+              { "celdas": ["Valores personales", "Relación · Valores (diferentes puntos de vista)"] },
+              { "celdas": ["Mala información", "Relación · Información"] },
+              { "celdas": ["Escasez de recursos", "Intereses (objetivos incompatibles) · Estructurales"] },
+              { "celdas": ["Valores de autoestima", "Valores"] },
+              { "celdas": ["Objetivos no definidos", "Intereses · Estructurales"] },
+              { "celdas": ["Distribución de tareas deficiente", "Intereses · Estructurales"] },
+              { "celdas": ["Presión laboral", "Estructurales · Valores"] }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b12",
+          "tipo": "definicion",
+          "diapositiva": 25,
+          "titulo": "La mediación como herramienta de resolución de conflictos",
+          "contenido": "La **mediación** consiste en la intervención de un **tercero imparcial** que desarrolla un marco que facilite la comunicación entre las partes enfrentadas.",
+          "lista": [
+            "**Misión de la mediación:** facilitar que se reabra una relación rota, aumentar el respeto y la confianza entre las partes, y modular las percepciones e información intercambiada que formen parte del conflicto o se hayan originado por él.",
+            "**Características del mediador:** debe ser **imparcial**, **tolerante**, **observador**, **creativo**, **asertivo** y **comunicativo**."
+          ]
+        },
+        {
+          "id": "hp-u2-b13",
+          "tipo": "tabla",
+          "diapositiva": 26,
+          "titulo": "Las 5 fases de la mediación",
+          "contenido": "El proceso de mediación se articula en cinco etapas ordenadas que guían a las partes desde la comprensión inicial hasta un acuerdo sin regateo:",
+          "tabla": {
+            "encabezados": ["Fase", "Actividades clave"],
+            "filas": [
+              {
+                "celdas": [
+                  "1. Recogida de información",
+                  "Entendimiento de la situación, diálogo con reducción de tensión, turnos de palabra y anotación de ideas."
+                ]
+              },
+              {
+                "celdas": [
+                  "2. Temas a tratar",
+                  "Identificación de los intereses y de los temas, junto con su revisión y validación."
+                ]
+              },
+              {
+                "celdas": [
+                  "3. Sesión individual",
+                  "Recogida de información confidencial que **no se utilizará en la sesión colectiva**."
+                ]
+              },
+              {
+                "celdas": [
+                  "4. Ideación",
+                  "Identificar alternativas para cada uno de los temas; salen a la luz elementos de negociación."
+                ]
+              },
+              {
+                "celdas": [
+                  "5. Negociación",
+                  "Concreción en las ideas para alcanzar un acuerdo. **No existe el regateo**."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gestion-del-cambio",
+      "titulo": "3. La gestión del cambio en las organizaciones",
+      "diapositivas": "Diapositivas 27–29",
+      "resumen": "Concepto de gestión del cambio, situaciones laborales que la activan, reacciones emocionales de los empleados y el plan de siete pasos que debe impulsar la organización.",
+      "bloques": [
+        {
+          "id": "hp-u2-b14",
+          "tipo": "definicion",
+          "diapositiva": 27,
+          "titulo": "Qué es la gestión del cambio y qué la desencadena",
+          "contenido": "La **gestión del cambio** es el mecanismo por el que los empleados han de adaptarse a nuevas circunstancias en su entorno laboral. Como señala Alan Watts: *«La única manera de hacer que el cambio tenga sentido consiste en sumergirse en él, moverse con él, participar en el baile»*.",
+          "lista": [
+            "Reforma estructural de la organización.",
+            "Adquisición por otra compañía.",
+            "Promoción.",
+            "Cambio de departamento.",
+            "Llegada de un nuevo responsable."
+          ]
+        },
+        {
+          "id": "hp-u2-b15",
+          "tipo": "nota",
+          "diapositiva": 28,
+          "titulo": "Reacciones habituales ante un cambio laboral",
+          "contenido": "Los cambios en el entorno de trabajo suelen generar respuestas emocionales y conductuales que conviene anticipar:",
+          "lista": [
+            "Percepción de negatividad.",
+            "Inseguridad.",
+            "Angustia.",
+            "Estrés.",
+            "Búsqueda de nuevas oportunidades laborales."
+          ]
+        },
+        {
+          "id": "hp-u2-b16",
+          "tipo": "nota",
+          "diapositiva": 29,
+          "titulo": "El papel de la gestión del cambio en las organizaciones (7 pasos)",
+          "contenido": "Para acompañar a los equipos durante una transformación, la organización debe seguir siete acciones secuenciales:",
+          "lista": [
+            "1. **Informar con claridad.**",
+            "2. **Mostrar evidencias** de que el cambio es real.",
+            "3. **Escuchar las preocupaciones** e identificar el origen del miedo.",
+            "4. **Facilitar el aprendizaje** y dar soporte.",
+            "5. **Consolidar hábitos** e incorporar sugerencias.",
+            "6. **Impulsar la mejora.**",
+            "7. **Difundir casos de éxito.**"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fundamentos-negociacion",
+      "titulo": "4. Fundamentos, estilos y tipos de negociación",
+      "diapositivas": "Diapositivas 32–42",
+      "resumen": "Definición y características esenciales de la negociación, clasificación de estilos, estrategias y perfiles de negociadores, las cinco fases del proceso y la diferencia fundamental entre negociar y regatear.",
+      "bloques": [
+        {
+          "id": "hp-u2-b17",
+          "tipo": "definicion",
+          "diapositiva": 33,
+          "titulo": "Definición y clave del éxito en una negociación",
+          "contenido": "La **negociación** es un proceso de comunicación en el que dos o más partes (individuos, equipos o departamentos) buscan alcanzar un **acuerdo mutuamente aceptable** para resolver diferencias, satisfacer intereses o tomar decisiones sobre temas específicos relacionados con el trabajo.",
+          "lista": [
+            "**Clave del éxito:** lograr que **ambas partes salgan beneficiadas**.",
+            "**Punto de equilibrio:** alcanzar un acuerdo en el que las dos partes sientan que han hecho negocio juntas y han cubierto sus expectativas.",
+            "**Presencia cotidiana:** negociamos a diario al decidir vacaciones, repartir tareas domésticas, comprar un coche o vivienda, pedir un aumento, pactar plazos con un cliente o asignar tareas en equipo."
+          ]
+        },
+        {
+          "id": "hp-u2-b18",
+          "tipo": "nota",
+          "diapositiva": 37,
+          "titulo": "Características de la negociación",
+          "contenido": "Todo proceso negociador reúne cinco rasgos definitorios:",
+          "lista": [
+            "Existen **dos o más interesados** en negociar (partes negociadoras).",
+            "Las partes están **interrelacionadas**: cada una tiene algo de interés para la otra, lo que determina su poder de negociación. Si no hay nada que ofrecer, no se puede negociar.",
+            "Es un **proceso dinámico** en el que las partes se comunican, exponen sus posiciones y discuten cuánto está dispuesto a ceder cada uno a cambio de algo que el otro puede otorgar.",
+            "Cada parte aplica una **estrategia negociadora** para lograr que la mayor parte de sus condiciones sean aceptadas (puede resultar exitosa o no).",
+            "Si tiene éxito, culmina en un **acuerdo formal** con el que las partes se comprometen."
+          ]
+        },
+        {
+          "id": "hp-u2-b19",
+          "tipo": "tabla",
+          "diapositiva": 38,
+          "titulo": "Estilos de negociación según la tipología del acuerdo",
+          "contenido": "Atendiendo al tipo de acuerdo que se persigue, existen tres estilos de negociación:",
+          "tabla": {
+            "encabezados": ["Estilo", "Características", "Ejemplo"],
+            "filas": [
+              {
+                "celdas": [
+                  "Inmediata",
+                  "Negociación rápida e impersonal. No se tienen en cuenta las relaciones personales ni futuras.",
+                  "Compra-venta puntual."
+                ]
+              },
+              {
+                "celdas": [
+                  "Progresiva",
+                  "Se genera poco a poco una aproximación en la relación personal y de confianza.",
+                  "Relación cliente–proveedor a largo plazo."
+                ]
+              },
+              {
+                "celdas": [
+                  "Situacional",
+                  "Se adapta a las circunstancias concretas del acuerdo buscado; punto medio entre las anteriores.",
+                  "Acuerdos híbridos según el contexto."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b20",
+          "tipo": "tabla",
+          "diapositiva": 39,
+          "titulo": "Tipos y estrategias de negociación según la relación entre las partes",
+          "contenido": "En función de la relación existente y del resultado esperado, se distinguen cuatro estrategias negociadoras:",
+          "tabla": {
+            "encabezados": ["Estrategia", "Enfoque principal"],
+            "filas": [
+              {
+                "celdas": [
+                  "Acomodativa",
+                  "Una de las partes asume que va a perder de forma total o parcial como estrategia para alcanzar objetivos a medio o largo plazo."
+                ]
+              },
+              {
+                "celdas": [
+                  "Competitiva",
+                  "Cada parte espera lograr el máximo beneficio en la negociación; no existe necesidad de cuidar la relación con la otra parte."
+                ]
+              },
+              {
+                "celdas": [
+                  "Colaborativa",
+                  "Se busca un acuerdo que beneficie a todas las partes, compartiendo toda la información, intereses y objetivos de cada una."
+                ]
+              },
+              {
+                "celdas": [
+                  "Evitativa",
+                  "Estrategia para evitar o posponer la negociación porque se sabe de antemano que no se obtendrán beneficios del acuerdo."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b21",
+          "tipo": "tabla",
+          "diapositiva": 40,
+          "titulo": "Tipos de negociadores",
+          "contenido": "Según su actitud ante el conflicto y las concesiones, se diferencian tres perfiles de negociador:",
+          "tabla": {
+            "encabezados": ["Perfil", "Rasgos característicos"],
+            "filas": [
+              {
+                "celdas": [
+                  "Negociador blando",
+                  "Negocia con miedo, busca evitar el conflicto, hace concesiones fácilmente y puede proyectar imagen de ingenuidad y sumisión."
+                ]
+              },
+              {
+                "celdas": [
+                  "Negociador duro",
+                  "Mantiene posiciones extremas, muestra exceso de autoconfianza, quiere ganar a toda costa, suele perjudicar la relación y puede acabar rompiendo el acuerdo y el vínculo."
+                ]
+              },
+              {
+                "celdas": [
+                  "Negociador inteligente",
+                  "Busca beneficios mutuos, se apoya en criterios objetivos por encima de la voluntad de las partes y demuestra flexibilidad buscando soluciones a los conflictos."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b22",
+          "tipo": "tabla",
+          "diapositiva": 41,
+          "titulo": "Las 5 fases de la negociación",
+          "contenido": "Todo proceso negociador bien estructurado atraviesa cinco fases consecutivas:",
+          "tabla": {
+            "encabezados": ["Fase", "Objetivo"],
+            "filas": [
+              {
+                "celdas": [
+                  "1. Preparación",
+                  "Fase previa donde recopilamos información, definimos nuestros objetivos y diseñamos la táctica a emplear."
+                ]
+              },
+              {
+                "celdas": [
+                  "2. Intercambio",
+                  "Comunicamos y damos a conocer nuestros intereses y descubrimos los de la parte contraria."
+                ]
+              },
+              {
+                "celdas": [
+                  "3. Propuesta",
+                  "Presentamos la propuesta inicial en base a nuestros intereses y los del contrario."
+                ]
+              },
+              {
+                "celdas": [
+                  "4. Alternativas y concesiones",
+                  "Concesiones efectuadas por las partes con el objetivo de acercar posturas y llegar a un acuerdo."
+                ]
+              },
+              {
+                "celdas": [
+                  "5. Acuerdo",
+                  "Cierre de la negociación y firma del acuerdo final."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b23",
+          "tipo": "nota",
+          "diapositiva": 42,
+          "titulo": "Por qué negociar no es regatear",
+          "contenido": "Conviene distinguir claramente la negociación profesional del simple regateo:",
+          "lista": [
+            "**Regatear** se limita a una sola variable: el **precio**.",
+            "La **negociación** abarca más componentes y su fin último es lograr un acuerdo que satisfaga a todas las partes.",
+            "En una negociación bien planteada **no hay ganadores ni perdedores**.",
+            "La negociación es una estrategia para **construir y mantener relaciones a largo plazo**."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fase-preparacion",
+      "titulo": "5. Fase de preparación de la negociación",
+      "diapositivas": "Diapositivas 43–63",
+      "resumen": "La fase más importante de la negociación: definición de objetivos, enfoque basado en intereses frente a posiciones, tipos de argumentos, variables mágicas, criterios objetivos, soporte y tácticas que deben evitarse.",
+      "bloques": [
+        {
+          "id": "hp-u2-b24",
+          "tipo": "definicion",
+          "diapositiva": 46,
+          "titulo": "Objetivos y los 8 puntos fundamentales de la preparación",
+          "contenido": "La **preparación** es la fase más importante: el éxito se construye antes de que todo comience conociendo los intereses, motivaciones y objetivos de la otra parte. Antes de sentarse a negociar hay que fijar **tres niveles de objetivo**: **1) Resultado ideal**, **2) Resultado aceptable** y **3) Resultado mínimo aceptable**.",
+          "lista": [
+            "1. ¿Cuáles son mis intereses y objetivos?",
+            "2. ¿Cuáles son los intereses y objetivos de la otra parte?",
+            "3. Mis argumentos (para incrementar la confianza).",
+            "4. Alternativas posibles: buscar y generar alternativas.",
+            "5. Variables a utilizar en la negociación.",
+            "6. Buscar criterios objetivos.",
+            "7. Definir el **soporte** (posición de partida).",
+            "8. Diseñar la táctica."
+          ]
+        },
+        {
+          "id": "hp-u2-b25",
+          "tipo": "tabla",
+          "diapositiva": 48,
+          "titulo": "Planteamiento basado en posiciones vs. planteamiento basado en intereses",
+          "contenido": "El principal objetivo de la preparación y del intercambio es entender los **intereses** de la otra parte (algunos explícitos, otros **ocultos** que explican por qué no se acepta una propuesta, y otros **cambiantes** durante el proceso). Enfocar la negociación desde intereses en lugar de posiciones transforma el resultado:",
+          "tabla": {
+            "encabezados": ["Basado en posiciones", "Basado en intereses"],
+            "filas": [
+              {
+                "celdas": [
+                  "Objetivo: que el otro pierda.",
+                  "Objetivo: que los dos ganen, lograr acuerdos y construir relaciones a largo plazo."
+                ]
+              },
+              {
+                "celdas": [
+                  "Cada parte defiende su posición y ataca la de la otra (desarrollo bélico: trincheras, murallas y ataques).",
+                  "Entender para qué quieren ambas partes «la naranja»."
+                ]
+              },
+              {
+                "celdas": [
+                  "Las trincheras y murallas restan movilidad; se olvidan los intereses para pelear posiciones.",
+                  "Un puzle se resuelve más fácil con todas las piezas sobre la mesa."
+                ]
+              },
+              {
+                "celdas": [
+                  "Rigidez que bloquea el acuerdo (la flexibilidad es clave).",
+                  "La comunicación, la confianza y la flexibilidad son claves."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b26",
+          "tipo": "tabla",
+          "diapositiva": 50,
+          "titulo": "Tipos de argumentos: pocos pero sólidos",
+          "contenido": "Los argumentos deben ser pocos pero sólidos, agrupándose en cuatro categorías complementarias:",
+          "tabla": {
+            "encabezados": ["Tipo", "Función"],
+            "filas": [
+              {
+                "celdas": [
+                  "Técnicos",
+                  "Demostrar conocimiento del producto o servicio sobre el que se negocia para ganar credibilidad."
+                ]
+              },
+              {
+                "celdas": [
+                  "Comerciales",
+                  "Entender los beneficios para proponerlos. Lo que no se pueda proponer no se debe decir."
+                ]
+              },
+              {
+                "celdas": [
+                  "Comparativos",
+                  "Destacar las ventajas frente a otros productos o servicios."
+                ]
+              },
+              {
+                "celdas": [
+                  "De respuesta",
+                  "Preparación anticipada frente a las posibles objeciones de la otra parte."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b27",
+          "tipo": "definicion",
+          "diapositiva": 51,
+          "titulo": "Variables de negociación y variables mágicas",
+          "contenido": "Debemos evitar jugarnos la negociación a una única variable (generalmente el precio) e introducir nuevas variables como **plazos de entrega, garantía o mantenimiento** que permitan descubrir intereses adicionales.",
+          "lista": [
+            "**Variables mágicas:** son aquellas que tienen un **coste muy bajo para una parte**, mientras que para la otra parte el **valor percibido es muy alto**.",
+            "**Utilidad:** permiten generar situaciones mutuamente beneficiosas sin desgastar el margen propio."
+          ]
+        },
+        {
+          "id": "hp-u2-b28",
+          "tipo": "ejemplo",
+          "diapositiva": 57,
+          "titulo": "Ejemplo práctico de preparación: negociación política (Investidura 2023)",
+          "contenido": "El análisis previo de las dos partes (PSOE y potenciales socios) ilustra cómo mapear todos los elementos de la preparación antes de negociar:",
+          "tabla": {
+            "encabezados": ["Elemento", "PSOE", "Potenciales socios"],
+            "filas": [
+              {
+                "celdas": [
+                  "Intereses y objetivos",
+                  "Votos para la investidura y legislatura estable.",
+                  "Poder político y beneficios para sus comunidades autónomas."
+                ]
+              },
+              {
+                "celdas": [
+                  "Argumentos",
+                  "«Con otros te irá peor»; única opción viable.",
+                  "«No puedes ser presidente sin mis votos»; respaldo de un número significativo de votos."
+                ]
+              },
+              {
+                "celdas": [
+                  "Variables de negociación",
+                  "Ministerios, competencias, eliminación de la deuda, amnistía, referéndum.",
+                  "Ministerios, competencias, eliminación de la deuda, amnistía, referéndum."
+                ]
+              },
+              {
+                "celdas": [
+                  "Resultado ideal",
+                  "Conseguir los votos con concesiones mínimas.",
+                  "Obtener todas las concesiones (incluido el referéndum)."
+                ]
+              },
+              {
+                "celdas": [
+                  "Resultado mínimo aceptable",
+                  "No conceder nada anticonstitucional.",
+                  "Concesiones junto al compromiso de plantear el referéndum."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u2-b29",
+          "tipo": "nota",
+          "diapositiva": 60,
+          "titulo": "Criterios objetivos (ejemplo: subida de sueldo)",
+          "contenido": "Apoyar las peticiones en **criterios objetivos** evita discusiones subjetivas. En una negociación salarial pueden emplearse criterios como:",
+          "lista": [
+            "La cantidad de dinero que se ha hecho ganar a la empresa en el último año.",
+            "Un rendimiento por encima de objetivos durante los últimos años.",
+            "El sueldo de un compañero que desempeña un trabajo similar.",
+            "El salario medio del sector correspondiente a ese nivel.",
+            "Los compromisos existentes en el contrato de trabajo.",
+            "**Una oferta en firme externa:** refleja el verdadero valor de mercado y es el criterio más objetivo, **pero es arriesgado y debe utilizarse siempre como última opción**."
+          ]
+        },
+        {
+          "id": "hp-u2-b30",
+          "tipo": "definicion",
+          "diapositiva": 61,
+          "titulo": "El soporte (posición de partida)",
+          "contenido": "El **soporte** es la definición de la situación de partida en la negociación. Al establecerlo conviene respetar cinco reglas clave:",
+          "lista": [
+            "Debe darte **margen de maniobra**.",
+            "Como siempre habrá que hacer concesiones sobre el soporte, fíjalo de modo que **no obtengas pérdidas**.",
+            "**No debe hacerte perder credibilidad**.",
+            "Puede ser **multivariable** (precio, plazos de entrega, garantía).",
+            "El punto de partida del otro **no debe condicionarte** ni en importe ni en variable."
+          ]
+        },
+        {
+          "id": "hp-u2-b31",
+          "tipo": "tabla",
+          "diapositiva": 62,
+          "titulo": "Tácticas negociadoras (casi siempre equivocadas)",
+          "contenido": "Existen tres familias de tácticas manipuladoras o coercitivas que suelen deteriorar la confianza y bloquear acuerdos sostenibles:",
+          "tabla": {
+            "encabezados": ["Categoría", "Ejemplos concretos"],
+            "filas": [
+              {
+                "celdas": [
+                  "Engaño deliberado",
+                  "Hechos y datos falsos, autoridad ambigua, fingir ignorancia."
+                ]
+              },
+              {
+                "celdas": [
+                  "Guerra psicológica",
+                  "Situaciones incómodas, ataques personales, «socio bueno y socio malo», amenazas, ultimátum."
+                ]
+              },
+              {
+                "celdas": [
+                  "Presión posicional",
+                  "Negativa a negociar, exigencias externas, exigencias crecientes, retraso calculado."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fase-intercambio-comunicacion",
+      "titulo": "6. Fase de intercambio, comunicación e influencia",
+      "diapositivas": "Diapositivas 65–71",
+      "resumen": "Reglas tácticas al iniciar el intercambio, principios de comunicación asertiva y escucha activa, técnica de preguntas y las siete leyes de la influencia aplicadas a la negociación.",
+      "bloques": [
+        {
+          "id": "hp-u2-b32",
+          "tipo": "nota",
+          "diapositiva": 66,
+          "titulo": "Reglas de inicio en la fase de intercambio",
+          "contenido": "El objetivo de la fase de intercambio es **descubrir los intereses de todas las partes**, aplicando cuatro cautelas esenciales:",
+          "lista": [
+            "**No desvelar el valor real de tus intereses:** si algo tiene mucho valor para ti, no lo compartas, porque la otra parte podría utilizarlo para lograr un acuerdo más favorable.",
+            "**Establecer límites de flexibilidad (líneas rojas):** tener claro qué no estás dispuesto a ceder, tomando como referencia el **resultado mínimo aceptable** definido en la preparación.",
+            "**No cambiar de intereses** durante el proceso (no confundir con ser flexible), ya que puede romper la negociación.",
+            "**Se negocian propuestas, no argumentos.**"
+          ]
+        },
+        {
+          "id": "hp-u2-b33",
+          "tipo": "nota",
+          "diapositiva": 68,
+          "titulo": "Comunicación y escucha activa en la negociación",
+          "contenido": "Sin comunicación no hay negociación. Para que la interacción sea productiva es imprescindible:",
+          "lista": [
+            "Mantener una **comunicación asertiva** y cuidar los **elementos no verbales** igual que los verbales.",
+            "Evitar la **condescendencia** en todos los casos.",
+            "Practicar la **escucha activa** para identificar intereses: aceptar que la otra parte también puede tener razón y escuchar sin prejuicios.",
+            "Mientras escuchas, **solo escucha**: no prepares la respuesta en paralelo.",
+            "**Tomar notas**, porque a lo que no se escribe se le da poco peso.",
+            "Emplear el **parafraseo** para enlazar ideas y mostrar comprensión.",
+            "**Mejor preguntar que afirmar.**"
+          ]
+        },
+        {
+          "id": "hp-u2-b34",
+          "tipo": "ejemplo",
+          "diapositiva": 69,
+          "titulo": "Cómo formular preguntas efectivas",
+          "contenido": "La secuencia y el tono de las preguntas condicionan la apertura de la otra parte:",
+          "lista": [
+            "**Comenzar con preguntas abiertas** para explorar intereses: *«¿Cuáles son tus prioridades en el proyecto?»*.",
+            "**Continuar con preguntas cerradas** para confirmar acuerdos o datos concretos: *«Entonces, ¿el desarrollo debe ser en un plazo máximo de 4 meses?»*.",
+            "**Evitar preguntas o sentencias negativas o confrontativas:** en lugar de *«No podemos cumplir ese plazo»*, reformular en positivo: *«¿Cómo podemos ajustar el alcance para poder cumplir con el plazo?»*."
+          ]
+        },
+        {
+          "id": "hp-u2-b35",
+          "tipo": "tabla",
+          "diapositiva": 71,
+          "titulo": "Las 7 leyes de la influencia en la fase de intercambio",
+          "contenido": "Las personas tomamos alrededor de **35.000 decisiones diarias**, de las cuales el **99 % están automatizadas**. Conocer las siete leyes de la influencia permite aprovechar estos mecanismos durante el intercambio:",
+          "tabla": {
+            "encabezados": ["Ley", "Definición", "Ejemplo"],
+            "filas": [
+              {
+                "celdas": [
+                  "Reciprocidad",
+                  "Si concedemos algo, generamos una sensación de deuda en la otra parte.",
+                  "Te invitan a un cumpleaños y devuelves la invitación."
+                ]
+              },
+              {
+                "celdas": [
+                  "Contraste",
+                  "Nada es caro o barato sin una referencia previa.",
+                  "Comprar en rebajas viendo el precio anterior tachado."
+                ]
+              },
+              {
+                "celdas": [
+                  "Consistencia o compromiso",
+                  "Cuando una persona se compromete, desea tomar decisiones coherentes en esa misma línea.",
+                  "Realizar una prueba de concepto de un producto."
+                ]
+              },
+              {
+                "celdas": [
+                  "Consenso o prueba social",
+                  "Efecto rebaño: tendemos a considerar correcto lo que hace la mayoría.",
+                  "«Tus competidores ya lo están haciendo»."
+                ]
+              },
+              {
+                "celdas": [
+                  "Asociación",
+                  "Impacto positivo de las buenas relaciones personales.",
+                  "Es más fácil cerrar un trato con personas que te caen bien."
+                ]
+              },
+              {
+                "celdas": [
+                  "Autoridad",
+                  "Los argumentos adquieren mayor fuerza cuando van respaldados por autoridad.",
+                  "Acompañarse de especialistas autorizados y reconocidos."
+                ]
+              },
+              {
+                "celdas": [
+                  "Escasez",
+                  "Se atribuye mayor valor a lo que percibimos como escaso.",
+                  "Producto único, exclusivo o edición limitada."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "propuesta-concesiones-cierre",
+      "titulo": "7. Propuesta, concesiones, cierre y gestión del miedo",
+      "diapositivas": "Diapositivas 72–82",
+      "resumen": "Claves para lanzar la primera propuesta, reglas de concesiones y gestión de pausas, buenas prácticas para un cierre sólido sin riesgos de última hora y estrategias para gestionar el miedo.",
+      "bloques": [
+        {
+          "id": "hp-u2-b36",
+          "tipo": "nota",
+          "diapositiva": 73,
+          "titulo": "La propuesta inicial: la hora de la verdad",
+          "contenido": "Al presentar la primera oferta conviene tener presentes cuatro principios:",
+          "lista": [
+            "**Quien propone en primer lugar marca las reglas** de la negociación.",
+            "La propuesta debe ser **realista**, pero dejando **margen para futuras concesiones** (no hacer concesiones al inicio).",
+            "Debe construirse considerando el **resultado ideal** y el **resultado aceptable** fijados en la preparación.",
+            "La clave sigue siendo que la propuesta sea **positiva para todos**, de modo que ambas partes ganen."
+          ]
+        },
+        {
+          "id": "hp-u2-b37",
+          "tipo": "nota",
+          "diapositiva": 74,
+          "titulo": "Reglas de alternativas, concesiones y pausas",
+          "contenido": "Una **concesión** es un ajuste hecho para avanzar hacia un acuerdo. Antes de ceder, pregúntate qué valor tiene para ti, qué valor tiene para la otra parte y qué quieres a cambio:",
+          "lista": [
+            "**Cuantifica la cesión** para no caer en un acuerdo desfavorable y haz ver a la otra persona que conoces su valor.",
+            "**No regales:** siempre que cedas, pide algo a cambio; de lo contrario te expones a que sigan pidiendo.",
+            "**De más a menos:** las concesiones deben ir disminuyendo progresivamente para transmitir sensación de finalización.",
+            "**Acuerdos intermedios multivariables:** negocia paquetes conjuntos en lugar de cerrar variable a variable.",
+            "**«Sorpresas las justas»:** las variables incómodas deben tratarse al principio, nunca al final.",
+            "**Gestión de pausas:** hacer una pausa no es señal de debilidad; ayuda a evaluar el impacto, tomar decisiones correctas, recapitular al final de cada sesión y preparar la siguiente."
+          ]
+        },
+        {
+          "id": "hp-u2-b38",
+          "tipo": "nota",
+          "diapositiva": 77,
+          "titulo": "Claves para un cierre de acuerdo sólido",
+          "contenido": "La fase de **acuerdo** exige rigor para consolidar lo negociado y evitar contratiempos de última hora:",
+          "lista": [
+            "**Evitar las prisas:** proponer un cierre apresurado genera desconfianza y las prisas son siempre fuente de errores.",
+            "**Continuidad en la oferta final:** el acuerdo definitivo debe recoger fielmente lo tratado; presentar algo diferente a lo pactado puede romper el acuerdo.",
+            "**Revisión del acuerdo:** revisar el documento final antes del cierre y resolver dudas con antelación, sin dejarlas para el último minuto.",
+            "**Cuidado con las peticiones de última hora:** si surgen demandas no tratadas cuando el acuerdo está casi cerrado, no deben aceptarse gratis con la excusa de cerrar; una concesión gratuita solo genera otra petición adicional.",
+            "**Levantar acta de cada sesión:** documentar cada reunión evita riesgos de última hora y refuerza tu posición de poder."
+          ]
+        },
+        {
+          "id": "hp-u2-b39",
+          "tipo": "nota",
+          "diapositiva": 82,
+          "titulo": "Cómo gestionar el miedo en la negociación",
+          "contenido": "El miedo es una emoción habitual al negociar y puede gestionarse a través de tres pilares:",
+          "lista": [
+            "1. **Preparación:** reduce la incertidumbre y aumenta la seguridad.",
+            "2. **Utilizarlo a tu favor:** aprender a detectarlo también en la otra parte.",
+            "3. **Experiencia:** la práctica continuada consolida la confianza."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1123 @@
+{
+  "unidadId": "unidad-1",
+  "preguntas": [
+    {
+      "id": "hp-u1-p01",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes técnicas es más efectiva para captar la atención de la audiencia al inicio de una presentación?",
+      "opciones": [
+        "Iniciar con una lista de datos técnicos muy precisos para demostrar conocimiento",
+        "Presentar un conflicto o problema relevante para la audiencia.",
+        "Empezar directamente con la solución que se va a presentar.",
+        "Presentarte y contar tu experiencia profesional"
+      ],
+      "respuestaCorrecta": "Presentar un conflicto o problema relevante para la audiencia.",
+      "explicacion": "Plantear desde el inicio un conflicto o problema cercano a la audiencia activa la atención, la incertidumbre y la conexión emocional, a diferencia de empezar con datos fríos o centrándose en uno mismo.",
+      "explicacionesOpciones": {
+        "Iniciar con una lista de datos técnicos muy precisos para demostrar conocimiento": "Los datos fríos al comienzo generan distancia y no despiertan interés emocional en los primeros segundos.",
+        "Empezar directamente con la solución que se va a presentar.": "Sin exponer antes el problema o conflicto, la solución pierde contexto, tensión narrativa e impacto.",
+        "Presentarte y contar tu experiencia profesional": "Es el error habitual de la estructura tradicional centrada en el emisor en lugar de en lo que interesa al público."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Storytelling"
+    },
+    {
+      "id": "hp-u1-p02",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el propósito principal del cierre en una presentación?",
+      "opciones": [
+        "Resumir todos los datos presentados de forma técnica.",
+        "Dejar a la audiencia con una conclusión o reflexión inspiradora y clara",
+        "Repetir el problema y la solución para asegurarse de que todos lo comprendan.",
+        "Pedir al público que hagan preguntas sobre los detalles técnicos"
+      ],
+      "respuestaCorrecta": "Dejar a la audiencia con una conclusión o reflexión inspiradora y clara",
+      "explicacion": "Un buen cierre busca impactar con los resultados, introducir un giro o reflexión clara e inspiradora y motivar a la audiencia mediante una llamada a la acción.",
+      "explicacionesOpciones": {
+        "Resumir todos los datos presentados de forma técnica.": "Un resumen meramente técnico diluye la emoción y no favorece el recuerdo ni la acción.",
+        "Repetir el problema y la solución para asegurarse de que todos lo comprendan.": "Resulta redundante y desaprovecha el momento de mayor recordación de la charla.",
+        "Pedir al público que hagan preguntas sobre los detalles técnicos": "El turno de preguntas no sustituye a una conclusión clara e inspiradora que cierre la historia."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Storytelling"
+    },
+    {
+      "id": "hp-u1-p03",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Para conectar con la audiencia, ¿qué recurso crees que es más efectivo?",
+      "opciones": [
+        "Incluir todos los detalles en la presentación para que nadie se pierda información importante",
+        "Diseñar la presentación de acuerdo a una estructura tradicional, que siempre es efectiva",
+        "Utilizar historias y personas para construir nuestra narración",
+        "Incluir datos técnicos para demostrar un conocimiento profundo del tema"
+      ],
+      "respuestaCorrecta": "Utilizar historias y personas para construir nuestra narración",
+      "explicacion": "A la audiencia le interesan las personas, la incertidumbre y las historias. Construir la narración en torno a personas e historias genera empatía, recuerdo y conexión.",
+      "explicacionesOpciones": {
+        "Incluir todos los detalles en la presentación para que nadie se pierda información importante": "Saturar de detalles desvía el foco de los mensajes clave y aburre al público.",
+        "Diseñar la presentación de acuerdo a una estructura tradicional, que siempre es efectiva": "La estructura tradicional centrada en datos y en el emisor suele ser fría, impersonal y fácil de olvidar.",
+        "Incluir datos técnicos para demostrar un conocimiento profundo del tema": "Los datos por sí solos informan, pero no generan conexión emocional ni se recuerdan como una historia."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Storytelling"
+    },
+    {
+      "id": "hp-u1-p04",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el objetivo de la estructura del storytelling de una presentación?",
+      "opciones": [
+        "Crear confusión y misterio para captar la atención de la audiencia.",
+        "Exponer detalles no relacionados para hacer la historia más interesante.",
+        "Explicar cómo nuestro proyecto resuelve el problema planteado",
+        "Describir de forma clara como se lleva a cabo el proyecto"
+      ],
+      "respuestaCorrecta": "Explicar cómo nuestro proyecto resuelve el problema planteado",
+      "explicacion": "El storytelling ordena la narración con un propósito claro: plantear un conflicto relevante y mostrar cómo nuestro proyecto o propuesta resuelve ese problema.",
+      "explicacionesOpciones": {
+        "Crear confusión y misterio para captar la atención de la audiencia.": "La incertidumbre narrativa mantiene el interés, pero nunca debe convertirse en confusión.",
+        "Exponer detalles no relacionados para hacer la historia más interesante.": "Perder tiempo en lo no importante distrae y debilita el hilo conductor.",
+        "Describir de forma clara como se lleva a cabo el proyecto": "Quedarse solo en explicar el proceso corresponde a un enfoque meramente descriptivo, no al propósito narrativo problema-solución."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Storytelling"
+    },
+    {
+      "id": "hp-u1-p05",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es un elemento clave para mantener la atención de la audiencia durante una presentación con storytelling?",
+      "opciones": [
+        "Usar una voz constante para que la audiencia se concentre más en el contenido.",
+        "Crear una historia que evolucione y mantenga el interés mediante una progresión del problema hacia la solución.",
+        "Leer cada diapositiva en detalle para no dejar fuera ningún dato.",
+        "Todas son correctas"
+      ],
+      "respuestaCorrecta": "Crear una historia que evolucione y mantenga el interés mediante una progresión del problema hacia la solución.",
+      "explicacion": "Mantener la atención exige una historia viva que evolucione del problema a la solución, acompañada de cambios de ritmo y registro.",
+      "explicacionesOpciones": {
+        "Usar una voz constante para que la audiencia se concentre más en el contenido.": "Una voz constante y monótona aburre y hace perder el interés de la audiencia.",
+        "Leer cada diapositiva en detalle para no dejar fuera ningún dato.": "Leer literalmente el soporte visual desconecta al presentador del público.",
+        "Todas son correctas": "Solo la progresión narrativa del problema hacia la solución es válida; las otras dos prácticas son errores claros."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Storytelling"
+    },
+    {
+      "id": "hp-u1-p06",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tienes que tener en cuenta a la hora de diseñar el storytelling?",
+      "opciones": [
+        "Ajustarte al tiempo disponible",
+        "Dejar el título para el final",
+        "Identificar inicialmente los mensajes importantes",
+        "Todas son correctas"
+      ],
+      "respuestaCorrecta": "Todas son correctas",
+      "explicacion": "Al diseñar el storytelling es imprescindible identificar primero los mensajes clave, ajustarse al tiempo disponible y elegir el título siempre al final.",
+      "explicacionesOpciones": {
+        "Ajustarte al tiempo disponible": "Es correcta, pero incompleta porque las otras dos afirmaciones también son obligatorias.",
+        "Dejar el título para el final": "Es correcta, pero incompleta porque también hay que ajustar el tiempo y definir antes los mensajes clave.",
+        "Identificar inicialmente los mensajes importantes": "Es correcta, pero incompleta porque todas las opciones forman parte de una buena planificación."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Storytelling"
+    },
+    {
+      "id": "hp-u1-p07",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Considerando los principios del diseño, ¿qué contenido debe incluirse en cada diapositiva?",
+      "opciones": [
+        "Solo el contenido esencial y visualmente claro",
+        "Toda la información posible para evitar omisiones",
+        "Fragmentos extensos de texto para una lectura completa",
+        "Elementos decorativos que llenen el espacio"
+      ],
+      "respuestaCorrecta": "Solo el contenido esencial y visualmente claro",
+      "explicacion": "El principio de «menos es más» establece que debemos prescindir de todo lo que no aporte y mostrar únicamente lo esencial de manera visualmente clara.",
+      "explicacionesOpciones": {
+        "Toda la información posible para evitar omisiones": "Sobrecargar cada vista impide identificar el mensaje principal y abruma a la audiencia.",
+        "Fragmentos extensos de texto para una lectura completa": "Si la audiencia lee bloques largos de texto, deja de escuchar al presentador.",
+        "Elementos decorativos que llenen el espacio": "Los adornos sin función generan ruido visual y distracciones; el espacio en blanco ayuda a respirar."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Diseño"
+    },
+    {
+      "id": "hp-u1-p08",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la función principal de un diseño coherente y consistente en una presentación?",
+      "opciones": [
+        "Sorprender a la audiencia con cambios visuales",
+        "Facilitar la comprensión y el seguimiento de la información",
+        "Reducir la cantidad de contenido en cada diapositiva",
+        "Aumentar la duración de la presentación"
+      ],
+      "respuestaCorrecta": "Facilitar la comprensión y el seguimiento de la información",
+      "explicacion": "La coherencia visual (repetición de colores, tipografías y estilos) crea una lógica reconocible que facilita a la audiencia comprender y seguir el hilo del mensaje.",
+      "explicacionesOpciones": {
+        "Sorprender a la audiencia con cambios visuales": "Cambiar de colores o estilos en cada pantalla rompe la identidad visual y distrae.",
+        "Reducir la cantidad de contenido en cada diapositiva": "Eso corresponde a la economía de texto y a «menos es más», no específicamente a la consistencia visual.",
+        "Aumentar la duración de la presentación": "La coherencia de diseño no busca alargar la duración, sino hacer más fluido el seguimiento."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Diseño"
+    },
+    {
+      "id": "hp-u1-p09",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué tipo de representación visual utilizarías para mostrar la relación entre 2 variables?",
+      "opciones": [
+        "Gráfico de barras",
+        "Gráfico de burbujas",
+        "Gráfico de líneas",
+        "Gráfico de tarta"
+      ],
+      "respuestaCorrecta": "Gráfico de burbujas",
+      "explicacion": "Dentro de las opciones propuestas, el gráfico de burbujas pertenece a la familia de gráficos de relación entre variables (mientras que barras y líneas sirven para comparación/evolución y la tarta para composición).",
+      "explicacionesOpciones": {
+        "Gráfico de barras": "Está pensado para comparar valores relativos entre categorías, no para mostrar relaciones entre variables.",
+        "Gráfico de líneas": "Se emplea principalmente para mostrar la evolución de un mismo concepto a lo largo del tiempo.",
+        "Gráfico de tarta": "Se utiliza para representar partes de un todo (porcentajes que suman 100 %)."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Diseño"
+    },
+    {
+      "id": "hp-u1-p10",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué factor principal debe considerarse al elegir imágenes para una diapositiva?",
+      "opciones": [
+        "Que sean atractivas visualmente",
+        "Que sean de alta calidad y relevantes para el contenido",
+        "Que ocupen todo el espacio de la diapositiva",
+        "Que tengan un estilo artístico llamativo"
+      ],
+      "respuestaCorrecta": "Que sean de alta calidad y relevantes para el contenido",
+      "explicacion": "Las imágenes deben usarse como herramienta comunicativa, nunca como simple adorno: por ello deben ser de alta calidad (sin pixelar) y directamente relevantes para el contexto del mensaje.",
+      "explicacionesOpciones": {
+        "Que sean atractivas visualmente": "Una imagen bonita pero ajena al mensaje actúa como mero relleno y distrae.",
+        "Que ocupen todo el espacio de la diapositiva": "No es obligatorio llenar toda la pantalla; lo clave es la pertinencia, calidad y armonía con el texto.",
+        "Que tengan un estilo artístico llamativo": "Un estilo llamativo pero incoherente con la presentación rompe la identidad visual."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Diseño"
+    },
+    {
+      "id": "hp-u1-p11",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Respecto a cómo usar el texto en una presentación, elige la sentencia correcta",
+      "opciones": [
+        "Uso de varias fuentes para resaltar y clasificar el contenido.",
+        "Minimizar la cantidad de texto, focalizando en los mensajes clave",
+        "Evitar el uso de viñetas y listas numeradas",
+        "Ninguna es correcta"
+      ],
+      "respuestaCorrecta": "Minimizar la cantidad de texto, focalizando en los mensajes clave",
+      "explicacion": "La economía de texto es uno de los pilares del diseño: reducir las palabras a los mensajes clave evita que la audiencia lea en lugar de escuchar.",
+      "explicacionesOpciones": {
+        "Uso de varias fuentes para resaltar y clasificar el contenido.": "Al contrario, debe evitarse mezclar muchas fuentes diferentes (máximo 2 o 3 y con consistencia).",
+        "Evitar el uso de viñetas y listas numeradas": "El temario recomienda precisamente apoyarse en viñetas y listas para clasificar el contenido.",
+        "Ninguna es correcta": "Minimizar la cantidad de texto y focalizarse en los mensajes clave es claramente correcta."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Diseño"
+    },
+    {
+      "id": "hp-u1-p12",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué recomendación deberíamos seguir respecto a las transiciones y animaciones de una presentación?",
+      "opciones": [
+        "Usar animaciones para cada elemento y transición, con el objetivo de mantener la atención de la audiencia",
+        "Limitar las animaciones a aquellas que aporten a la comprensión del contenido",
+        "Usar efectos de sonido para complementar cada animación",
+        "Agregar animaciones solo al final de la presentación"
+      ],
+      "respuestaCorrecta": "Limitar las animaciones a aquellas que aporten a la comprensión del contenido",
+      "explicacion": "Las animaciones y transiciones deben restringirse al mínimo indispensable y emplearse únicamente cuando ayuden a entender mejor el contenido.",
+      "explicacionesOpciones": {
+        "Usar animaciones para cada elemento y transición, con el objetivo de mantener la atención de la audiencia": "El abuso de animaciones distrae y resta profesionalidad al discurso.",
+        "Usar efectos de sonido para complementar cada animación": "Los efectos sonoros innecesarios interrumpen y generan distracción.",
+        "Agregar animaciones solo al final de la presentación": "No existe ninguna regla que restrinja las animaciones al cierre; el criterio es siempre que aporten comprensión."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Diseño"
+    },
+    {
+      "id": "hp-u1-p13",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes opciones es un ejemplo de lenguaje paraverbal?",
+      "opciones": [
+        "El uso de expresiones faciales",
+        "La postura al sentarse",
+        "La velocidad y tono de voz",
+        "La distancia entre los interlocutores"
+      ],
+      "respuestaCorrecta": "La velocidad y tono de voz",
+      "explicacion": "El lenguaje paraverbal engloba los elementos vocales que acompañan a las palabras —como el tono, el volumen, el timbre y la velocidad—, distintos de los gestos corporales o faciales.",
+      "explicacionesOpciones": {
+        "El uso de expresiones faciales": "Forma parte de la expresión facial y el lenguaje corporal, no del componente paraverbal.",
+        "La postura al sentarse": "Corresponde al lenguaje corporal (postura), no a la voz.",
+        "La distancia entre los interlocutores": "Pertenece al manejo del espacio entre interlocutores, no a las cualidades vocales."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Lenguaje no verbal"
+    },
+    {
+      "id": "hp-u1-p14",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es un signo de que alguien puede estar a la defensiva durante una conversación?",
+      "opciones": [
+        "Brazos abiertos y manos visibles",
+        "Mirar directamente a los ojos",
+        "Inclinarse hacia adelante",
+        "Cruzar los brazos"
+      ],
+      "respuestaCorrecta": "Cruzar los brazos",
+      "explicacion": "Cruzar los brazos sobre el pecho se interpreta habitualmente como una posición defensiva o de cierre frente al interlocutor.",
+      "explicacionesOpciones": {
+        "Brazos abiertos y manos visibles": "Transmiten apertura, confianza y disposición a comunicarse.",
+        "Mirar directamente a los ojos": "El contacto visual refleja seguridad, atención e interés.",
+        "Inclinarse hacia adelante": "Suele indicar implicación, interés y escucha activa."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Lenguaje no verbal"
+    },
+    {
+      "id": "hp-u1-p15",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes gestos suele indicar apertura y disposición a comunicarse?",
+      "opciones": [
+        "Brazos cruzados sobre el pecho",
+        "Manos en los bolsillos",
+        "Palmas abiertas",
+        "Contacto visual intermitente"
+      ],
+      "respuestaCorrecta": "Palmas abiertas",
+      "explicacion": "Llevar las manos abiertas hacia el público y mostrar las palmas proyecta cercanía, honestidad y disposición a comunicarse.",
+      "explicacionesOpciones": {
+        "Brazos cruzados sobre el pecho": "Indica una postura cerrada o defensiva.",
+        "Manos en los bolsillos": "Es un gesto a evitar en presentaciones porque oculta las manos y puede transmitir desinterés o inseguridad.",
+        "Contacto visual intermitente": "No transmite apertura clara y puede percibirse como inseguridad o falta de conexión."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Lenguaje no verbal"
+    },
+    {
+      "id": "hp-u1-p16",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes opciones representa mejor el concepto de lenguaje no verbal en una presentación pública?",
+      "opciones": [
+        "La estructura de las diapositivas",
+        "Las palabras del presentador",
+        "Los movimientos del presentador en el escenario",
+        "La cantidad de diapositivas utilizadas"
+      ],
+      "respuestaCorrecta": "Los movimientos del presentador en el escenario",
+      "explicacion": "El lenguaje no verbal comprende la comunicación no basada en palabras, incluidos los gestos, la postura, las expresiones faciales, la mirada y los movimientos del presentador en el escenario.",
+      "explicacionesOpciones": {
+        "La estructura de las diapositivas": "Pertenece al diseño de la presentación, no al lenguaje no verbal.",
+        "Las palabras del presentador": "Constituyen la comunicación verbal, no la no verbal.",
+        "La cantidad de diapositivas utilizadas": "Es una decisión de soporte visual, ajena a la expresión corporal del ponente."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Lenguaje no verbal"
+    },
+    {
+      "id": "hp-u1-p17",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál identificas como una señal no verbal positiva?",
+      "opciones": [
+        "Sonreír",
+        "Mirar de vez en cuando el reloj",
+        "Mantener un objeto en las manos para mantenerlas ocupadas",
+        "Señalar a la audiencia"
+      ],
+      "respuestaCorrecta": "Sonreír",
+      "explicacion": "Sonreír es una señal no verbal positiva clave que genera cercanía, empatía y una actitud favorable en el público.",
+      "explicacionesOpciones": {
+        "Mirar de vez en cuando el reloj": "Transmite prisa, impaciencia o desconexión con el público.",
+        "Mantener un objeto en las manos para mantenerlas ocupadas": "Jugar o sostener objetos sin función distrae y refleja nerviosismo; solo se usan objetos si aportan peso al discurso.",
+        "Señalar a la audiencia": "Es un gesto expresamente desaconsejado porque puede resultar agresivo o acusatorio."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Lenguaje no verbal"
+    },
+    {
+      "id": "hp-u1-p18",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué gesto o movimiento identificarías como nerviosismo en tu interlocutor?",
+      "opciones": [
+        "Manos en los bolsillos",
+        "Manos en la cabeza",
+        "Ajustarse la ropa varias veces",
+        "Todas son correctas"
+      ],
+      "respuestaCorrecta": "Ajustarse la ropa varias veces",
+      "explicacion": "Retocar o ajustarse el vestuario de forma repetida es un signo clásico de nerviosismo e inseguridad que debe evitarse durante una exposición.",
+      "explicacionesOpciones": {
+        "Manos en los bolsillos": "Aunque se desaconseja en presentaciones, se asocia más a reserva o actitud excesivamente informal que al nerviosismo específico.",
+        "Manos en la cabeza": "Suele asociarse a desesperación, frustración o cansancio más que a un tic de nerviosismo.",
+        "Todas son correctas": "Es un distractor frecuente: la señal específica de nerviosismo marcada en el temario es ajustarse la ropa repetidamente."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Lenguaje no verbal"
+    },
+    {
+      "id": "hp-u1-p19",
+      "unidadId": "unidad-1",
+      "subtema": "Fundamentos de una presentación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En cualquier ponencia o exposición profesional, ¿qué elemento es siempre el más importante?",
+      "opciones": [
+        "La persona que presenta",
+        "Las diapositivas diseñadas en PowerPoint",
+        "Los gráficos y vídeos de apoyo",
+        "El título de la portada"
+      ],
+      "respuestaCorrecta": "La persona que presenta",
+      "explicacion": "La persona que presenta es siempre el elemento central; todo el material visual (diapositivas, vídeos u otros soportes) cumple únicamente una función de ayuda.",
+      "explicacionesOpciones": {
+        "Las diapositivas diseñadas en PowerPoint": "Considerar más importante el soporte que al presentador es uno de los errores más habituales.",
+        "Los gráficos y vídeos de apoyo": "Son herramientas útiles para ilustrar el mensaje, pero siempre subordinadas al ponente.",
+        "El título de la portada": "Ayuda a generar interés, pero no sustituye el protagonismo de quien expone."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p20",
+      "unidadId": "unidad-1",
+      "subtema": "Fundamentos de una presentación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuáles son los tres elementos principales que componen una presentación?",
+      "opciones": [
+        "Storytelling, diseño de la presentación y lenguaje no verbal",
+        "Introducción, nudo y desenlace",
+        "Contraste, repetición y alineación",
+        "Voz, mirada y vestuario"
+      ],
+      "respuestaCorrecta": "Storytelling, diseño de la presentación y lenguaje no verbal",
+      "explicacion": "Una presentación eficaz combina storytelling (qué historia contamos), diseño de la presentación (formato del soporte) y lenguaje no verbal (cómo la transmitimos).",
+      "explicacionesOpciones": {
+        "Introducción, nudo y desenlace": "Corresponden a las partes internas de una historia, no a los tres bloques globales de una presentación.",
+        "Contraste, repetición y alineación": "Son tres de los cuatro principios del diseño visual CRAP.",
+        "Voz, mirada y vestuario": "Son aspectos parciales del lenguaje no verbal y la puesta en escena."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p21",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Según el estudio de Microsoft sobre capacidad cerebral citado en el bloque de storytelling, ¿cuál es el promedio actual de captación de atención de la audiencia?",
+      "opciones": [
+        "8,25 segundos",
+        "30 segundos",
+        "3 minutos",
+        "1,5 segundos"
+      ],
+      "respuestaCorrecta": "8,25 segundos",
+      "explicacion": "El estudio de Microsoft sitúa el promedio de captación de atención en 8,25 segundos, lo que obliga a abrir con un gancho potente desde el primer instante.",
+      "explicacionesOpciones": {
+        "30 segundos": "Los primeros 30 segundos son el margen práctico para generar interés inicial, pero el dato del estudio de Microsoft es 8,25 segundos.",
+        "3 minutos": "No corresponde al umbral de captación de atención inicial.",
+        "1,5 segundos": "Es una cifra demasiado baja que no coincide con el estudio mencionado."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p22",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuáles son las tres grandes palancas que realmente interesan a una audiencia?",
+      "opciones": [
+        "Las personas, la incertidumbre y las historias",
+        "Los precios, los organigramas y las especificaciones técnicas",
+        "El currículum del ponente, la historia de la empresa y el presupuesto",
+        "Las tablas extensas, las animaciones y las citas bibliográficas"
+      ],
+      "respuestaCorrecta": "Las personas, la incertidumbre y las historias",
+      "explicacion": "La audiencia conecta cuando la exposición gira en torno a personas, mantiene la incertidumbre narrativa y se articula mediante historias.",
+      "explicacionesOpciones": {
+        "Los precios, los organigramas y las especificaciones técnicas": "Son datos fríos que por sí solos no despiertan conexión emocional.",
+        "El currículum del ponente, la historia de la empresa y el presupuesto": "Responden al esquema tradicional centrado en el emisor, que suele aburrir al cliente.",
+        "Las tablas extensas, las animaciones y las citas bibliográficas": "Suelen sobrecargar la presentación y restar agilidad."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p23",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de los siguientes comportamientos constituye un error común al planificar el storytelling de una presentación?",
+      "opciones": [
+        "Crear primero las diapositivas y definir después los mensajes clave",
+        "Preguntarse primero a quién nos dirigimos",
+        "Definir los mensajes clave antes de escribir nada",
+        "Ajustar la historia al tiempo disponible"
+      ],
+      "respuestaCorrecta": "Crear primero las diapositivas y definir después los mensajes clave",
+      "explicacion": "Uno de los errores más frecuentes es abrir primero el programa de presentaciones y pensar después en los mensajes, junto con enfocarse en lo no importante y elaborar las vistas de forma estrictamente secuencial.",
+      "explicacionesOpciones": {
+        "Preguntarse primero a quién nos dirigimos": "Es precisamente el primer paso correcto de la planificación.",
+        "Definir los mensajes clave antes de escribir nada": "Es una práctica recomendada y esencial antes de diseñar el soporte.",
+        "Ajustar la historia al tiempo disponible": "Es un criterio indispensable para no perder el foco ni exceder la duración."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p24",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuándo debemos elegir el título de una presentación y qué características debe tener?",
+      "opciones": [
+        "Siempre al final; debe ser inspirador, con gancho y generar curiosidad y urgencia",
+        "Siempre al principio; debe ser puramente descriptivo y técnico",
+        "Antes de identificar la audiencia; debe incluir el nombre completo del departamento",
+        "A mitad del desarrollo; debe resumir todos los datos numéricos de la charla"
+      ],
+      "respuestaCorrecta": "Siempre al final; debe ser inspirador, con gancho y generar curiosidad y urgencia",
+      "explicacion": "El título se redacta siempre al final, una vez claros los mensajes y el hilo narrativo, buscando inspirar y despertar curiosidad y urgencia.",
+      "explicacionesOpciones": {
+        "Siempre al principio; debe ser puramente descriptivo y técnico": "Elegirlo al principio suele producir títulos planos y poco atractivos.",
+        "Antes de identificar la audiencia; debe incluir el nombre completo del departamento": "Sin conocer al público ni el propósito final, el título pierde capacidad de gancho.",
+        "A mitad del desarrollo; debe resumir todos los datos numéricos de la charla": "Un título cargado de datos técnicos pierde fuerza e impacto."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p25",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Al presentar un producto a una empresa potencial cliente que no nos conoce, ¿qué bloque conviene situar en primer lugar aplicando storytelling orientado al cliente?",
+      "opciones": [
+        "Cuánto dinero le va a ahorrar el producto",
+        "La historia fundacional de nuestra compañía",
+        "El listado exhaustivo de especificaciones técnicas",
+        "La biografía profesional del ponente"
+      ],
+      "respuestaCorrecta": "Cuánto dinero le va a ahorrar el producto",
+      "explicacion": "En la reestructuración orientada al cliente se empieza por el impacto directo que le importa (cuánto dinero le va a ahorrar), seguido de características principales, beneficios y qué se perderá si no lo compra.",
+      "explicacionesOpciones": {
+        "La historia fundacional de nuestra compañía": "Corresponde a la estructura habitual centrada en uno mismo, que desconecta al cliente.",
+        "El listado exhaustivo de especificaciones técnicas": "Sin mostrar antes el valor o problema resuelto, las especificaciones no captan interés.",
+        "La biografía profesional del ponente": "Solo conviene una presentación muy breve cuando la audiencia es desconocida, nunca como eje de arranque comercial."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p26",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué recurso es especialmente eficaz para cerrar una presentación de manera memorable?",
+      "opciones": [
+        "Un giro argumental en las conclusiones, impactar con resultados y una llamada a la acción",
+        "Leer un índice completo de todo lo tratado desde el inicio",
+        "Añadir diez minutos extra con datos secundarios",
+        "Finalizar sin conclusión para no condicionar a la audiencia"
+      ],
+      "respuestaCorrecta": "Un giro argumental en las conclusiones, impactar con resultados y una llamada a la acción",
+      "explicacion": "Un cierre potente sorprende con un giro argumental en las conclusiones, destaca resultados de impacto y moviliza al público con una llamada a la acción.",
+      "explicacionesOpciones": {
+        "Leer un índice completo de todo lo tratado desde el inicio": "Hace perder dinamismo y diluye el mensaje principal.",
+        "Añadir diez minutos extra con datos secundarios": "Exceder el tiempo con lo no importante arruina la impresión final.",
+        "Finalizar sin conclusión para no condicionar a la audiencia": "Sin una conclusión clara, el público no recuerda qué idea llevarse ni qué acción tomar."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p27",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Según la fuente de Harvard citada en el bloque de diseño, ¿qué porcentaje de las presentaciones corporativas no logran transmitir su mensaje principal?",
+      "opciones": [
+        "79 %",
+        "25 %",
+        "50 %",
+        "93 %"
+      ],
+      "respuestaCorrecta": "79 %",
+      "explicacion": "El dato de Harvard señala que el 79 % de las presentaciones corporativas fallan al transmitir su mensaje principal, lo que subraya la importancia de la claridad, la coherencia visual y el impacto.",
+      "explicacionesOpciones": {
+        "25 %": "Es una cifra mucho menor que la reportada por el estudio citado.",
+        "50 %": "No corresponde al porcentaje del estudio de Harvard.",
+        "93 %": "El 93 % corresponde a la suma del lenguaje corporal (55 %) y paraverbal (38 %) en la regla de Mehrabian, no al dato de Harvard."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p28",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "En el acrónimo CRAP de los principios del diseño visual, ¿qué significa la letra P?",
+      "opciones": [
+        "Proximidad: agrupar visualmente los elementos relacionados entre sí y separar el resto",
+        "Proporción: hacer que todas las imágenes midan exactamente lo mismo",
+        "Perspectiva: aplicar efectos tridimensionales a los gráficos",
+        "Paleta: utilizar al menos seis colores diferentes en cada pantalla"
+      ],
+      "respuestaCorrecta": "Proximidad: agrupar visualmente los elementos relacionados entre sí y separar el resto",
+      "explicacion": "CRAP responde a Contraste, Repetición, Alineación y Proximidad. La proximidad agrupa visualmente lo que pertenece a una misma idea y separa lo que no guarda relación.",
+      "explicacionesOpciones": {
+        "Proporción: hacer que todas las imágenes midan exactamente lo mismo": "La P de CRAP es Proximidad, no proporción.",
+        "Perspectiva: aplicar efectos tridimensionales a los gráficos": "Los efectos 3D innecesarios suelen dificultar la lectura de los datos.",
+        "Paleta: utilizar al menos seis colores diferentes en cada pantalla": "Una paleta sobrecargada rompe la coherencia cromática."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p29",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Mezclar fotografías reales con dibujos caricaturescos y cambiar de tipografía en cada vista vulnera principalmente el principio CRAP de:",
+      "opciones": [
+        "Repetición",
+        "Proximidad",
+        "Alineación",
+        "Contraste"
+      ],
+      "respuestaCorrecta": "Repetición",
+      "explicacion": "El principio de Repetición crea coherencia e identidad visual manteniendo el mismo patrón de colores, fuentes y estilo de imágenes e iconos.",
+      "explicacionesOpciones": {
+        "Proximidad": "Se refiere a agrupar elementos relacionados y separar los no relacionados.",
+        "Alineación": "Consiste en ordenar los componentes respecto a ejes y márgenes consistentes.",
+        "Contraste": "Busca destacar lo importante mediante diferencias visuales claras."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p30",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si quieres representar un organigrama o la composición física de un sistema, ¿cuál de las 6 estructuras básicas de contenido es la más adecuada?",
+      "opciones": [
+        "Espacial",
+        "Secuencial o cronológica",
+        "Comparación / Contraste",
+        "Enumerativa"
+      ],
+      "respuestaCorrecta": "Espacial",
+      "explicacion": "La estructura espacial se utiliza para organigramas y composiciones, mientras que la cronológica sirve para fases de un proyecto o pasos de un proceso.",
+      "explicacionesOpciones": {
+        "Secuencial o cronológica": "Está indicada para fases de un proyecto o pasos ordenados en el tiempo.",
+        "Comparación / Contraste": "Se emplea para mostrar semejanzas o diferencias entre conceptos y apoyar decisiones.",
+        "Enumerativa": "Sirve para listar conceptos, temas o entidades sin relación espacial."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p31",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué gráfico es el más recomendado para mostrar la evolución de un mismo concepto a lo largo del tiempo?",
+      "opciones": [
+        "Gráfico de líneas",
+        "Gráfico de tarta",
+        "Gráfico de burbujas",
+        "Tabla sin encabezados"
+      ],
+      "respuestaCorrecta": "Gráfico de líneas",
+      "explicacion": "El gráfico de líneas es el idóneo para visualizar la evolución temporal de un mismo concepto, mientras que el de barras destaca en la comparación relativa de categorías y la tarta en porcentajes que suman 100 %.",
+      "explicacionesOpciones": {
+        "Gráfico de tarta": "Se emplea para mostrar partes de un todo que suman 100 %, no evoluciones temporales.",
+        "Gráfico de burbujas": "Sirve para representar relaciones entre variables.",
+        "Tabla sin encabezados": "Una tabla sin encabezados incumple las reglas básicas de diseño tabular y dificulta percibir tendencias."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p32",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes pautas es correcta al diseñar una tabla en una presentación?",
+      "opciones": [
+        "Incluir separador de miles, encabezados claros y usar decimales solo si son estrictamente necesarios",
+        "Mostrar siempre al menos tres decimales para parecer más riguroso",
+        "Evitar incluir título o leyenda para no repetir información",
+        "Preferir siempre una tabla extensa antes que un gráfico"
+      ],
+      "respuestaCorrecta": "Incluir separador de miles, encabezados claros y usar decimales solo si son estrictamente necesarios",
+      "explicacion": "Las tablas deben llevar título o leyenda, encabezado en cada columna, separador de miles, alineamiento correcto y solo los decimales estrictamente necesarios, sustituyéndose por un gráfico cuando sea posible.",
+      "explicacionesOpciones": {
+        "Mostrar siempre al menos tres decimales para parecer más riguroso": "Los decimales innecesarios ensucian la lectura y distraen de las magnitudes principales.",
+        "Evitar incluir título o leyenda para no repetir información": "Toda tabla debe incluir un título o leyenda explicativa.",
+        "Preferir siempre una tabla extensa antes que un gráfico": "Se recomienda precisamente sustituir o alternar la tabla por un gráfico siempre que sea posible."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p33",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué precaución técnica clave conviene tomar al incorporar un vídeo en una presentación?",
+      "opciones": [
+        "Insertar el vídeo dentro de la presentación para que esté disponible sin conexión a Internet",
+        "Reproducirlo siempre desde un enlace web externo para que ocupe menos",
+        "Incluir varios vídeos largos para descansar de hablar",
+        "Usar vídeos aunque tengan baja resolución si son graciosos"
+      ],
+      "respuestaCorrecta": "Insertar el vídeo dentro de la presentación para que esté disponible sin conexión a Internet",
+      "explicacion": "Embeber el vídeo dentro del archivo evita fallos por problemas de conexión a Internet; además debe ser breve, relevante, de calidad y en número limitado.",
+      "explicacionesOpciones": {
+        "Reproducirlo siempre desde un enlace web externo para que ocupe menos": "Depender de la conexión en directo supone un riesgo innecesario de fallo técnico.",
+        "Incluir varios vídeos largos para descansar de hablar": "Los vídeos deben ser breves y limitados en número para no alargar la presentación.",
+        "Usar vídeos aunque tengan baja resolución si son graciosos": "Se exige relevancia y calidad de imagen para mantener el nivel profesional."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p34",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué criterios tipográficos se recomiendan para el texto de una presentación?",
+      "opciones": [
+        "Fuentes fáciles de leer sin serifas, máximo 2 o 3 fuentes y uso limitado de mayúsculas, negritas y cursivas",
+        "Fuentes con serifas ornamentales y una tipografía distinta para cada párrafo",
+        "Escribir todo en MAYÚSCULAS y subrayado para asegurar la legibilidad",
+        "Combinar cinco o seis fuentes para reflejar dinamismo"
+      ],
+      "respuestaCorrecta": "Fuentes fáciles de leer sin serifas, máximo 2 o 3 fuentes y uso limitado de mayúsculas, negritas y cursivas",
+      "explicacion": "Para garantizar la legibilidad y la consistencia visual se recomiendan fuentes sin serifas, limitar el número de tipografías a 2 o 3 como máximo y restringir mayúsculas, negritas y cursivas a mensajes clave.",
+      "explicacionesOpciones": {
+        "Fuentes con serifas ornamentales y una tipografía distinta para cada párrafo": "Las serifas dificultan la lectura rápida en pantalla y cambiar de fuente rompe la coherencia.",
+        "Escribir todo en MAYÚSCULAS y subrayado para asegurar la legibilidad": "El abuso de mayúsculas y el subrayado empeoran la legibilidad y son errores típicos de diseño.",
+        "Combinar cinco o seis fuentes para reflejar dinamismo": "Genera desorden visual y vulnera el principio de repetición."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p35",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Por qué insiste el decálogo de diseño en la economía de texto?",
+      "opciones": [
+        "Porque si la audiencia lee, no escucha",
+        "Porque las diapositivas tienen un coste elevado por página",
+        "Porque los programas de presentaciones no admiten párrafos largos",
+        "Porque las imágenes nunca pueden combinarse con texto"
+      ],
+      "respuestaCorrecta": "Porque si la audiencia lee, no escucha",
+      "explicacion": "Cuando una vista contiene demasiado texto, el público dedica su atención a leerlo y deja de escuchar al ponente; la presentación debe ser solo un apoyo al discurso.",
+      "explicacionesOpciones": {
+        "Porque las diapositivas tienen un coste elevado por página": "Al contrario, el temario recuerda que las diapositivas tienen coste cero.",
+        "Porque los programas de presentaciones no admiten párrafos largos": "Técnicamente los admiten, pero comunicativamente son contraproducentes.",
+        "Porque las imágenes nunca pueden combinarse con texto": "De hecho se recomienda combinar imágenes relevantes con textos breves."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p36",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la regla 55-38-7 de Albert Mehrabian, ¿a qué corresponde exactamente el 38 %?",
+      "opciones": [
+        "Al lenguaje paraverbal (tono de la voz)",
+        "Al lenguaje corporal",
+        "A las palabras (comunicación verbal)",
+        "Al diseño visual del soporte"
+      ],
+      "respuestaCorrecta": "Al lenguaje paraverbal (tono de la voz)",
+      "explicacion": "En la regla 55-38-7, el 55 % corresponde al lenguaje corporal, el 38 % al componente paraverbal (tono de voz) y el 7 % a las palabras.",
+      "explicacionesOpciones": {
+        "Al lenguaje corporal": "El lenguaje corporal representa el 55 % en la regla de Mehrabian.",
+        "A las palabras (comunicación verbal)": "Las palabras representan el 7 % en dicha regla.",
+        "Al diseño visual del soporte": "La regla de Mehrabian analiza la comunicación interpersonal, no el diseño de soportes."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p37",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué matiz fundamental debe recordarse al interpretar la regla 55-38-7 de Albert Mehrabian?",
+      "opciones": [
+        "Se obtuvo en laboratorio para comunicación emocional y mensajes contradictorios, pero en contenido técnico la comunicación verbal tiene mucho más peso",
+        "Demuestra que en cualquier charla técnica las palabras solo importan un 7 %",
+        "Indica que el contenido verbal es irrelevante si se sonríe durante toda la charla",
+        "Solo aplica a presentaciones grabadas en vídeo y nunca en persona"
+      ],
+      "respuestaCorrecta": "Se obtuvo en laboratorio para comunicación emocional y mensajes contradictorios, pero en contenido técnico la comunicación verbal tiene mucho más peso",
+      "explicacion": "El estudio de Mehrabian analiza la comunicación emocional cuando hay contradicción o ambigüedad entre palabras y gestos; en exposiciones técnicas u objetivas las palabras cobran un peso mucho mayor.",
+      "explicacionesOpciones": {
+        "Demuestra que en cualquier charla técnica las palabras solo importan un 7 %": "Es una interpretación errónea muy común; el temario aclara expresamente que no aplica igual al contenido técnico.",
+        "Indica que el contenido verbal es irrelevante si se sonríe durante toda la charla": "El mensaje verbal sigue siendo esencial y debe ser coherente con la expresión no verbal.",
+        "Solo aplica a presentaciones grabadas en vídeo y nunca en persona": "No se limita al vídeo; fue un experimento de laboratorio sobre comunicación emocional."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p38",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Según Paul Ekman (microgestos y emociones básicas), ¿cuántas emociones básicas interpretamos en el rostro?",
+      "opciones": [
+        "Siete: felicidad, miedo, sorpresa, tristeza, desprecio, asco y enfado",
+        "Cuatro: alegría, tristeza, ira y calma",
+        "Tres: miedo, alegría y sorpresa",
+        "Diez: incluyendo aburrimiento, orgullo y vergüenza"
+      ],
+      "respuestaCorrecta": "Siete: felicidad, miedo, sorpresa, tristeza, desprecio, asco y enfado",
+      "explicacion": "El modelo de Paul Ekman recogido en la unidad identifica siete emociones básicas en la expresión facial: felicidad, miedo, sorpresa, tristeza, desprecio, asco y enfado.",
+      "explicacionesOpciones": {
+        "Cuatro: alegría, tristeza, ira y calma": "Omite emociones básicas como el miedo, la sorpresa, el asco y el desprecio.",
+        "Tres: miedo, alegría y sorpresa": "Está incompleta respecto al modelo de siete emociones de Ekman.",
+        "Diez: incluyendo aburrimiento, orgullo y vergüenza": "Esas emociones no forman parte de la lista de siete emociones básicas recogida en el temario."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p39",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Si al comenzar una presentación no sabes qué hacer con las manos, ¿cuál de estas opciones es recomendable según el temario?",
+      "opciones": [
+        "Mantenerlas en peso muerto hasta coger confianza y luego usarlas de forma natural con las palmas abiertas",
+        "Guardarlas en los bolsillos hasta terminar la introducción",
+        "Sujetar un bolígrafo y girarlo entre los dedos para descargar nervios",
+        "Entrelazarlas con fuerza delante del pecho"
+      ],
+      "respuestaCorrecta": "Mantenerlas en peso muerto hasta coger confianza y luego usarlas de forma natural con las palmas abiertas",
+      "explicacion": "Dejar las manos en peso muerto inicialmente hasta ganar soltura, y después emplearlas de forma natural mostrando las palmas abiertas, es una estrategia recomendada frente a gestos cerrados o nerviosos.",
+      "explicacionesOpciones": {
+        "Guardarlas en los bolsillos hasta terminar la introducción": "Meter las manos en los bolsillos está expresamente en la lista de lo que no se debe hacer.",
+        "Sujetar un bolígrafo y girarlo entre los dedos para descargar nervios": "Jugar con objetos como bolígrafos o gafas distrae a la audiencia.",
+        "Entrelazarlas con fuerza delante del pecho": "Apretar o entrelazar las manos transmite tensión e inseguridad."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p40",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Respecto a la duración (velocidad) y el tono de la voz para parecer más creíbles y persuasivos, ¿qué recomendación es correcta?",
+      "opciones": [
+        "Mantener una velocidad tendente a rápida, ralentizar en lo más importante y usar un tono grave evitando la monotonía",
+        "Hablar siempre lo más despacio posible y con un tono agudo constante",
+        "Gritar en los momentos clave para proyectar máxima intensidad",
+        "Hablar con la boca casi cerrada para controlar mejor la respiración"
+      ],
+      "respuestaCorrecta": "Mantener una velocidad tendente a rápida, ralentizar en lo más importante y usar un tono grave evitando la monotonía",
+      "explicacion": "Una velocidad tendente a rápida proyecta credibilidad, pero hay que variarla diciendo más lento lo más importante; el tono grave resulta más atractivo y persuasivo, y debe evitarse la monotonía.",
+      "explicacionesOpciones": {
+        "Hablar siempre lo más despacio posible y con un tono agudo constante": "Un ritmo uniformemente lento y un tono constante generan monotonía y restan persuasión.",
+        "Gritar en los momentos clave para proyectar máxima intensidad": "La intensidad debe ser alta y moderada, pero siempre sin gritar.",
+        "Hablar con la boca casi cerrada para controlar mejor la respiración": "Para lograr un timbre de amplitud abierta se recomienda abrir bien la boca al hablar."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p41",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes acciones es una buena práctica de puesta en escena durante una presentación?",
+      "opciones": [
+        "Romper el espacio, no refugiarse detrás de la mesa y hablar para toda la audiencia",
+        "Dar la espalda al público para leer directamente de la pantalla",
+        "Mirar únicamente a la persona de mayor rango en la sala",
+        "Hablar sin pausas para demostrar dominio y rapidez"
+      ],
+      "respuestaCorrecta": "Romper el espacio, no refugiarse detrás de la mesa y hablar para toda la audiencia",
+      "explicacion": "Ocupar el escenario sin esconderse detrás de la mesa, evitar dar la espalda, hablar para todos y usar pausas refuerza la conexión y la presencia escénica.",
+      "explicacionesOpciones": {
+        "Dar la espalda al público para leer directamente de la pantalla": "Rompe el contacto visual y la comunicación con la audiencia.",
+        "Mirar únicamente a la persona de mayor rango en la sala": "Excluye al resto de asistentes; hay que asegurarse de hablar y mirar para todos.",
+        "Hablar sin pausas para demostrar dominio y rapidez": "Una presentación no es una carrera: hablar con pausas ayuda a asimilar las ideas clave."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-p42",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuáles son los tres pilares señalados en la unidad para combatir el pánico escénico?",
+      "opciones": [
+        "Experiencia, ensayar y no excederse",
+        "Memorizar el texto palabra por palabra, evitar mirar al público y leer las notas",
+        "Hablar muy rápido, quedarse tras la mesa y apagar las luces",
+        "Improvisar completamente, añadir animaciones y evitar las preguntas"
+      ],
+      "respuestaCorrecta": "Experiencia, ensayar y no excederse",
+      "explicacion": "El pánico escénico se combate preparando el qué y el cómo mediante la experiencia, el ensayo previo y sin excederse.",
+      "explicacionesOpciones": {
+        "Memorizar el texto palabra por palabra, evitar mirar al público y leer las notas": "Aumenta la rigidez, rompe la naturalidad y agrava el miedo a quedarse en blanco.",
+        "Hablar muy rápido, quedarse tras la mesa y apagar las luces": "Son conductas de evitación que debilitan la comunicación.",
+        "Improvisar completamente, añadir animaciones y evitar las preguntas": "La falta de preparación multiplica los nervios y el riesgo de bloqueo."
+      },
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf01",
+      "unidadId": "unidad-1",
+      "subtema": "Fundamentos de una presentación",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En una exposición profesional, la presentación visual siempre es más importante que la persona que presenta.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. La persona que presenta es siempre lo más importante; el soporte visual es solamente una ayuda. Pensar lo contrario es un error habitual.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf02",
+      "unidadId": "unidad-1",
+      "subtema": "Fundamentos de una presentación",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "La comunicación de una presentación debe adaptarse siempre a la tipología de la audiencia.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. No todas las presentaciones ni todas las audiencias son iguales (jefes, clientes, partners, compañeros o público masivo), por lo que adaptar el enfoque es esencial.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf03",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "El storytelling se aplica únicamente en charlas comerciales y no resulta útil en entrevistas de trabajo.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. El storytelling se puede aplicar en entrevistas laborales, presentaciones empresariales y comunicación con clientes.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf04",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Al diseñar una presentación con storytelling, conviene elegir el título siempre al final.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Dejar el título para el final permite crear un titular inspirador, con gancho y alineado con los mensajes clave y el cierre.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf05",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para mantener la coherencia durante el desarrollo de un storytelling, lo mejor es seguir una narrativa estrictamente secuencial sin cambios de ritmo.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. En el desarrollo se recomienda precisamente huir de la secuencialidad e introducir cambios de ritmo y de registro para sostener la atención.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf06",
+      "unidadId": "unidad-1",
+      "subtema": "Storytelling",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Cuando hablamos ante una audiencia que ya nos conoce, podemos prescindir de presentarnos y pasar directamente a indicar de qué vamos a hablar.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Ante una audiencia desconocida conviene indicar nombre, empresa/cargo y tema; ante una audiencia conocida basta con introducir directamente el tema (junto con un buen gancho).",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf07",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Las imágenes de una presentación deben utilizarse como una herramienta narrativa y nunca como un simple adorno.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Las imágenes deben ser relevantes, de alta calidad y coherentes para evocar emociones y guiar el storytelling, nunca mero relleno decorativo.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf08",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "El gráfico de tarta es ideal para representar partes de un todo cuando tenemos una gran cantidad de categorías o valores distintos.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Aunque el gráfico de tarta sirve para porcentajes que suman 100 %, no debe utilizarse con demasiados valores porque pierde claridad.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf09",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En el diseño de texto para presentaciones se recomienda evitar las fuentes con serifas y no superar un máximo de 2 o 3 tipografías distintas.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Las fuentes sin serifas son más fáciles de leer en pantalla y limitar la variedad tipográfica a 2 o 3 fuentes mantiene la consistencia visual.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf10",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Para ahorrar diapositivas, conviene concentrar varias tablas y gráficos en una sola vista, ya que cada diapositiva adicional encarece la presentación.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Las diapositivas tienen coste cero; es mucho mejor repartir la información en varias vistas limpias que sobrecargar una sola pantalla.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf11",
+      "unidadId": "unidad-1",
+      "subtema": "Diseño de presentaciones",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "El principio de Proximidad del modelo CRAP consiste en agrupar visualmente los elementos relacionados entre sí y separar aquellos que no guardan relación.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. La proximidad organiza la percepción agrupando texto e iconos de una misma idea y separando secciones distintas.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf12",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "La regla 55-38-7 de Albert Mehrabian demuestra que en cualquier exposición técnica el contenido verbal solo tiene un 7 % de importancia.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Es un matiz clave del temario: la regla 55-38-7 proviene de un estudio de laboratorio sobre comunicación emocional y mensajes contradictorios; en comunicaciones técnicas, el contenido verbal tiene mucho mayor peso.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf13",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Durante una presentación es recomendable señalar directamente a la audiencia con el dedo para reforzar la autoridad.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Señalar a la audiencia figura expresamente entre los gestos con las manos que no deben hacerse; en su lugar conviene usar manos abiertas mostrando las palmas.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf14",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "En cuanto a las cualidades de la voz, el tono grave suele percibirse como más atractivo y persuasivo, y lo más importante del discurso debe decirse más lento.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Variar la velocidad ralentizando en las ideas clave y apoyarse en un tono grave sin monotonía refuerza la credibilidad y persuasión.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf15",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Refugiarse detrás de la mesa ayuda a transmitir mayor seguridad y cercanía con la audiencia.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. La mesa actúa como barrera física; se recomienda no refugiarse detrás de ella, romper el espacio y hablar para toda la sala.",
+      "importante": false
+    },
+    {
+      "id": "hp-u1-vf16",
+      "unidadId": "unidad-1",
+      "subtema": "Lenguaje no verbal",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Abrir bien la boca al hablar genera un timbre de amplitud abierta que favorece la credibilidad vocal frente a hablar con la boca cerrada.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Dentro de las cuatro cualidades de la voz, el timbre se mejora buscando amplitud abierta mediante una buena apertura bucal al articular.",
+      "importante": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "asignatura": "Habilidades Profesionales",
+  "grado": "Grado en Inteligencia Artificial y Computación",
+  "universidad": "Universidad Alfonso X el Sabio (UAX)",
+  "profesor": "Equipo Docente UAX",
+  "fechaMaterial": "Curso 2026/2027",
+  "configExamen": {
+    "duracionMinutos": 60,
+    "preguntasTest": 30,
+    "preguntasPorUnidad": 10,
+    "ejerciciosPracticos": 0,
+    "criterioDominioAciertosSeguidos": 2
+  },
+  "unidades": [
+    {
+      "id": "unidad-1",
+      "numero": 1,
+      "titulo": "Unidad 1: Habilidades Comunicativas",
+      "subtitulo": "Storytelling, diseño eficaz de presentaciones, lenguaje no verbal, gestualidad y control de la voz",
+      "disponible": true,
+      "estado": "Teoría y tests disponibles",
+      "totalDiapositivas": 128,
+      "totalEjercicios": 0
+    },
+    {
+      "id": "unidad-2",
+      "numero": 2,
+      "titulo": "Unidad 2: Negociación y Gestión de Conflictos",
+      "subtitulo": "Análisis y resolución de conflictos laborales, comunicación asertiva, mediación, gestión del cambio y técnicas de negociación",
+      "disponible": true,
+      "estado": "Teoría y tests disponibles",
+      "totalDiapositivas": 86,
+      "totalEjercicios": 0
+    },
+    {
+      "id": "unidad-3",
+      "numero": 3,
+      "titulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+      "subtitulo": "Planificación y gestión del tiempo, gestión de equipos y feedback, reuniones eficaces, CV, carta de presentación y entrevistas",
+      "disponible": true,
+      "estado": "Teoría y tests disponibles",
+      "totalDiapositivas": 117,
+      "totalEjercicios": 0
+    }
+  ]
+}

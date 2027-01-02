@@ -1,4 +1,5 @@
 import { ASIGNATURA_MATEMATICAS_DISCRETAS } from './asignaturas/matematicas-discretas';
+import { ASIGNATURA_HABILIDADES_PROFESIONALES } from './asignaturas/habilidades-profesionales';
 import {
   ApartadoEjercicio,
   AsignaturaData,
@@ -26,6 +27,7 @@ export const CURSOS: CursoInfo[] = [
 // Registro central de asignaturas: cada una vive aislada en src/data/asignaturas/<id>/
 export const ASIGNATURAS: AsignaturaData[] = [
   ASIGNATURA_MATEMATICAS_DISCRETAS,
+  ASIGNATURA_HABILIDADES_PROFESIONALES,
 ];
 
 export const ASIGNATURA_POR_DEFECTO: AsignaturaData = ASIGNATURA_MATEMATICAS_DISCRETAS;

@@ -1,0 +1,945 @@
+{
+  "unidadId": "unidad-2",
+  "preguntas": [
+    {
+      "id": "hp-u2-p01",
+      "unidadId": "unidad-2",
+      "subtema": "Conflictos laborales",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la causa más común de conflictos en el trabajo?",
+      "opciones": [
+        "Diferencias salariales.",
+        "Falta de comunicación.",
+        "Horario excesivo",
+        "Exceso de vacaciones."
+      ],
+      "respuestaCorrecta": "Falta de comunicación.",
+      "explicacion": "La falta de comunicación (o la comunicación deficiente) es la causa más habitual de malentendidos, desconfianza y conflictos en el entorno laboral.",
+      "explicacionesOpciones": {
+        "Diferencias salariales.": "Aunque puede generar conflictos concretos, no es la causa más común en el día a día laboral.",
+        "Horario excesivo": "Puede provocar estrés o malestar, pero no es la causa principal más frecuente de conflictos.",
+        "Exceso de vacaciones.": "No constituye una fuente habitual de conflictos laborales."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Conflictos laborales"
+    },
+    {
+      "id": "hp-u2-p02",
+      "unidadId": "unidad-2",
+      "subtema": "Resolución de conflictos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de estas es una estrategia efectiva para resolver conflictos?",
+      "opciones": [
+        "Ignorar el problema.",
+        "Escucha activa",
+        "Solución unilateral.",
+        "Reunirse con las partes involucradas."
+      ],
+      "respuestaCorrecta": "Escucha activa",
+      "explicacion": "La escucha activa permite comprender los intereses, emociones y argumentos de la otra parte, abriendo la comunicación hacia una solución constructiva.",
+      "explicacionesOpciones": {
+        "Ignorar el problema.": "Es una forma errónea y pasiva de afrontar el conflicto que suele hacerlo crecer.",
+        "Solución unilateral.": "Impone el criterio de una sola parte y deteriora el vínculo.",
+        "Reunirse con las partes involucradas.": "Reunirse sin una estrategia comunicativa adecuada como la escucha activa no garantiza resolver el conflicto."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Conflictos laborales"
+    },
+    {
+      "id": "hp-u2-p03",
+      "unidadId": "unidad-2",
+      "subtema": "Mediación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué se entiende por mediación en la resolución de conflictos?",
+      "opciones": [
+        "Una intervención de un tercero imparcial",
+        "Una reunión de equipo para decidir un ganador en el conflicto.",
+        "La intervención del responsable para solucionar el conflicto",
+        "La formalización del conflicto en un contrato."
+      ],
+      "respuestaCorrecta": "Una intervención de un tercero imparcial",
+      "explicacion": "La mediación consiste en la intervención de un tercero imparcial que crea un marco de comunicación para reabrir la relación, aumentar la confianza y facilitar un acuerdo.",
+      "explicacionesOpciones": {
+        "Una reunión de equipo para decidir un ganador en el conflicto.": "La mediación no busca un ganador ni un perdedor, sino reconstruir el diálogo y llegar a acuerdos.",
+        "La intervención del responsable para solucionar el conflicto": "El mediador debe ser imparcial y facilitar que las partes acuerden, no imponer una decisión jerárquica.",
+        "La formalización del conflicto en un contrato.": "Un contrato no define la mediación; esta es un proceso comunicativo guiado por un tercero neutral."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Conflictos laborales"
+    },
+    {
+      "id": "hp-u2-p04",
+      "unidadId": "unidad-2",
+      "subtema": "Resolución de conflictos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué debe evitarse en la resolución de conflictos laborales?",
+      "opciones": [
+        "Culpar directamente a una de las partes",
+        "Escuchar activamente a ambas partes.",
+        "Buscar una solución en equipo.",
+        "Fomentar el diálogo entre las partes afectadas."
+      ],
+      "respuestaCorrecta": "Culpar directamente a una de las partes",
+      "explicacion": "Culpar directamente a una parte activa actitudes defensivas o agresivas, cierra la comunicación y perpetúa el conflicto.",
+      "explicacionesOpciones": {
+        "Escuchar activamente a ambas partes.": "Es precisamente una práctica recomendada para resolver conflictos.",
+        "Buscar una solución en equipo.": "Colaborar en la búsqueda de alternativas favorece acuerdos duraderos.",
+        "Fomentar el diálogo entre las partes afectadas.": "Abrir y cuidar la comunicación es clave para cambiar el contexto del conflicto."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Conflictos laborales"
+    },
+    {
+      "id": "hp-u2-p05",
+      "unidadId": "unidad-2",
+      "subtema": "Resolución de conflictos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué papel juega la empatía en la resolución de conflictos laborales?",
+      "opciones": [
+        "Ninguno, ya que los conflictos son racionales, no emocionales.",
+        "Hace que una de las partes se someta a la otra.",
+        "Reduce la necesidad de encontrar soluciones.",
+        "Ayuda a comprender la perspectiva de la otra persona"
+      ],
+      "respuestaCorrecta": "Ayuda a comprender la perspectiva de la otra persona",
+      "explicacion": "La empatía es una clave de la comunicación asertiva y del re-etiquetado: ponerse en los zapatos del otro permite entender sus razones e intención positiva.",
+      "explicacionesOpciones": {
+        "Ninguno, ya que los conflictos son racionales, no emocionales.": "No somos seres puramente lógicos sino psicológicos; las emociones y percepciones son centrales en el conflicto.",
+        "Hace que una de las partes se someta a la otra.": "Comprender al otro no implica someterse; eso sería pasividad, no empatía.",
+        "Reduce la necesidad de encontrar soluciones.": "Al contrario, facilita diseñar soluciones que beneficien a ambas partes."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Conflictos laborales"
+    },
+    {
+      "id": "hp-u2-p06",
+      "unidadId": "unidad-2",
+      "subtema": "Prevención de conflictos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué elemento es esencial para prevenir conflictos relacionados con expectativas laborales?",
+      "opciones": [
+        "Evitar reuniones innecesarias.",
+        "Establecer jerarquías claras.",
+        "Definir roles y responsabilidades claramente.",
+        "Reducir la comunicación entre departamentos."
+      ],
+      "respuestaCorrecta": "Definir roles y responsabilidades claramente.",
+      "explicacion": "Una de las herramientas clave de la empresa para prevenir conflictos es definir con claridad las responsabilidades y el alcance de cada persona, grupo y departamento.",
+      "explicacionesOpciones": {
+        "Evitar reuniones innecesarias.": "No aborda la causa raíz de los conflictos por expectativas ambiguas.",
+        "Establecer jerarquías claras.": "La jerarquía por sí sola no aclara las funciones concretas ni las expectativas de cada puesto.",
+        "Reducir la comunicación entre departamentos.": "Reducir la comunicación fomenta malentendidos y conflictos intergrupales."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Conflictos laborales"
+    },
+    {
+      "id": "hp-u2-p07",
+      "unidadId": "unidad-2",
+      "subtema": "Negociación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes habilidades es más importante en una negociación exitosa?",
+      "opciones": [
+        "Persistencia",
+        "Escucha activa",
+        "Tácticas de presión",
+        "Comunicación agresiva"
+      ],
+      "respuestaCorrecta": "Escucha activa",
+      "explicacion": "La escucha activa es esencial en la negociación porque permite desarrollar la comunicación, comprender sin prejuicios e identificar los intereses reales de la otra parte.",
+      "explicacionesOpciones": {
+        "Persistencia": "Insistir sin escuchar ni comprender intereses puede derivar en rigidez posicional.",
+        "Tácticas de presión": "Suelen ser tácticas equivocadas que deterioran la confianza y ponen en riesgo el acuerdo.",
+        "Comunicación agresiva": "Amplía la brecha entre las partes y dificulta llegar a acuerdos beneficiosos."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Negociación"
+    },
+    {
+      "id": "hp-u2-p08",
+      "unidadId": "unidad-2",
+      "subtema": "Fases de la negociación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el primer paso en un proceso de negociación?",
+      "opciones": [
+        "Formular la primera propuesta",
+        "Evaluar posibles objeciones",
+        "Definir los objetivos y prepararse adecuadamente",
+        "Elegir al mediador"
+      ],
+      "respuestaCorrecta": "Definir los objetivos y prepararse adecuadamente",
+      "explicacion": "La preparación es la primera y más importante fase de la negociación: en ella se recopila información, se definen objetivos y se diseña la táctica antes de iniciar el intercambio.",
+      "explicacionesOpciones": {
+        "Formular la primera propuesta": "Corresponde a la tercera fase (Propuesta), tras la preparación y el intercambio.",
+        "Evaluar posibles objeciones": "Es solo una parte de los argumentos de respuesta dentro de la preparación, no el primer paso global.",
+        "Elegir al mediador": "La negociación directa entre partes no requiere necesariamente un mediador."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Negociación"
+    },
+    {
+      "id": "hp-u2-p09",
+      "unidadId": "unidad-2",
+      "subtema": "Propuesta inicial",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué se debe evitar al realizar una propuesta inicial en una negociación?",
+      "opciones": [
+        "Ser claro y específico",
+        "Hacer concesiones al inicio",
+        "Mostrar seguridad en la propuesta",
+        "Establecer expectativas realistas"
+      ],
+      "respuestaCorrecta": "Hacer concesiones al inicio",
+      "explicacion": "La propuesta inicial debe ser realista pero conservar margen de maniobra para concesiones posteriores; ceder desde el principio debilita tu posición.",
+      "explicacionesOpciones": {
+        "Ser claro y específico": "La claridad facilita que la otra parte entienda la propuesta y el marco de negociación.",
+        "Mostrar seguridad en la propuesta": "Transmitir seguridad y credibilidad refuerza la propuesta inicial.",
+        "Establecer expectativas realistas": "Una propuesta realista pero con margen es precisamente una buena práctica."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Negociación"
+    },
+    {
+      "id": "hp-u2-p10",
+      "unidadId": "unidad-2",
+      "subtema": "Preparación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es el resultado mínimo aceptable en una negociación?",
+      "opciones": [
+        "El límite máximo que una parte está dispuesta a ofrecer",
+        "La mejor oferta inicial que se puede hacer",
+        "El mínimo resultado antes de abandonar la negociación",
+        "Una táctica para crear incertidumbre en la otra parte"
+      ],
+      "respuestaCorrecta": "El mínimo resultado antes de abandonar la negociación",
+      "explicacion": "El resultado mínimo aceptable marca la línea roja o umbral por debajo del cual no compensa cerrar el acuerdo y conviene retirarse de la negociación.",
+      "explicacionesOpciones": {
+        "El límite máximo que una parte está dispuesta a ofrecer": "No se define como oferta máxima, sino como el resultado mínimo que una parte necesita obtener.",
+        "La mejor oferta inicial que se puede hacer": "La posición de partida corresponde al soporte, no al resultado mínimo aceptable.",
+        "Una táctica para crear incertidumbre en la otra parte": "Es un criterio interno de preparación y límite de flexibilidad, no una táctica de confusión."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Negociación"
+    },
+    {
+      "id": "hp-u2-p11",
+      "unidadId": "unidad-2",
+      "subtema": "Negociación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué estrategia es más efectiva para manejar un desacuerdo en la negociación?",
+      "opciones": [
+        "Ignorar las preocupaciones de la otra parte",
+        "Buscar puntos en común para construir acuerdos",
+        "Insistir en la posición propia",
+        "Terminar la negociación rápidamente"
+      ],
+      "respuestaCorrecta": "Buscar puntos en común para construir acuerdos",
+      "explicacion": "Centrarse en los intereses compartidos y en puntos en común permite desbloquear desacuerdos y construir acuerdos mutuamente beneficiosos.",
+      "explicacionesOpciones": {
+        "Ignorar las preocupaciones de la otra parte": "Impide identificar intereses y bloquea la confianza.",
+        "Insistir en la posición propia": "Corresponde a la negociación rígida por posiciones, que perpetúa el enfrentamiento.",
+        "Terminar la negociación rápidamente": "Las prisas generan errores y desconfianza, y abandonar prematuramente impide explorar alternativas."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Negociación"
+    },
+    {
+      "id": "hp-u2-p12",
+      "unidadId": "unidad-2",
+      "subtema": "Alternativas y concesiones",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es una concesión en el contexto de una negociación?",
+      "opciones": [
+        "Una renuncia al objetivo",
+        "Una táctica para confundir a la otra parte",
+        "Un ajuste hecho para avanzar hacia un acuerdo",
+        "Una estrategia para evitar el cierre de la negociación"
+      ],
+      "respuestaCorrecta": "Un ajuste hecho para avanzar hacia un acuerdo",
+      "explicacion": "Las concesiones son ajustes calculados y recíprocos que las partes realizan para acercar posturas y alcanzar un acuerdo satisfactorio.",
+      "explicacionesOpciones": {
+        "Una renuncia al objetivo": "Ceder de forma estratégica no implica renunciar al objetivo ni cruzar el resultado mínimo aceptable.",
+        "Una táctica para confundir a la otra parte": "Las concesiones buscan desbloquear y acercar el acuerdo, no generar confusión.",
+        "Una estrategia para evitar el cierre de la negociación": "Al contrario, las concesiones bien gestionadas (de más a menos) conducen hacia el cierre."
+      },
+      "importante": true,
+      "ejercicioImportanteRef": "Test oficial Negociación"
+    },
+    {
+      "id": "hp-u2-p13",
+      "unidadId": "unidad-2",
+      "subtema": "Análisis de conflictos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Según los tres elementos de todo conflicto (vínculo, problema y contexto), ¿por qué centrarse únicamente en el problema suele perpetuar el conflicto?",
+      "opciones": [
+        "Porque el problema siempre tiene una solución matemática única que una parte rechaza.",
+        "Porque el problema no es tangible y está sujeto a interpretaciones subjetivas, ya que no somos seres lógicos sino psicológicos.",
+        "Porque el problema desaparece automáticamente si se rompe el vínculo.",
+        "Porque analizar el problema obliga siempre a acudir a una mediación formal."
+      ],
+      "respuestaCorrecta": "Porque el problema no es tangible y está sujeto a interpretaciones subjetivas, ya que no somos seres lógicos sino psicológicos.",
+      "explicacion": "El problema depende de la experiencia y el punto de vista subjetivo de cada parte; al ser seres psicológicos y no puramente lógicos, discutir solo el problema perpetúa la disputa. La vía eficaz es cambiar el contexto.",
+      "explicacionesOpciones": {
+        "Porque el problema siempre tiene una solución matemática única que una parte rechaza.": "Al contrario, el problema no es tangible ni puramente objetivo.",
+        "Porque el problema desaparece automáticamente si se rompe el vínculo.": "Romper el vínculo genera dolor y no resuelve el problema.",
+        "Porque analizar el problema obliga siempre a acudir a una mediación formal.": "No es obligatorio mediar en todos los conflictos; el cambio de contexto puede aplicarse directamente."
+      }
+    },
+    {
+      "id": "hp-u2-p14",
+      "unidadId": "unidad-2",
+      "subtema": "Comunicación en conflictos",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuáles son los dos pilares que permiten lograr un cambio de contexto para resolver un conflicto?",
+      "opciones": [
+        "Romper el vínculo y evitar la comunicación.",
+        "Cambio de comunicación y cambio de percepción.",
+        "Imposición jerárquica y cambio de departamento.",
+        "Actitud defensiva y foco exclusivo en el problema."
+      ],
+      "respuestaCorrecta": "Cambio de comunicación y cambio de percepción.",
+      "explicacion": "Cambiar el contexto implica modificar tanto la forma en que nos comunicamos (hacia la asertividad) como la percepción que tenemos de la otra persona (re-etiquetado).",
+      "explicacionesOpciones": {
+        "Romper el vínculo y evitar la comunicación.": "Ambas opciones son vías ineficaces o erróneas para resolver conflictos.",
+        "Imposición jerárquica y cambio de departamento.": "No constituyen el cambio de contexto definido en el análisis de conflictos.",
+        "Actitud defensiva y foco exclusivo en el problema.": "La actitud defensiva es una forma errónea de afrontar conflictos y el foco en el problema los perpetúa."
+      }
+    },
+    {
+      "id": "hp-u2-p15",
+      "unidadId": "unidad-2",
+      "subtema": "Comunicación en conflictos",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es el orden correcto de los cuatro pasos del proceso de re-etiquetado para cambiar la percepción sobre la otra persona?",
+      "opciones": [
+        "Analizar → Re-etiquetar → Percepción → Identificar",
+        "Percepción → Analizar → Identificar → Re-etiquetar",
+        "Identificar → Percepción → Analizar → Re-etiquetar",
+        "Percepción → Identificar → Re-etiquetar → Analizar"
+      ],
+      "respuestaCorrecta": "Percepción → Analizar → Identificar → Re-etiquetar",
+      "explicacion": "Primero se identifica la etiqueta actual (Percepción), luego se describen comportamientos observables sin interpretaciones (Analizar), después se busca la intención positiva mediante empatía (Identificar) y finalmente se define una nueva etiqueta (Re-etiquetar).",
+      "explicacionesOpciones": {
+        "Analizar → Re-etiquetar → Percepción → Identificar": "No se puede re-etiquetar antes de reconocer la etiqueta actual y la intención positiva.",
+        "Identificar → Percepción → Analizar → Re-etiquetar": "El punto de partida siempre es tomar conciencia de la percepción o etiqueta actual.",
+        "Percepción → Identificar → Re-etiquetar → Analizar": "Analizar comportamientos observables debe preceder a identificar la intención positiva y re-etiquetar."
+      }
+    },
+    {
+      "id": "hp-u2-p16",
+      "unidadId": "unidad-2",
+      "subtema": "Comunicación en conflictos",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "¿Qué caracteriza a la evolución en el tiempo de un conflicto cuando se aborda con comunicación asertiva?",
+      "opciones": [
+        "Garantiza siempre la resolución inmediata del conflicto.",
+        "Hace que el conflicto aumente casi con total seguridad.",
+        "No asegura la resolución por sí sola, pero permite abrir la comunicación si ambas partes lo quieren.",
+        "Amplía la brecha entre las partes e impide reabrir la comunicación."
+      ],
+      "respuestaCorrecta": "No asegura la resolución por sí sola, pero permite abrir la comunicación si ambas partes lo quieren.",
+      "explicacion": "La asertividad equilibra las necesidades de ambas partes mediante hablar y escuchar; no garantiza automáticamente la resolución, pero abre la puerta al diálogo si ambas partes desean resolverlo.",
+      "explicacionesOpciones": {
+        "Garantiza siempre la resolución inmediata del conflicto.": "Es una trampa habitual: la asertividad no asegura la resolución si la otra parte no quiere colaborar.",
+        "Hace que el conflicto aumente casi con total seguridad.": "Esa es la evolución típica de la pasividad.",
+        "Amplía la brecha entre las partes e impide reabrir la comunicación.": "Esa es la consecuencia de la agresividad."
+      }
+    },
+    {
+      "id": "hp-u2-p17",
+      "unidadId": "unidad-2",
+      "subtema": "Conflictos laborales",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Un desacuerdo entre el equipo de Marketing y el equipo de IT sobre las fechas de lanzamiento de un producto es un ejemplo de conflicto:",
+      "opciones": [
+        "Intrapersonal",
+        "Interpersonal",
+        "Intragrupal",
+        "Intergrupal"
+      ],
+      "respuestaCorrecta": "Intergrupal",
+      "explicacion": "Los conflictos intergrupales se producen entre dos departamentos o grupos de trabajo distintos dentro de la organización.",
+      "explicacionesOpciones": {
+        "Intrapersonal": "Ocurre con uno mismo (por ejemplo, dudar si aceptar una promoción).",
+        "Interpersonal": "Se produce entre dos o más individuos concretos.",
+        "Intragrupal": "Tiene lugar en el seno de un mismo equipo de trabajo."
+      }
+    },
+    {
+      "id": "hp-u2-p18",
+      "unidadId": "unidad-2",
+      "subtema": "Círculo del conflicto de Moore",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Cuando dos departamentos discrepan porque utilizan métricas diferentes para medir el mismo resultado, ¿ante qué tipo de conflicto estamos según las causas de conflictos laborales?",
+      "opciones": [
+        "Conflicto de Información",
+        "Conflicto de Valores",
+        "Conflicto de Relación",
+        "Conflicto de Intereses"
+      ],
+      "respuestaCorrecta": "Conflicto de Información",
+      "explicacion": "Los conflictos de información surgen por falta de datos, información incorrecta o interpretaciones diferentes de los mismos datos (como emplear métricas distintas).",
+      "explicacionesOpciones": {
+        "Conflicto de Valores": "Se origina por sistemas de creencias o principios éticos fundamentales opuestos.",
+        "Conflicto de Relación": "Nace de emociones negativas, desconfianza o historial de enfrentamientos previos.",
+        "Conflicto de Intereses": "Surge cuando necesidades, deseos o preocupaciones parecen incompatibles."
+      }
+    },
+    {
+      "id": "hp-u2-p19",
+      "unidadId": "unidad-2",
+      "subtema": "Círculo del conflicto de Moore",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "En el círculo del conflicto de Moore, ¿qué dos tipos de conflicto se asocian directamente con la causa «escasez de recursos»?",
+      "opciones": [
+        "Conflicto de Relación y Conflicto de Información",
+        "Conflicto de Intereses y Conflictos estructurales",
+        "Conflicto de Valores y Conflicto de Relación",
+        "Conflicto de Información y Conflictos de Valores"
+      ],
+      "respuestaCorrecta": "Conflicto de Intereses y Conflictos estructurales",
+      "explicacion": "En la matriz del círculo del conflicto de Moore, la escasez de recursos (al igual que objetivos no definidos y distribución deficiente de tareas) se vincula tanto con los conflictos de intereses como con los conflictos estructurales.",
+      "explicacionesOpciones": {
+        "Conflicto de Relación y Conflicto de Información": "Se asocian con diferentes percepciones y mala información.",
+        "Conflicto de Valores y Conflicto de Relación": "Se vinculan con valores personales.",
+        "Conflicto de Información y Conflictos de Valores": "No corresponden a la escasez de recursos en el modelo de Moore."
+      }
+    },
+    {
+      "id": "hp-u2-p20",
+      "unidadId": "unidad-2",
+      "subtema": "Mediación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Durante las cinco fases de la mediación, ¿qué ocurre con la información recogida en la fase de «Sesión individual»?",
+      "opciones": [
+        "Se comparte íntegramente en la sesión colectiva para generar transparencia total.",
+        "Es información confidencial que no se utilizará en la sesión colectiva.",
+        "Se utiliza para que el mediador decida qué parte tiene razón.",
+        "Se incluye obligatoriamente en un contrato vinculante."
+      ],
+      "respuestaCorrecta": "Es información confidencial que no se utilizará en la sesión colectiva.",
+      "explicacion": "La sesión individual sirve para recoger información confidencial que ayuda al mediador a comprender mejor la situación, pero que no se utiliza ni expone en la sesión colectiva.",
+      "explicacionesOpciones": {
+        "Se comparte íntegramente en la sesión colectiva para generar transparencia total.": "Rompería la confidencialidad propia de la sesión individual.",
+        "Se utiliza para que el mediador decida qué parte tiene razón.": "El mediador es imparcial y no dicta un ganador.",
+        "Se incluye obligatoriamente en un contrato vinculante.": "No forma parte de ningún contrato; su finalidad es confidencial."
+      }
+    },
+    {
+      "id": "hp-u2-p21",
+      "unidadId": "unidad-2",
+      "subtema": "Mediación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes cualidades NO forma parte de las seis características esenciales del mediador?",
+      "opciones": [
+        "Imparcial y tolerante",
+        "Observador y creativo",
+        "Asertivo y comunicativo",
+        "Autoritario y decisor"
+      ],
+      "respuestaCorrecta": "Autoritario y decisor",
+      "explicacion": "El mediador debe ser imparcial, tolerante, observador, creativo, asertivo y comunicativo; nunca autoritario ni decisor unilateral.",
+      "explicacionesOpciones": {
+        "Imparcial y tolerante": "Ambas son características clave del mediador.",
+        "Observador y creativo": "Son cualidades esenciales para detectar matices y ayudar a generar alternativas.",
+        "Asertivo y comunicativo": "Son fundamentales para facilitar el diálogo respetuoso entre las partes."
+      }
+    },
+    {
+      "id": "hp-u2-p22",
+      "unidadId": "unidad-2",
+      "subtema": "Gestión del cambio",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En el papel de la gestión del cambio en las organizaciones, ¿cuál es el orden correcto de los tres primeros pasos?",
+      "opciones": [
+        "Difundir casos de éxito → Informar con claridad → Impulsar la mejora",
+        "Informar con claridad → Mostrar evidencias de que el cambio es real → Escuchar las preocupaciones e identificar el origen del miedo",
+        "Consolidar hábitos → Facilitar el aprendizaje → Informar con claridad",
+        "Escuchar preocupaciones → Difundir casos de éxito → Mostrar evidencias"
+      ],
+      "respuestaCorrecta": "Informar con claridad → Mostrar evidencias de que el cambio es real → Escuchar las preocupaciones e identificar el origen del miedo",
+      "explicacion": "Los siete pasos comienzan informando con claridad, mostrando evidencias reales del cambio y escuchando las preocupaciones para identificar el origen del miedo, antes de facilitar el aprendizaje, consolidar hábitos, impulsar la mejora y difundir casos de éxito.",
+      "explicacionesOpciones": {
+        "Difundir casos de éxito → Informar con claridad → Impulsar la mejora": "Difundir casos de éxito es el séptimo y último paso.",
+        "Consolidar hábitos → Facilitar el aprendizaje → Informar con claridad": "Consolidar hábitos y facilitar el aprendizaje llegan después de informar y escuchar miedos.",
+        "Escuchar preocupaciones → Difundir casos de éxito → Mostrar evidencias": "El orden altera la secuencia lógica del proceso de gestión del cambio."
+      }
+    },
+    {
+      "id": "hp-u2-p23",
+      "unidadId": "unidad-2",
+      "subtema": "Estilos de negociación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "Una negociación rápida e impersonal en la que no se tienen en cuenta las relaciones personales ni futuras (como una compra-venta puntual) corresponde al estilo:",
+      "opciones": [
+        "Progresiva",
+        "Situacional",
+        "Inmediata",
+        "Colaborativa"
+      ],
+      "respuestaCorrecta": "Inmediata",
+      "explicacion": "La negociación inmediata se caracteriza por ser rápida e impersonal, centrada en el intercambio puntual sin atender a vínculos futuros.",
+      "explicacionesOpciones": {
+        "Progresiva": "Construye poco a poco una relación personal y de confianza a largo plazo (por ejemplo, cliente–proveedor).",
+        "Situacional": "Es el punto intermedio que se adapta a las circunstancias concretas del acuerdo buscado.",
+        "Colaborativa": "Es una estrategia basada en la relación entre las partes, no uno de los tres estilos por tipología de acuerdo."
+      }
+    },
+    {
+      "id": "hp-u2-p24",
+      "unidadId": "unidad-2",
+      "subtema": "Estrategias de negociación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué estrategia de negociación aplica una parte cuando asume que va a perder de forma total o parcial en el corto plazo con el fin de alcanzar objetivos a medio o largo plazo?",
+      "opciones": [
+        "Competitiva",
+        "Evitativa",
+        "Acomodativa",
+        "Colaborativa"
+      ],
+      "respuestaCorrecta": "Acomodativa",
+      "explicacion": "En la estrategia acomodativa una parte acepta perder total o parcialmente en la negociación actual pensando en objetivos estratégicos a medio o largo plazo.",
+      "explicacionesOpciones": {
+        "Competitiva": "Busca lograr el máximo beneficio propio sin necesidad de cuidar la relación.",
+        "Evitativa": "Posponer o evitar negociar cuando se sabe de antemano que no habrá beneficios.",
+        "Colaborativa": "Busca que todas las partes ganen compartiendo toda la información, intereses y objetivos."
+      }
+    },
+    {
+      "id": "hp-u2-p25",
+      "unidadId": "unidad-2",
+      "subtema": "Tipos de negociadores",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué perfil de negociador se basa en criterios objetivos por encima de la voluntad de las partes, busca beneficios mutuos y muestra flexibilidad?",
+      "opciones": [
+        "Negociador blando",
+        "Negociador duro",
+        "Negociador inteligente",
+        "Negociador evitativo"
+      ],
+      "respuestaCorrecta": "Negociador inteligente",
+      "explicacion": "El negociador inteligente busca beneficios mutuos, apoya sus decisiones en criterios objetivos y mantiene flexibilidad para resolver conflictos.",
+      "explicacionesOpciones": {
+        "Negociador blando": "Negocia con miedo, evita el conflicto y hace concesiones fácilmente.",
+        "Negociador duro": "Mantiene posiciones extremas, quiere ganar a toda costa y suele dañar la relación.",
+        "Negociador evitativo": "Evitativa es una estrategia de negociación, no uno de los tres tipos de negociadores."
+      }
+    },
+    {
+      "id": "hp-u2-p26",
+      "unidadId": "unidad-2",
+      "subtema": "Fundamentos de la negociación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál es la diferencia fundamental entre regatear y negociar?",
+      "opciones": [
+        "Regatear siempre genera relaciones a largo plazo y negociar solo sirve para ventas puntuales.",
+        "Regatear se limita a una sola variable (el precio), mientras que negociar abarca múltiples componentes para lograr un acuerdo satisfactorio para todas las partes.",
+        "En el regateo no hay ganadores ni perdedores, mientras que en la negociación siempre gana una parte.",
+        "No existe ninguna diferencia práctica entre ambos conceptos."
+      ],
+      "respuestaCorrecta": "Regatear se limita a una sola variable (el precio), mientras que negociar abarca múltiples componentes para lograr un acuerdo satisfactorio para todas las partes.",
+      "explicacion": "Regatear reduce la discusión al precio; negociar incorpora múltiples variables para construir acuerdos donde ambas partes ganen y se mantengan relaciones a largo plazo.",
+      "explicacionesOpciones": {
+        "Regatear siempre genera relaciones a largo plazo y negociar solo sirve para ventas puntuales.": "Es exactamente al revés: la negociación es la estrategia para construir relaciones a largo plazo.",
+        "En el regateo no hay ganadores ni perdedores, mientras que en la negociación siempre gana una parte.": "Es en la negociación donde no hay ganadores ni perdedores.",
+        "No existe ninguna diferencia práctica entre ambos conceptos.": "Son enfoques distintos en variables, objetivo y visión de la relación."
+      }
+    },
+    {
+      "id": "hp-u2-p27",
+      "unidadId": "unidad-2",
+      "subtema": "Preparación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Qué ilustra la metáfora de «entender para qué quieren ambas partes la naranja» en la negociación?",
+      "opciones": [
+        "Que hay que dividir siempre el objeto negociado exactamente por la mitad.",
+        "La importancia de centrarse en los intereses reales de cada parte en lugar de atrincherarse en posiciones rígidas.",
+        "Que la negociación debe centrarse únicamente en la variable del precio.",
+        "Que conviene ocultar cualquier necesidad para que el otro pierda."
+      ],
+      "respuestaCorrecta": "La importancia de centrarse en los intereses reales de cada parte en lugar de atrincherarse en posiciones rígidas.",
+      "explicacion": "Comprender los intereses subyacentes («para qué quieren la naranja») permite descubrir soluciones creativas donde ambas partes obtienen lo que necesitan.",
+      "explicacionesOpciones": {
+        "Que hay que dividir siempre el objeto negociado exactamente por la mitad.": "Partir por la mitad sin conocer intereses puede dejar a ambos insatisfechos si uno quiere el zumo y otro la cáscara.",
+        "Que la negociación debe centrarse únicamente en la variable del precio.": "Centrarse en una sola variable equivale a regatear, no a negociar por intereses.",
+        "Que conviene ocultar cualquier necesidad para que el otro pierda.": "Querer que el otro pierda corresponde al enfoque bélico por posiciones."
+      }
+    },
+    {
+      "id": "hp-u2-p28",
+      "unidadId": "unidad-2",
+      "subtema": "Preparación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la fase de preparación, los argumentos que demuestran conocimiento del producto o servicio para ganar credibilidad se denominan:",
+      "opciones": [
+        "Argumentos comerciales",
+        "Argumentos comparativos",
+        "Argumentos técnicos",
+        "Argumentos de respuesta"
+      ],
+      "respuestaCorrecta": "Argumentos técnicos",
+      "explicacion": "Los argumentos técnicos acreditan dominio del producto o servicio negociado y generan credibilidad ante la otra parte.",
+      "explicacionesOpciones": {
+        "Argumentos comerciales": "Se enfocan en exponer los beneficios que se pueden proponer.",
+        "Argumentos comparativos": "Destacan ventajas frente a otros productos o servicios.",
+        "Argumentos de respuesta": "Preparan contestaciones sólidas ante posibles objeciones."
+      }
+    },
+    {
+      "id": "hp-u2-p29",
+      "unidadId": "unidad-2",
+      "subtema": "Variables de negociación",
+      "dificultad": "basico",
+      "tipo": "multiple",
+      "enunciado": "¿Qué es una «variable mágica» en una negociación?",
+      "opciones": [
+        "Una cláusula secreta que se introduce al final del contrato sin avisar.",
+        "Una variable con coste muy bajo para una parte y valor percibido muy alto para la otra.",
+        "Una concesión gratuita hecha antes de iniciar el intercambio.",
+        "Una oferta externa utilizada como amenaza."
+      ],
+      "respuestaCorrecta": "Una variable con coste muy bajo para una parte y valor percibido muy alto para la otra.",
+      "explicacion": "Las variables mágicas permiten crear valor y acuerdos mutuamente beneficiosos porque apenas suponen esfuerzo a quien las cede, pero aportan mucho valor a quien las recibe.",
+      "explicacionesOpciones": {
+        "Una cláusula secreta que se introduce al final del contrato sin avisar.": "Introducir sorpresas al final contradice la regla de continuidad y «sorpresas las justas».",
+        "Una concesión gratuita hecha antes de iniciar el intercambio.": "Nunca se debe regalar ni hacer concesiones al inicio.",
+        "Una oferta externa utilizada como amenaza.": "Las amenazas pertenecen a las tácticas de guerra psicológica."
+      }
+    },
+    {
+      "id": "hp-u2-p30",
+      "unidadId": "unidad-2",
+      "subtema": "Criterios objetivos",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "Al negociar una subida salarial usando criterios objetivos, ¿qué particularidad tiene presentar una oferta en firme de otra empresa?",
+      "opciones": [
+        "Debe utilizarse siempre como primer argumento al abrir la reunión.",
+        "No se considera un criterio objetivo porque depende de terceros.",
+        "Es el criterio más objetivo al reflejar el valor real de mercado, pero es arriesgado y debe usarse siempre como última opción.",
+        "Garantiza automáticamente la subida salarial sin dañar la relación."
+      ],
+      "respuestaCorrecta": "Es el criterio más objetivo al reflejar el valor real de mercado, pero es arriesgado y debe usarse siempre como última opción.",
+      "explicacion": "Aunque una oferta externa en firme refleja fielmente el valor de mercado del trabajador, conlleva un riesgo elevado para la relación laboral y solo debe emplearse como último recurso.",
+      "explicacionesOpciones": {
+        "Debe utilizarse siempre como primer argumento al abrir la reunión.": "Usarla de entrada puede percibirse como un ultimátum y deteriorar la confianza.",
+        "No se considera un criterio objetivo porque depende de terceros.": "Sí es un criterio objetivo; de hecho, es el más objetivo de todos.",
+        "Garantiza automáticamente la subida salarial sin dañar la relación.": "Es arriesgado y la empresa puede optar por no igualar la oferta."
+      }
+    },
+    {
+      "id": "hp-u2-p31",
+      "unidadId": "unidad-2",
+      "subtema": "Preparación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cuál de las siguientes afirmaciones sobre el «soporte» (posición de partida) es INCORRECTA?",
+      "opciones": [
+        "Debe proporcionar margen de maniobra para futuras concesiones.",
+        "No debe hacerte perder credibilidad.",
+        "Puede ser multivariable (precio, plazos, garantía).",
+        "Debe ajustarse siempre para igualar el punto de partida de la otra parte."
+      ],
+      "respuestaCorrecta": "Debe ajustarse siempre para igualar el punto de partida de la otra parte.",
+      "explicacion": "Una regla clave del soporte es que el punto de partida del otro no debe condicionarte ni en importe ni en variable.",
+      "explicacionesOpciones": {
+        "Debe proporcionar margen de maniobra para futuras concesiones.": "Es correcto: siempre habrá que conceder sobre el soporte sin entrar en pérdidas.",
+        "No debe hacerte perder credibilidad.": "Es correcto: un soporte irreal destruye la credibilidad.",
+        "Puede ser multivariable (precio, plazos, garantía).": "Es correcto: definirlo en varias variables evita reducir todo al precio."
+      }
+    },
+    {
+      "id": "hp-u2-p32",
+      "unidadId": "unidad-2",
+      "subtema": "Tácticas de negociación",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Dentro de las tácticas habitualmente equivocadas en una negociación, ¿a qué categoría pertenecen «socio bueno y socio malo», los ataques personales y el ultimátum?",
+      "opciones": [
+        "Engaño deliberado",
+        "Guerra psicológica",
+        "Presión posicional",
+        "Leyes de la influencia"
+      ],
+      "respuestaCorrecta": "Guerra psicológica",
+      "explicacion": "La guerra psicológica engloba situaciones incómodas, ataques personales, «socio bueno y socio malo», amenazas y ultimátum.",
+      "explicacionesOpciones": {
+        "Engaño deliberado": "Incluye hechos y datos falsos, autoridad ambigua y fingir ignorancia.",
+        "Presión posicional": "Incluye negativa a negociar, exigencias externas, exigencias crecientes y retraso calculado.",
+        "Leyes de la influencia": "Son principios psicológicos de persuasión (reciprocidad, contraste, consenso, etc.), no tácticas coercitivas."
+      }
+    },
+    {
+      "id": "hp-u2-p33",
+      "unidadId": "unidad-2",
+      "subtema": "Fase de intercambio",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "En la fase de intercambio, ¿qué secuencia de preguntas resulta más adecuada para explorar y confirmar los intereses de la otra parte?",
+      "opciones": [
+        "Comenzar con preguntas cerradas y terminar con afirmaciones negativas.",
+        "Comenzar con preguntas abiertas, continuar con preguntas cerradas y evitar preguntas o sentencias negativas o confrontativas.",
+        "Usar únicamente preguntas cerradas para acortar la reunión.",
+        "Evitar hacer preguntas y limitarse a defender argumentos propios."
+      ],
+      "respuestaCorrecta": "Comenzar con preguntas abiertas, continuar con preguntas cerradas y evitar preguntas o sentencias negativas o confrontativas.",
+      "explicacion": "Las preguntas abiertas abren el diálogo y revelan prioridades; las cerradas confirman datos concretos, siempre evitando formulaciones negativas que generen confrontación.",
+      "explicacionesOpciones": {
+        "Comenzar con preguntas cerradas y terminar con afirmaciones negativas.": "Las preguntas cerradas al inicio limitan la información y las afirmaciones negativas provocan rechazo.",
+        "Usar únicamente preguntas cerradas para acortar la reunión.": "Impide descubrir intereses ocultos y matices importantes.",
+        "Evitar hacer preguntas y limitarse a defender argumentos propios.": "En negociación es mejor preguntar que afirmar, y se negocian propuestas, no argumentos."
+      }
+    },
+    {
+      "id": "hp-u2-p34",
+      "unidadId": "unidad-2",
+      "subtema": "Leyes de la influencia",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "Si una empresa ofrece una prueba de concepto gratuita confiando en que, tras implicarse, el cliente tenderá a tomar decisiones coherentes con ese paso inicial, ¿qué ley de la influencia está aplicando?",
+      "opciones": [
+        "Escasez",
+        "Contraste",
+        "Consistencia o compromiso",
+        "Consenso o prueba social"
+      ],
+      "respuestaCorrecta": "Consistencia o compromiso",
+      "explicacion": "La ley de consistencia o compromiso establece que cuando una persona se compromete con una acción inicial (como una prueba de concepto), desea tomar decisiones coherentes en esa misma línea.",
+      "explicacionesOpciones": {
+        "Escasez": "Aumenta el valor percibido de un producto único o limitado.",
+        "Contraste": "Se basa en presentar una referencia previa para que algo parezca más barato o atractivo.",
+        "Consenso o prueba social": "Se apoya en el efecto rebaño («lo que hace la mayoría o tus competidores»)."
+      }
+    },
+    {
+      "id": "hp-u2-p35",
+      "unidadId": "unidad-2",
+      "subtema": "Alternativas y concesiones",
+      "dificultad": "trampa",
+      "tipo": "multiple",
+      "enunciado": "Según las reglas de concesiones en la negociación, ¿cómo deben gestionarse el tamaño de las cesiones y las variables incómodas?",
+      "opciones": [
+        "Las cesiones deben ir de menos a más y las variables incómodas dejarse para el cierre final.",
+        "Las cesiones deben ir de más a menos para dar sentido de finalización, y las variables incómodas deben tratarse al principio.",
+        "Conviene cerrar variable a variable y regalar la primera cesión para generar simpatía.",
+        "Las concesiones no deben cuantificarse para mantener la flexibilidad."
+      ],
+      "respuestaCorrecta": "Las cesiones deben ir de más a menos para dar sentido de finalización, y las variables incómodas deben tratarse al principio.",
+      "explicacion": "Reducir progresivamente las cesiones (de más a menos) señala que se acerca el límite y el cierre; además, las variables incómodas deben abordarse al inicio («sorpresas las justas»).",
+      "explicacionesOpciones": {
+        "Las cesiones deben ir de menos a más y las variables incómodas dejarse para el cierre final.": "Ceder cada vez más incentiva a seguir pidiendo, y dejar sorpresas incómodas al final puede romper el acuerdo.",
+        "Conviene cerrar variable a variable y regalar la primera cesión para generar simpatía.": "Se recomiendan acuerdos intermedios multivariables y nunca regalar sin pedir algo a cambio.",
+        "Las concesiones no deben cuantificarse para mantener la flexibilidad.": "Siempre hay que cuantificar la cesión para no caer en un acuerdo desfavorable."
+      }
+    },
+    {
+      "id": "hp-u2-p36",
+      "unidadId": "unidad-2",
+      "subtema": "Cierre del acuerdo",
+      "dificultad": "medio",
+      "tipo": "multiple",
+      "enunciado": "¿Cómo debe actuarse ante una petición de última hora que no se trató durante la negociación cuando el acuerdo está casi cerrado?",
+      "opciones": [
+        "Aceptarla gratuitamente para cerrar de inmediato y evitar tensiones.",
+        "No aceptarla con la excusa de que así se cerrará el acuerdo, porque una concesión gratuita generará otra petición adicional.",
+        "Acelerar la firma sin revisar el documento final.",
+        "Evitar redactar actas para no dejar constancia de lo hablado."
+      ],
+      "respuestaCorrecta": "No aceptarla con la excusa de que así se cerrará el acuerdo, porque una concesión gratuita generará otra petición adicional.",
+      "explicacion": "Ceder gratis ante peticiones de última hora solo incentiva nuevas demandas y bloquea el cierre. Llevar actas de cada sesión ayuda precisamente a evitar estos riesgos.",
+      "explicacionesOpciones": {
+        "Aceptarla gratuitamente para cerrar de inmediato y evitar tensiones.": "Provoca el efecto contrario: abre la puerta a más peticiones.",
+        "Acelerar la firma sin revisar el documento final.": "Las prisas son fuente de errores y generan desconfianza.",
+        "Evitar redactar actas para no dejar constancia de lo hablado.": "Recoger cada sesión en un acta minimiza riesgos y aumenta tu posición de poder."
+      }
+    },
+    {
+      "id": "hp-u2-p37",
+      "unidadId": "unidad-2",
+      "subtema": "Análisis de conflictos",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Romper el vínculo con la otra persona es una forma eficaz de resolver definitivamente un conflicto laboral.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Romper el vínculo genera dolor, a menudo no es posible en el trabajo y no resuelve el problema de fondo."
+    },
+    {
+      "id": "hp-u2-p38",
+      "unidadId": "unidad-2",
+      "subtema": "Comunicación en conflictos",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "En el estilo de comunicación pasivo, las necesidades e intereses del otro prevalecen sobre los propios y el conflicto tiende a hacerse mayor con el tiempo.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. La pasividad evita afrontar la situación, antepone las necesidades ajenas y hace que el conflicto aumente casi con total seguridad."
+    },
+    {
+      "id": "hp-u2-p39",
+      "unidadId": "unidad-2",
+      "subtema": "Comunicación en conflictos",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "En el paso «Analizar» del proceso de re-etiquetado, lo recomendable es describir interpretaciones personales en lugar de comportamientos observables.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. En la fase de análisis del re-etiquetado se deben describir comportamientos observables, nunca interpretaciones subjetivas."
+    },
+    {
+      "id": "hp-u2-p40",
+      "unidadId": "unidad-2",
+      "subtema": "Conflictos laborales",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Dudar internamente sobre si aceptar o no una promoción que exige mayor dedicación y responsabilidad es un ejemplo de conflicto intrapersonal.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. El conflicto intrapersonal es aquel que se produce con uno mismo."
+    },
+    {
+      "id": "hp-u2-p41",
+      "unidadId": "unidad-2",
+      "subtema": "Mediación",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "En la fase final de negociación dentro de un proceso de mediación, el regateo es la técnica principal para cerrar el acuerdo.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. En la fase de negociación de la mediación se concretan las ideas y expresamente no existe el regateo."
+    },
+    {
+      "id": "hp-u2-p42",
+      "unidadId": "unidad-2",
+      "subtema": "Gestión del cambio",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "La inseguridad, la angustia, el estrés y la búsqueda de nuevas oportunidades laborales son reacciones frecuentes que provoca un cambio en el entorno de trabajo.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Junto a la percepción de negatividad, son las reacciones típicas que la gestión del cambio busca acompañar y mitigar."
+    },
+    {
+      "id": "hp-u2-p43",
+      "unidadId": "unidad-2",
+      "subtema": "Fundamentos de la negociación",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Si una de las partes no tiene absolutamente nada de interés que ofrecer a la otra, no es posible negociar.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Una característica esencial de la negociación es la interrelación: cada parte tiene algo de interés para la otra, lo que determina su poder de negociación."
+    },
+    {
+      "id": "hp-u2-p44",
+      "unidadId": "unidad-2",
+      "subtema": "Estrategias de negociación",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "La estrategia evitativa se utiliza cuando las partes desean compartir toda su información e intereses para que todos ganen.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Esa descripción corresponde a la estrategia colaborativa; la evitativa consiste en evitar o posponer la negociación al saber de antemano que no se obtendrán beneficios."
+    },
+    {
+      "id": "hp-u2-p45",
+      "unidadId": "unidad-2",
+      "subtema": "Tipos de negociadores",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "El negociador duro mantiene posiciones extremas, busca ganar a toda costa y puede acabar provocando la ruptura tanto del acuerdo como de la relación.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. El exceso de autoconfianza y la rigidez del negociador duro suelen deteriorar la relación y malograr el acuerdo."
+    },
+    {
+      "id": "hp-u2-p46",
+      "unidadId": "unidad-2",
+      "subtema": "Fase de intercambio",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Al comenzar la fase de intercambio conviene desvelar inmediatamente cuánto valor tienen para ti tus intereses prioritarios para acelerar el acuerdo.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. No debes desvelar el valor que tienen tus intereses, porque la otra parte podría aprovecharlo para conseguir un acuerdo más favorable para ella."
+    },
+    {
+      "id": "hp-u2-p47",
+      "unidadId": "unidad-2",
+      "subtema": "Fase de intercambio",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "En una negociación se negocian propuestas, no argumentos, y es recomendable tomar notas porque a lo que no se escribe se le da poco peso.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Ambas son reglas clave de la fase de intercambio y de la escucha activa en la negociación."
+    },
+    {
+      "id": "hp-u2-p48",
+      "unidadId": "unidad-2",
+      "subtema": "Leyes de la influencia",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Aproximadamente el 99 % de las 35.000 decisiones diarias que tomamos las personas están automatizadas.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Por ese elevado grado de automatización resultan tan relevantes las siete leyes de la influencia en la fase de intercambio."
+    },
+    {
+      "id": "hp-u2-p49",
+      "unidadId": "unidad-2",
+      "subtema": "Propuesta inicial",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "Quien formula la primera propuesta en una negociación marca las reglas de la misma.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. Proponer primero establece el marco de referencia, siempre que la propuesta sea realista y conserve margen para concesiones."
+    },
+    {
+      "id": "hp-u2-p50",
+      "unidadId": "unidad-2",
+      "subtema": "Alternativas y concesiones",
+      "dificultad": "trampa",
+      "tipo": "verdadero_falso",
+      "enunciado": "Solicitar una pausa durante una negociación es siempre un signo de debilidad que conviene evitar.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. Una pausa no es una debilidad; puede ser necesaria para evaluar impactos, tomar buenas decisiones, recapitular la sesión y preparar la siguiente."
+    },
+    {
+      "id": "hp-u2-p51",
+      "unidadId": "unidad-2",
+      "subtema": "Cierre del acuerdo",
+      "dificultad": "basico",
+      "tipo": "verdadero_falso",
+      "enunciado": "Presentar una oferta final diferente a lo pactado durante las sesiones puede romper el acuerdo, y las prisas en el cierre generan desconfianza y errores.",
+      "respuestaCorrecta": true,
+      "explicacion": "Verdadero. La continuidad entre lo negociado y el documento final, junto con una revisión sin prisas, es esencial para consolidar el cierre."
+    },
+    {
+      "id": "hp-u2-p52",
+      "unidadId": "unidad-2",
+      "subtema": "Gestión del miedo",
+      "dificultad": "medio",
+      "tipo": "verdadero_falso",
+      "enunciado": "El miedo en una negociación solo puede eliminarse evitando negociar; no es posible gestionarlo ni utilizarlo a favor propio.",
+      "respuestaCorrecta": false,
+      "explicacion": "Falso. El miedo en la negociación se gestiona mediante la preparación, detectándolo en la otra parte para utilizarlo a favor propio y a través de la experiencia."
+    }
+  ]
+}

@@ -1,0 +1,554 @@
+{
+  "unidadId": "unidad-3",
+  "titulo": "Unidad 3: Gestión de Tareas, Reuniones y Mundo Laboral",
+  "profesor": "Equipo Docente UAX",
+  "fecha": "Curso 2026/2027",
+  "totalDiapositivas": 117,
+  "secciones": [
+    {
+      "id": "planificacion-gestion-tiempo",
+      "titulo": "1. Planificación de tareas y gestión del tiempo",
+      "diapositivas": "Diapositivas 4–21",
+      "resumen": "Principios para planificar el trabajo diario por objetivos, priorizar con la Matriz de Eisenhower, mitigar el efecto Zeigarnik, estimar duraciones de forma realista y proteger el foco y el calendario.",
+      "bloques": [
+        {
+          "id": "hp-u3-plan-proposito",
+          "tipo": "definicion",
+          "diapositiva": 7,
+          "titulo": "¿Para qué planificamos nuestro día a día laboral?",
+          "contenido": "Planificar el trabajo diario permite mejorar la eficiencia, evitar el desperdicio de tiempo y alinear las actividades cotidianas con las metas profesionales.",
+          "lista": [
+            "**Ser más productivos**: aprovechar mejor el tiempo efectivo de trabajo.",
+            "**Reducir riesgos**: evaluar de antemano si es posible completar una tarea a tiempo.",
+            "**Evitar la incertidumbre**: conocer con claridad cuántas tareas se pueden asumir.",
+            "**Conseguir nuestros objetivos**: priorizar lo verdaderamente importante para la carrera profesional."
+          ]
+        },
+        {
+          "id": "hp-u3-plan-errores",
+          "tipo": "nota",
+          "diapositiva": 9,
+          "titulo": "Errores comunes y gestión por objetivos",
+          "contenido": "Una mala gestión del tiempo suele deberse a hábitos que restan foco y generan sobrecarga. La clave para evitarlos es la **gestión y planificación por objetivos**: mantener claros los objetivos laborales a medio y largo plazo y mirar la carrera profesional con perspectiva más allá del día a día para identificar qué actividades son realmente importantes.",
+          "lista": [
+            "**No priorizar**: no clasificar las tareas según su importancia y urgencia.",
+            "**Multitarea**: intentar hacer muchas cosas a la vez sin terminar ninguna.",
+            "**Atrasar las tareas desagradables**: postergar repetidamente aquello que no nos gusta hacer.",
+            "**No tener un objetivo**: carecer de un criterio claro para distinguir lo importante.",
+            "**Sobrecarga de tareas**: asumir más trabajo del asumible por no aprender a decir «no»."
+          ]
+        },
+        {
+          "id": "hp-u3-eisenhower",
+          "tipo": "tabla",
+          "diapositiva": 12,
+          "titulo": "Triaje de tareas: la Matriz de Eisenhower",
+          "contenido": "La **Matriz de Eisenhower** clasifica las tareas combinando dos ejes —**urgencia** e **importancia**— para decidir qué acción tomar con cada actividad y anticipar sus consecuencias.",
+          "tabla": {
+            "encabezados": ["Cuadrante", "Acción", "Ejemplos habituales", "Resultado si domina"],
+            "filas": [
+              {
+                "celdas": [
+                  "Urgente e importante",
+                  "**Hacer**: tareas con plazos o consecuencias inmediatas",
+                  "Emergencias o crisis, proyectos con fecha límite (deadline), peticiones de cliente o responsable",
+                  "Estrés, cansancio y fatiga"
+                ]
+              },
+              {
+                "celdas": [
+                  "No urgente e importante",
+                  "**Programar**: tareas con plazos poco claros que contribuyen al éxito a largo plazo",
+                  "Definir estrategias de futuro, fomentar relaciones laborales, formación",
+                  "Mejora y consecución de objetivos"
+                ]
+              },
+              {
+                "celdas": [
+                  "Urgente y no importante",
+                  "**Delegar**: tareas que deben realizarse pero no requieren tu conjunto de habilidades específicas",
+                  "Emails, reuniones o llamadas, tareas fáciles o de poco valor, prioridades de otra persona",
+                  "Objetivos y planes sin sentido"
+                ]
+              },
+              {
+                "celdas": [
+                  "No urgente y no importante",
+                  "**Eliminar**: distracciones y tareas innecesarias",
+                  "Algunos emails y llamadas, móvil y redes sociales, navegar por internet sin fin concreto",
+                  "Irresponsabilidad y pérdida de tiempo"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u3-zeigarnik",
+          "tipo": "definicion",
+          "diapositiva": 16,
+          "titulo": "El efecto Zeigarnik y las tareas incompletas",
+          "contenido": "El **efecto Zeigarnik** describe la tendencia del cerebro a recordar más las tareas inacabadas o interrumpidas que las finalizadas. Estas tareas abiertas interfieren ocupando nuestra atención y provocan **estrés, incertidumbre y sensación de malestar**.",
+          "lista": [
+            "**Dividir macrotareas en microtareas** manejables y cerrables.",
+            "**Marcar objetivos diarios** concretos para completar esas microtareas."
+          ]
+        },
+        {
+          "id": "hp-u3-estimacion-seguimiento",
+          "tipo": "nota",
+          "diapositiva": 17,
+          "titulo": "Planificación, estimación y seguimiento de tareas",
+          "contenido": "La duración de una tarea **nunca debe imponerse** de forma unilateral. Quien ejecuta la tarea debe proponer la estimación inicial y el responsable, apoyándose en su experiencia, busca un equilibrio entre esa estimación y las necesidades del proyecto.",
+          "lista": [
+            "Es una **negociación**, pero nunca un regateo.",
+            "Debe basarse en **criterios objetivos** sobre las variables relevantes (complejidad, necesidades, tecnología).",
+            "El resultado debe ser un **acuerdo** sobre una duración razonable."
+          ]
+        },
+        {
+          "id": "hp-u3-foco-calendario",
+          "tipo": "nota",
+          "diapositiva": 19,
+          "titulo": "Mantener el foco, gestionar el calendario y elegir herramienta",
+          "contenido": "Proteger la atención exige hábitos conscientes y una gestión disciplinada del calendario. Además, aunque existen numerosas herramientas de organización (**Trello, Asana, Jira, Notion, Teams, Google Calendar**), conviene **elegir una** y mantenerla de forma consistente.",
+          "lista": [
+            "**Control de notificaciones**: desactivar avisos de correo y chat y planificar revisiones periódicas (por ejemplo, cada dos horas); si algo es realmente urgente, llamarán.",
+            "**Eliminar distracciones y evitar la multitarea**: apartar móvil personal y redes sociales, abordar las tareas incómodas sin procrastinar, aprender a decir que no y planificar el descanso.",
+            "**Calendario realista**: reservar bloques para tareas (no solo reuniones), incluir tiempo para preparar las reuniones, planificar la comida como una tarea más, evitar microhuecos y proteger las horas más productivas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gestion-equipos-feedback",
+      "titulo": "2. Gestión de equipos y feedback profesional",
+      "diapositivas": "Diapositivas 22–42",
+      "resumen": "Pilares de la dirección de equipos, claves prácticas para dar y recibir feedback constructivo y modelos estructurados SBI, COIN y Feedforward.",
+      "bloques": [
+        {
+          "id": "hp-u3-equipos-pilares",
+          "tipo": "definicion",
+          "diapositiva": 26,
+          "titulo": "Pilares y consejos clave en la gestión de equipos",
+          "contenido": "El gestor tiene un impacto profundo en el bienestar y el rendimiento de su equipo. Gestionar personas implica alinear **comunicación, expectativas, motivación, resolución de conflictos y productividad** bajo el principio de tratar a los demás como te gustaría que te tratasen a ti.",
+          "lista": [
+            "**Personas**: cuidar tanto la comunicación verbal como la no verbal.",
+            "**Expectativas**: buscar el equilibrio entre gestor y equipo para prevenir conflictos.",
+            "**Motivación**: esencial para maximizar la productividad y asignar tareas de forma eficiente según las **habilidades y disponibilidad** de cada miembro.",
+            "**Cinco claves operativas**: transparencia (entender el qué y el porqué), comunicación asertiva, abierta y fluida, definición clara de objetivos y funciones, confianza con el líder y entre compañeros, y retroalimentación constructiva, objetiva y orientada a acciones de mejora."
+          ]
+        },
+        {
+          "id": "hp-u3-feedback-concepto",
+          "tipo": "definicion",
+          "diapositiva": 27,
+          "titulo": "¿Qué es el feedback y qué tipos existen?",
+          "contenido": "El **feedback** es un proceso de comunicación en el que un empleado recibe un análisis y valoración de sus actitudes, habilidades, virtudes y puntos de mejora. En las grandes compañías suele estar estandarizado, tener recurrencia anual y estar ligado a la retribución salarial (promoción, incremento salarial o retribución variable). Se distinguen dos tipos principales: **feedback positivo** y **feedback constructivo**."
+        },
+        {
+          "id": "hp-u3-feedback-reglas",
+          "tipo": "nota",
+          "diapositiva": 29,
+          "titulo": "Siete principios para dar feedback eficaz",
+          "contenido": "Para que el feedback genere mejora real y fomente la motivación, debe planificarse y ejecutarse siguiendo criterios claros de rigor, respeto y orientación a la acción.",
+          "lista": [
+            "**Preparación**: no improvisar; definir mensajes clave y recopilar evidencias y soportes tanto positivos como negativos.",
+            "**Elegir el momento**: evitar dar feedback «en caliente» (procesar antes información y emociones), pero sin dejar pasar demasiado tiempo para no perder impacto.",
+            "**Elegir el lugar**: el feedback constructivo siempre se da **en privado**; el positivo puede darse en público cuidando los egos del equipo y basándolo en métricas y hechos objetivos.",
+            "**Foco**: centrarse en lo importante y evitar detalles menores sin relevancia.",
+            "**No es personal**: se valoran las acciones y no la persona, sin juicios de valor; debe ser auditable, transparente y objetivo.",
+            "**Sin indirectas**: mensajes directos, con educación, escucha activa y en una conversación recíproca.",
+            "**Próximos pasos**: no basta con señalar fallos; la conversación debe concluir con un acuerdo de acciones concretas para mejorar."
+          ]
+        },
+        {
+          "id": "hp-u3-feedback-dificultades",
+          "tipo": "ejemplo",
+          "diapositiva": 37,
+          "titulo": "Por qué cuesta dar feedback y cómo formularlo profesionalmente",
+          "contenido": "Dar feedback suele generar incomodidad por miedo al conflicto, a ofender, a dañar la relación o por no saber cómo formularlo. Cuando se suaviza demasiado o se expresa de forma difusa y emocional se vuelve inútil y genera malentendidos y posturas defensivas. El feedback profesional debe ser una **herramienta de desarrollo, no de juicio**, con información **específica, objetiva y accionable**.",
+          "lista": [
+            "**Enfoque inadecuado (vago/personal)**: «No trabajas bien en equipo» o «No te entiendo cuando explicas las cosas».",
+            "**Enfoque profesional (concreto/accionable)**: «En la reunión de ayer interrumpiste tres veces al compañero; eso frenó el ritmo del equipo» o «Intenta resumir primero la idea principal en una o dos frases antes de entrar en detalle para que tu mensaje sea más claro»."
+          ]
+        },
+        {
+          "id": "hp-u3-modelos-feedback",
+          "tipo": "tabla",
+          "diapositiva": 42,
+          "titulo": "Modelos estructurados de feedback: SBI, COIN y Feedforward",
+          "contenido": "Existen tres modelos complementarios para estructurar conversaciones de retroalimentación según el objetivo y la profundidad deseada.",
+          "tabla": {
+            "encabezados": ["Modelo", "Componentes", "Ideal para", "Ventaja principal"],
+            "filas": [
+              {
+                "celdas": [
+                  "**SBI**",
+                  "**Situation** (contexto: cuándo y dónde), **Behavior** (comportamiento observable), **Impact** (consecuencia en ti, el equipo o el resultado)",
+                  "Feedback rápido y puntual",
+                  "Claridad y objetividad"
+                ]
+              },
+              {
+                "celdas": [
+                  "**COIN**",
+                  "**Context** (escenario), **Observation** (lo visto u oído), **Impact** (efecto concreto), **Next Step** (qué se espera a partir de ahora)",
+                  "Feedback profundo y orientado a acción",
+                  "Incluye «next steps» (próximos pasos)"
+                ]
+              },
+              {
+                "celdas": [
+                  "**Feedforward**",
+                  "No analiza fallos pasados; se centra en sugerencias concretas sobre cómo mejorar hacia el futuro",
+                  "Motivación y mejora sin juicio",
+                  "Reduce defensividad y mantiene la conversación en positivo"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gestion-reuniones",
+      "titulo": "3. Gestión eficaz de reuniones laborales",
+      "diapositivas": "Diapositivas 45–62",
+      "resumen": "Definición, errores habituales, fases, preparación, conducción, elaboración de actas y aplicación de la inteligencia artificial en reuniones profesionales.",
+      "bloques": [
+        {
+          "id": "hp-u3-reuniones-concepto",
+          "tipo": "definicion",
+          "diapositiva": 46,
+          "titulo": "Concepto y tipos de reuniones laborales",
+          "contenido": "Una reunión laboral es un **proceso de comunicación** en el que dos o más partes intervienen con el objetivo de **compartir información, tomar decisiones, coordinar acciones o resolver problemas** en el ámbito profesional.",
+          "lista": [
+            "**Reuniones internas**: reuniones de equipo, seguimiento de proyectos, estrategia, toma de decisiones, sesiones formativas y feedback.",
+            "**Reuniones externas**: presentación de empresa, venta, negociación y presentación de resultados de un proyecto."
+          ]
+        },
+        {
+          "id": "hp-u3-reuniones-errores",
+          "tipo": "nota",
+          "diapositiva": 48,
+          "titulo": "Los 10 errores comunes en reuniones de trabajo",
+          "contenido": "Reconocer los fallos más frecuentes en la convocatoria y ejecución de reuniones permite evitar pérdidas de tiempo y falta de resultados.",
+          "lista": [
+            "1. Impuntualidad.",
+            "2. Duración inadecuada (normalmente estimada por defecto).",
+            "3. Reuniones de última hora.",
+            "4. Falta de objetivo o propósito claro.",
+            "5. Falta de preparación.",
+            "6. No invitar a quien se debe, o invitar a más personas de las necesarias.",
+            "7. No tener los tiempos claros (ausencia de agenda adecuada y compartida).",
+            "8. No hacer un cierre correcto con conclusiones y decisiones tomadas.",
+            "9. Ausencia de seguimiento posterior.",
+            "10. Convocar reuniones innecesarias."
+          ]
+        },
+        {
+          "id": "hp-u3-reuniones-fases",
+          "tipo": "tabla",
+          "diapositiva": 49,
+          "titulo": "Fases y elementos clave de una reunión",
+          "contenido": "Toda reunión eficaz articula cinco elementos clave (**objetivo/agenda, participantes, materiales, acciones/acuerdos y seguimiento**) a lo largo de tres fases diferenciadas.",
+          "tabla": {
+            "encabezados": ["Fase", "Acciones principales"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Inicio**",
+                  "Quien convoca inicia la sesión, da la bienvenida, realiza presentaciones breves si son necesarias, contextualiza la situación e indica motivos y agenda."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Desarrollo**",
+                  "Practicar escucha activa, mantener la comunicación asertiva y diplomática, controlar tiempos y no desviarse de la agenda."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Cierre**",
+                  "Recopilar los puntos tratados, decisiones tomadas y responsables; posteriormente, elaborar y enviar el acta resumen."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u3-reuniones-preparacion",
+          "tipo": "nota",
+          "diapositiva": 51,
+          "titulo": "Preparación, selección de asistentes, momento y timing",
+          "contenido": "El éxito de una reunión depende en gran medida del trabajo previo (*pre-work*) y de la elección acertada del horario y la duración.",
+          "lista": [
+            "**Preparación previa**: definir el orden del día, identificar participantes necesarios y su rol, leer la documentación previa, preparar la intervención y anticipar posibles dudas u objeciones.",
+            "**Asistentes**: confirmar la asistencia de las personas clave, no invitar de más, aclarar el rol de cada uno y compartir previamente los documentos o datos a revisar.",
+            "**Elegir el momento**: huir de reuniones de última hora, evitar franjas demasiado tempranas, demasiado tardías o la hora de comer; priorizar el **principio de semana** para dar margen a los compromisos y evitar el **viernes** (el peor día).",
+            "**Timing**: ser puntual, evitar reuniones maratón (mejor varias sesiones breves), ajustarse al tiempo planificado y aceptar terminar antes si ya se han cubierto todos los puntos del orden del día."
+          ]
+        },
+        {
+          "id": "hp-u3-reuniones-desarrollo",
+          "tipo": "nota",
+          "diapositiva": 56,
+          "titulo": "Comunicación durante la reunión, control de desvíos y diversidad",
+          "contenido": "Durante el desarrollo, la calidad de la conversación y el respeto a la agenda y a las personas determinan la eficacia de la sesión.",
+          "lista": [
+            "**Comunicación eficaz**: escuchar activamente, mostrar interés, actuar con asertividad y diplomacia, no interrumpir, hacer preguntas aclaratorias, no precipitar respuestas (pueden darse a posteriori), tomar notas y evitar distracciones (móvil, correo, llamadas).",
+            "**Control de desvíos**: ceñirse a la agenda, respetar el orden de los puntos, controlar el tiempo y reconducir cuando surjan desvíos; si aparecen temas nuevos no previstos, convocar una reunión específica.",
+            "**Diversidad cultural**: tener en cuenta distintas nacionalidades, culturas y hábitos de saludo, y evitar comentarios sobre temas comprometidos (religión, nacionalidad, tendencias sexuales, etc.)."
+          ]
+        },
+        {
+          "id": "hp-u3-reuniones-acta",
+          "tipo": "definicion",
+          "diapositiva": 60,
+          "titulo": "El acta de reunión",
+          "contenido": "El **acta** es el documento que resume de manera clara y concisa lo discutido, las decisiones tomadas y las acciones asignadas durante una reunión. Debe enviarse posteriormente a los participantes para asegurar el seguimiento.",
+          "lista": [
+            "**Encabezado**: lugar, fecha, asistentes (con organización y cargo) y tema de la reunión.",
+            "**Cuerpo**: un párrafo por tema tratado, resumen de argumentos y mención de quién hace cada planteamiento.",
+            "**Conclusión**: resultados alcanzados, tareas y responsables, decisiones no tomadas o pendientes y próximos pasos.",
+            "**Anexos**: material utilizado o referenciado durante la sesión."
+          ]
+        },
+        {
+          "id": "hp-u3-reuniones-ia",
+          "tipo": "tabla",
+          "diapositiva": 62,
+          "titulo": "Las reuniones en la era de la IA",
+          "contenido": "Herramientas como **ChatGPT, MS Copilot, Teams, Google Meet, Zoom AI o Motion AI** permiten optimizar la eficiencia y reducir el trabajo manual en las tres etapas de una reunión. **Importante**: el empleo de IA requiere el **consentimiento de todos los asistentes**.",
+          "tabla": {
+            "encabezados": ["Momento", "Aplicaciones de la IA"],
+            "filas": [
+              {
+                "celdas": [
+                  "**Antes**",
+                  "Generación de agendas inteligentes, investigación y análisis de documentos, optimización de convocatorias."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Durante**",
+                  "Transcripción automática, extracción de tareas, responsables y fechas, asistente de moderación (control de tiempo y sugerencias en tiempo real)."
+                ]
+              },
+              {
+                "celdas": [
+                  "**Después**",
+                  "Actas y resúmenes automáticos, automatización de tareas (por ejemplo, en Jira), creación de repositorios de conocimiento, traducción y accesibilidad."
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reuniones-presenciales-online",
+      "titulo": "4. Protocolo en reuniones presenciales, online y mixtas",
+      "diapositivas": "Diapositivas 63–75",
+      "resumen": "Normas de cortesía y jerarquía en reuniones presenciales, buenas prácticas técnicas y de convocatoria en el entorno online, gestión de reuniones mixtas y herramientas principales.",
+      "bloques": [
+        {
+          "id": "hp-u3-presenciales-protocolo",
+          "tipo": "nota",
+          "diapositiva": 65,
+          "titulo": "Protocolo en reuniones presenciales",
+          "contenido": "En visitas a oficinas de clientes o encuentros con personas a las que aún no conocemos, el protocolo desde la recepción hasta el inicio transmite profesionalidad y respeto.",
+          "lista": [
+            "**La espera**: en la sala de reuniones conviene esperar de pie, no ocupar asientos ni soltar el material (mochilas, libretas); en la sala de espera, mantener una postura profesional (no estamos en el salón de casa).",
+            "**Saludos**: lo más prudente es dar la mano independientemente del sexo, de forma respetuosa y transmitiendo confianza (teniendo en cuenta el contexto sanitario si aplica).",
+            "**Jerarquías al sentarse**: esperar siempre al anfitrión y a la persona de mayor jerarquía; por regla general, las personas de mayor jerarquía se sitúan más cerca del anfitrión.",
+            "**Objetos personales y distracciones**: colocar abrigos y mochilas fuera del espacio de la reunión y no llenar la mesa de objetos innecesarios; controlar el lenguaje no verbal, nunca consultar el móvil ni dejarlo sobre la mesa, y usar el portátil únicamente para tomar notas de la propia reunión."
+          ]
+        },
+        {
+          "id": "hp-u3-online-convocatoria",
+          "tipo": "nota",
+          "diapositiva": 71,
+          "titulo": "Convocatoria, cámara y aspectos técnicos en reuniones online",
+          "contenido": "Las reuniones virtuales sustituyen la presencialidad, por lo que requieren cuidar tanto la convocatoria como la presencia profesional y la configuración técnica.",
+          "lista": [
+            "**Convocatoria**: indicar el objetivo en el asunto, resumir brevemente los puntos en el cuerpo, comprobar disponibilidad, incluir el enlace (Teams, Zoom, etc.) y dejar **5 minutos de cortesía** al final.",
+            "**Cámara encendida**: al sustituir la presencialidad no hay excusa para apagar la cámara; se pueden usar fondos virtuales para preservar la intimidad del hogar manteniendo una apariencia profesional.",
+            "**Aspectos técnicos**: cuidar fondo, iluminación y sonido; extremar la precaución al compartir pantalla (para no mostrar información personal o profesional indebida) y al usar el chat de la reunión si se mantiene otro chat paralelo."
+          ]
+        },
+        {
+          "id": "hp-u3-mixtas-herramientas",
+          "tipo": "nota",
+          "diapositiva": 74,
+          "titulo": "Reuniones mixtas y herramientas para reuniones online",
+          "contenido": "Las **reuniones mixtas** (combinando asistentes presenciales y remotos) **no son recomendables** y conviene evitarlas siempre que sea posible, porque suele tenderse a minimizar o despreciar las intervenciones de quienes asisten en remoto. Si no hay más remedio, el moderador debe asegurarse activamente de que todos puedan intervenir.",
+          "lista": [
+            "**Herramientas habituales**: Microsoft Teams, Zoom, Google Meet, Skype, Webex, Jitsi Meet, ooVoo y FreeConference.",
+            "**Funcionalidades comunes**: versiones gratuitas y de pago, compartir pantalla, chat, fondos personalizados, grabación de sesión y pizarra."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carta-presentacion-cv",
+      "titulo": "5. Mundo laboral: Carta de presentación y Currículum Vitae",
+      "diapositivas": "Diapositivas 76–95",
+      "resumen": "Fases de un proceso de selección, cuándo y cómo redactar la carta de presentación, estructura del CV, errores críticos y adaptación para perfiles sin experiencia.",
+      "bloques": [
+        {
+          "id": "hp-u3-seleccion-fases",
+          "tipo": "definicion",
+          "diapositiva": 77,
+          "titulo": "Las fases de un proceso de selección",
+          "contenido": "Un proceso de selección estándar se articula en cuatro etapas secuenciales que requieren coherencia y preparación específica: **1. Carta de presentación**, **2. Currículum Vitae (CV)**, **3. Entrevista** y **4. Seguimiento**."
+        },
+        {
+          "id": "hp-u3-carta-presentacion",
+          "tipo": "nota",
+          "diapositiva": 79,
+          "titulo": "Carta de presentación: cuándo usarla, estructura y errores",
+          "contenido": "La carta de presentación complementa al CV resumiendo por qué te interesa el puesto y por qué encajas en él. Su longitud recomendada es de **entre media página y una página** (no más de **4–5 párrafos**).",
+          "lista": [
+            "**Cuándo utilizarla**: cuando la oferta lo exige, en autocandidaturas sin vacante abierta, para aclarar irregularidades o carencias del CV (empleos cortos, periodos sin trabajar, poca experiencia), cuando hay alta demanda para el puesto o en posiciones de nivel jerárquico medio/alto.",
+            "**Estructura recomendada**: 1) Datos personales y destinatario, 2) Saludo personalizado, 3) Captar atención sobre tu perfil, 4) Por qué eres el candidato perfecto, 5) Por qué estás interesado en el puesto, 6) Mencionar el objetivo en el cierre, y 7) Despedida con llamada a la acción (*call-to-action*).",
+            "**Errores comunes**: faltas de ortografía o gramática, repetir literalmente lo que ya está en el CV, usar plantillas genéricas sin personalizar, abusar de frases hechas sin valor, incluir información irrelevante o extenderse demasiado."
+          ]
+        },
+        {
+          "id": "hp-u3-cv-errores-estadisticas",
+          "tipo": "tabla",
+          "diapositiva": 83,
+          "titulo": "Errores frecuentes en el CV y criterio de los reclutadores",
+          "contenido": "Un CV eficaz debe estar personalizado al puesto, revisado ortográficamente y con un diseño limpio de **no más de una página** (evitando diseños poco profesionales o excesivamente creativos). Entre los errores más frecuentes destacan: faltas de ortografía, falta de datos de contacto, exceso de información irrelevante, fotos inapropiadas, omitir funciones y logros, mentir o exagerar (por ejemplo, el nivel de inglés), falta de personalización y fechas o datos inconsistentes.",
+          "tabla": {
+            "encabezados": ["Dato (Encuesta TopResume)", "Criterio del reclutador"],
+            "filas": [
+              {
+                "celdas": ["**79 %**", "Descartaría un CV con faltas de ortografía."]
+              },
+              {
+                "celdas": ["**71 %**", "Descartaría un CV que no incluya un correo electrónico de contacto."]
+              },
+              {
+                "celdas": ["**60 %**", "No lee CVs de más de dos páginas."]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u3-cv-estructura",
+          "tipo": "nota",
+          "diapositiva": 86,
+          "titulo": "Estructura básica y apartados esenciales del CV",
+          "contenido": "La estructura básica de un CV incluye encabezado (nombre, profesión y breve síntesis de perfil), **datos de contacto**, **experiencia profesional**, **formación académica y complementaria**, **competencias/habilidades**, **idiomas** y, opcionalmente, otros datos de interés.",
+          "lista": [
+            "**Datos de contacto (esenciales)**: nombre completo, ciudad y país de residencia (sin dirección completa), email profesional (evitar cuentas informales), teléfono y perfil de LinkedIn. Evitar incluir **DNI, estado civil o fecha de nacimiento**.",
+            "**Fotografía**: reciente, de buena calidad y resolución, con fondo neutro (blanco o gris claro) y sin distracciones. Descartar fotos de orla/graduación, de cuerpo entero, en actitud no profesional o recortadas de otra imagen.",
+            "**Experiencia laboral**: recomendable situarla antes que la formación, en **orden cronológico inverso**, mencionando los **empleos más recientes y relevantes** (evitar experiencia no relacionada). Incluir empresa, periodo, puesto, responsabilidades y logros, tareas, habilidades adquiridas y tecnologías utilizadas.",
+            "**Formación**: educación formal (título e institución), certificaciones profesionales relevantes, cursos/talleres relacionados, reconocimientos académicos y tesis o trabajos de investigación."
+          ]
+        },
+        {
+          "id": "hp-u3-cv-habilidades-sin-exp",
+          "tipo": "nota",
+          "diapositiva": 92,
+          "titulo": "Competencias, hobbies y adaptación a perfiles sin experiencia",
+          "contenido": "La sección de habilidades debe **enfocarse en relación con los requisitos del puesto**, evitando rellenar espacio con contenido irrelevante.",
+          "lista": [
+            "**Competencias o habilidades**: evitar gráficos confusos; indicar el nivel de *expertise* en competencias tecnológicas y funcionales y el conocimiento de herramientas específicas. Valorar cuidadosamente si incluir habilidades genéricas (proactivo, creativo, ofimática) según el puesto.",
+            "**Hobbies o aficiones**: no recomendables salvo que se soliciten explícitamente, ya que saturan el CV y la entrevista sirve para conocer ese plano. Si se incluyen, deben ser relevantes para el puesto, acordes con la cultura de la empresa y libres de estereotipos.",
+            "**Perfiles sin experiencia previa**: destacar distinciones académicas, formación complementaria (cursos y certificaciones), competencias básicas y aptitudes, **proyectos académicos o personales** e idiomas, evitando detallar experiencia laboral no relacionada."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entrevista-trabajo",
+      "titulo": "6. La entrevista de trabajo y seguimiento",
+      "diapositivas": "Diapositivas 96–113",
+      "resumen": "Objetivos del reclutador, preparación, estrategias para responder a las preguntas típicas, qué preguntar y qué evitar en la primera entrevista, perfil de prácticas y seguimiento posterior.",
+      "bloques": [
+        {
+          "id": "hp-u3-entrevista-objetivos-prep",
+          "tipo": "definicion",
+          "diapositiva": 97,
+          "titulo": "Objetivos del reclutador y claves de preparación",
+          "contenido": "En una entrevista de trabajo los reclutadores persiguen **tres objetivos principales**: 1) comprobar que las aptitudes profesionales coinciden con las buscadas, 2) conocer las motivaciones y la personalidad para evaluar el encaje con la cultura de la empresa, y 3) verificar que toda la información del CV es verdadera.",
+          "lista": [
+            "Investigar y conocer a la empresa (misión, visión, valores, cultura, productos, clientes, mercados e historia).",
+            "Entender a fondo los requisitos y responsabilidades del puesto.",
+            "Destacar logros concretos de experiencias anteriores.",
+            "Preparar respuestas para las preguntas típicas.",
+            "Mostrar interés, entusiasmo, autenticidad y honestidad.",
+            "Cuidar la comunicación no verbal.",
+            "Preparar preguntas que demuestren interés y conocimiento sobre la empresa y el puesto."
+          ]
+        },
+        {
+          "id": "hp-u3-entrevista-preguntas-clave",
+          "tipo": "nota",
+          "diapositiva": 99,
+          "titulo": "Cómo abordar las preguntas típicas de entrevista",
+          "contenido": "Anticipar la estructura de respuesta ante las preguntas más habituales permite comunicar con claridad, honestidad y foco profesional.",
+          "lista": [
+            "**Háblame de ti**: seguir cuatro bloques — nombre y puesto, cómo has llegado a través de formación y experiencia, capacidades adquiridas y qué te motivó, y motivaciones actuales y adónde quieres llegar.",
+            "**Defínete en una sola palabra**: centrarse en habilidades adquiridas relacionadas con el puesto con enfoque positivo y sin entrar en el ámbito personal (ej. responsable, analítico, colaborativo, organizado).",
+            "**Defectos**: compartir una debilidad real que no sea imprescindible para el puesto, explicar qué estás haciendo para mejorarla y compartir los resultados de ese esfuerzo. **Aceptables**: poca experiencia en algo concreto, hablar en público, decir que no, delegar. **Evitar**: «impuntualidad», «soy demasiado perfeccionista», «soy adicto al trabajo» o «no tengo puntos débiles».",
+            "**Dónde te ves en 10 años**: mostrar ambición moderada y realista, ligada a formación, crecimiento profesional y a la propia empresa.",
+            "**¿Estás en otros procesos?**: no es negativo; ser honesto, ya que puede hacer percibir un perfil más valorado y agilizar la incorporación.",
+            "**Empresa anterior (lo que más y menos gustó)**: no criticar ni entrar en lo personal; enfocarse en el aprendizaje y los aspectos positivos.",
+            "**Rango salarial**: señalar que debe ajustarse a las tareas anteriores y la experiencia, o indicar que se podrá concretar una respuesta cuando se conozca en mayor detalle el alcance de las funciones."
+          ]
+        },
+        {
+          "id": "hp-u3-entrevista-preguntas-hacer",
+          "tipo": "tabla",
+          "diapositiva": 110,
+          "titulo": "Qué preguntar y qué evitar en la primera entrevista",
+          "contenido": "Las preguntas que formula el candidato al final de la entrevista demuestran su grado real de interés y preparación.",
+          "tabla": {
+            "encabezados": ["A evitar en la primera entrevista", "Recomendadas en la primera entrevista"],
+            "filas": [
+              {
+                "celdas": [
+                  "A qué se dedica la empresa (denota falta de preparación).",
+                  "Cómo es el equipo y cuántas personas lo forman."
+                ]
+              },
+              {
+                "celdas": [
+                  "Posibilidad de trabajo en remoto.",
+                  "Cómo es el periodo de integración y la formación inicial."
+                ]
+              },
+              {
+                "celdas": [
+                  "Promociones, salario y vacaciones.",
+                  "Cuáles son las mayores dificultades y responsabilidades del puesto."
+                ]
+              },
+              {
+                "celdas": [
+                  "Preguntar qué tal ha ido la propia entrevista.",
+                  "Fecha estimada de inicio y cómo sería un día normal en el puesto."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hp-u3-entrevista-practicas-cierre",
+          "tipo": "nota",
+          "diapositiva": 112,
+          "titulo": "Entrevistas de prácticas o primer contrato y seguimiento",
+          "contenido": "En candidaturas a prácticas o primer empleo, las preguntas giran en torno al perfil académico, la motivación y el potencial; además, el cierre y el seguimiento posterior refuerzan el interés del candidato.",
+          "lista": [
+            "**Temas frecuentes en prácticas o primer contrato**: asignaturas favoritas y menos favoritas, motivo de elección de la carrera, conocimiento de la industria y tendencias, retos técnicos afrontados, gestión del equilibrio personal y académico, actividades paralelas relacionadas con el empleo, motivo de elegir esa empresa, por qué contratarte, objetivo de la práctica y planes posgraduación.",
+            "**Antes y después de irte**: acordar y definir los **próximos pasos** antes de cerrar la entrevista, **conectar por LinkedIn** con los entrevistadores y enviar un **email de seguimiento** agradeciendo el tiempo y reiterando el interés."
+          ]
+        }
+      ]
+    }
+  ]
+}
